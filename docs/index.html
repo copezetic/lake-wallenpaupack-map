@@ -96,6 +96,7 @@ body.aerial .lake{color:#f7f2e6;text-shadow:0 1px 3px #22303a,0 0 5px #22303a}
 body.aerial #credit,body.aerial #hint{background:rgba(247,242,230,.95);padding:5px 8px;border-radius:2px}
 #hint{max-width:40vw;text-align:right}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 0;pointer-events:auto;width:fit-content}
+.gasr{display:flex;gap:8px;margin:0 0 6px}.gasc{flex:1;border:1px solid var(--rule);padding:10px 12px;background:var(--card)}.gasc b{display:block;font:700 30px var(--sc);line-height:1.1}.gasc small{display:block;font-size:11px;opacity:.8}.gasp{color:#7a3b2e}
 .hrow{display:grid;grid-template-columns:62px 1fr;gap:10px;margin:0 0 10px}.hrow b{font:700 13px var(--sc);letter-spacing:.06em;padding-top:2px}.hrow p{margin:0}.hrow small{display:block;margin-top:3px;font-size:11px;opacity:.75}
 .chip{font:600 12px var(--sc);letter-spacing:.14em;color:var(--ink);background:rgba(247,242,230,.86);
   border:1px solid var(--rule);border-radius:999px;padding:6px 12px 5px;cursor:pointer;display:flex;align-items:center;gap:7px}
@@ -304,7 +305,7 @@ import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=8';
 import { initFishing } from './fishing.js?v=1';
-import { initExtras, openNow } from './extras.js?v=24';
+import { initExtras, openNow } from './extras.js?v=25';
 import { initVisitor } from './visitor.js';
 import { searchEntries, applyPlaceDetails } from './discovery.js';
 import { initImmersive } from './immersive.js?v=4';

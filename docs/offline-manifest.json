@@ -1,6 +1,6 @@
 {
-  "version": "ec097b7a6171face",
-  "bytes": 23526815,
+  "version": "e02be10705d0ff49",
+  "bytes": 23575108,
   "files": [
     "./",
     "access.json",
@@ -103,6 +103,7 @@
     "favicon-32.png",
     "fishing.js",
     "fishing.json",
+    "gas.json",
     "guide/beer-wine-trail.html",
     "guide/boat-rentals.html",
     "guide/boating-rules.html",
@@ -110,6 +111,7 @@
     "guide/dock-and-dine.html",
     "guide/events.html",
     "guide/fishing.html",
+    "guide/gas-prices.html",
     "guide/groceries-beer-and-liquor.html",
     "guide/hiking-and-outdoors.html",
     "guide/history.html",

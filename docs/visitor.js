@@ -28,6 +28,7 @@ export function initVisitor(c) {
     if(!hooks.frame||hooks.flying?.()||b.id==='bInfo')return; const label=b.textContent.trim();
     if(!b.classList.contains('sky')&&b.hasAttribute('aria-pressed')){ if(b.getAttribute('aria-pressed')!=='true')return; const k=Object.keys(CATS).find(k=>CATS[k].label===label); if(k)hooks.frame(D.pois.filter(p=>p.cat===k)); return; }
     if(STILL.test(label))return;
+    if(/^Gas/.test(label))return hooks.frame(D.pois.filter(p=>p.kind==='Gas station'||p.kind==='Fuel'));
     if(/^Groceries/.test(label))return hooks.frame(D.pois.filter(p=>STOCK.has(p.kind)));
     if(/^Towns/.test(label))return;
     hooks.frame(null);

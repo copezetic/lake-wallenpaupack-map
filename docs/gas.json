@@ -1,0 +1,166 @@
+{
+ "updated": "2026-11-30",
+ "avg": {
+  "regular": {
+   "price": 3.95,
+   "week": "2026-11-23",
+   "lastWeek": 4.064,
+   "yearAgo": 3.122
+  },
+  "diesel": {
+   "price": 6.146,
+   "week": "2026-11-23",
+   "lastWeek": 6.309,
+   "yearAgo": 4.01
+  }
+ },
+ "area": "Central Atlantic states",
+ "source": {
+  "n": "U.S. Energy Information Administration, weekly retail prices",
+  "u": "https://www.eia.gov/petroleum/gasdiesel/"
+ },
+ "stations": [
+  {
+   "poi": "exxon-9307614565",
+   "n": "Exxon",
+   "a": "403 Belmont Street, Waymart"
+  },
+  {
+   "poi": "ov-2a4a4cdb-61c",
+   "n": "Exxon",
+   "a": "1389 Lake Ariel Highway, Lake Ariel"
+  },
+  {
+   "poi": "ov-4ea2acac-7e7",
+   "n": "Exxon",
+   "a": "1125 Texas Palmyra Hwy, Honesdale"
+  },
+  {
+   "poi": "ov-a5aa7b72-888",
+   "n": "Exxon",
+   "a": "496 Hamlin Hwy, Salem Twp"
+  },
+  {
+   "poi": "ov-d082ca02-4b1",
+   "n": "Exxon",
+   "a": "1042 Main Street, Newfoundland"
+  },
+  {
+   "poi": "ov-d2e4640a-bc7",
+   "n": "Exxon",
+   "a": "151 Twin Rocks Rd, Lake Ariel"
+  },
+  {
+   "poi": "gulf-7223154188",
+   "n": "Gulf",
+   "a": ""
+  },
+  {
+   "poi": "ov-f9b7a444-eb3",
+   "n": "Honesdale Gulf",
+   "a": "1103 Texas Palmyra Hwy, Honesdale"
+  },
+  {
+   "poi": "lake-wallenpaupack-gas-693341447",
+   "n": "Lake Wallenpaupack Gas",
+   "a": ""
+  },
+  {
+   "poi": "ov-590e3f92-d5f",
+   "n": "Locklin\u2019s Valero Gas Station",
+   "a": "USPS, 1446 Lake Ariel Hwy, Lake Ariel"
+  },
+  {
+   "poi": "mirabito-7836352319",
+   "n": "Mirabito",
+   "a": "665 PA-739, Hawley"
+  },
+  {
+   "poi": "mobil-7813408718",
+   "n": "Mobil",
+   "a": "1564 PA-507, Greentown"
+  },
+  {
+   "poi": "ov-6cf6e3cd-506",
+   "n": "Mobil",
+   "a": "1623 State Rt 590, Hawley"
+  },
+  {
+   "poi": "pickerel-inn-835187172",
+   "n": "Pickerel Inn",
+   "a": "1524 Route 402 Road, Dingmans Ferry"
+  },
+  {
+   "poi": "pocono-fuels-7858996010",
+   "n": "Pocono Fuels",
+   "a": "2203 US-6, Hawley"
+  },
+  {
+   "poi": "exxon-9743872111",
+   "n": "Promised Land Truck Stop",
+   "a": "624 Route 390"
+  },
+  {
+   "poi": "ov-3ec4835c-9b3",
+   "n": "Shell",
+   "a": "Exit 104 And I 84, Greentown"
+  },
+  {
+   "poi": "shell-1372183387",
+   "n": "Shell",
+   "a": "1140 Main Street, Honesdale"
+  },
+  {
+   "poi": "ov-0f3e666d-436",
+   "n": "Sunoco",
+   "a": "311 Erie St, Honesdale"
+  },
+  {
+   "poi": "ov-114b2c37-7cb",
+   "n": "Sunoco",
+   "a": "466 Hamlin Hwy, Salem Twp"
+  },
+  {
+   "poi": "ov-26309726-851",
+   "n": "Sunoco",
+   "a": "1166 Texas Palmyra Hwy, Texas Twp"
+  },
+  {
+   "poi": "ov-c31df7e9-c81",
+   "n": "Sunoco",
+   "a": "931 S Main St, Fell Twp"
+  },
+  {
+   "poi": "sunoco-12386275841",
+   "n": "Sunoco",
+   "a": ""
+  },
+  {
+   "poi": "sunoco-2676262157",
+   "n": "Sunoco",
+   "a": ""
+  },
+  {
+   "poi": "sunoco-7837509258",
+   "n": "Sunoco",
+   "a": ""
+  },
+  {
+   "poi": "ov-88de99ad-960",
+   "n": "Sunoco Iron Hill",
+   "a": "225 Roosevelt Highway, Waymart"
+  }
+ ],
+ "docks": [
+  {
+   "poi": "ov-7e6442a5-7ca",
+   "n": "Lighthouse Harbor Marina",
+   "url": "https://www.lighthouseharbor.com/"
+  },
+  {
+   "poi": "ov-d0966c87-9bc",
+   "n": "1st Klas Marina",
+   "url": "https://www.1stklas.com/"
+  }
+ ]
+}

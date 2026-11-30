@@ -57,6 +57,14 @@ def stl(k): return '<ul class="l">' + ''.join(f'<li><b>{e(p["name"])}</b> · <a 
 guide('groceries-beer-and-liquor', 'Groceries, beer and liquor around Lake Wallenpaupack', 'Where to stock up around Lake Wallenpaupack: grocery stores, beer distributors, and the state wine and spirits stores. In Pennsylvania, liquor is sold at state Fine Wine & Good Spirits stores and cases of beer at beer distributors.',
       ''.join(f'<h2>{t}</h2>{stl(k)}' for k, t in _ST) + '<p class="fine">From OpenStreetMap and Overture Maps; hours are not listed here, so check before a late run. Some groceries and restaurants also sell beer and wine to go, which this list does not cover.</p>', '?stockup')
 
+# ---- gas prices
+if os.path.exists('../docs/gas.json'):
+    _G = json.load(open('../docs/gas.json')); _ga = _G['avg']
+    guide('gas-prices', 'Gas prices and gas stations around Lake Wallenpaupack', f'This week\'s average gas price for the region and the {len(_G["stations"])} gas stations around Lake Wallenpaupack, plus the marinas with a gas dock.',
+          f'<p>Average price this week across the {e(_G["area"])}, which include Pennsylvania: <b>regular ${_ga["regular"]["price"]:.2f}</b>, <b>diesel ${_ga["diesel"]["price"]:.2f}</b> (week of {e(_ga["regular"]["week"])}). A year ago: ${_ga["regular"]["yearAgo"]:.2f} and ${_ga["diesel"]["yearAgo"]:.2f}.</p><p class="fine">Source: <a href="{e(_G["source"]["u"])}" rel="nofollow noopener">{e(_G["source"]["n"])}</a>. A regional average, not any one station\'s price.</p>'
+          + '<h2>Gas stations</h2><ul class="l">' + ''.join(f'<li><b>{e(x["n"])}</b> · <a href="/?p={e(x["poi"])}">on the map</a><small>{e(x["a"])}</small></li>' for x in _G['stations']) + '</ul>'
+          + '<h2>Fuel on the water</h2><ul class="l">' + ''.join(f'<li><b>{e(x["n"])}</b> · <a href="/?p={e(x["poi"])}">on the map</a><small>Says it has a gas dock. Docks close for the winter.</small></li>' for x in _G['docks']) + '</ul><p class="fine">Station list from OpenStreetMap and Overture Maps.</p>', '?gas')
+
 # ---- utilities and services directory
 if os.path.exists('../docs/services.json'):
     _SV = J('services'); _PW = J('outages')

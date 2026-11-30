@@ -457,6 +457,26 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
         panel.querySelectorAll('button[data-stk]').forEach(b => b.onclick = () => { const p = D.pois.find(p => p.id === b.dataset.stk); if (p) openPlace(p); }); };
       addChip('Groceries & beer', stockSheet); if (Q.has('stockup')) setTimeout(stockSheet, 800);
     } }
+  /* gas prices: the federal weekly average for the region, and every station; one station's price shows only when somebody has reported it (data/build_gas.py) */
+  const GAS = await getJSON('gas.json');
+  if (GAS && (GAS.stations || []).length && !c.EMBED){
+    const byId = new Map(D.pois.map(p => [p.id, p])), $ = v => '$' + v.toFixed(2), day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+    const mail = n => `mailto:info@wallymap.com?subject=${encodeURIComponent('Gas price' + (n ? ': ' + n : ''))}&body=${encodeURIComponent('Station: ' + (n || '') + '\nRegular: $\nDiesel: $\nSeen on (date): ')}`;
+    const gasSheet = () => { const t = controls.target, A = GAS.avg, far = p => Math.hypot(p.x - t.x, p.z - t.z);
+      const card = (k, lab) => { const a = A[k]; if (!a) return ''; const dw = a.price - a.lastWeek;
+        return `<div class="gasc"><small>${lab}</small><b>${$(a.price)}</b><small>${Math.abs(dw) < .005 ? 'no change' : (dw > 0 ? 'up ' : 'down ') + Math.round(Math.abs(dw) * 100) + '¢'} from last week · ${$(a.yearAgo)} a year ago</small></div>`; };
+      const price = r => r.price ? `<b class="gasp">${r.price.regular ? $(r.price.regular) : ''}${r.price.diesel ? ' · diesel ' + $(r.price.diesel) : ''}</b> reported ${day(r.price.date)}${r.price.by ? ' by ' + esc(r.price.by) : ''}` : 'No price reported yet';
+      const rows = l => l.filter(r => byId.has(r.poi)).sort((a, b) => far(byId.get(a.poi)) - far(byId.get(b.poi))).map(r => `<button data-gas="${esc(r.poi)}"><b>${esc(r.n)}</b><small>${r.a ? esc(r.a) + ' · ' : ''}${(far(byId.get(r.poi)) / 1609.34).toFixed(1)} mi · ${price(r)}</small></button>`).join('');
+      openSheet('Fill up', 'Gas prices', `<p>The average price at the pump this week across the ${esc(GAS.area)}, which include Pennsylvania. Prices at stations around the lake will differ from it.</p>
+        <div class="gasr">${card('regular', 'Regular')}${card('diesel', 'Diesel')}</div>
+        <p class="fine">Week of ${day(A.regular.week)}. <a href="${esc(GAS.source.u)}" target="_blank" rel="noopener">${esc(GAS.source.n)}</a>. A regional average, not any one station's price.</p>
+        <a class="wide" href="${mail('')}" style="display:block;text-align:center;text-decoration:none;margin:0 0 6px">Report a price you saw</a>
+        <div class="sec">Stations · nearest to the middle of your view first</div><div class="plist">${rows(GAS.stations)}</div>` +
+        (GAS.docks.length ? `<div class="sec">Fuel on the water</div><p>Marinas that say they have a gas dock. Dock fuel costs more than fuel on the road, and the docks close for the winter; prices will be listed here when they reopen.</p><div class="plist">${rows(GAS.docks)}</div>` : '') +
+        `<p class="fine">Station prices here come only from people who saw them and marinas that send theirs, each with its date. Nothing is copied from price-tracking sites. Prices change daily: the sign at the station is the price.</p>`);
+      panel.querySelectorAll('button[data-gas]').forEach(b => b.onclick = () => { const p = byId.get(b.dataset.gas); if (p) openPlace(p); }); };
+    addChip('Gas prices', gasSheet); if (Q.has('gas')) setTimeout(gasSheet, 800);
+  }
   /* power cuts: where to check and report them. Links only (outages.json says why) */
   const PWR = await getJSON('outages.json');
   if (PWR && (PWR.utilities || []).length && !c.EMBED){

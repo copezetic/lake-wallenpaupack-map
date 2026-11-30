@@ -137,9 +137,13 @@ for w in ways.values():
     g = Polygon(pts).buffer(0)
     if not g.intersects(bbox): continue
     if t.get('leisure') == 'golf_course':                              # the grounds of a golf course, painted as open green
-        if str(w['id']) in FAIRWAYS:                                   # mapped outline takes in a whole neighbourhood: use the fairways traced by trace_golf.py
-            g = unary_union([Polygon([(lo, la) for la, lo in r]).buffer(0) for r in FAIRWAYS[str(w['id'])]])
-        for q in polys_out(g, 2000): features.append({'k': 'golf', 'p': q['o'], **({'n': t['name']} if t.get('name') else {})})
+        F = FAIRWAYS.get(str(w['id']))
+        if F:                                                          # mapped outline is rough: use the fairways and bunkers traced by trace_golf.py
+            sw = lambda r: [(lo, la) for la, lo in r]
+            g = unary_union([Polygon(sw(r[0]), [sw(h) for h in r[1:]]).buffer(0) for r in F['fair']])
+            for r in F['sand']:
+                for q in polys_out(Polygon(sw(r)).buffer(0), 15): features.append({'k': 'bunker', 'p': q['o']})
+        for q in polys_out(g, 2000): features.append({'k': 'golf', 'p': q['o'], **({'h': q['h']} if q['h'] else {}), **({'n': t['name']} if t.get('name') else {})})
         continue
     if t.get('natural') == 'water':
         if w['id'] in used: continue

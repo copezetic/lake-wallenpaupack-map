@@ -2,4 +2,4 @@ name = "wallymap-gas"
 main = "gas-worker.js"
 compatibility_date = "2026-11-01"
 # Create the namespace once (wrangler kv namespace create GAS, or in the dashboard) and put its id here.
-kv_namespaces = [{ binding = "GAS", id = "REPLACE_WITH_KV_NAMESPACE_ID" }]
+kv_namespaces = [{ binding = "GAS", id = "b9c268c2bbd748e693bbd8ee5fd83b56" }]

@@ -34,7 +34,8 @@ for p in cand:                                                                  
 PR = {r['poi']: r for r in json.load(open('gas_prices.json'))} if os.path.exists('gas_prices.json') else {}
 BO = json.load(open('../docs/boating.json'))
 docks = [dict(poi=i['poi'], n=i['n'], url=i.get('url')) for s in BO['sections'] if s['title'] == 'Fuel on the water' for i in s['items']]
-out = {'updated': datetime.date.today().isoformat(), 'avg': avg, 'area': 'Central Atlantic states',
+API = open('gas_api.txt').read().strip() if os.path.exists('gas_api.txt') else ''      # the price-report service, once it is deployed (worker/)
+out = {'api': API, 'updated': datetime.date.today().isoformat(), 'avg': avg, 'area': 'Central Atlantic states',
        'source': {'n': 'U.S. Energy Information Administration, weekly retail prices', 'u': 'https://www.eia.gov/petroleum/gasdiesel/'},
        'stations': [dict(poi=p['id'], n=p['name'], a=addr(p), **({'price': PR[p['id']]} if p['id'] in PR else {})) for p in sorted(keep, key=lambda p: p['name'])],
        'docks': [dict(d, **({'price': PR[d['poi']]} if d['poi'] in PR else {})) for d in docks]}

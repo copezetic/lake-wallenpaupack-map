@@ -462,20 +462,36 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   if (GAS && (GAS.stations || []).length && !c.EMBED){
     const byId = new Map(D.pois.map(p => [p.id, p])), $ = v => '$' + v.toFixed(2), day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
     const mail = n => `mailto:info@wallymap.com?subject=${encodeURIComponent('Gas price' + (n ? ': ' + n : ''))}&body=${encodeURIComponent('Station: ' + (n || '') + '\nRegular: $\nDiesel: $\nSeen on (date): ')}`;
-    const gasSheet = () => { const t = controls.target, A = GAS.avg, far = p => Math.hypot(p.x - t.x, p.z - t.z);
+    let LIVE = {}, liveAt = 0;                                // visitors' reports, from the small price service (worker/gas-worker.js)
+    const pull = async () => { if (!GAS.api || Date.now() - liveAt < 60e3) return; liveAt = Date.now(); try { const r = await fetch(GAS.api); if (r.ok) LIVE = (await r.json()).reports || {}; } catch (e) {} };
+    const ago = at => { const d = Math.floor((Date.now() - at) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
+    const gasSheet = async sel => { await pull(); const t = controls.target, A = GAS.avg, far = p => Math.hypot(p.x - t.x, p.z - t.z);
+      const near = l => l.filter(r => byId.has(r.poi)).sort((a, b) => far(byId.get(a.poi)) - far(byId.get(b.poi)));
+      const form = !GAS.api ? `<a class="wide" href="${mail('')}" style="display:block;text-align:center;text-decoration:none;margin:0 0 6px">Report a price you saw</a>` :
+        `<form id="gasForm" class="gasf"><div class="sec">Seen a price? Add it</div><select id="gasPoi" aria-label="Station">${near([...GAS.stations, ...GAS.docks]).map(r => `<option value="${esc(r.poi)}" ${r.poi === sel ? 'selected' : ''}>${esc(r.n)}${r.a ? ' · ' + esc(r.a.split(',').slice(-1)[0].trim()) : ''}</option>`).join('')}</select>
+          <div class="gasr"><label>Regular $<input id="gasReg" inputmode="decimal" placeholder="${A.regular.price.toFixed(2)}" maxlength="5"></label><label>Diesel $<input id="gasDsl" inputmode="decimal" placeholder="optional" maxlength="5"></label></div>
+          <button class="wide" type="submit" style="margin:0;width:100%">Add this price</button><p class="fine" id="gasMsg" role="status">Shows up straight away with today's date. No name or account needed.</p></form>`;
       const card = (k, lab) => { const a = A[k]; if (!a) return ''; const dw = a.price - a.lastWeek;
         return `<div class="gasc"><small>${lab}</small><b>${$(a.price)}</b><small>${Math.abs(dw) < .005 ? 'no change' : (dw > 0 ? 'up ' : 'down ') + Math.round(Math.abs(dw) * 100) + '¢'} from last week · ${$(a.yearAgo)} a year ago</small></div>`; };
-      const price = r => r.price ? `<b class="gasp">${r.price.regular ? $(r.price.regular) : ''}${r.price.diesel ? ' · diesel ' + $(r.price.diesel) : ''}</b> reported ${day(r.price.date)}${r.price.by ? ' by ' + esc(r.price.by) : ''}` : 'No price reported yet';
-      const rows = l => l.filter(r => byId.has(r.poi)).sort((a, b) => far(byId.get(a.poi)) - far(byId.get(b.poi))).map(r => `<button data-gas="${esc(r.poi)}"><b>${esc(r.n)}</b><small>${r.a ? esc(r.a) + ' · ' : ''}${(far(byId.get(r.poi)) / 1609.34).toFixed(1)} mi · ${price(r)}</small></button>`).join('');
+      const price = r => LIVE[r.poi] ? `<b class="gasp">${LIVE[r.poi].regular ? $(LIVE[r.poi].regular) : ''}${LIVE[r.poi].diesel ? (LIVE[r.poi].regular ? ' · ' : '') + 'diesel ' + $(LIVE[r.poi].diesel) : ''}</b> reported ${ago(LIVE[r.poi].at)}` : r.price ? `<b class="gasp">${r.price.regular ? $(r.price.regular) : ''}${r.price.diesel ? ' · diesel ' + $(r.price.diesel) : ''}</b> reported ${day(r.price.date)}${r.price.by ? ' by ' + esc(r.price.by) : ''}` : 'No price reported yet';
+      const rows = l => near(l).map(r => `<button data-gas="${esc(r.poi)}"><b>${esc(r.n)}</b><small>${r.a ? esc(r.a) + ' · ' : ''}${(far(byId.get(r.poi)) / 1609.34).toFixed(1)} mi · ${price(r)}</small></button>`).join('');
       openSheet('Fill up', 'Gas prices', `<p>The average price at the pump this week across the ${esc(GAS.area)}, which include Pennsylvania. Prices at stations around the lake will differ from it.</p>
         <div class="gasr">${card('regular', 'Regular')}${card('diesel', 'Diesel')}</div>
         <p class="fine">Week of ${day(A.regular.week)}. <a href="${esc(GAS.source.u)}" target="_blank" rel="noopener">${esc(GAS.source.n)}</a>. A regional average, not any one station's price.</p>
-        <a class="wide" href="${mail('')}" style="display:block;text-align:center;text-decoration:none;margin:0 0 6px">Report a price you saw</a>
+        ${form}
         <div class="sec">Stations · nearest to the middle of your view first</div><div class="plist">${rows(GAS.stations)}</div>` +
         (GAS.docks.length ? `<div class="sec">Fuel on the water</div><p>Marinas that say they have a gas dock. Dock fuel costs more than fuel on the road, and the docks close for the winter; prices will be listed here when they reopen.</p><div class="plist">${rows(GAS.docks)}</div>` : '') +
-        `<p class="fine">Station prices here come only from people who saw them and marinas that send theirs, each with its date. Nothing is copied from price-tracking sites. Prices change daily: the sign at the station is the price.</p>`);
-      panel.querySelectorAll('button[data-gas]').forEach(b => b.onclick = () => { const p = byId.get(b.dataset.gas); if (p) openPlace(p); }); };
-    addChip('Gas prices', gasSheet); if (Q.has('gas')) setTimeout(gasSheet, 800);
+        `<p class="fine">Station prices here come only from people who saw them and marinas that send theirs, each with its date, and drop off after ten days. Nothing is copied from price-tracking sites. Prices change daily: the sign at the station is the price.</p>`);
+      panel.querySelectorAll('button[data-gas]').forEach(b => b.onclick = () => { const p = byId.get(b.dataset.gas); if (p) openPlace(p); });
+      const f = panel.querySelector('#gasForm'); if (f) f.onsubmit = async e => { e.preventDefault(); const msg = f.querySelector('#gasMsg'), num = id => f.querySelector(id).value.trim().replace(/^\$/, '');
+        const body = {poi: f.querySelector('#gasPoi').value}; if (num('#gasReg')) body.regular = num('#gasReg'); if (num('#gasDsl')) body.diesel = num('#gasDsl');
+        if (!body.regular && !body.diesel){ msg.textContent = 'Enter at least one price.'; return; }
+        msg.textContent = 'Sending…';
+        try { const r = await fetch(GAS.api, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(body)}), j = await r.json();
+          if (!r.ok){ msg.textContent = j.error || 'That did not go through.'; return; }
+          LIVE[body.poi] = j.report; say('Thanks. Price added.'); gasSheet(body.poi);
+        } catch (err) { msg.textContent = 'Could not reach the price service. Try again in a minute.'; } }; };
+    addChip('Gas prices', () => gasSheet()); if (Q.has('gas')) setTimeout(() => gasSheet(), 800);
   }
   /* power cuts: where to check and report them. Links only (outages.json says why) */
   const PWR = await getJSON('outages.json');

@@ -142,3 +142,9 @@ After changing site files, run from `data/`:
     python3 build_offline.py
 
 `build_offline.py` hashes the final site and writes `docs/offline-manifest.json`. Re-run it after any site change. The download's local byte count excludes external Three.js files (about 1.3 MB). System fonts remain available when external font files are not cached.
+
+## Gas price reports
+
+`worker/gas-worker.js` is a small Cloudflare Worker that stores visitors' gas price reports (numbers only) in one KV namespace bound as `GAS`.
+`node worker/test.mjs` runs its checks; `node worker/local.mjs` runs it locally on port 8790. Once it is deployed, put its address in
+`data/gas_api.txt` and run `data/build_gas.py`: the Gas prices panel then shows a report form instead of the email link.

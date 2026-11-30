@@ -26,7 +26,7 @@ export function initSky(c){
 #panel .wxrow.cond{grid-template-columns:118px 1fr}
 #panel .wxrow.cond>span:first-child{font:700 11px var(--sc);letter-spacing:.12em;color:var(--ink-soft);align-self:center}
 #panel .wxalert{border-left:3px solid #b5562f;padding:2px 0 2px 10px;margin:10px 0}
-#soon{display:flex;align-items:center;gap:6px;margin-top:8px;pointer-events:auto;max-width:min(100%,760px);overflow-x:auto;scrollbar-width:none}
+#soon{display:flex;align-items:center;gap:6px;margin-top:8px;pointer-events:auto;max-width:100%;overflow-x:auto;scrollbar-width:none}
 #soon::-webkit-scrollbar{display:none}
 #soon>span{font:700 11px var(--sc);letter-spacing:.12em;color:#7a3b2e;white-space:nowrap;padding:0 2px 0 4px;text-shadow:0 0 6px var(--card),0 0 6px var(--card)}
 #soon button{flex:none;font:500 15px var(--serif);padding:6px 11px;border:1px solid var(--rule);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;min-height:34px}

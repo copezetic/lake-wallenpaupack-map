@@ -109,6 +109,7 @@ def polys_out(g, min_area=250):
             out.append({'o': ring_xz(q.exterior.coords), 'h': [ring_xz(r.coords) for r in q.interiors if Polygon(r).area * KX * KZ > 150]})
     return out
 water, features, used = [], [], set()
+FAIRWAYS = json.load(open(p('golf_fairways.json'))) if os.path.exists(p('golf_fairways.json')) else {}
 for e in el:
     if e['type'] != 'relation': continue
     t = e.get('tags', {})
@@ -136,6 +137,8 @@ for w in ways.values():
     g = Polygon(pts).buffer(0)
     if not g.intersects(bbox): continue
     if t.get('leisure') == 'golf_course':                              # the grounds of a golf course, painted as open green
+        if str(w['id']) in FAIRWAYS:                                   # mapped outline takes in a whole neighbourhood: use the fairways traced by trace_golf.py
+            g = unary_union([Polygon([(lo, la) for la, lo in r]).buffer(0) for r in FAIRWAYS[str(w['id'])]])
         for q in polys_out(g, 2000): features.append({'k': 'golf', 'p': q['o'], **({'n': t['name']} if t.get('name') else {})})
         continue
     if t.get('natural') == 'water':

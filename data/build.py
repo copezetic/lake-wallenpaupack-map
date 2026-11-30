@@ -304,7 +304,8 @@ if os.path.exists(p('places.json')):
         pois = [o for o in pois if o['id'] != q['id']]
         if q.get('drop'): continue
         if q.get('patch'):
-            for o in old: o.update(q['patch']); pois.append(o)
+            for o in old:
+                o.update(q['patch']); [o.pop(k) for k in [k for k, v in o.items() if v == '']]; pois.append(o)      # an empty value removes the field
             continue
         q = dict(q); q['dlat'], q['dlon'] = q['lat'], q['lon']; q['x'], q['z'] = xz(q.pop('lon'), q.pop('lat')); pois.append(q)
 # everything inside a resort is the resort: one pin, not one per lounge

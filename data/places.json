@@ -444,5 +444,91 @@
    "major": true
   },
   "why": "name and site from the winery's own website, checked 2026-11-27"
+ },
+ {
+  "id": "honesdale-golf-club-432624706",
+  "patch": {
+   "url": "https://honesdalegc.com/",
+   "facts": [
+    [
+     "Address",
+     "121 Golf Hill Road, Honesdale"
+    ],
+    [
+     "Phone",
+     "570-253-5616"
+    ],
+    [
+     "Course",
+     "18 holes, par 70, 5,487 yards from the white tees"
+    ],
+    [
+     "Access",
+     "Private club for members and their guests"
+    ],
+    [
+     "Founded",
+     "Chartered in 1900"
+    ]
+   ]
+  },
+  "why": "club's own site honesdalegc.com, checked 2026-11-30"
+ },
+ {
+  "id": "cc-at-woodloch-springs-689050736",
+  "patch": {
+   "url": "https://www.woodloch.com/golf-spa/golf/",
+   "facts": [
+    [
+     "Phone",
+     "570-685-8102"
+    ],
+    [
+     "Course",
+     "18 holes, par 72, 6,579 yards"
+    ],
+    [
+     "Signature hole",
+     "No. 14, a 220-yard carry over Hells Gate Gorge"
+    ]
+   ]
+  },
+  "why": "resort's own site woodloch.com, checked 2026-11-30"
+ },
+ {
+  "id": "ov-e00ee9af-3e0",
+  "patch": {
+   "url": ""
+  },
+  "why": "cricketgolf.com is a parked domain for sale, checked 2026-11-30"
+ },
+ {
+  "id": "golf-course-1549780615",
+  "patch": {
+   "name": "Red Maples Golf Course",
+   "url": ""
+  },
+  "why": "unnamed in OpenStreetMap; name from DiscoverNEPA and golf directories at this address and phone; golflink link removed (directory, not the course), checked 2026-11-30"
+ },
+ {
+  "id": "ov-e4fb8cc5-aca",
+  "patch": {
+   "url": "https://www.hideoutassoc.com/Amenities/Golf/Golf_Course",
+   "facts": [
+    [
+     "Address",
+     "640 The Hideout, Lake Ariel"
+    ],
+    [
+     "Phone",
+     "570-698-4100"
+    ],
+    [
+     "Course",
+     "9 holes, over 3,400 yards"
+    ]
+   ]
+  },
+  "why": "association's own site, checked 2026-11-30"
  }
 ]

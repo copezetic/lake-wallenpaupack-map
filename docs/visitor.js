@@ -23,7 +23,7 @@ export function initVisitor(c) {
     b.addEventListener('click',()=>setTimeout(()=>overview(b),90));
   }
   // Choosing something in Explore also moves the map: to the places it is about, or back to the whole lake.
-  const STILL=/^(Market|Utilities|Find by|Day plans|Take the tour|About|Homes for sale|Open houses|Essentials|Getting here)/, STOCK=new Set(['Grocery store','Beer distributor','Wine and spirits store']);
+  const STILL=/^(Live music|Market|Utilities|Find by|Day plans|Take the tour|About|Homes for sale|Open houses|Essentials|Getting here)/, STOCK=new Set(['Grocery store','Beer distributor','Wine and spirits store']);
   function overview(b){
     if(!hooks.frame||hooks.flying?.()||b.id==='bInfo')return; const label=b.textContent.trim();
     if(!b.classList.contains('sky')&&b.hasAttribute('aria-pressed')){ if(b.getAttribute('aria-pressed')!=='true')return; const k=Object.keys(CATS).find(k=>CATS[k].label===label); if(k)hooks.frame(D.pois.filter(p=>p.cat===k)); return; }

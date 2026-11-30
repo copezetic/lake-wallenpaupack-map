@@ -35,7 +35,7 @@ export function initSky(c){
 body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
 #panel h3.mk{font:700 12px var(--sc);letter-spacing:.14em;color:var(--ink-soft);margin:16px 0 0;padding-bottom:4px;border-bottom:1px solid var(--ink)}
 #panel .ev{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(141,154,151,.55)}
-#panel .ev .when{font:700 11px var(--sc);letter-spacing:.12em;color:#7a3b2e;text-align:center;line-height:1.25}
+#panel .ev .when{overflow-wrap:anywhere;font:700 11px var(--sc);letter-spacing:.12em;color:#7a3b2e;text-align:center;line-height:1.25}
 #panel .ev .when b{display:block;font:600 26px var(--serif);letter-spacing:0;color:var(--ink)}
 #panel .ev h3{margin:0;font:600 18.5px var(--serif)}
 #panel .ev h3 button{all:unset;cursor:pointer}
@@ -261,15 +261,40 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   function soon(){                             // the "Coming up" line under the menu: the next few dated events and market days
     document.getElementById('soon')?.remove();
     const today = lakeDate().ymd; if (store.get('lake-soon-off') === today) return;
-    const items = EV.events.filter(e => e.d0 && (e.d1 || e.d0) >= today && !(e.d0 < today && e.d1 > addDays(today, 6))).map(e => ({d: e.d0 < today ? today : e.d0, n: e.n}))
+    const items = EV.events.filter(e => e.d0 && (e.d1 || e.d0) >= today && !(e.d0 < today && e.d1 > addDays(today, 6))).map(e => ({d: e.d0 < today ? today : e.d0, n: e.n})).filter(i => !(MU.gigs || []).some(g => g.d === i.d && g.act === i.n))
       .concat(markets().filter(m => m.nx).map(m => ({d: m.nx.d, n: m.k.n}))).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 3);
-    const nav = document.getElementById('nav'); if (!items.length || !nav) return;
+    const nav = document.getElementById('nav'); if ((!items.length && !gigs(6).length) || !nav) return;
     const el = document.createElement('div'); el.id = 'soon'; el.setAttribute('aria-label', 'Coming up around the lake');
     el.innerHTML = '<span>Coming up</span>' + items.map(i => `<button data-s><b>${short(i.d)}</b>${esc(i.n)}</button>`).join('') + '<button data-s>All events</button><button class="x" aria-label="Hide for today">×</button>';
     nav.after(el);
     el.querySelectorAll('button[data-s]').forEach(b => b.onclick = eventsSheet);
+    const mg = gigs(6); if (mg.length){ const t = mg.filter(g => g.d === today), b = document.createElement('button');
+      b.innerHTML = t.length ? `<b>TONIGHT</b>Live music${t.length === 1 ? ' at ' + esc(t[0].venue) : ' · ' + t.length + ' places'}` : '<b>' + short(mg[0].d) + '</b>Live music'; b.onclick = musicSheet;
+      el.querySelector('span').after(b); }
     el.querySelector('.x').onclick = () => { store.set('lake-soon-off', today); el.remove(); };
   }
+  /* ---------- live music: dated gigs and weekly nights, hand-collected from the venues' own pages (music.json) ---------- */
+  let MU = {gigs: [], weekly: []};
+  function gigs(days = 35){                    // dated gigs plus the weekly nights laid out as dates, from today on
+    const today = lakeDate().ymd, end = addDays(today, days), out = (MU.gigs || []).filter(g => g.d >= today && g.d <= end).map(g => ({...g}));
+    for (const w of MU.weekly || []) for (let i = 0; i <= Math.min(days, 13); i++){ const d = addDays(today, i);
+      if (new Date(d + 'T12:00:00Z').getUTCDay() !== w.dow || (w.d0 && d < w.d0) || (w.d1 && d > w.d1) || (w.skip || []).includes(d)) continue;
+      if (!out.some(g => g.d === d && g.venue === w.venue)) out.push({...w, d, weekly: true}); }
+    return out.sort((a, b) => (a.d + (a.t24 || '')).localeCompare(b.d + (b.t24 || '')));
+  }
+  function musicSheet(){
+    const list = gigs(), today = lakeDate().ymd; let day = '';
+    const head = d => d === today ? 'Tonight' : d === addDays(today, 1) ? 'Tomorrow' : fmt(d, {weekday: 'long', month: 'long', day: 'numeric'});
+    const row = (g, i) => (g.d !== day ? (day = g.d, `<h3 class="mk">${head(g.d)}</h3>`) : '') +
+      `<div class="ev"><div class="when">${esc(g.time || '')}</div><div><h3>${g.lat ? `<button data-gig="${i}">${esc(g.act || 'Live music')}</button>` : esc(g.act || 'Live music')}</h3><div class="meta">${esc([g.venue, g.where].filter(Boolean).join(' · '))}</div>${g.what || g.cover ? `<p>${esc([g.what, g.cover].filter(Boolean).join(' '))}</p>` : ''}${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${g.weekly ? 'Weekly, per the venue' : 'From the venue'}</a>` : ''}</div></div>`;
+    openSheet('What’s on', 'Live music around the lake', (list.length ? (list[0].d !== today ? '<p>Nothing listed for tonight. Here is what is coming up.</p>' : '') + list.map(row).join('') : '<p>No live music listed for the next few weeks.</p>') +
+      `<p class="fine">Collected by hand from the venues' own pages${MU.updated ? ', last checked ' + fmt(MU.updated, {month: 'long', day: 'numeric', year: 'numeric'}) : ''}. Many bars only post on social media, so this is not every gig. Line-ups change: check with the venue before you go.</p>
+       <p class="fine">Run a venue? <a href="mailto:info@wallymap.com?subject=Live%20music%20at%20our%20venue">Send your schedule</a> and it goes on the map.</p>`);
+    panel.querySelectorAll('button[data-gig]').forEach(b => b.onclick = () => { const g = list[+b.dataset.gig], [x, z] = toXZ(g.lat, g.lon); flyTo(x, z, 2600); });
+  }
+  fetch('music.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : MU).then(j => { MU = j; if (!gigs().length) return;
+    const b = document.createElement('button'); b.className = 'chip'; b.textContent = 'Live music'; b.onclick = musicSheet; chips.append(b);
+    soon(); if (Q.has('music')) setTimeout(musicSheet, 800); }).catch(() => {});
   const bEv = document.getElementById('bEvents'); if (bEv) bEv.onclick = eventsSheet;
 
   /* ---------- live traffic on the major roads (TomTom flow tiles, laid over the ground) ---------- */

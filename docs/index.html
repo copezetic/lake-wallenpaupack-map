@@ -1241,6 +1241,7 @@ const life = (() => {
     x.lineCap = x.lineJoin = 'round'; x.strokeStyle = x.fillStyle = '#00f';                                   // blue: roads and pins (no trees, but deer may cross)
     for (const r of D.roads) if (hits(r.bb, t.x0, t.z0, t.x1, t.z1, 20)){ x.beginPath(); path(r.p); x.lineWidth = (r.k === 'street' ? 17 : 24) / MP; x.stroke(); }
     for (const q of D.pois) if (q.x > t.x0 && q.x < t.x1 && q.z > t.z0 && q.z < t.z1){ x.beginPath(); x.arc(X(q.x), Z(q.z), 14 / MP, 0, 6.3); x.fill(); }
+    for (const f of D.features) if ((f.k === 'golf' || f.k === 'beach') && hits(f.bb, t.x0, t.z0, t.x1, t.z1)){ x.beginPath(); path(f.p, true); x.fill(); }   // fairways and sand stay open
     x.globalCompositeOperation = 'lighter'; x.strokeStyle = x.fillStyle = '#f00';                              // red: water and roofs (nothing goes here)
     for (const w of D.water) if (hits(w.bb, t.x0, t.z0, t.x1, t.z1)){ x.beginPath(); path(w.o, true); w.h.forEach(r => path(r, true)); x.fill('evenodd'); }
     x.lineWidth = 9 / MP; for (const b of blds){ x.beginPath(); path(b.p, true); x.fill(); x.stroke(); }

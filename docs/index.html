@@ -304,7 +304,7 @@ body.touch .pin .tag{padding:6px 11px 7px}body.touch .pin.minor .tag{padding:5px
 <script type="module">
 import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
-import { initSky } from './sky.js?v=8';
+import { initSky } from './sky.js?v=9';
 import { initFishing } from './fishing.js?v=1';
 import { initExtras, openNow } from './extras.js?v=26';
 import { initVisitor } from './visitor.js';
@@ -1315,7 +1315,7 @@ if (EDIT){
 }
 
 const imm = {riding: () => false, update(){}};      // filled in below once the page is up: rides, sound, moving water, the time and season dial
-const sky = initSky({THREE, scene, camera, M, D, Y, openSheet, flyTo, esc, chips, maxH, panel, tiles, getCamD: () => camD, LITE});
+const sky = initSky({THREE, scene, camera, M, D, Y, openSheet, flyTo, esc, chips, maxH, panel, tiles, getCamD: () => camD, LITE, frame: pts => frameOn(pts)});
 
 /* ---------------- loop ---------------- */
 function resize(){ const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();

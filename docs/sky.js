@@ -26,6 +26,14 @@ export function initSky(c){
 #panel .wxrow.cond{grid-template-columns:118px 1fr}
 #panel .wxrow.cond>span:first-child{font:700 11px var(--sc);letter-spacing:.12em;color:var(--ink-soft);align-self:center}
 #panel .wxalert{border-left:3px solid #b5562f;padding:2px 0 2px 10px;margin:10px 0}
+#soon{display:flex;align-items:center;gap:6px;margin-top:8px;pointer-events:auto;max-width:min(100%,760px);overflow-x:auto;scrollbar-width:none}
+#soon::-webkit-scrollbar{display:none}
+#soon>span{font:700 11px var(--sc);letter-spacing:.12em;color:#7a3b2e;white-space:nowrap;padding:0 2px 0 4px;text-shadow:0 0 6px var(--card),0 0 6px var(--card)}
+#soon button{flex:none;font:500 15px var(--serif);padding:6px 11px;border:1px solid var(--rule);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;min-height:34px}
+#soon button b{font:700 11px var(--sc);letter-spacing:.08em;color:#7a3b2e;margin-right:6px}
+#soon button.x{padding:6px 10px;color:var(--ink-soft)}
+body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
+#panel h3.mk{font:700 12px var(--sc);letter-spacing:.14em;color:var(--ink-soft);margin:16px 0 0;padding-bottom:4px;border-bottom:1px solid var(--ink)}
 #panel .ev{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(141,154,151,.55)}
 #panel .ev .when{font:700 11px var(--sc);letter-spacing:.12em;color:#7a3b2e;text-align:center;line-height:1.25}
 #panel .ev .when b{display:block;font:600 26px var(--serif);letter-spacing:0;color:var(--ink)}
@@ -225,9 +233,42 @@ export function initSky(c){
       const when = tba ? `<div class="when">${esc(e.usual || 'Date to come')}</div>` : `<div class="when">${fmt(e.d0, {month: 'short'}).toUpperCase()}<b>${+e.d0.slice(8)}</b>${e.d1 && e.d1 !== e.d0 ? 'to ' + fmt(e.d1, {month: 'short', day: 'numeric'}) : fmt(e.d0, {weekday: 'short'}).toUpperCase()}</div>`;
       const name = e.lat ? `<button data-ev="${i}">${esc(e.n)}</button>` : esc(e.n);
       return `<div class="ev">${when}<div><h3>${name}</h3><div class="meta">${esc([e.time, e.where].filter(Boolean).join(' · '))}</div>${e.note ? `<p>${esc(e.note)}</p>` : ''}${tba && e.last ? `<p class="fine" style="margin:2px 0 0">Next date not announced yet. Last held ${esc(e.last)}.</p>` : ''}${e.url ? `<p><a href="${esc(e.url)}" target="_blank" rel="noopener">Details from the organiser</a></p>` : ''}</div></div>`; };
-    openSheet('What’s on', 'Events around the lake', (list.length ? list.map(row).join('') : '<p>No events listed yet.</p>') +
+    const mk = markets(), mrow = (m, i) => { const k = m.k, nx = m.nx, s = nx || (k.seasons || [])[0] || {};
+      const when = nx ? `<div class="when">${fmt(nx.d, {month: 'short'}).toUpperCase()}<b>${+nx.d.slice(8)}</b>${fmt(nx.d, {weekday: 'short'}).toUpperCase()}</div>` : '<div class="when">Back in season</div>';
+      return `<div class="ev">${when}<div><h3>${s.lat ? `<button data-mk="${i}">${esc(k.n)}</button>` : esc(k.n)}</h3><div class="meta">${esc([DOW[k.dow] + 's ' + k.time, s.where].filter(Boolean).join(' · '))}</div><p>${esc(k.note)}</p>${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.by || 'Details')}</a>` : ''}</div></div>`; };
+    const mkHtml = mk.length ? '<h3 class="mk">Farmers markets</h3>' + mk.map(mrow).join('') + (stands.length ? `<p class="fine" style="margin-top:8px">Also on the map: ${stands.length} farm stands and farm markets. <button class="lnk" data-stands>Show them</button></p>` : '') + '<h3 class="mk">Events</h3>' : '';
+    openSheet('What’s on', 'Events and markets around the lake', mkHtml + (list.length ? list.map(row).join('') : '<p>No events listed yet.</p>') +
       `<p class="fine">Collected from the organisers' own pages${EV.updated ? ', last checked ' + fmt(EV.updated, {month: 'long', day: 'numeric', year: 'numeric'}) : ''}. Dates and times change: check with the organiser before you go.</p>`);
     panel.querySelectorAll('button[data-ev]').forEach(b => b.onclick = () => { const e = list[+b.dataset.ev], [x, z] = toXZ(e.lat, e.lon); flyTo(x, z, 2600); });
+    panel.querySelectorAll('button[data-mk]').forEach(b => b.onclick = () => { const m = mk[+b.dataset.mk], s = m.nx || m.k.seasons[0], [x, z] = toXZ(s.lat, s.lon); flyTo(x, z, 2600); });
+    const sb = panel.querySelector('button[data-stands]'); if (sb) sb.onclick = () => c.frame && c.frame(stands);
+  }
+  const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const stands = (D.pois || []).filter(p => p.kind === 'Farmers market');
+  /* farmers markets: weekly, so the next market day is worked out from the weekday and the season */
+  const addDays = (ymd, n) => { const d = new Date(ymd + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const inMonths = (s, m) => s.m0 == null || (s.m0 <= s.m1 ? m >= s.m0 && m <= s.m1 : m >= s.m0 || m <= s.m1);
+  function nextMarket(k){                      // -> {d, where, lat, lon} for the next market day within its season, or null when the season is over
+    const today = lakeDate().ymd;
+    for (let i = 0; i < 400; i++){ const d = addDays(today, i);
+      if (k.d1 && d > k.d1) return null; if (k.d0 && d < k.d0) continue;
+      if (new Date(d + 'T12:00:00Z').getUTCDay() !== k.dow) continue;
+      const s = (k.seasons || []).find(s => inMonths(s, +d.slice(5, 7))); if (s) return {d, ...s}; }
+    return null;
+  }
+  const markets = () => (EV.markets || []).map(k => ({k, nx: nextMarket(k)})).sort((a, b) => (a.nx ? a.nx.d : '9999').localeCompare(b.nx ? b.nx.d : '9999'));
+  const short = ymd => { const t = lakeDate().ymd; return ymd === t ? 'TODAY' : ymd === addDays(t, 1) ? 'TOMORROW' : ymd < addDays(t, 7) ? fmt(ymd, {weekday: 'short'}).toUpperCase() : fmt(ymd, {month: 'short', day: 'numeric'}).toUpperCase(); };
+  function soon(){                             // the "Coming up" line under the menu: the next few dated events and market days
+    document.getElementById('soon')?.remove();
+    const today = lakeDate().ymd; if (store.get('lake-soon-off') === today) return;
+    const items = EV.events.filter(e => e.d0 && (e.d1 || e.d0) >= today && !(e.d0 < today && e.d1 > addDays(today, 6))).map(e => ({d: e.d0 < today ? today : e.d0, n: e.n}))
+      .concat(markets().filter(m => m.nx).map(m => ({d: m.nx.d, n: m.k.n}))).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 3);
+    const nav = document.getElementById('nav'); if (!items.length || !nav) return;
+    const el = document.createElement('div'); el.id = 'soon'; el.setAttribute('aria-label', 'Coming up around the lake');
+    el.innerHTML = '<span>Coming up</span>' + items.map(i => `<button data-s><b>${short(i.d)}</b>${esc(i.n)}</button>`).join('') + '<button data-s>All events</button><button class="x" aria-label="Hide for today">×</button>';
+    nav.after(el);
+    el.querySelectorAll('button[data-s]').forEach(b => b.onclick = eventsSheet);
+    el.querySelector('.x').onclick = () => { store.set('lake-soon-off', today); el.remove(); };
   }
   const bEv = document.getElementById('bEvents'); if (bEv) bEv.onclick = eventsSheet;
 
@@ -348,7 +389,7 @@ export function initSky(c){
     if (fx === 'santa' || now.md === '12-24' || (now.md === '12-25' && now.h < 7)) startSanta();
   }
 
-  fetch('events.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : EV).then(j => { EV = j; if (bEv) bEv.hidden = !upcoming().length; season(); }).catch(() => season());
+  fetch('events.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : EV).then(j => { EV = j; if (bEv) bEv.hidden = !upcoming().length && !(j.markets || []).length; soon(); if (Q.has('events')) setTimeout(eventsSheet, 800); season(); }).catch(() => season());
   load(); setInterval(load, 15 * 60e3); setInterval(season, 60e3);
 
   let last = 0;

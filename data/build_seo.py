@@ -95,7 +95,21 @@ cat = lambda c, kinds=None: [p for p in PAGED if p['cat'] == c and (kinds is Non
 guide('marinas', 'Marinas on Lake Wallenpaupack', 'Every marina on Lake Wallenpaupack with its address, phone and website, and a traced layout of its docks on the 3D map.', listing(cat('water', ('Marina',))))
 d = J('access'); guide('public-access', 'Public beaches and boat launches on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
 d = J('dine'); guide('dock-and-dine', 'Dock and dine on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
-guide('restaurants', 'Restaurants and bars around Lake Wallenpaupack', f'{len(cat("food"))} places to eat and drink around the lake, in Hawley, Honesdale, Greentown, Lake Ariel and along Route 507 and Route 6.', listing(cat('food')))
+FOODG = [('restaurants', 'Restaurants', ('Restaurant', 'American restaurant', 'Comfort food restaurant', 'Buffet restaurant', 'Seafood restaurant', 'French restaurant', 'German restaurant', 'Polish restaurant', 'Vegan restaurant', 'Vegetarian restaurant', 'Gastropub', 'Food and drink')),
+    ('italian-pizza', 'Italian and pizza', ('Italian restaurant', 'Pizza restaurant')),
+    ('bars', 'Bars, pubs and grills', ('Bar', 'Bar and grill restaurant', 'Pub', 'Dive bar', 'Beer bar', 'Wine bar')),
+    ('breweries-wineries', 'Breweries and wineries', ('Brewery', 'Winery')),
+    ('asian', 'Chinese, sushi and other Asian', ('Chinese restaurant', 'Vietnamese restaurant', 'Sushi restaurant', 'Asian restaurant')),
+    ('quick', 'Barbecue, burgers, delis and quick bites', ('Barbecue restaurant', 'Burger restaurant', 'Hot dog restaurant', 'Taco restaurant', 'Fast food restaurant', 'Quick bite', 'Sandwich shop', 'Delicatessen', 'Food truck stand')),
+    ('breakfast-coffee', 'Breakfast, coffee and bakeries', ('Diner', 'Breakfast and brunch restaurant', 'Cafe', 'Café', 'Coffee shop', 'Bagel shop', 'Bakery', 'Bubble tea shop')),
+    ('sweets', 'Ice cream and sweets', ('Ice cream shop', 'Candy store', 'Chocolatier', 'Pretzel shop'))]
+_food = cat('food'); _used = {k for g in FOODG for k in g[2]}
+_fg = [(sl_, t, [p for p in _food if p['kind'] in ks]) for sl_, t, ks in FOODG] + [('other', 'Other food and drink', [p for p in _food if p['kind'] not in _used])]
+_fg = [g for g in _fg if g[2]]
+guide('restaurants', 'Restaurants and bars around Lake Wallenpaupack', f'{len(_food)} places to eat and drink around the lake, in Hawley, Honesdale, Greentown, Lake Ariel and along Route 507 and Route 6, grouped by type.',
+      '<nav class="g" aria-label="Jump to a type">' + ''.join(f'<a href="#{sl_}">{e(t)} · {len(l)}</a>' for sl_, t, l in _fg) + '</nav>' +
+      ''.join(f'<h2 id="{sl_}">{e(t)} · {len(l)}</h2>{listing(l)}' for sl_, t, l in _fg) +
+      '<p class="fine">Grouped by the type each place is listed under in OpenStreetMap and Overture Maps. A place listed only as "Restaurant" is under Restaurants whatever it serves.</p>')
 guide('places-to-stay', 'Places to stay near Lake Wallenpaupack', f'{len(cat("stay"))} hotels, inns, lodges, cabins and campgrounds around Lake Wallenpaupack, each placed on the 3D map.', listing(cat('stay')))
 guide('things-to-do', 'Things to do around Lake Wallenpaupack', 'Parks, golf courses, museums, galleries, farms and historic sites around the lake.', listing(cat('nature')))
 d = J('outdoors'); guide('hiking-and-outdoors', 'Hiking and the outdoors at Lake Wallenpaupack', 'Where to hike and get outside around Lake Wallenpaupack, from the organisations that look after each place.', sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))

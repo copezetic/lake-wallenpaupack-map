@@ -1,0 +1,9 @@
+{
+ "note": "Hand sorting for the restaurants guide, only where the place's own website says what it serves. Everything else is sorted by the map data's type, its 'Serves' note, or a plain word in its name.",
+ "groups": {
+  "carini-brick-oven-cafe-7836352315": {
+   "group": "italian-pizza",
+   "why": "its own site lists brick oven pizza (carinibrickoven.com, checked 2026-12-01)"
+  }
+ }
+}

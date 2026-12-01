@@ -104,12 +104,26 @@ FOODG = [('restaurants', 'Restaurants', ('Restaurant', 'American restaurant', 'C
     ('breakfast-coffee', 'Breakfast, coffee and bakeries', ('Diner', 'Breakfast and brunch restaurant', 'Cafe', 'Café', 'Coffee shop', 'Bagel shop', 'Bakery', 'Bubble tea shop')),
     ('sweets', 'Ice cream and sweets', ('Ice cream shop', 'Candy store', 'Chocolatier', 'Pretzel shop'))]
 _food = cat('food'); _used = {k for g in FOODG for k in g[2]}
-_fg = [(sl_, t, [p for p in _food if p['kind'] in ks]) for sl_, t, ks in FOODG] + [('other', 'Other food and drink', [p for p in _food if p['kind'] not in _used])]
+# a place typed only as "Restaurant" (or the like) is sorted by, in order: a hand entry backed by its own website (food_groups.json),
+# what the map data says it serves, then a plain word in its name; with none of those it stays under Restaurants
+_HAND = {k: v['group'] for k, v in json.load(open('food_groups.json'))['groups'].items()} if os.path.exists('food_groups.json') else {}
+_SERVES = [('italian-pizza', r'pizza|italian'), ('asian', r'chinese|vietnamese|japanese|sushi|thai|asian'), ('breakfast-coffee', r'donut|coffee|breakfast|bagel'), ('quick', r'burger|sandwich|hot ?dog|taco|chicken|barbecue|bbq'), ('sweets', r'ice.cream|frozen yogurt')]
+_NAME = [('italian-pizza', r'pizza|italian'), ('bars', r'bar (&|and) grill|tavern|saloon'), ('sweets', r'ice cream'), ('quick', r'\btaco|\bdeli\b')]
+def _group(p):
+    if p['id'] in _HAND: return _HAND[p['id']]
+    if p['kind'] in ('Restaurant', 'Quick bite', 'Food and drink'):
+        sv = dict(p.get('facts', [])).get('Serves', '')
+        for g, rx in _SERVES:
+            if sv and re.search(rx, sv, re.I): return g
+        for g, rx in _NAME:
+            if re.search(rx, p['name'], re.I): return g
+    return next((sl_ for sl_, t, ks in FOODG if p['kind'] in ks), 'other')
+_fg = [(sl_, t, [p for p in _food if _group(p) == sl_]) for sl_, t, ks in FOODG] + [('other', 'Other food and drink', [p for p in _food if _group(p) == 'other'])]
 _fg = [g for g in _fg if g[2]]
 guide('restaurants', 'Restaurants and bars around Lake Wallenpaupack', f'{len(_food)} places to eat and drink around the lake, in Hawley, Honesdale, Greentown, Lake Ariel and along Route 507 and Route 6, grouped by type.',
       '<nav class="g" aria-label="Jump to a type">' + ''.join(f'<a href="#{sl_}">{e(t)} · {len(l)}</a>' for sl_, t, l in _fg) + '</nav>' +
       ''.join(f'<h2 id="{sl_}">{e(t)} · {len(l)}</h2>{listing(l)}' for sl_, t, l in _fg) +
-      '<p class="fine">Grouped by the type each place is listed under in OpenStreetMap and Overture Maps. A place listed only as "Restaurant" is under Restaurants whatever it serves.</p>')
+      '<p class="fine">Grouped by the type each place is listed under in OpenStreetMap and Overture Maps. A place listed only as "Restaurant" is sorted by what the map data says it serves or by its name, and stays under Restaurants when neither says.</p>')
 guide('places-to-stay', 'Places to stay near Lake Wallenpaupack', f'{len(cat("stay"))} hotels, inns, lodges, cabins and campgrounds around Lake Wallenpaupack, each placed on the 3D map.', listing(cat('stay')))
 guide('things-to-do', 'Things to do around Lake Wallenpaupack', 'Parks, golf courses, museums, galleries, farms and historic sites around the lake.', listing(cat('nature')))
 d = J('outdoors'); guide('hiking-and-outdoors', 'Hiking and the outdoors at Lake Wallenpaupack', 'Where to hike and get outside around Lake Wallenpaupack, from the organisations that look after each place.', sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))

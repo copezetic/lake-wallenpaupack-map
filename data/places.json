@@ -530,5 +530,25 @@
    ]
   },
   "why": "association's own site, checked 2026-11-30"
+ },
+ {
+  "id": "ov-b480f539-4d8",
+  "drop": true,
+  "was": "Wine & Spirits Stores, 510 Church St, Hawley",
+  "why": "the Liquor Control Board places the Hawley state store at 74 Welwood Avenue (pa.gov press release); this is the old listing"
+ },
+ {
+  "id": "ov-0482e19f-a2c",
+  "patch": {
+   "name": "Fine Wine & Good Spirits"
+  },
+  "why": "state stores trade as Fine Wine & Good Spirits"
+ },
+ {
+  "id": "ov-de719227-6f3",
+  "patch": {
+   "name": "Fine Wine & Good Spirits"
+  },
+  "why": "state stores trade as Fine Wine & Good Spirits"
  }
 ]

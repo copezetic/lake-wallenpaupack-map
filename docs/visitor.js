@@ -25,7 +25,7 @@ export function initVisitor(c) {
   function move(b){
     if(b.dataset.grouped) return; b.dataset.grouped='true';
     const label=b.textContent.trim(); const group = b.dataset.menu || (/^(Traffic|Weather|\d+°|Conditions|Forecast)/.test(label)|| b.title==='Weather at the lake' ? 'conditions' : /^(Ride|Sound|Time & season|About)$/.test(label) ? 'experience'
-      : b.id==='bEvents'||/^Live music/.test(label) ? 'events' : /^(Day plans|Beer & wine trail)/.test(label) ? 'plan' : /^(Groceries|Gas prices|Utilities|Essentials|Getting here|Market|Homes for sale|Open houses)/.test(label) ? 'services'
+      : b.id==='bEvents'||/^Live music/.test(label) ? 'events' : /^(Day plans|Beer & wine trail)/.test(label) ? 'plan' : /^(Groceries|Beer, wine|Gas prices|Utilities|Essentials|Getting here|Market|Homes for sale|Open houses)/.test(label) ? 'services'
       : !b.classList.contains('sky')&&b.hasAttribute('aria-pressed') ? 'cats' : 'explore');
     b.classList.replace('hbtn','chip'); if(label==='Market') b.textContent='Real estate market'; if(b.id==='bEvents') b.textContent='Events calendar';
     if(b.id==='bInfo') groups.experience.append(b); else groups[group].append(b);
@@ -33,13 +33,14 @@ export function initVisitor(c) {
     b.addEventListener('click',()=>setTimeout(()=>overview(b),90));
   }
   // Choosing something in Explore also moves the map: to the places it is about, or back to the whole lake.
-  const STILL=/^(Live music|Real estate market|Market|Utilities|Find by|Day plans|Take the tour|About|Homes for sale|Open houses|Essentials|Getting here)/, STOCK=new Set(['Grocery store','Beer distributor','Wine and spirits store']);
+  const STILL=/^(Live music|Real estate market|Market|Utilities|Find by|Day plans|Take the tour|About|Homes for sale|Open houses|Essentials|Getting here)/, STOCK=new Set(['Grocery store']), DRINK=new Set(['Beer distributor','Wine and spirits store']);
   function overview(b){
     if(!hooks.frame||hooks.flying?.()||b.id==='bInfo')return; const label=b.textContent.trim();
     if(!b.classList.contains('sky')&&b.hasAttribute('aria-pressed')){ if(b.getAttribute('aria-pressed')!=='true')return; const k=Object.keys(CATS).find(k=>CATS[k].label===label); if(k)hooks.frame(D.pois.filter(p=>p.cat===k)); return; }
     if(STILL.test(label))return;
     if(/^Gas/.test(label))return hooks.frame(D.pois.filter(p=>p.kind==='Gas station'||p.kind==='Fuel'));
     if(/^Groceries/.test(label))return hooks.frame(D.pois.filter(p=>STOCK.has(p.kind)));
+    if(/^Beer, wine/.test(label))return hooks.frame(D.pois.filter(p=>DRINK.has(p.kind)));
     if(/^Towns/.test(label))return;
     hooks.frame(null);
   }

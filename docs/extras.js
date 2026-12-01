@@ -92,7 +92,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   const TOWNS = [['Honesdale', 2300], ['Hawley', 1900], ['Greentown', 2600]].map(([n, r]) => { const t = D.towns.find(t => t.n === n); return t && {n, r, x: t.x, z: t.z}; }).filter(Boolean);
   const inTown = (t, p) => { const d = Math.hypot(p.x - t.x, p.z - t.z); if (d < t.r) return true;
     const a = p.facts && p.facts.find(f => f[0] === 'Address'); return !!a && d < t.r * 2.2 && a[1].endsWith(', ' + t.n); };
-  const ORDER = ['food', 'shops', 'stay', 'nature', 'water'];
+  const ORDER = ['food', 'shops', 'everyday', 'stay', 'nature', 'water'];
   function townSheet(name){
     const t = TOWNS.find(t => t.n === name) || TOWNS[0]; if (!t) return;
     const here = D.pois.filter(p => inTown(t, p)).sort((a, b) => a.name.localeCompare(b.name)), sp = here.filter(p => p.sponsor);
@@ -445,17 +445,21 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
     if (!c.EMBED && !Q.has('tour')){ addChip('Take the tour', startTour); const l = document.getElementById('bTour'); if (l) l.onclick = e => { e.preventDefault(); startTour(); }; if (Q.has('features')) setTimeout(startTour, 1500); }
     if (c.hooks) c.hooks.featureTour = startTour;
   }
-  /* stocking up: groceries, beer distributors and wine and spirits stores, nearest the middle of the view first */
-  { const KS = [['Grocery store', 'Groceries'], ['Beer distributor', 'Beer'], ['Wine and spirits store', 'Wine and spirits']];
-    const has = D.pois.some(p => KS.some(k => k[0] === p.kind));
-    if (has && !c.EMBED){
-      const stockSheet = () => { const t = controls.target;
-        openSheet('Stock up', 'Groceries, beer and liquor', `<p>Nearest to the middle of your view first. In Pennsylvania, liquor is sold at state wine and spirits stores and cases of beer at beer distributors.</p>` +
+  /* stocking up: food shops in one list, beer distributors and the state wine and spirits stores in another, nearest the middle of the view first */
+  { const FOOD = [['Grocery store', 'Grocery stores'], ['Butcher shop', 'Butchers'], ['Bakery', 'Bakeries'], ['Produce store', 'Produce'], ['Specialty foods store', 'Specialty foods'], ['Health food store', 'Health food'], ['Farmers market', 'Farm markets'], ['Convenience store', 'Convenience stores']],
+      DRINK = [['Wine and spirits store', 'State wine and spirits stores (Fine Wine & Good Spirits)'], ['Beer distributor', 'Beer distributors']];
+    const sheet = (kick, title, intro, KS) => () => { const t = controls.target;
+        openSheet(kick, title, `<p>${intro}</p>` +
           KS.map(([k, lab]) => { const l = D.pois.filter(p => p.kind === k).sort((a, b) => Math.hypot(a.x - t.x, a.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z));
             return l.length ? `<div class="sec">${lab} · ${l.length}</div><div class="plist">${l.map(p => `<button data-stk="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc((p.facts || []).filter(f => f[0] === 'Address').map(f => f[1])[0] || '')}</small></button>`).join('')}</div>` : ''; }).join('') +
           `<p class="fine">From public map data; hours are not listed, so check before a late run.</p>`);
         panel.querySelectorAll('button[data-stk]').forEach(b => b.onclick = () => { const p = D.pois.find(p => p.id === b.dataset.stk); if (p) openPlace(p); }); };
-      addChip('Groceries & beer', stockSheet); if (Q.has('stockup')) setTimeout(stockSheet, 800);
+    const has = KS => D.pois.some(p => KS.some(k => k[0] === p.kind));
+    if (!c.EMBED){
+      const food = sheet('Stock up', 'Groceries', 'Nearest to the middle of your view first.', FOOD),
+        drink = sheet('Stock up', 'Beer, wine and spirits', 'Nearest to the middle of your view first. In Pennsylvania, wine and liquor are sold at state-run Fine Wine & Good Spirits stores, and cases and kegs of beer at beer distributors.', DRINK);
+      if (has(FOOD)){ addChip('Groceries', food); if (Q.has('stockup') || Q.has('groceries')) setTimeout(food, 800); }
+      if (has(DRINK)){ addChip('Beer, wine & spirits', drink); if (Q.has('alcohol')) setTimeout(drink, 800); }
     } }
   /* gas prices: the federal weekly average for the region, and every station; one station's price shows only when somebody has reported it (data/build_gas.py) */
   const GAS = await getJSON('gas.json');

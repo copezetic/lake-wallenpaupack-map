@@ -306,8 +306,8 @@ import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=11';
 import { initFishing } from './fishing.js?v=1';
-import { initExtras, openNow } from './extras.js?v=26';
-import { initVisitor } from './visitor.js?v=2';
+import { initExtras, openNow } from './extras.js?v=27';
+import { initVisitor } from './visitor.js?v=3';
 import { searchEntries, applyPlaceDetails } from './discovery.js';
 import { initImmersive } from './immersive.js?v=4';
 
@@ -323,7 +323,8 @@ const CATS = {
   food:   {label:'Food & Drink',   c:'#b5562f'},
   stay:   {label:'Places to Stay', c:'#7a5a8c'},
   nature: {label:'Parks & Sights', c:'#6f8a4a'},
-  shops:  {label:'Shops & Fuel',   c:'#9a7426'},
+  shops:  {label:'Shopping',       c:'#9a7426'},
+  everyday: {label:'Fuel & Essentials', c:'#5f6f78'},
 };
 const LITE = (()=>{const q=new URLSearchParams(location.search);try{return q.has('lite')?q.get('lite')==='1':localStorage.getItem('wally-lite')==='1';}catch{return q.get('lite')==='1';}})();
 const small = matchMedia('(max-width:760px)').matches;
@@ -333,6 +334,9 @@ if (EMBED){ document.body.classList.add('embed'); const a = document.createEleme
   const q = new URLSearchParams(location.search); q.delete('embed'); a.href = location.pathname + (q.toString() ? '?' + q : ''); document.body.appendChild(a); }
 
 const [D, PATCH, DOCKS] = await Promise.all([fetch('lake-data.json', { cache: 'no-cache' }).then(r => r.json()), fetch('patches.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null), fetch('docks.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]);
+// shopping is the browsing kind of shop; the errand stops (fuel, groceries, pharmacy, post office and the like) get their own category
+{ const EVERYDAY = /^(Gas station|Fuel|Convenience store|Grocery store|Pharmacy|Drugstore|Post office|Library|Beer distributor|Wine and spirits store|Liquor store|Auto parts store|Hardware( store)?|Building supply store|Lumber store|Discount store|Superstore|Warehouse club store|Mobile phone store|Real estate office|Junkyard|Battery store|Safety equipment store|Paint store|Appliance store|Commercial vehicle dealer|Trailer dealer|Lawn mower store|Butcher shop|Produce store|Smoke and vape store|Tobacco shop)$/;
+  for (const p of D.pois) if (p.cat === 'shops' && EVERYDAY.test(p.kind || '')) p.cat = 'everyday'; }
 const DETAILS = await fetch('place-details.json', {cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
 const REDIRECTS = applyPlaceDetails(D, DETAILS);
 const M = D.meta, XS = M.xmax - M.xmin, ZS = M.zmax - M.zmin;

@@ -462,7 +462,7 @@ for i in range(NTX):
 def staple(o):
     n, k = o['name'], o['kind']
     if o['cat'] != 'shops': return None
-    if re.search(r'wine\s*(&|and)\s*spirits', n, re.I) or k == 'Wine & spirits': return 'Wine and spirits store'
+    if re.search(r'wine\s*(&|and)\s*(good\s+)?spirits', n, re.I) or k == 'Wine & spirits': return 'Wine and spirits store'
     if k in ('Liquor store', 'Beer wine spirits store', 'Shop') and re.search(r'beverage|beer|distribut', n, re.I): return 'Beer distributor'
     if k in ('Grocery store', 'Grocery', 'Supermarket'): return 'Grocery store'
     return None

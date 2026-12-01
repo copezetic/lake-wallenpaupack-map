@@ -6,8 +6,8 @@ header{background:linear-gradient(var(--paper) 0%,rgba(241,234,219,.97) 78%,rgba
 #nav{display:flex;align-items:center;gap:8px;margin-top:10px;pointer-events:auto;position:relative;flex-wrap:wrap}
 #nav details>summary,#nav>.navbtn{list-style:none;font:700 13px var(--sc);letter-spacing:.06em;padding:10px 14px;border:1px solid var(--rule);border-radius:24px;background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
 #nav summary::-webkit-details-marker{display:none}#nav details[open]>summary,#nav>.navbtn:hover{background:var(--ink);color:var(--card)}
-.navmenu{position:absolute;top:52px;left:0;width:min(530px,calc(100vw - 40px));max-height:55vh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;gap:8px;flex-wrap:wrap;padding:16px;background:var(--card);border:1px solid var(--ink);box-shadow:4px 4px 0 #22303a25;z-index:15}
-.navmenu .chip,.navmenu .hbtn{min-height:44px;white-space:normal;font-size:13px}.navmenu .hbtn[hidden]{display:none}.navmenu .menu-title{flex-basis:100%;font:600 13px system-ui,sans-serif;margin:4px 0}
+.navmenu{position:absolute;top:calc(100% + 6px);left:0;width:min(530px,calc(100vw - 40px));max-height:55vh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;gap:8px;flex-wrap:wrap;padding:16px;background:var(--card);border:1px solid var(--ink);box-shadow:4px 4px 0 #22303a25;z-index:15}
+.navmenu .chip,.navmenu .hbtn{min-height:44px;white-space:normal;font-size:13px}.navmenu .hbtn[hidden],.navmenu .chip[hidden]{display:none}.navmenu .menu-title{flex-basis:100%;font:600 13px system-ui,sans-serif;margin:4px 0}.navmenu .navrow{flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap}.navmenu .navrow+.menu-title{margin-top:10px;padding-top:12px;border-top:1px solid var(--rule)}
 #chips{display:none}#panel{top:180px;max-height:calc(100% - 220px)}
 #panel input,#panel select,#panel textarea{font:16px system-ui,sans-serif;max-width:100%;padding:9px;border:1px solid var(--rule);background:#fffdf6;color:var(--ink)}
 #panel .visitor-row{padding:12px 0;border-bottom:1px solid var(--rule)}#panel .visitor-row h3{margin:0;font-size:19px}#panel .visitor-row h3 button{border:0;background:none;font:inherit;text-align:left;color:var(--ink);padding:0;cursor:pointer;text-decoration:underline}
@@ -21,7 +21,7 @@ body.embed #nav,body.tour #nav,body.riding #nav{display:none!important}
 @media(max-width:760px){
  header{padding:10px 12px 18px}.mast{gap:8px}.title{flex:1}.title h1{font-size:17px;letter-spacing:.05em}.title p{font-size:9px;letter-spacing:.08em}.mono img{height:34px}
  .tools{flex-basis:100%;width:100%;margin:0}.find{width:100%}.find input{min-height:46px;font-size:16px}.find #results{left:0;right:0;width:100%}
- #nav{gap:5px;margin-top:8px;flex-wrap:nowrap}#nav details>summary,#nav>.navbtn{font-size:12px;letter-spacing:0;padding:9px 10px}#nav .navmenu{width:calc(100vw - 24px);max-height:50vh}
+ #nav{gap:5px;margin-top:8px}#nav details>summary,#nav>.navbtn{font-size:12px;letter-spacing:0;padding:9px 10px}#nav .navmenu{width:calc(100vw - 24px);max-height:50vh}
  #panel{top:auto;max-height:52%;touch-action:pan-y;overscroll-behavior:contain}#panel.route{max-height:44%}#credit{font-size:10px}body.sheet #credit{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

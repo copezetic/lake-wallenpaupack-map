@@ -550,5 +550,11 @@
    "name": "Fine Wine & Good Spirits"
   },
   "why": "state stores trade as Fine Wine & Good Spirits"
+ },
+ {
+  "id": "ov-ed2bb64c-8af",
+  "drop": true,
+  "was": "GameStop, Route 6 Plaza, Honesdale",
+  "why": "GameStop's own store page says this store is permanently closed (checked 2026-12-01)"
  }
 ]

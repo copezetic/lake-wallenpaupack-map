@@ -474,6 +474,13 @@ for o in sorted(pois, key=lambda o: -len(o.get('facts', []))):
         o['kind'] = st; o['major'] = True
     keep_.append(o)
 pois = sorted(keep_, key=lambda o: o['name'])
+# website links that failed the monthly check (data/dead_links.json): drop the link or point it at where it moved; the place itself stays
+if os.path.exists(p('dead_links.json')):
+    DL = json.load(open(p('dead_links.json')))['links']
+    for o in pois:
+        if o['id'] in DL:
+            if DL[o['id']]: o['url'] = DL[o['id']]
+            else: o.pop('url', None)
 # the lake's shoreline comes from lidar when fetch_shore.py has run: far sharper than the volunteer outline
 if os.path.exists('lake_shore.json'):
     SH = json.load(open('lake_shore.json')); xz_ = lambda r: [[round((q[1] - lon0) * KX, 1), round(-(q[0] - lat0) * KZ, 1)] for q in r]

@@ -195,7 +195,7 @@ body.embed header .tools,body.embed #chips,body.embed #hint,body.embed #locate,b
 #zoom button{height:46px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font:500 28px/1 var(--serif);cursor:pointer;padding:0}
 #zoom button:last-child{border-bottom:0;height:auto;padding:8px 2px 7px;font:700 10px/1.15 var(--sc);letter-spacing:.1em}
 #zoom button:hover{background:var(--paper-2)}
-#zoom button.tl{height:32px;font:700 10px/1 var(--sc);letter-spacing:.12em}#zTurn{display:none}body.touch #zTurn{display:block}
+#zoom button.tl{height:32px;font:700 10px/1 var(--sc);letter-spacing:.12em}
 /* fingers are blunter than a mouse: on a touch screen the name tags, dots and small buttons get more room to hit */
 body.touch .pin .tag{padding:6px 11px 7px}body.touch .pin.minor .tag{padding:5px 9px 6px}body.touch .pin .dot{width:12px;height:12px}body.touch .pin .dot::after{inset:-17px}body.touch #zoom button.tl{height:40px;font-size:11px}body.touch .lb.pick{padding:5px 8px}#zoom button.tl.on{background:var(--ink);color:var(--card)}body.sheet #zoom .tl,body.tour #zoom .tl{display:none}
 #zoom,#locate,#compass{transition:bottom .35s cubic-bezier(.2,.8,.2,1)}
@@ -278,7 +278,7 @@ body.touch .pin .tag{padding:6px 11px 7px}body.touch .pin.minor .tag{padding:5px
 
 <aside id="panel" aria-live="polite"></aside>
 
-<div id="zoom"><button id="zIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zOut" title="Zoom out" aria-label="Zoom out">−</button><button class="tl" data-tilt="0.08" title="Look straight down">Top</button><button class="tl" data-tilt="0.85" title="Angled view">3D</button><button class="tl" data-tilt="1.32" title="Look across the land, toward the horizon">Low</button><button class="tl" id="zTurn" title="Let two fingers turn and tilt the map" aria-pressed="false">Turn</button><button id="zAll" title="Show the whole lake">Whole map</button></div>
+<div id="zoom"><button id="zIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zOut" title="Zoom out" aria-label="Zoom out">−</button><button class="tl" data-tilt="0.08" title="Look straight down">Top</button><button class="tl" data-tilt="0.85" title="Angled view">3D</button><button class="tl" data-tilt="1.32" title="Look across the land, toward the horizon">Low</button><button id="zAll" title="Show the whole lake">Whole map</button></div>
 <button id="locate" title="Show where I am" aria-label="Show where I am">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg>
 </button>
@@ -796,14 +796,55 @@ function closePanel(){ clearRoute(); panel.classList.remove('open', 'route'); fo
 function dismiss(){ const b = back, now = view(); closePanel(); if (b && b.d > now.d * 1.15) flyTo(b.x, b.z, b.d, b.az); }   // step back out to where you were
 addEventListener('keydown', e => { if (e.key === 'Escape'){ dismiss(); hideResults(); } });
 function zoomBy(f){ const v = view(); flyTo(v.x, v.z, Math.min(controls.maxDistance, Math.max(controls.minDistance, v.d * f))); fly.ms = 380; fly.p1 = fly.p0; }   // zooming keeps whatever tilt you chose
-/* on a touch screen two fingers only zoom and move the map: a pinch that is slightly off no longer spins or tips it. 'Turn' brings the turning gesture back. */
+/* touch screens get the gestures phone maps have taught everyone: pinch to zoom on the spot between your fingers, twist to turn,
+   two fingers slid up or down together to tilt, double-tap to zoom in. A pinch that is a little off does not spin the map: turning only starts after a clear twist. */
 const TOUCHY = matchMedia('(pointer:coarse)').matches || new URLSearchParams(location.search).has('touch');
 if (TOUCHY) document.body.classList.add('touch');
-{ const b = document.getElementById('zTurn'); let on = false; try { on = localStorage.getItem('wally-turn') === '1'; } catch (e) {}
-  const set = v => { on = v; controls.touches.TWO = on ? THREE.TOUCH.DOLLY_ROTATE : THREE.TOUCH.DOLLY_PAN; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
-  if (TOUCHY){ set(on); b.onclick = () => { set(!on); try { localStorage.setItem('wally-turn', on ? '1' : '0'); } catch (e) {} say(on ? 'Two fingers now turn and tilt the map as well.' : 'Two fingers now only zoom and move the map.'); };
-    let told = false; try { told = localStorage.getItem('wally-touch-told') === '1'; } catch (e) {}
-    if (!told) setTimeout(() => { say('One finger moves the map, two fingers zoom. Use Top, 3D and Low to tilt.'); try { localStorage.setItem('wally-touch-told', '1'); } catch (e) {} }, 4500); } }
+if (TOUCHY){
+  controls.touches.TWO = -1;                                             // the stock two-finger handling is switched off; the code below does it
+  const pts = new Map(), ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), UP = new THREE.Vector3(0, 1, 0), plane = new THREE.Plane(), hit = new THREE.Vector3();
+  let g = null;
+  const ground = (cx, cy) => { const r = canvas.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
+    plane.set(UP, -controls.target.y); const q = ray.ray.intersectPlane(plane, hit); return q && q.distanceTo(camera.position) < 200000 ? q.clone() : null; };
+  const pair = () => { const [a, b] = [...pts.values()]; return {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(b.x - a.x, b.y - a.y) || 1, a: Math.atan2(b.y - a.y, b.x - a.x)}; };
+  const begin = () => { const m = pair(); g = {m0: m, last: m, mode: '', twist: 0, turning: false, P: ground(m.x, m.y)}; fly = null; };
+  canvas.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); g = null; if (pts.size === 2) begin(); });
+  const lift = e => { pts.delete(e.pointerId); g = null; };
+  canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
+  canvas.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); if (!g || pts.size !== 2) return;
+    const m = pair(), dx = m.x - g.m0.x, dy = m.y - g.m0.y;
+    if (!g.mode){                                                          // wait for the fingers to say what they are doing
+      let da = m.a - g.m0.a; da = Math.atan2(Math.sin(da), Math.cos(da));
+      const spread = Math.abs(m.d - g.m0.d), flat = Math.abs(Math.sin(m.a)) < .6;             // tilting is two fingers side by side moving up or down together
+      if (flat && Math.abs(dy) > 16 && spread < 12 && Math.abs(da) < .09 && Math.abs(dx) < Math.abs(dy) * .6) g.mode = 'tilt';
+      else if (spread > 8 || Math.abs(da) > .09 || Math.hypot(dx, dy) > 16) g.mode = 'pinch';
+      else return;
+      g.last = m; return; }
+    const off = camera.position.clone().sub(controls.target);
+    if (g.mode === 'tilt'){
+      const sph = new THREE.Spherical().setFromVector3(off); sph.phi = Math.min(controls.maxPolarAngle, Math.max(.08, sph.phi - (m.y - g.last.y) * .006));
+      camera.position.copy(controls.target).add(off.setFromSpherical(sph)); camera.lookAt(controls.target); g.last = m; return; }
+    const P = g.P || controls.target.clone(), dist = off.length();
+    const nd = Math.min(controls.maxDistance, Math.max(controls.minDistance, dist * g.last.d / m.d)), k = nd / dist;       // k < 1 zooms in
+    let da = m.a - g.last.a; da = Math.atan2(Math.sin(da), Math.cos(da)); let rot = 0;
+    if (g.turning) rot = da; else { g.twist += da; if (Math.abs(g.twist) > .2 && Math.abs(Math.log(m.d / g.m0.d)) < .35) g.turning = true; }      // about 11 degrees of twist before the map turns
+    const tp = controls.target.clone().sub(P).multiplyScalar(k); off.multiplyScalar(k);
+    if (rot){ tp.applyAxisAngle(UP, rot); off.applyAxisAngle(UP, rot); }
+    controls.target.copy(P).add(tp); camera.position.copy(controls.target).add(off); camera.lookAt(controls.target); camera.updateMatrixWorld();
+    if (g.P){ const q = ground(m.x, m.y); if (q){ q.sub(g.P).negate(); q.y = 0; if (q.length() < nd * 2){ controls.target.add(q); camera.position.add(q); } } }       // the spot you grabbed stays under your fingers
+    g.last = m; });
+  /* double-tap zooms in on the spot tapped */
+  let tap = null, dn = null;
+  canvas.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') dn = pts.size === 1 ? [e.clientX, e.clientY, performance.now()] : null; });
+  canvas.addEventListener('pointerup', e => { if (e.pointerType === 'mouse' || !dn) return; const now = performance.now();
+    if (Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 10 || now - dn[2] > 300){ tap = null; return; }
+    if (tap && now - tap[2] < 320 && Math.hypot(e.clientX - tap[0], e.clientY - tap[1]) < 34){ tap = null; const q = ground(e.clientX, e.clientY), v = view();
+      if (q){ flyTo((q.x + v.x) / 2, (q.z + v.z) / 2, Math.max(controls.minDistance, v.d * .5)); fly.ms = 380; fly.p1 = fly.p0; } }
+    else tap = [e.clientX, e.clientY, now]; });
+  let told = false; try { told = localStorage.getItem('wally-touch-told') === '2'; } catch (e) {}
+  if (!told) setTimeout(() => { say('Pinch to zoom, twist two fingers to turn, slide two fingers up or down to tilt.'); try { localStorage.setItem('wally-touch-told', '2'); } catch (e) {} }, 4500);
+}
 /* tilt: three plain buttons, because the two-finger tilt gesture is hard on a phone */
 function tiltTo(pol){ const v = view(); flyTo(v.x, v.z, v.d); fly.p1 = pol; fly.ms = 520; }
 const tiltBtns = [...document.querySelectorAll('#zoom .tl[data-tilt]')]; let tiltOn = -1;

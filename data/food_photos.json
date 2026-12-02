@@ -1,2 +1,250 @@
-{"_note": "Photos for the restaurants guide. Add one only with the right to publish it: the owner sent it, DeWitt took it, or it carries an open licence. src is a path under docs/ (docs/img/food/...). credit is shown under the picture.",
- "photos": {}}
+{
+ "_note": "Pictures on the restaurants guide. Each is shown from the restaurant's own website address (never copied here), credited and linked to that site, after a look by eye on the date below. Logos, chain artwork, stock-looking pictures and pictures of staff are left out. Rebuild the candidates with build_food_photos.py fetch, then review before adding.",
+ "checked": "2026-12-02",
+ "photos": {
+  "carini-brick-oven-cafe-7836352315": {
+   "name": "Carini Brick Oven Cafe",
+   "src": "https://carinibrickoven.com/wp-content/uploads/2020/01/carini-brick-oven-cafe-coffee.jpeg",
+   "page": "https://carinibrickoven.com/",
+   "credit": "carinibrickoven.com"
+  },
+  "ov-a2540fe8-4ed": {
+   "name": "Der Jaeger",
+   "src": "https://www.derjaegeruniquedining.com/yahoo_site_admin/assets/images/947324_594262917265642_1742277140_n.590944_std.jpg",
+   "page": "https://www.derjaegeruniquedining.com/",
+   "credit": "derjaegeruniquedining.com"
+  },
+  "ov-3bab3e22-d09": {
+   "name": "Fairview Cafe",
+   "src": "https://static.wixstatic.com/media/34348d_cdd6e17d4b8b4b07869488032b5e8a7b%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/34348d_cdd6e17d4b8b4b07869488032b5e8a7b%7Emv2.jpg",
+   "page": "https://www.fairviewcafe.net/",
+   "credit": "fairviewcafe.net"
+  },
+  "ov-b17ca0c7-e2d": {
+   "name": "Gigi’s Coffee House",
+   "src": "https://www.woodloch.com/wp-content/uploads/2026/06/ice-cream-sq.jpg",
+   "page": "https://www.woodloch.com/quick-bites-and-grocery/",
+   "credit": "woodloch.com"
+  },
+  "greshams-chop-house-5625538227": {
+   "name": "Gresham's Chop House",
+   "src": "https://d2tweh38e1i6zn.cloudfront.net/2f1a7502-ac02-49c7-86b4-9f42047eefc4/site-assets/dd1924ce3f424731bdee7d476df4f856.webp",
+   "page": "https://greshamschophouse.com/contact-us",
+   "credit": "greshamschophouse.com"
+  },
+  "ov-cd22cda3-f2c": {
+   "name": "Here & Now Brewing Company",
+   "src": "https://images.squarespace-cdn.com/content/v1/68a5f9043403625ee8e15927/b84f85c4-e816-4160-a80f-0bffd23dac18/Domkozuch.jpg",
+   "page": "https://www.hereandnowbrewing.com/",
+   "credit": "hereandnowbrewing.com"
+  },
+  "ov-580d45ae-058": {
+   "name": "Mosey’s Roadhouse",
+   "src": "https://moseysroadhouse.com/wp-content/uploads/2025/11/Screenshot-2025-10-08-at-5.11.53-PM.png",
+   "page": "https://moseysroadhouse.com/",
+   "credit": "moseysroadhouse.com"
+  },
+  "ov-c50a1a7e-7b4": {
+   "name": "R Place on 590",
+   "src": "https://rplace590.com/nsite/wp-content/uploads/2026/08/IMG_3972.jpg",
+   "page": "https://rplace590.com/nsite/",
+   "credit": "rplace590.com"
+  },
+  "ov-664ecdf8-e2b": {
+   "name": "Rif's Place",
+   "src": "https://img1.wsimg.com/isteam/ip/d7e390d7-9c9c-4886-a4c2-bd27d43960b8/sandwich1.webp",
+   "page": "https://rifsdeli.com/",
+   "credit": "rifsdeli.com"
+  },
+  "ov-01dad947-fbf": {
+   "name": "Ritter's Farm Winery & Cidery",
+   "src": "https://ritterswinery.com/wp-content/uploads/2026/05/IMG_3543.jpg",
+   "page": "https://ritterswinery.com/",
+   "credit": "ritterswinery.com"
+  },
+  "ov-f249b4c7-489": {
+   "name": "Samario’s Pizza",
+   "src": "https://img1.wsimg.com/isteam/ip/402f2156-0e1e-46b5-bd70-1859288686a5/spaghetti.jpg",
+   "page": "https://samariospizza.com/",
+   "credit": "samariospizza.com"
+  },
+  "ov-d2a473e8-f96": {
+   "name": "Scarfalloto's Towne House Diner",
+   "src": "https://scarfallotos.com/application/files/4015/5891/7209/50177672_330568517581963_6362409494356453558_n.jpg",
+   "page": "https://scarfallotos.com/",
+   "credit": "scarfallotos.com"
+  },
+  "ov-3a060a2a-844": {
+   "name": "Summit Restaurant and Grill Room",
+   "src": "https://masthope.org/wp-content/uploads/sites/1856/2022/02/62FC06FD-E935-43D7-B6EF-904BAFC9F818.jpg",
+   "page": "https://masthope.org/",
+   "credit": "masthope.org"
+  },
+  "ov-178b8ed9-4df": {
+   "name": "The Alpine Wurst and Meat House",
+   "src": "https://thealpineonline.com/wp-content/uploads/2023/05/20230330_115926.webp",
+   "page": "https://thealpineonline.com/",
+   "credit": "thealpineonline.com"
+  },
+  "ov-e237a30c-bd2": {
+   "name": "The Dock",
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-homepage-topreasonstostay-seethesunset-68068a4e19a5c.jpg",
+   "page": "https://www.silverbirchesresortpa.com/",
+   "credit": "silverbirchesresortpa.com"
+  },
+  "ov-db89b627-114": {
+   "name": "The French Manor",
+   "src": "https://media-bridge.thinkreservations.com/media-library/hotels/581924253452/e8448228-5b21-4dd7-b8ea-568a9cb6dbff/french-manor-business-image.webp",
+   "page": "https://thefrenchmanor.com/",
+   "credit": "thefrenchmanor.com"
+  },
+  "ov-3a8df47e-0cd": {
+   "name": "The Overlook",
+   "src": "https://www.woodloch.com/wp-content/uploads/2025/12/IMG_3892.jpg",
+   "page": "https://www.woodloch.com/a-la-carte-dining-options/",
+   "credit": "woodloch.com"
+  },
+  "ov-d366d759-4b6": {
+   "name": "The Ridge",
+   "src": "https://www.theridgerestaurant.org/assets/images/index-meta.jpg",
+   "page": "http://www.theridgerestaurant.org/",
+   "credit": "theridgerestaurant.org"
+  },
+  "the-summit-restaurant-and-bar-198639311": {
+   "name": "The Summit Restaurant and Bar",
+   "src": "https://popmenucloud.com/cdn-cgi/image/width=1200,height=630,format=auto,fit=cover/nusxdghi/f72f9539-f335-4886-9931-2029e8366050.jpg",
+   "page": "https://www.summitrestaurant.net/",
+   "credit": "summitrestaurant.net"
+  }
+ },
+ "rejected": {
+  "ov-9d3e2689-fcb": {
+   "name": "American Legion",
+   "why": "logo or chain artwork"
+  },
+  "ov-718e628b-61e": {
+   "name": "Baskin-Robbins",
+   "why": "logo or chain artwork"
+  },
+  "ov-cba2900c-e4b": {
+   "name": "Camp Umpy's Bagels & Stuff",
+   "why": "logo or chain artwork"
+  },
+  "ov-ac9cdbc3-84f": {
+   "name": "Carini Pizza & Pasta",
+   "why": "same picture as another restaurant; link may be wrong"
+  },
+  "ov-91c4cddc-779": {
+   "name": "Curran Brewing Company",
+   "why": "logo or chain artwork"
+  },
+  "ov-989b120c-e31": {
+   "name": "Dunkin'",
+   "why": "logo or chain artwork"
+  },
+  "ov-5eb6cfc8-4b1": {
+   "name": "Dunkin'",
+   "why": "logo or chain artwork"
+  },
+  "dunkin-donuts-7837509261": {
+   "name": "Dunkin' Donuts",
+   "why": "logo or chain artwork"
+  },
+  "ov-dc0124b5-d86": {
+   "name": "Elegante Restaurant & Pizzeria",
+   "why": "logo or chain artwork"
+  },
+  "ov-761e3405-3a0": {
+   "name": "Elements Cafe",
+   "why": "logo or chain artwork"
+  },
+  "ov-a708f72a-cec": {
+   "name": "Happy Day",
+   "why": "site not clearly the restaurant's own"
+  },
+  "ov-04134d5b-ee4": {
+   "name": "Hunter Valley Restaurant",
+   "why": "looks like stock"
+  },
+  "ov-9988108b-d54": {
+   "name": "IHOP",
+   "why": "logo or chain artwork"
+  },
+  "ov-e934607e-759": {
+   "name": "JAGs on Main",
+   "why": "shows staff"
+  },
+  "ov-748b3431-0e7": {
+   "name": "Log Tavern Brewing Co. - Tafton",
+   "why": "logo or chain artwork"
+  },
+  "ov-2504add0-108": {
+   "name": "Native",
+   "why": "logo or chain artwork"
+  },
+  "ov-e2752bad-ed0": {
+   "name": "Nurnberger Bierhaus",
+   "why": "logo or chain artwork"
+  },
+  "ov-c818a082-fb7": {
+   "name": "Papa John's",
+   "why": "logo or chain artwork"
+  },
+  "ov-77b59afc-570": {
+   "name": "Papa John's",
+   "why": "logo or chain artwork"
+  },
+  "ov-614c8a64-acd": {
+   "name": "Queen of Cups Coffee & Vintage",
+   "why": "logo or chain artwork"
+  },
+  "ov-8a336fb8-704": {
+   "name": "Ranch House",
+   "why": "site not clearly the restaurant's own"
+  },
+  "ov-1a00f57a-f69": {
+   "name": "Ravyn & Robyn Food & Wine",
+   "why": "looks like stock"
+  },
+  "spanky-s-country-restaurant-6139566578": {
+   "name": "Spanky's Country Restaurant",
+   "why": "logo or chain artwork"
+  },
+  "ov-ac26b896-006": {
+   "name": "Subway",
+   "why": "logo or chain artwork"
+  },
+  "ov-c7876369-013": {
+   "name": "Subway",
+   "why": "logo or chain artwork"
+  },
+  "ov-00053770-d99": {
+   "name": "The Beach Lake Inn",
+   "why": "website belongs to a different business"
+  },
+  "ov-fadb379b-186": {
+   "name": "The Mustard Seed Cafe",
+   "why": "logo or chain artwork"
+  },
+  "ov-72693bb5-e77": {
+   "name": "The Wake Zone - Indoor Golf + Taproom",
+   "why": "product shot"
+  },
+  "ov-f6ec1159-0d1": {
+   "name": "Three Hammers Winery",
+   "why": "logo or chain artwork"
+  },
+  "ov-4a380575-0e3": {
+   "name": "Three Hammers Winery-wine Lounge On Main",
+   "why": "logo or chain artwork"
+  },
+  "ov-8d502056-163": {
+   "name": "Totem Pole Inn",
+   "why": "shows staff"
+  },
+  "ov-f69c80f1-be2": {
+   "name": "China Castle Restaurant",
+   "why": "menu platform's generic banner, not the restaurant's picture"
+  }
+ }
+}

@@ -120,10 +120,80 @@ def _group(p):
     return next((sl_ for sl_, t, ks in FOODG if p['kind'] in ks), 'other')
 _fg = [(sl_, t, [p for p in _food if _group(p) == sl_]) for sl_, t, ks in FOODG] + [('other', 'Other food and drink', [p for p in _food if _group(p) == 'other'])]
 _fg = [g for g in _fg if g[2]]
-guide('restaurants', 'Restaurants and bars around Lake Wallenpaupack', f'{len(_food)} places to eat and drink around the lake, in Hawley, Honesdale, Greentown, Lake Ariel and along Route 507 and Route 6, grouped by type.',
-      '<nav class="g" aria-label="Jump to a type">' + ''.join(f'<a href="#{sl_}">{e(t)} · {len(l)}</a>' for sl_, t, l in _fg) + '</nav>' +
-      ''.join(f'<h2 id="{sl_}">{e(t)} · {len(l)}</h2>{listing(l)}' for sl_, t, l in _fg) +
-      '<p class="fine">Grouped by the type each place is listed under in OpenStreetMap and Overture Maps. A place listed only as "Restaurant" is sorted by what the map data says it serves or by its name, and stays under Restaurants when neither says.</p>')
+# ---- restaurants guide: a card for each place, filters, and a locator map drawn from the map's own data
+_PH = json.load(open('food_photos.json')).get('photos', {}) if os.path.exists('food_photos.json') else {}
+_BOAT = {i.get('poi') for s in J('dine')['sections'] for i in s['items']}
+_GC = {'restaurants': '#8c4a3a', 'italian-pizza': '#c2552d', 'bars': '#3f6c9c', 'breweries-wineries': '#9a7a1c', 'asian': '#b0456a', 'quick': '#d08a1e', 'breakfast-coffee': '#7a5a3a', 'sweets': '#b65c98', 'other': '#6b7b84'}
+_GI = {'restaurants': '🍽️', 'italian-pizza': '🍕', 'bars': '🍺', 'breweries-wineries': '🍷', 'asian': '🥢', 'quick': '🍔', 'breakfast-coffee': '☕', 'sweets': '🍦', 'other': '🍴'}
+def _pth(pts, step, close=False):
+    q = pts[::step] if len(pts) > 3 * step else pts
+    if not close and q[-1] != pts[-1]: q = q + [pts[-1]]
+    return 'M' + 'L'.join(f'{x:.0f} {z:.0f}' for x, z in q) + ('Z' if close else '')
+_LK = ''.join(_pth(w['o'], 4 if len(w['o']) > 400 else 2, True) for w in sorted(D['water'], key=lambda w: -len(w['o']))[:70] if len(w['o']) >= 12)
+_RD = ''.join(_pth(r['p'], 3) for r in D['roads'] if r['k'] in ('hwy', 'main'))
+_tw = lambda p: (lambda t: t.title() if t.isupper() else t)(town(p))
+def _card(p, g):
+    f = dict(p.get('facts', [])); tw = _tw(p); ph = _PH.get(p['id']); href = f'/place/{slugs[p["id"]]}.html'
+    if ph: pic = f'<img loading="lazy" src="{e(ph["src"])}" alt="{e(p["name"])}">' + (f'<span class="cr">{e(ph["credit"])}</span>' if ph.get('credit') else '')
+    else: pic = f'<svg viewBox="{p["x"] - 2400:.0f} {p["z"] - 1500:.0f} 4800 3000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#rd"/><use href="#lk"/><circle cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="140" fill="{_GC[g]}"/></svg><span class="ico">{_GI[g]}</span>'
+    acts = f'<a href="/?p={e(p["id"])}">3D map</a>' + (f'<a href="tel:{e(re.sub(r"[^+0-9]", "", f["Phone"]))}">Call</a>' if f.get('Phone') else '') + (f'<a href="{e(p["url"])}" rel="nofollow noopener">Website</a>' if p.get('url') else '')
+    return (f'<li class="fc" id="f-{e(p["id"])}" data-g="{g}" data-t="{e(tw)}" data-n="{e((p["name"] + " " + p["kind"] + " " + f.get("Serves", "") + " " + tw).lower())}" data-la="{p["dlat"]}" data-lo="{p["dlon"]}" data-x="{p["x"]:.0f}" data-z="{p["z"]:.0f}"{" data-b=1" if p["id"] in _BOAT else ""}>'
+            f'<a class="pic" href="{href}" tabindex="-1" aria-hidden="true">{pic}</a><div class="bd"><h3><a href="{href}">{e(p["name"])}</a></h3><p class="k">{e(p["kind"])}{" · " + e(tw) if tw else ""}<span class="dist"></span></p>'
+            + (f'<p class="ad">{e(f["Address"])}</p>' if f.get('Address') else '') + (f'<p class="ad">Serves {e(f["Serves"])}</p>' if f.get('Serves') else '') + ('<p class="bt">Arrive by boat</p>' if p['id'] in _BOAT else '')
+            + f'<div class="ac">{acts}</div></div></li>')
+_towns = {}
+for p in _food:
+    if _tw(p): _towns[_tw(p)] = _towns.get(_tw(p), 0) + 1
+_TL = [t for t in D['towns'] if t['k'] == 'town' and t['n'] in ('Hawley', 'Honesdale', 'Greentown', 'Hamlin', 'Newfoundland', 'Waymart', 'Beach Lake', 'Blooming Grove', 'Mount Cobb')]
+_VB = f'{M["xmin"]:.0f} {M["zmin"]:.0f} {M["xmax"] - M["xmin"]:.0f} {M["zmax"] - M["zmin"]:.0f}'; _VW = M['xmax'] - M['xmin']
+_FCSS = """main{max-width:1120px}.ff{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}.ff input,.ff select,.ff button,.fch button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:0}
+.ff input{flex:1 1 220px;min-width:0}.ff button,.fch button{cursor:pointer}.fch{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.fch button{padding:5px 11px;font-size:15px}.fch button[aria-pressed=true],.ff button[aria-pressed=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.fch i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.fl{display:grid;gap:8px 26px}.fmw{position:relative}#fmap{display:block;width:100%;aspect-ratio:1;background:var(--card);border:1px solid var(--line);touch-action:pan-y}
+#lk{fill:var(--wat)}#rd{fill:none;stroke:var(--mut);stroke-opacity:.55;stroke-width:1.2;vector-effect:non-scaling-stroke}#fmap text{font-size:var(--fs);fill:var(--mut);text-anchor:middle;font-variant:small-caps;letter-spacing:.06em;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:calc(var(--fs)/4)}
+#fd circle{cursor:pointer;stroke:var(--card);stroke-width:1;vector-effect:non-scaling-stroke;transition:r .15s}#fd circle.on{stroke:var(--ink);stroke-width:2.5}#fcount{color:var(--mut);margin:6px 0 0}.fmw small{color:var(--mut);font-size:14px}
+:root{--wat:#9fc3d6}@media (prefers-color-scheme:dark){:root{--wat:#2f5d78}}
+.fs h2{scroll-margin-top:10px}ul.fg{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}.fc{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;scroll-margin-top:14px;transition:box-shadow .2s,transform .2s}.fc[hidden],.fs[hidden]{display:none}
+.fc:hover,.fc.hot{box-shadow:0 0 0 2px var(--acc);transform:translateY(-2px)}.pic{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line)}.pic svg,.pic img{width:100%;height:100%;display:block;object-fit:cover}
+.pic .ico{position:absolute;left:8px;top:8px;line-height:1.25;font-size:24px;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}.pic .cr{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;padding:1px 6px}
+.bd{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}.bd h3{margin:0;font-size:20px;line-height:1.2}.bd h3 a{color:var(--ink);text-decoration:none}.bd p{margin:2px 0 0;font-size:15.5px;line-height:1.35}.bd .k{color:var(--mut)}.dist{color:var(--acc)}
+.bt{color:var(--acc);font-variant:small-caps;letter-spacing:.06em}.ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px}.ac a{border:1px solid var(--line);padding:4px 10px;text-decoration:none;font-variant:small-caps;letter-spacing:.07em;font-size:15px}.ac a:first-child{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+@media (min-width:900px){.fl{grid-template-columns:380px 1fr;align-items:start}.fmw{position:sticky;top:12px}}@media (max-width:899px){.fch{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:0 16px 4px;scrollbar-width:none}.fch button{flex:none;white-space:nowrap}#fmap{aspect-ratio:3/2}}@media (max-width:520px){ul.fg{grid-template-columns:1fr 1fr;gap:10px}.bd h3{font-size:18px}.pic .ico{font-size:20px}}"""
+_FJS = r"""(()=>{const $=s=>document.querySelector(s),C=[...document.querySelectorAll('.fc')],S=[...document.querySelectorAll('.fs')],D=new Map([...document.querySelectorAll('#fd circle')].map(c=>[c.dataset.id,c]));
+const map=$('#fmap'),FULL=map.getAttribute('viewBox').split(' ').map(Number),AR=FULL[2]/FULL[3];let g='',boat=false,vb=FULL.slice(),raf=0;
+function paint(){map.setAttribute('viewBox',vb.join(' '));const r=vb[2]/130;D.forEach(c=>c.setAttribute('r',r));map.style.setProperty('--fs',vb[2]/30+'px')}
+function view(t){cancelAnimationFrame(raf);const a=vb.slice(),t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches){vb=t.slice();return paint()}
+ (function st(n){const k=Math.max(0,Math.min(1,(n-t0)/450)),q=k*(2-k);vb=a.map((v,i)=>v+(t[i]-v)*q);paint();if(k<1)raf=requestAnimationFrame(st)})(t0)}
+function run(){const q=$('#fq').value.trim().toLowerCase(),t=$('#ft').value;let n=0,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
+ C.forEach(c=>{const ok=(!g||c.dataset.g===g)&&(!t||c.dataset.t===t)&&(!boat||c.dataset.b)&&(!q||c.dataset.n.includes(q));c.hidden=!ok;const d=D.get(c.id.slice(2));if(d)d.style.display=ok?'':'none';
+  if(ok){n++;const x=+c.dataset.x,z=+c.dataset.z;x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)}});
+ S.forEach(s=>{const k=s.querySelectorAll('.fc:not([hidden])').length;s.hidden=!k;s.querySelector('h2 span').textContent=k});
+ $('#fcount').textContent=n?n+(n>1?' places':' place')+(g||t||boat||q?' match':''):'Nothing matches. Try another word or clear the filters.';$('#fx').hidden=!(g||t||boat||q);
+ if(!n||!(g||t||boat||q))return view(FULL);let w=Math.max(x1-x0,2500)*1.35,h=Math.max(z1-z0,2500)*1.35;if(w/h>AR)h=w/AR;else w=h*AR;view([(x0+x1)/2-w/2,(z0+z1)/2-h/2,w,h])}
+$('#fq').addEventListener('input',run);$('#ft').addEventListener('change',run);
+$('#fch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('b' in b.dataset){boat=!boat;b.setAttribute('aria-pressed',boat)}else{g=b.dataset.g;document.querySelectorAll('#fch button[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b))}run()});
+$('#fx').addEventListener('click',()=>{g='';boat=false;$('#fq').value='';$('#ft').value='';document.querySelectorAll('#fch button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===''));run()});
+function go(id){const c=document.getElementById('f-'+id);if(!c)return;c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('hot');setTimeout(()=>c.classList.remove('hot'),2200)}
+$('#fd').addEventListener('click',e=>{const c=e.target.closest('circle');if(c)go(c.dataset.id)});
+$('#fd').addEventListener('pointerover',e=>{const c=e.target.closest('circle');$('#ftip').textContent=c?c.dataset.n:''});$('#fd').addEventListener('pointerout',()=>{$('#ftip').textContent=''});
+C.forEach(c=>{const d=D.get(c.id.slice(2));if(!d)return;c.addEventListener('pointerenter',()=>{d.classList.add('on');d.parentNode.appendChild(d)});c.addEventListener('pointerleave',()=>d.classList.remove('on'))});
+const nb=$('#fnear');if(!navigator.geolocation)nb.hidden=true;nb.addEventListener('click',()=>{nb.textContent='Finding you…';navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,R=3958.8,rad=Math.PI/180;
+ C.forEach(c=>{const a=+c.dataset.la,b=+c.dataset.lo,h=Math.sin((a-la)*rad/2)**2+Math.cos(a*rad)*Math.cos(la*rad)*Math.sin((b-lo)*rad/2)**2;c._d=2*R*Math.asin(Math.sqrt(h));c.querySelector('.dist').textContent=' · '+(c._d<10?c._d.toFixed(1):Math.round(c._d))+' mi'});
+ S.forEach(s=>{const u=s.querySelector('ul');[...u.children].sort((a,b)=>a._d-b._d).forEach(c=>u.appendChild(c))});nb.textContent='Nearest first';nb.setAttribute('aria-pressed','true')},()=>{nb.textContent='Location not available'},{maximumAge:6e5,timeout:1e4})});
+const h=location.hash.slice(1),hb=h&&document.querySelector('#fch button[data-g="'+h+'"]');if(hb)hb.click();else run()})();"""
+_n = len(_food)
+guide('restaurants', 'Restaurants and bars around Lake Wallenpaupack', f'{_n} places to eat and drink around the lake, in Hawley, Honesdale, Greentown, Lake Ariel and along Route 507 and Route 6. Search by name or food, filter by type or town, and tap a dot on the map to find a place.',
+      f'<style>{_FCSS}</style><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="lk" d="{_LK}"/><path id="rd" d="{_RD}"/></defs></svg>'
+      '<div class="ff"><input type="search" id="fq" placeholder="Search by name or food, e.g. pizza" aria-label="Search restaurants"><select id="ft" aria-label="Town"><option value="">All towns</option>'
+      + ''.join(f'<option value="{e(t)}">{e(t)} · {c}</option>' for t, c in sorted(_towns.items(), key=lambda kv: (-kv[1], kv[0]))) + '</select><button type="button" id="fnear">Nearest to me</button></div>'
+      f'<div class="fch" id="fch"><button type="button" data-g="" aria-pressed="true">All · {_n}</button>' + ''.join(f'<button type="button" data-g="{sl_}" aria-pressed="false"><i style="background:{_GC[sl_]}"></i>{e(t)} · {len(l)}</button>' for sl_, t, l in _fg)
+      + f'<button type="button" data-b aria-pressed="false">Arrive by boat · {sum(1 for p in _food if p["id"] in _BOAT)}</button></div>'
+      f'<div class="fl"><div class="fmw"><svg id="fmap" viewBox="{_VB}" style="--fs:{_VW / 30:.0f}px" role="img" aria-label="Map of the places listed"><use href="#rd"/><use href="#lk"/>'
+      + ''.join(f'<text x="{t["x"]:.0f}" y="{t["z"] - _VW / 60:.0f}">{e(t["n"])}</text>' for t in _TL)
+      + '<g id="fd">' + ''.join(f'<circle data-id="{e(p["id"])}" data-n="{e(p["name"])}" cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="{_VW / 130:.0f}" fill="{_GC[sl_]}"><title>{e(p["name"])}</title></circle>' for sl_, t, l in _fg for p in l) + '</g></svg>'
+      '<p id="fcount" aria-live="polite"></p><small><span id="ftip"></span></small> <button type="button" id="fx" hidden style="font:inherit;font-size:15px;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:0">Clear filters</button></div><div>'
+      + ''.join(f'<section class="fs" data-g="{sl_}"><h2 id="{sl_}">{e(t)} · <span>{len(l)}</span></h2><ul class="fg">{"".join(_card(p, sl_) for p in l)}</ul></section>' for sl_, t, l in _fg) + '</div></div>'
+      '<p class="fine">The picture on each card is a small map of where the place is, drawn from this map\'s own data, not a photograph. Grouped by the type each place is listed under in OpenStreetMap and Overture Maps. A place listed only as "Restaurant" is sorted by what the map data says it serves or by its name, and stays under Restaurants when neither says.</p>'
+      f'<script>{_FJS}</script>')
 guide('places-to-stay', 'Places to stay near Lake Wallenpaupack', f'{len(cat("stay"))} hotels, inns, lodges, cabins and campgrounds around Lake Wallenpaupack, each placed on the 3D map.', listing(cat('stay')))
 guide('things-to-do', 'Things to do around Lake Wallenpaupack', 'Parks, golf courses, museums, galleries, farms and historic sites around the lake.', listing(cat('nature')))
 d = J('outdoors'); guide('hiking-and-outdoors', 'Hiking and the outdoors at Lake Wallenpaupack', 'Where to hike and get outside around Lake Wallenpaupack, from the organisations that look after each place.', sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))

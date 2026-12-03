@@ -48,7 +48,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;background:va
 ul.l{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}ul.l li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px}ul.l li>a:first-child,ul.l li>b:first-child{font:700 21px/1.15 'Cormorant Garamond',Georgia,serif;color:var(--ink);text-decoration:none;display:block}ul.l li>a:first-child:hover{color:var(--acc)}ul.l small{color:var(--mut);display:block;font-size:14.5px;margin-top:3px}
 .fine{color:var(--mut);font-size:14px;margin-top:26px}nav.g{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}nav.g a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}nav.g a:hover{border-color:var(--sun);color:var(--sun)}
 table{border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}@media(max-width:700px){.bar .btn{display:none}.hero{min-height:280px;border-radius:16px}.hero .in{padding:18px 16px}}
-.dtb{position:absolute;left:8px;top:8px;background:var(--sun);color:#fff;border-radius:12px;padding:6px 11px 7px;text-align:center;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:calc(100% - 16px)}.dtb i,.dtb u{display:block;font-style:normal;text-decoration:none;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.dtb b{display:block;font:700 30px/1 'Cormorant Garamond',Georgia,serif;margin:2px 0;white-space:nowrap}
+.dtb{position:absolute;z-index:1;left:8px;top:8px;background:var(--sun);color:#fff;border-radius:12px;padding:6px 11px 7px;text-align:center;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.25);max-width:calc(100% - 16px)}.dtb i,.dtb u{display:block;font-style:normal;text-decoration:none;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.dtb b{display:block;font:700 30px/1 'Cormorant Garamond',Georgia,serif;margin:2px 0;white-space:nowrap}
 .pic.np{background:linear-gradient(140deg,#12303f,#1f4a5f 60%,#3f6b4f)}.bd h3 span{color:var(--ink)}
 .tl{list-style:none;padding:0;margin:16px 0 0 9px;border-left:3px solid var(--line)}.tl li{position:relative;padding:0 0 20px 24px}.tl li:before{content:"";position:absolute;left:-10.5px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--sun);border:3px solid var(--bg)}
 .tl b{display:block;font:700 27px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--sun)}.tl div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:6px;max-width:46em}.tl small{display:block;color:var(--mut);font-size:13.5px;margin-top:6px}
@@ -109,7 +109,7 @@ def _pp(id, name, kind, lat=None, lon=None, **kw):
     d.update(kw); return d
 def _card(p, g=None, note='', extra=''):
     col = p.get('col') or _GC.get(g) or _CC.get(p['cat'], '#6b7b84'); ico = _GI.get(g) or _ico(p)
-    f = dict(p.get('facts', [])); tw = _tw(p); ph = _PH.get(p['id']); has = p.get('x') is not None
+    f = dict(p.get('facts', [])); tw = _tw(p); ph = p.get('ph') or _PH.get(p['id']); has = p.get('x') is not None
     href = p['href'] if 'href' in p else (f'/place/{slugs[p["id"]]}.html' if p['id'] in slugs else f'/?p={p["id"]}')
     maph = p['maph'] if 'maph' in p else f'/?p={p["id"]}'
     rel = ' rel="nofollow noopener"' if href.startswith('http') else ''
@@ -268,13 +268,13 @@ HS = J('history')
 hist = '<p>' + e(HS['intro']) + '</p>' + ''.join('<h2>' + e(er['t']) + '</h2><ol class="tl">' + ''.join('<li><b>' + e(i['y']) + '</b><div>' + e(i['text']) + '<small>Source: ' + ', '.join(f'<a href="{e(x["u"])}" rel="nofollow noopener">{e(x["n"])}</a>' for x in i['src']) + '</small></div></li>' for i in er['items']) + '</ol>' for er in HS['eras']) + '<p class="fine">' + e(HS['fine']) + '</p>'
 d = J('markers'); guide('history', 'The history of Lake Wallenpaupack', 'How Lake Wallenpaupack was built in 1924-26: the name, the valley and village of Wilsonville before the water, the dam and flow line, and the lake since, each line with its source.',
     hist + '<h2>State historical markers</h2><ul class="fg">' + ''.join(_card(_pp(f'mk-{i}', m['n'], f'State historical marker · dedicated {m["year"]}', m.get('lat'), m.get('lon'), cat='nature', col='#c2552d', href='/?history', maph='/?history', badge='<span class="ico">🪧</span>')) for i, m in enumerate(d['markers'])) + '</ul><p class="fine">Marker names, positions and years are from the Pennsylvania Historical and Museum Commission dataset on data.pa.gov.</p>', '?history')
-d = J('events'); _D = datetime.date.fromisoformat; _DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+d = J('events'); _EPH = json.load(open('event_photos.json'))['photos']; _D = datetime.date.fromisoformat; _DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 def _when(x):
     a = _D(x['d0']); b = _D(x['d1']) if x.get('d1') else None
     if not b or b == a: return a.strftime('%A, %B %-d, %Y')
     return a.strftime('%B %-d') + ' to ' + b.strftime('%B %-d, %Y' if b.month != a.month else '%-d, %Y')
 def _evc(x, i, badge, kind, sub):
-    return _pp(f'ev-{i}', x['n'], kind, x.get('lat'), x.get('lon'), cat='nature', badge=badge, sub=sub, note=x.get('note', ''), href=x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page')
+    return _pp(f'ev-{i}', x['n'], kind, x.get('lat'), x.get('lon'), cat='nature', badge=badge, sub=sub, note=x.get('note', ''), href=x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page', ph=_EPH.get(x['n']))
 _now, _mon, _yr = [], {}, []
 for i, x in enumerate(sorted(d['events'], key=lambda x: x.get('d0') or x.get('sort') or '9')):
     wh = ' · '.join(v for v in (x.get('time'), x.get('where')) if v)
@@ -294,7 +294,7 @@ for i, m in enumerate(d.get('markets', [])):
     se = next((q for q in m['seasons'] if 'm0' not in q or (q['m0'] <= mo <= q['m1'] if q['m0'] <= q['m1'] else mo >= q['m0'] or mo <= q['m1'])), m['seasons'][0])
     on = not m.get('d1') or (m.get('d0', '') <= TODAY <= m['d1'])
     _mk.append(_pp(f'mkt-{i}', m['n'], (f'Every {_DOW[m["dow"]]}' if on else f'{_DOW[m["dow"]]}s in season') + ' · ' + m['time'], se.get('lat'), se.get('lon'), cat='food', badge=f'<span class="dtb"><i>{"Every" if on else "In season"}</i><b>{_DOW[m["dow"]][:3]}</b><u>{"market" if on else "closed now"}</u></span>',
-                   sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page'))
+                   sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page', ph=_EPH.get(m['n'])))
 cardguide('events', 'Events around Lake Wallenpaupack', 'What is on in Hawley, Honesdale and around the lake: dated events by month, the weekly farmers markets, and the yearly events whose next date is not out yet. Each links to its organiser.',
     ([('on-now', 'On now', _now)] if _now else []) + [('m' + k, t, l) for k, (t, l) in sorted(_mon.items())] + [('weekly', 'Every week', _mk), ('yearly', 'Every year, date to come', _yr)],
     'Search events, e.g. market, Santa, concert', f'<p class="fine">Dates come from the organisers\' own listings, checked {e(d["updated"])}. A card with "date to come" is a yearly event whose next date has not been published; the usual timing and the last date held are shown. Confirm before you travel.</p>', noun='event|events', keep=True)

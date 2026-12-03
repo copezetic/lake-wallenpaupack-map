@@ -1,0 +1,72 @@
+{
+ "updated": "2026-12-03",
+ "_note": "Winter things to do. Every line is from the page it links to (state agencies and the place's own site). Nothing here says any ice is safe.",
+ "ice": {
+  "source": {"n": "PA Fish and Boat Commission ice fishing page", "url": "https://www.pa.gov/agencies/fishandboat/fishing/basics/ice-fishing"},
+  "tiles": [["4 in or less", "Stay off the ice"], ["5 in", "Thick enough for two anglers"], ["8 in or more", "Thick enough for group activities"]]
+ },
+ "groups": [
+  {"id": "ice-fishing", "title": "Ice fishing", "icon": "🎣", "items": [
+   {"n": "Ice fishing on Lake Wallenpaupack", "lat": 41.4205, "lon": -75.2235, "kind": "The lake",
+    "note": "Statewide fishing rules apply. The Fish and Boat Commission says ice here is not officially monitored by any authority, and people and machines have gone through it. A licence is needed from age 16.",
+    "url": "https://www.pa.gov/agencies/fishandboat/newsroom/pfbc-warns-of-rapidly-changing-ice-conditions", "link": "Commission ice warning"},
+   {"n": "Ice fishing at Promised Land State Park", "poi": "promised-land-state-park-12657477", "kind": "State park",
+    "note": "Allowed on the natural ice of the park lake. The park does not monitor ice thickness, and suggests at least 4 inches for one angler and 7 for a small group.",
+    "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/winter", "link": "State park page"},
+   {"n": "Ice fishing at Prompton State Park", "lat": 41.5895, "lon": -75.329, "kind": "State park",
+    "note": "Allowed on the natural ice of the lake, with the same advice: thickness is not monitored; 4 inches for one angler, 7 for a small group.",
+    "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/prompton-state-park/winter", "link": "State park page"},
+   {"n": "Wallenpaupack Sports Shop", "poi": "ov-7e23126e-e1d", "kind": "Tackle shop", "note": "30 Welwood Avenue, Hawley. Listed for convenience, not endorsed."}
+  ]},
+  {"id": "snowmobiling", "title": "Snowmobiling", "icon": "🛷", "items": [
+   {"n": "Snowmobile trails at Promised Land", "poi": "promised-land-state-park-12657477", "kind": "State park",
+    "note": "More than 23 miles of designated trails for registered snowmobiles, from the day after the last deer season in December until April 1, weather permitting.",
+    "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/winter", "link": "State park page"},
+   {"n": "Delaware State Forest trails", "kind": "State forest",
+    "note": "About 115 miles of public snowmobile trails south and east of the lake, about 70 of them groomed. The Promised Land tract links to the state park trails.",
+    "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-forests/find-a-forest/delaware/snowmobiling", "link": "State forest page"},
+   {"n": "What the state requires", "kind": "Rules",
+    "note": "Every snowmobile must be registered and titled with the state. On state forest trails it must also carry liability insurance and riders must wear helmets.",
+    "url": "https://www.pa.gov/agencies/dcnr/recreation/what-to-do/snowmobiling", "link": "State snowmobiling page"},
+   {"n": "Snowmobiles on the lake ice", "lat": 41.4205, "lon": -75.2235, "kind": "Caution",
+    "note": "In 2019 the Fish and Boat Commission reported snowmobile and utility-vehicle riders being rescued after going through the ice on Lake Wallenpaupack.",
+    "url": "https://www.pa.gov/agencies/fishandboat/newsroom/pfbc-warns-of-rapidly-changing-ice-conditions", "link": "Commission ice warning"}
+  ]},
+  {"id": "ski-snowshoe", "title": "Cross-country skiing and snowshoeing", "icon": "🎿", "items": [
+   {"n": "Promised Land State Park trails", "poi": "promised-land-state-park-12657477", "kind": "State park",
+    "note": "Park trails are open to skis and snowshoes. The park names Bruce Lake Natural Area and Conservation Island as the best for skiing, and lends snowshoes when there are six inches of snow or more.",
+    "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/winter", "link": "State park page"},
+   {"n": "Bruce Lake Natural Area", "poi": "bruce-lake-natural-area-6368931", "kind": "State forest",
+    "note": "The state forest district's skiing and snowshoeing area. The trails are not groomed.",
+    "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-forests/find-a-forest/delaware/skiing", "link": "State forest page"},
+   {"n": "Prompton State Park trails", "lat": 41.5895, "lon": -75.329, "kind": "State park",
+    "note": "Park trails are open for cross-country skiing and snowshoeing.",
+    "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/prompton-state-park/winter", "link": "State park page"},
+   {"n": "Varden Conservation Area", "poi": "varden-conservation-area-12135615", "kind": "Conservation area",
+    "note": "Trails are open for cross-country skiing and snowshoeing. Motorised equipment is not allowed.",
+    "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/varden-conservation-area/winter", "link": "State park page"}
+  ]},
+  {"id": "skating-sledding", "title": "Skating and sledding", "icon": "⛸️", "items": [
+   {"n": "Ice skating at Promised Land", "poi": "promised-land-state-park-12657477", "kind": "State park",
+    "note": "Skating is allowed on the natural ice of the park lake. Ice thickness is not monitored.",
+    "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/winter", "link": "State park page"},
+   {"n": "Sledding at Prompton State Park", "lat": 41.5895, "lon": -75.329, "kind": "State park",
+    "note": "The park says its hills are good for sledding.",
+    "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/prompton-state-park/winter", "link": "State park page"}
+  ]},
+  {"id": "downhill", "title": "Downhill skiing and tubing", "icon": "⛷️", "items": [
+   {"n": "Ski Big Bear at Masthope", "poi": "ski-big-bear-rental-shop-198639309", "kind": "Ski area",
+    "note": "18 trails, 7 lifts and 650 feet of vertical at Lackawaxen, east of Hawley. Snow tubing with its own lift runs on weekends and holiday periods, weather permitting.",
+    "url": "https://www.ski-bigbear.com/", "link": "Ski area's site"},
+   {"n": "Hideout Ski Slope", "poi": "ov-5f74f989-211", "kind": "Community ski hill",
+    "note": "A ski hill belonging to The Hideout community association. Check with the association who may use it.",
+    "url": "https://www.hideoutassoc.com/Amenities/Ski_Hill", "link": "Association's page"}
+  ]}
+ ],
+ "fine": "Ice is never guaranteed. No authority checks the ice on Lake Wallenpaupack, and the state parks do not monitor theirs. Thickness figures are each agency's general guidance, not a report on today's ice. Snow and trail conditions change daily; check with the park or ski area before leaving.",
+ "sources": [
+  {"n": "PA Fish and Boat Commission", "url": "https://www.pa.gov/agencies/fishandboat/fishing/basics/ice-fishing"},
+  {"n": "PA state parks and forests (DCNR)", "url": "https://www.pa.gov/agencies/dcnr"},
+  {"n": "Ski Big Bear", "url": "https://www.ski-bigbear.com/"}
+ ]
+}

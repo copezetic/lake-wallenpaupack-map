@@ -127,7 +127,7 @@ def _card(p, g=None, note='', extra=''):
 
 BY = {p['id']: p for p in POIS}
 NAV = [('marinas', 'Marinas'), ('public-access', 'Public beaches and boat launches'), ('dock-and-dine', 'Dock and dine'), ('restaurants', 'Restaurants and bars'),
-       ('places-to-stay', 'Places to stay'), ('things-to-do', 'Things to do'), ('hiking-and-outdoors', 'Hiking and outdoors'), ('fishing', 'Fishing'), ('boating-rules', 'Boating rules'),
+       ('places-to-stay', 'Places to stay'), ('things-to-do', 'Things to do'), ('hiking-and-outdoors', 'Hiking and outdoors'), ('winter', 'Winter: ice fishing, snowmobiling, skiing'), ('fishing', 'Fishing'), ('boating-rules', 'Boating rules'),
        ('history', 'History'), ('events', 'Events'), ('beer-wine-trail', 'Beer and wine trail')]
 if os.path.exists('../docs/market.json'): NAV.append(('real-estate', 'Real estate market'))
 NAV += [('groceries-beer-and-liquor', 'Groceries, beer and liquor'), ('gas-prices', 'Gas prices and stations'), ('utilities-and-services', 'Utilities and services'), ('boat-rentals', 'Boat rentals and tours'), ('waterfront-dining', 'By the water'), ('communities', 'Lake communities'), ('towns', 'Towns')]
@@ -264,11 +264,20 @@ _TDG = [('parks', 'Parks, trails and nature', r'Park|Nature|trail|Trail|Picnic|W
 _SKI = ('winter', 'Skiing and sledding', r'Ski')
 # the season decides the order: indoors and winter sports lead from November to March, the outdoors the rest of the year
 _TDG = ([_SKI] + [_TDG[i] for i in (1, 2, 0, 3, 4)]) if _COLDNOW else (_TDG + [_SKI])
-_tdp = cat('nature') + [p for p in POIS if p['cat'] != 'nature' and re.search(r'Ski resort', p.get('kind', ''))]
+_tdp = [p for p in cat('nature') + [p for p in POIS if p['cat'] != 'nature' and re.search(r'Ski resort', p.get('kind', ''))] if 'Tanglwood' not in p['name']]  # Tanglwood: no site of its own and not confirmed as operating
 _tdw = re.compile(r'Golf|Amusement|Zoo|Fairground|Picnic|Stable')
 cardguide('things-to-do', 'Things to do around Lake Wallenpaupack', ('Museums, galleries, music, winter sports, parks and farms around the lake, with the cold-season choices first.' if _COLDNOW else 'Parks, golf courses, museums, galleries, farms and historic sites around the lake.') + ' Search by name, filter by type or town, and tap a dot on the map.',
-    _bykind(_tdp, [(s_, t_, r_) for s_, t_, r_ in _TDG]), 'Search things to do', _PFINE, keep=False,
+    _bykind(_tdp, [(s_, t_, r_) for s_, t_, r_ in _TDG]), 'Search things to do', _PFINE, keep=False, pre='<p><a class="btn" href="/guide/winter.html">❄️ Winter: ice fishing, snowmobiling, skiing and sledding</a></p>' if _COLDNOW else '',
     notes={p['id']: 'Mainly a warm-weather outing. Check that it is open before going.' for p in _tdp if _COLDNOW and (_tdw.search(p.get('kind', '')) or (p.get('kind') == 'Farm' and not re.search(r'Maple|Tree', p['name'])))})
+d = J('winter')
+def _wc(it, gi, ii, ic):
+    q = BY.get(it.get('poi')); la, lo = (q['dlat'], q['dlon']) if q else (it.get('lat'), it.get('lon'))
+    return _pp(f'w-{gi}-{ii}', it['n'], it.get('kind', ''), la, lo, cat='nature', badge=f'<span class="ico">{ic}</span>', note=it.get('note', ''), url=it.get('url'), urlw=it.get('link', 'Source'),
+               href=(f'/place/{slugs[q["id"]]}.html' if q and q['id'] in slugs else it.get('url', '')), maph=f'/?p={q["id"]}' if q else None, **({'ph': _PH[q['id']]} if q and q['id'] in _PH else {}))
+cardguide('winter', 'Winter at Lake Wallenpaupack: ice fishing, snowmobiling and skiing', 'What to do around Lake Wallenpaupack when it freezes: ice fishing, snowmobile trails, cross-country skiing and snowshoeing, skating, sledding and the nearest ski hill, each from the agency or place that runs it.',
+    [(g['id'], g['title'], [_wc(it, gi, ii, g['icon']) for ii, it in enumerate(g['items'])]) for gi, g in enumerate(d['groups'])], 'Search winter activities', f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), noun='idea|ideas', keep=True,
+    pre='<h2>How thick is thick enough?</h2><div class="st">' + ''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in d['ice']['tiles'])
+        + f'</div><p class="fine" style="margin-top:8px">General guidance from the <a href="{e(d["ice"]["source"]["url"])}" rel="nofollow noopener">{e(d["ice"]["source"]["n"])}</a>, which also says never to assume ice is safe. Nobody measures the ice on Lake Wallenpaupack.</p>')
 d = J('outdoors'); guide('hiking-and-outdoors', 'Hiking and the outdoors at Lake Wallenpaupack', 'Where to hike and get outside around Lake Wallenpaupack, from the organisations that look after each place.', sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
 d = J('fishing'); guide('fishing', 'Fishing Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
 d = J('boating'); guide('boating-rules', 'Boating rules on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
@@ -319,7 +328,7 @@ if os.path.exists('../docs/market.json'):
     exec(open('seo_market.py').read())
 exec(open('seo_more.py').read())
 json.dump({'guides': NAV}, open('../docs/guides.json', 'w'), indent=0)      # the Guides menu on the map reads this
-_GE = {'marinas': '⚓', 'public-access': '🏖️', 'dock-and-dine': '🚤', 'restaurants': '🍽️', 'places-to-stay': '🛏️', 'things-to-do': '🎡', 'hiking-and-outdoors': '🥾', 'fishing': '🎣', 'boating-rules': '🛟', 'history': '🏛️', 'events': '🎟️', 'beer-wine-trail': '🍺',
+_GE = {'marinas': '⚓', 'public-access': '🏖️', 'dock-and-dine': '🚤', 'restaurants': '🍽️', 'places-to-stay': '🛏️', 'things-to-do': '🎡', 'hiking-and-outdoors': '🥾', 'winter': '❄️', 'fishing': '🎣', 'boating-rules': '🛟', 'history': '🏛️', 'events': '🎟️', 'beer-wine-trail': '🍺',
        'real-estate': '🏡', 'groceries-beer-and-liquor': '🛒', 'gas-prices': '⛽', 'utilities-and-services': '🔧', 'boat-rentals': '⛵', 'waterfront-dining': '🌅', 'communities': '🏘️', 'towns': '📍'}
 _idesc = 'Guides to Lake Wallenpaupack: where to eat, what is on, things to do, marinas, public beaches and launches, places to stay, fishing, boating rules, history and the towns around the lake.'
 page('guide/index.html', 'Guides to Lake Wallenpaupack | WallyMap', _idesc,

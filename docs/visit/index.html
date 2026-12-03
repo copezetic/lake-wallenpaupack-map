@@ -51,6 +51,7 @@ footer{color:var(--mut);font-size:13.5px;padding:34px 0 90px}footer a{color:inhe
 .pop.on{transform:none}.pop .lb{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--sun)}.pop b{display:block;font:700 23px/1.1 'Cormorant Garamond',Georgia,serif;margin:3px 0}.pop p{margin:0 0 8px;font-size:14.5px}
 .pop .x{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:inherit;font-size:22px;cursor:pointer;border-radius:99px}.pop .x:hover{background:var(--line)}
 @media(max-width:700px){.bar .btn{display:none}}
+.emb .bar .logo,.emb .bar .btn,.emb .band,.emb .bar nav a[href^="/"]{display:none}.emb .hero{min-height:300px}.emb .hero h1{font-size:clamp(40px,11vw,60px)}.emb .hero .in{padding-top:24px}.emb footer{padding-bottom:70px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header class="bar"><a class="logo" href="/visit/">WallyMap</a><nav aria-label="Sections"><a href="#eat">Eat &amp; drink</a><a href="#events">Events</a><a href="#do">Things to do</a><a href="#water">On the water</a><a href="#stay">Stay</a><a href="/guide/">All guides</a></nav><a class="btn sm" href="/">Open the 3D map</a></header>
@@ -78,6 +79,12 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 function card(o,tag){return `<article class="pc-card"><a class="im" href="${esc(o.h)}">${tag?`<span class="tag">${tag}</span>`:''}<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(o.i)}" onerror="this.nextElementSibling.remove();this.remove()"><span class="cr">Photo: ${esc(o.c)}</span></a><div class="bd"><h3><a href="${esc(o.h)}">${esc(o.n)}</a></h3><div class="mt">${esc([o.k,o.t].filter(Boolean).join(' · '))}</div>${o.s?`<div class="mt">Serves ${esc(o.s)}</div>`:''}<div class="ac"><a class="btn sm" href="${esc(o.h)}">Details</a><a class="btn sm ghost" href="${esc(o.m)}">See on the 3D map</a></div></div></article>`}
 function when(v){const a=new Date(v.d0+'T12:00'),b=v.d1?new Date(v.d1+'T12:00'):null;let s=MON[a.getMonth()]+' '+a.getDate();if(b)s+=(b.getMonth()==a.getMonth()?'–':' – '+MON[b.getMonth()]+' ')+b.getDate();return s+(v.time?' · '+v.time:'')}
 function evCard(v,tag){const on=v.d0<TD&&v.d1,a=new Date((on?v.d1:v.d0)+'T12:00'),link=v.url||'/guide/events.html';return `<article class="pc-card"><a class="im date" href="/guide/events.html">${tag?`<span class="tag">${on?'On now':tag}</span>`:''}<span>${on?'Until ':''}${MON[a.getMonth()]}</span><b>${a.getDate()}</b><span>${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][a.getDay()]}</span></a><div class="bd"><h3><a href="${esc(link)}"${v.url?' rel="nofollow noopener"':''}>${esc(v.n)}</a></h3><div class="mt">${esc(when(v))}</div><div class="mt">${esc(v.where||'')}</div><div class="mt">${esc(v.note||'')}</div><div class="ac"><a class="btn sm" href="/guide/events.html">All events</a>${v.url?`<a class="btn sm ghost" href="${esc(v.url)}" rel="nofollow noopener">Organiser's page</a>`:''}</div></div></article>`}
+// inside the map's guide panel: map links talk to the map, everything else opens as a full page
+if(Q.has('embed')&&parent!==window){document.body.classList.add('emb');document.addEventListener('click',ev=>{const a=ev.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h[0]=='#')return;if(h=='/'){ev.preventDefault();parent.postMessage({wm:'min'},location.origin);return}
+  if(h.startsWith('/?p=')){ev.preventDefault();parent.postMessage({wm:'place',id:decodeURIComponent(h.slice(4))},location.origin);return}
+  a.target='_top'});
+  document.querySelectorAll('a[href="/"]').forEach(a=>a.textContent='Show the whole map')}
 // hero photographs cross-fade
 const hs=[...document.querySelectorAll('.hero img')],hc=$('#hcr');let hi=0;
 if(!still&&hs.length>1)setInterval(()=>{hs[hi].classList.remove('on');hi=(hi+1)%hs.length;hs[hi].classList.add('on');hc.textContent=hs[hi].dataset.c},7000);

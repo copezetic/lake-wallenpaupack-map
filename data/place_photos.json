@@ -1,0 +1,388 @@
+{
+ "_note": "Pictures shown from each place's own website, credited and linked, never copied. Reviewed one by one; see build_place_photos.py.",
+ "checked": "2026-12-02",
+ "photos": {
+  "ov-5214c41e-f7a": {
+   "name": "Art on the Edge",
+   "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-about-originsandarchitecture-67fe5d442ee47.jpg",
+   "page": "https://www.hawleysilkmill.com/about",
+   "credit": "hawleysilkmill.com"
+  },
+  "ov-55645d60-0f2": {
+   "name": "BlueThumb Blueberries",
+   "src": "https://images.squarespace-cdn.com/content/v1/6860697f8e5c17256298a12b/50adfac4-c338-417c-ad06-f8c24edc6c9a/IMG_3595.jpg",
+   "page": "https://www.bluethumbblueberries.com/",
+   "credit": "bluethumbblueberries.com"
+  },
+  "ov-fec16c9c-837": {
+   "name": "Brookvalley Farm",
+   "src": "https://img1.wsimg.com/isteam/ip/450ecde4-8bb3-41c5-a750-40feb9fc4654/20261031_162750.jpg",
+   "page": "https://brookvalleyfarmpa.com/",
+   "credit": "brookvalleyfarmpa.com"
+  },
+  "dorflinger-glass-museum-11116297709": {
+   "name": "Dorflinger Glass Museum",
+   "src": "https://dorflinger.org/wp-content/uploads/2023/04/Glass_Museum_Building-scaled.jpg",
+   "page": "https://dorflinger.org/dorflinger-glass-museum/",
+   "credit": "dorflinger.org"
+  },
+  "ov-ec4de35c-cb1": {
+   "name": "Dorflinger-Suydam Wildlife Sanctuary",
+   "src": "https://dorflinger.org/wp-content/uploads/2023/03/Wildlife_Sanctuary_Geese.png",
+   "page": "https://dorflinger.org/",
+   "credit": "dorflinger.org"
+  },
+  "ov-a3de0a6c-d94": {
+   "name": "Greene-Dreher-Sterling Fair",
+   "src": "https://zdu.qah.mybluehost.me/wp-content/uploads/2025/03/HOME-WELCOME-GDS-FAIR-1000X665.jpg",
+   "page": "https://gdsfair.org/",
+   "credit": "gdsfair.org"
+  },
+  "ov-371b63c6-169": {
+   "name": "Harmony In The Woods",
+   "src": "https://harmonyinthewoods.org/wp-content/uploads/2022/04/C246BE54-3270-453E-B279-C04ACFA24887-scaled.jpeg",
+   "page": "https://harmonyinthewoods.org/",
+   "credit": "harmonyinthewoods.org"
+  },
+  "ov-2f8e82df-4e5": {
+   "name": "Labyrinth Garden PA",
+   "src": "https://img1.wsimg.com/isteam/ip/0be802cf-7d5e-4820-9d4d-d17b94f5e00e/wld2026-3ac203c.jpg",
+   "page": "https://labyrinthgardenpa.com/",
+   "credit": "labyrinthgardenpa.com"
+  },
+  "lacawac-sanctuary-700750343": {
+   "name": "Lacawac Sanctuary",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/LACAWAC_%2C_PAUPAK_TWP%2C_WAYNE_COUNTY%2C_PA.jpg/1280px-LACAWAC_%2C_PAUPAK_TWP%2C_WAYNE_COUNTY%2C_PA.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+   "page": "https://en.wikipedia.org/wiki/index.html?curid=36096725",
+   "credit": "en.wikipedia.org"
+  },
+  "ov-51c5c731-5b9": {
+   "name": "Lake Waynewood",
+   "src": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/a44f95ed554b2f306e0514944a58fb91-full.jpg",
+   "page": "https://www.trulia.com/home/223-waynewood-rd-lake-ariel-pa-18436-2129116706",
+   "credit": "trulia.com"
+  },
+  "ov-9f8dc59c-978": {
+   "name": "Looking Glass Art Gallery",
+   "src": "https://images.squarespace-cdn.com/content/v1/517e837de4b08478234fba64/1367246188857-WQ3K2EK2L7CKK5RKBGK9/30+Seasons.jpg",
+   "page": "http://www.lookingglassartgallery.com/",
+   "credit": "lookingglassartgallery.com"
+  },
+  "ov-4a9a0057-910": {
+   "name": "Lord House",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lord_House_%282%29.JPG/1280px-Lord_House_%282%29.JPG?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+   "page": "https://en.wikipedia.org/wiki/index.html?curid=36002935",
+   "credit": "en.wikipedia.org"
+  },
+  "ov-4576c27e-bc7": {
+   "name": "Pocono Mountain Maple",
+   "src": "https://static.wixstatic.com/media/267935_8ec406913a644275b71ff453809271d9~mv2.png/v1/fill/w_1080,h_755,al_c/267935_8ec406913a644275b71ff453809271d9~mv2.png",
+   "page": "https://www.poconomtnmaple.com/",
+   "credit": "poconomtnmaple.com"
+  },
+  "ov-b934f9b8-e41": {
+   "name": "Stonehaven Hill Stables",
+   "src": "https://static1.squarespace.com/static/64b485bc9791ab26a4f3d98f/t/64e6aa508690b246b7bf827d/1692838480342/20230818_090637.jpg?format=1500w",
+   "page": "https://www.stonehavenhill.com/",
+   "credit": "stonehavenhill.com"
+  },
+  "ov-ca0e8224-bea": {
+   "name": "Van Scott Nature Reserve",
+   "src": "https://delawarehighlands.org/wp-content/uploads/menu-tab-about-flower.jpg",
+   "page": "https://delawarehighlands.org/vsnr/",
+   "credit": "delawarehighlands.org"
+  },
+  "ov-43a4bdb6-645": {
+   "name": "Wallenpaupack Historical Society",
+   "src": "https://images.squarespace-cdn.com/content/v1/607f6d574edcc5261a4e72ca/1621727411501-5SKTSHNN9PJN0ZQBSVK5/183343929_5564593693615088_8053055850511466066_n.jpg",
+   "page": "https://wallenpaupackhistorical.org/",
+   "credit": "wallenpaupackhistorical.org"
+  },
+  "clayton-park-rv-escape-935137859": {
+   "name": "Clayton Park RV Escape",
+   "src": "https://static.wixstatic.com/media/4cc578_1771b194bb664a77a36c81e81e830401~mv2.jpg/v1/fill/w_640,h_480,al_c/4cc578_1771b194bb664a77a36c81e81e830401~mv2.jpg",
+   "page": "https://www.claytonpark.net/",
+   "credit": "claytonpark.net"
+  },
+  "ov-5e7562bd-1ce": {
+   "name": "East Shore Lodging",
+   "src": "https://eastshorelodging.com/wp-content/uploads/2025/04/RBR55473-scaled.jpg",
+   "page": "https://eastshorelodging.com/",
+   "credit": "eastshorelodging.com"
+  },
+  "ov-9778315f-ab2": {
+   "name": "Four Seasons For Fun Bed and Breakfast",
+   "src": "https://www.fourseasonsforfun.com/sites/fourseasonsforfun.com/files/imagecache/slideshow/UserFiles/Image/Headers/exterior-aerial.webp",
+   "page": "https://www.fourseasonsforfun.com/",
+   "credit": "fourseasonsforfun.com"
+  },
+  "ov-edd51a65-c29": {
+   "name": "Gresham's Lake View Motel",
+   "src": "https://www.greshamsmotel.com/assets/images/9-800x533.jpg",
+   "page": "http://www.greshamsmotel.com",
+   "credit": "greshamsmotel.com"
+  },
+  "ov-5f74f989-211": {
+   "name": "Hideout Ski Slope",
+   "src": "https://media.clubhouseonline-e3.com/media/56/561940/January%202024/SKI%20Jan12/ski%20hill%20Jan%2020%202018%20lighter.jpg?g=1705005754586",
+   "page": "https://www.hideoutassoc.com/Amenities/Ski_Hill",
+   "credit": "hideoutassoc.com"
+  },
+  "keen-lake-camping-and-cottage-resort-7916522871": {
+   "name": "Keen Lake Camping and Cottage Resort",
+   "src": "https://keenlake.com/wp-content/uploads/2026/06/Keen-Lake-Resort-Video-Header-Loader.jpg",
+   "page": "https://keenlake.com/",
+   "credit": "keenlake.com"
+  },
+  "ov-6b7407f1-e2c": {
+   "name": "Lakelyn Lodge",
+   "src": "https://lirp.cdn-website.com/dfaf4a7e/dms3rep/multi/opt/LAKELYN+LODGE+HOME-1920w.jpg",
+   "page": "https://www.lakelynlodge.com/",
+   "credit": "lakelynlodge.com"
+  },
+  "ov-5d3e21c5-239": {
+   "name": "Lukan's Farm Resort",
+   "src": "https://lukans.com/wp-content/uploads/2026/04/Home-Page-Image-2.jpg",
+   "page": "https://lukans.com/",
+   "credit": "lukans.com"
+  },
+  "ov-4d0a1964-fec": {
+   "name": "Maple Ridge Cabin",
+   "src": "https://a0.muscache.com/im/pictures/prohost-api/Hosting-34780811/original/8b902ac1-81d8-4bec-8e82-072133544f7f.jpeg?im_w=720&width=720&quality=70&auto=webp",
+   "page": "https://www.airbnb.com/rooms/34780811?source_impression_id=p3_1601564764_vgWBVWm5H7hLuOm8",
+   "credit": "airbnb.com"
+  },
+  "ov-2efafd25-fea": {
+   "name": "PL Motel",
+   "src": "https://i0.wp.com/plmotelrooms.com/wp-content/uploads/2024/07/DSC_1033-scaled.jpg?fit=2560%2C1707&ssl=1",
+   "page": "https://plmotelrooms.com/",
+   "credit": "plmotelrooms.com"
+  },
+  "ov-d405f2c0-e6a": {
+   "name": "Pocono Springs Estates Home",
+   "src": "https://img1.wsimg.com/isteam/ip/985a2fed-b7f3-4643-84b2-ce0ad8c229bf/lake%20and%20wildlife%20eblast%20pic-1df3025.jpg",
+   "page": "https://poconosprings.org/",
+   "credit": "poconosprings.org"
+  },
+  "saddleview-bed-and-breakfast-14361154051": {
+   "name": "Saddleview Bed and Breakfast",
+   "src": "https://www.saddleviewbnb.com/sites/saddleviewbnb.com/files/imagecache/slideshow/UserFiles/Image/Headers/01-exterior.webp",
+   "page": "https://www.saddleviewbnb.com/",
+   "credit": "saddleviewbnb.com"
+  },
+  "secluded-acres-campground-1236540152": {
+   "name": "Secluded Acres Campground",
+   "src": "https://www.secludedacrescampground.com/uploads/1/0/5/6/105631945/published/p32.jpeg?1562759895",
+   "page": "https://www.secludedacrescampground.com/",
+   "credit": "secludedacrescampground.com"
+  },
+  "ov-3974bad8-82a": {
+   "name": "Silver Birches",
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-homepage-topreasonstostay-seethesunset-68068a4e19a5c.jpg",
+   "page": "https://www.silverbirchesresortpa.com/",
+   "credit": "silverbirchesresortpa.com"
+  },
+  "ov-fc23df29-7f2": {
+   "name": "Tall Hill Lake House",
+   "src": "https://a0.muscache.com/im/pictures/miso/Hosting-617192814606328559/original/7c42325b-244c-4c90-8dc5-050c2b7a3b35.jpeg?im_w=720&width=720&quality=70&auto=webp",
+   "page": "https://www.airbnb.com/rooms/617192814606328559",
+   "credit": "airbnb.com"
+  },
+  "ov-551d7243-fd9": {
+   "name": "The French Manor Inn and Spa",
+   "src": "https://media-bridge.thinkreservations.com/media-library/hotels/581924253452/e8448228-5b21-4dd7-b8ea-568a9cb6dbff/french-manor-business-image.webp",
+   "page": "https://thefrenchmanor.com/",
+   "credit": "thefrenchmanor.com"
+  },
+  "ov-b904c53e-439": {
+   "name": "The Pines at Woodloch",
+   "src": "https://www.woodloch.com/wp-content/uploads/2022/07/HERO-pool-poconos-resort-all-inclusive-family-vacations-edited.jpg",
+   "page": "https://www.woodloch.com/?y_source=1_MTMxMTQwNzgtNDQwLWxvY2F0aW9uLndlYnNpdGU%3D",
+   "credit": "woodloch.com"
+  },
+  "ov-0f0b5bab-48e": {
+   "name": "Wake in the Woods Aquapark and Campground",
+   "src": "https://img1.wsimg.com/isteam/ip/34d6c196-4e19-4435-b0eb-a520f90484dc/kayak.jpg",
+   "page": "https://wakeinthewoods.com/",
+   "credit": "wakeinthewoods.com"
+  },
+  "ov-9ddbf6ea-dec": {
+   "name": "Wayne Inn",
+   "src": "https://www.thewayneinn.com/media/cache/7f/c0/7fc079add6ae88dd3996c0a206f1e393.jpg",
+   "page": "https://www.thewayneinn.com/",
+   "credit": "thewayneinn.com"
+  },
+  "boat-launch-1594858525": {
+   "name": "Ledgedale Recreation Area boat launch",
+   "src": "https://images.squarespace-cdn.com/content/v1/5ff6392efb4bba769dcfb181/1609983658130-FB8KC81YK30K2SR2IRPF/28168358_546658855718131_2133334571226348030_n.jpg",
+   "page": "https://www.ledgedalerecreationarea.com/",
+   "credit": "ledgedalerecreationarea.com"
+  },
+  "ov-36290fa7-b5b": {
+   "name": "The Boat Shop",
+   "src": "https://images.squarespace-cdn.com/content/v1/653fcf8fc1ebc4697f1efafe/a68259e0-fb85-46a1-9018-3927122f6539/IMG_8667.webp",
+   "page": "https://www.paboatshop.com/",
+   "credit": "paboatshop.com"
+  },
+  "ov-6cb159c0-8c7": {
+   "name": "Wallenpaupack Scenic Boat Tour & Boat Rentals",
+   "src": "https://wbtprod.wpengine.com/wp-content/uploads/2016/02/Wallenpaupack-Boat-Tour.jpg",
+   "page": "https://wallenpaupackboattour.com/",
+   "credit": "wallenpaupackboattour.com"
+  }
+ },
+ "rejected": {
+  "ov-39d6909a-278": {
+   "name": "3 Loads of Stone",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-cd1c16f8-526": {
+   "name": "Blooming Grove Hunting & Fish",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "cc-at-woodloch-springs-689050736": {
+   "name": "CC at Woodloch Springs",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-d0b554bb-531": {
+   "name": "Carousel Water & Fun Park",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-239ab530-f70": {
+   "name": "Claws 'N' Paws Wild Animal Park",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-841fb826-914": {
+   "name": "Designs In Glass",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-0cacbc3b-091": {
+   "name": "Harmony Presents",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-7667c49e-6f5": {
+   "name": "Hearty Hill Farm",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-cc2c116c-bfd": {
+   "name": "Journey's End Farm Camp",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-09fd5269-167": {
+   "name": "Maple Hill Farms",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-32d7f5b0-b20": {
+   "name": "Masthope Mountain Community",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-faa3c5ff-2fa": {
+   "name": "Natural Wood Frames Gallery",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-71433fd6-423": {
+   "name": "Ozone Art Gallery",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "promised-land-state-park-12657477": {
+   "name": "Promised Land State Park",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-9496f356-464": {
+   "name": "Soggy Meadows Farm",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-ce7e7d19-b84": {
+   "name": "The Great Wall of Honesdale",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-ffb25bff-9fe": {
+   "name": "The Paupack Blueberry Farm",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-314c5729-512": {
+   "name": "Varden Conservation Area",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "varden-conservation-area-12135615": {
+   "name": "Varden Conservation Area",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-4c207e0e-899": {
+   "name": "Woodloch Pines Night Club",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-54a71ba3-329": {
+   "name": "Camp Havaya",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-50fa4ef4-631": {
+   "name": "Camp Ladore",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-39744847-c21": {
+   "name": "Jarrells Escape",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-04b164bb-c4e": {
+   "name": "Lake Moc-A-Tek Campground",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-596eeec9-9fc": {
+   "name": "Lakehouse Q",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-a7d4d986-292": {
+   "name": "Lukan's Farm Resort",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-e3b1e91d-537": {
+   "name": "Moshava",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-c85ef4f5-c06": {
+   "name": "Poconos, Camelback Mountain Resort",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-b38f29e2-603": {
+   "name": "Tanglewood Resort",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-790ff68c-632": {
+   "name": "The Lakehouses, Woodloch",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-f922f4fe-c0c": {
+   "name": "Capri Marine",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-f8a6f73c-19d": {
+   "name": "Driftwood Cove Marina",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-d9e01c51-d9b": {
+   "name": "Freedom Boat Club",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-37c54f17-b49": {
+   "name": "New Wave Marina",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-91ef4002-a9d": {
+   "name": "New Wave Marine",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-79f4ac97-e71": {
+   "name": "Pocono Action Sports",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-e41cf3a2-a2a": {
+   "name": "Promised Land Boat Rental",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-854f97f3-c65": {
+   "name": "Rubber Duckie Boat Rental",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "_note": "Short pop-up messages on the visitor page (/visit/). Each paid entry: title (a few words), text (one or two short sentences), url, optional cta (button words), optional from and until (YYYY-MM-DD, first and last day shown). Paid entries always show the word Sponsored. Entries marked demo only show when the address ends in ?demo. With no paid entry running, the 'house' note about the space itself shows once per visit.",
+ "house": {
+  "title": "Your business here",
+  "text": "This space is for a short message from a lake business: a special, an opening, an event.",
+  "url": "/?business",
+  "cta": "Ask about it"
+ },
+ "popups": [
+  {
+   "demo": true,
+   "title": "Sample Coffee House",
+   "text": "Demonstration only. A paid message looks like this: a name, a line or two, and a button.",
+   "url": "/?business",
+   "cta": "See the offer"
+  }
+ ]
+}

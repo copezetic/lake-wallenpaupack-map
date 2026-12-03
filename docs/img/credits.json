@@ -1,0 +1,35 @@
+{
+ "_note": "Openly licensed photographs from Wikimedia Commons, used with credit as each licence requires.",
+ "photos": {
+  "lake-dusk": {
+   "title": "Lake Wallenpaupack - panoramio.jpg",
+   "artist": "Ameer Attia",
+   "licence": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack_-_panoramio.jpg"
+  },
+  "lake-shore": {
+   "title": "Lake Wallenpaupack - panoramio (1).jpg",
+   "artist": "Ameer Attia",
+   "licence": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack_-_panoramio_(1).jpg"
+  },
+  "lake-dawn": {
+   "title": "Early Morning on the Wallenpaupack (50606635458).jpg",
+   "artist": "John Brighenti from Rockville, MD, United States",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Early_Morning_on_the_Wallenpaupack_(50606635458).jpg"
+  },
+  "lake-mist": {
+   "title": "Misty Morning on the Wallenpaupack (50619335426).jpg",
+   "artist": "John Brighenti from Rockville, MD, United States",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Misty_Morning_on_the_Wallenpaupack_(50619335426).jpg"
+  },
+  "lacawac": {
+   "title": "Flickr - Nicholas T - Lacawac Sanctuary (2).jpg",
+   "artist": "Nicholas A. Tonelli from Pennsylvania, USA",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Nicholas_T_-_Lacawac_Sanctuary_(2).jpg"
+  }
+ }
+}

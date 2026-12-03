@@ -545,6 +545,23 @@
    "where": "Stourbridge Line, Honesdale Station",
    "note": "Train ride along the Lackawaxen River with pints from Runaway Train Brewery.",
    "url": "https://www.thestourbridgeline.net/"
+  },
+  {
+   "n": "Santa Christmas Tree Express from Honesdale",
+   "d0": "2026-12-05",
+   "d1": "2026-12-24",
+   "time": "10 am and 1 pm; also 4 pm on Dec 19",
+   "where": "Stourbridge Line, Honesdale Station",
+   "note": "Two-hour round-trip Santa train with a layover, leaving from Honesdale. The railroad's calendar lists Dec 5, 6, 19, 20 and 24; Winterfest weekend trains leave from Hawley.",
+   "url": "https://www.thestourbridgeline.net/"
+  },
+  {
+   "n": "Pocono Winter Wonderland Express",
+   "d0": "2026-12-27",
+   "time": "1 pm",
+   "where": "Stourbridge Line, Honesdale Station",
+   "note": "Ninety-minute round trip through the winter countryside. The railroad lists it for December and January; later dates are on its calendar.",
+   "url": "https://www.thestourbridgeline.net/"
   }
  ],
  "markets": [

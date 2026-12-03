@@ -259,8 +259,16 @@ def _bykind(ps, G):
     return out + [('other', 'More', [p for p in ps if p['id'] not in used])]
 cardguide('places-to-stay', 'Places to stay near Lake Wallenpaupack', f'{len(cat("stay"))} hotels, inns, lodges, cabins and campgrounds around Lake Wallenpaupack. Search by name, filter by type or town, and tap a dot on the map.',
     _bykind(cat('stay'), [('hotels', 'Hotels, resorts and lodges', r'Hotel|Resort|Lodg'), ('inns', 'Inns, motels and B&Bs', r'Inn|Motel|Bed and breakfast|Guest'), ('cabins', 'Cabins and rentals', r'Cabin|Cottage|Chalet|rental|Rental'), ('camping', 'Campgrounds', r'Camp|RV')]), 'Search places to stay', _PFINE)
-cardguide('things-to-do', 'Things to do around Lake Wallenpaupack', 'Parks, golf courses, museums, galleries, farms and historic sites around the lake. Search by name, filter by type or town, and tap a dot on the map.',
-    _bykind(cat('nature'), [('parks', 'Parks, trails and nature', r'Park|Nature|trail|Trail|Picnic|Waterfall|Viewpoint|Forest'), ('museums', 'Museums and history', r'[Mm]useum|Historic'), ('arts', 'Arts and music', r'Art|Music|Theat|Cinema|entertainment'), ('farms', 'Farms', r'Farm|Orchard'), ('golf', 'Golf and amusements', r'Golf|Amusement|Bowling|Ski|Sport|Stable|Zoo')]), 'Search things to do', _PFINE)
+_COLDNOW = datetime.date.today().month in (11, 12, 1, 2, 3)
+_TDG = [('parks', 'Parks, trails and nature', r'Park|Nature|trail|Trail|Picnic|Waterfall|Viewpoint|Forest'), ('museums', 'Museums and history', r'[Mm]useum|Historic'), ('arts', 'Arts and music', r'Art|Music|Theat|Cinema|entertainment'), ('farms', 'Farms', r'Farm|Orchard'), ('golf', 'Golf and amusements', r'Golf|Amusement|Bowling|Sport|Stable|Zoo')]
+_SKI = ('winter', 'Skiing and sledding', r'Ski')
+# the season decides the order: indoors and winter sports lead from November to March, the outdoors the rest of the year
+_TDG = ([_SKI] + [_TDG[i] for i in (1, 2, 0, 3, 4)]) if _COLDNOW else (_TDG + [_SKI])
+_tdp = cat('nature') + [p for p in POIS if p['cat'] != 'nature' and re.search(r'Ski resort', p.get('kind', ''))]
+_tdw = re.compile(r'Golf|Amusement|Zoo|Fairground|Picnic|Stable')
+cardguide('things-to-do', 'Things to do around Lake Wallenpaupack', ('Museums, galleries, music, winter sports, parks and farms around the lake, with the cold-season choices first.' if _COLDNOW else 'Parks, golf courses, museums, galleries, farms and historic sites around the lake.') + ' Search by name, filter by type or town, and tap a dot on the map.',
+    _bykind(_tdp, [(s_, t_, r_) for s_, t_, r_ in _TDG]), 'Search things to do', _PFINE, keep=False,
+    notes={p['id']: 'Mainly a warm-weather outing. Check that it is open before going.' for p in _tdp if _COLDNOW and (_tdw.search(p.get('kind', '')) or (p.get('kind') == 'Farm' and not re.search(r'Maple|Tree', p['name'])))})
 d = J('outdoors'); guide('hiking-and-outdoors', 'Hiking and the outdoors at Lake Wallenpaupack', 'Where to hike and get outside around Lake Wallenpaupack, from the organisations that look after each place.', sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
 d = J('fishing'); guide('fishing', 'Fishing Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
 d = J('boating'); guide('boating-rules', 'Boating rules on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))

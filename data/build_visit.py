@@ -3,7 +3,7 @@ sponsor space. Everything shown is already on the map: place names, kinds and to
 events.json, outing ideas from plans.json. Place pictures are shown from each place's own website (food_photos.json and
 place_photos.json, reviewed one by one) with credit; the wide lake photographs in docs/img are openly licensed (credits.json).
 Run after build_seo.py (it reads docs/place/index.json for page addresses)."""
-import json, html, re, datetime
+import re, json, html, re, datetime
 e = lambda s: html.escape(str(s), quote=True)
 D = json.load(open('../docs/lake-data.json')); BY = {p['id']: p for p in D['pois']}
 SL = json.load(open('../docs/place/index.json'))
@@ -16,14 +16,21 @@ def town(p):
     return t.title() if t.isupper() else t
 def item(pid):
     p = BY[pid]; f = dict(p.get('facts', [])); ph = PH[pid]
-    return {'n': p['name'], 'k': p.get('kind', ''), 't': town(p), 's': f.get('Serves', ''), 'h': f'/place/{SL[pid]}.html', 'm': f'/?p={pid}', 'i': ph['src'], 'c': ph['credit'], 'g': p['cat']}
+    return {'n': p['name'], 'k': p.get('kind', ''), 't': town(p), 's': f.get('Serves', ''), 'h': f'/place/{SL[pid]}.html', 'm': f'/?p={pid}', 'i': ph['src'], 'c': ph['credit'], 'g': p['cat'], **({'z': _sz(p)} if _sz(p) else {})}
+# warm-weather-only and winter-only kinds of place, so the guide does not suggest a beach in December or skiing in July
+_WARM = re.compile(r'Boat|Marina|Beach|Golf|Camp|RV park|Zoo|Fairground|Amusement|Picnic|Stable'); _COLD = re.compile(r'Ski|Sledding')
+def _sz(p):
+    k = p.get('kind', '') + ' ' + p['name']
+    if _COLD.search(k): return 'w'
+    if _WARM.search(k) or (p.get('kind') == 'Farm' and not re.search(r'Maple|Tree', p['name'])): return 's'
+    return ''
 POOL = {'eat': [], 'do': [], 'water': [], 'stay': []}
 for pid in PH:
-    if pid in BY and pid in SL: POOL[{'food': 'eat', 'nature': 'do', 'water': 'water', 'stay': 'stay'}[BY[pid]['cat']]].append(item(pid))
+    if pid in BY and pid in SL: POOL['do' if _sz(BY[pid]) == 'w' else {'food': 'eat', 'nature': 'do', 'water': 'water', 'stay': 'stay'}[BY[pid]['cat']]].append(item(pid))
 plans = []
 for pl in PLANS['plans'] if PLANS.get('approved') else []:
     st = [{'n': BY[s['poi']]['name'], 'h': f'/place/{SL[s["poi"]]}.html', 'note': s.get('note', '')} for s in pl['stops'] if s['poi'] in BY and s['poi'] in SL]
-    if st: plans.append({'id': pl['id'], 'short': pl['short'], 'title': pl['title'], 'intro': pl['intro'], 'stops': st})
+    if st: plans.append({'id': pl['id'], 'short': pl['short'], 'title': pl['title'], 'intro': pl['intro'], 'stops': st, **({'z': 's'} if pl.get('season') == 'warm' else {'z': 'w'} if pl.get('season') == 'cold' else {})})
 DATA = json.dumps({'pool': POOL, 'plans': plans, 'fine': PLANS.get('fine', '')}, separators=(',', ':')).replace('</', '<\\/')
 credit = lambda k: f'{e(CR[k]["artist"].split(" from ")[0])}, {e(CR[k]["licence"])}'
 HERO = ['lake-dawn', 'lake-shore', 'lake-mist', 'lake-dusk']
@@ -97,8 +104,11 @@ if(Q.has('embed')&&parent!==window){document.body.classList.add('emb');document.
 // hero photographs cross-fade
 const hs=[...document.querySelectorAll('.hero img')],hc=$('#hcr');let hi=0;
 if(!still&&hs.length>1)setInterval(()=>{hs[hi].classList.remove('on');hi=(hi+1)%hs.length;hs[hi].classList.add('on');hc.textContent=hs[hi].dataset.c},7000);
+// suggestions follow the season: November to March leaves out beaches, boats, golf and campgrounds; the rest of the year leaves out skiing
+const MO=new Date().getMonth()+1,COLD=MO>=11||MO<=3,inS=o=>!o.z||o.z==(COLD?'w':'s');for(const k in P)P[k]=P[k].filter(inS);
+if(!P.water.length){const el=$('#sWater');if(el)el.outerHTML='<p class="lead" id="sWater">Boat tours, rentals and launches are a warm-weather thing here. The guides below are for planning the season ahead.</p>'}
 // each section shows a different handful every visit
-for(const[k,id,n]of[['eat','#sEat',4],['do','#sDo',4],['water','#sWater',4],['stay','#sStay',4]]){const el=$(id);if(el)el.innerHTML=shuf(P[k]).slice(0,n).map(o=>card(o)).join('')}
+for(const[k,id,n]of[['eat','#sEat',4],['do','#sDo',4],['water','#sWater',4],['stay','#sStay',4]]){const el=$(id);if(el&&P[k].length)el.innerHTML=shuf(P[k]).slice(0,n).map(o=>card(o)).join('')}
 // today's three: somewhere to eat, something to do, something coming up; they change on their own and on request
 let EV=[],qe=shuf(P.eat),qd=shuf(P.do.concat(P.water)),qv=[],ti,paused=false;const pk=$('#pk');
 const next=q=>{const o=q.shift();q.push(o);return o};
@@ -116,7 +126,7 @@ fetch('/events.json').then(r=>r.json()).then(j=>{const t=new Date(Date.now()-new
 // outing ideas
 const pb=$('#planbox'),pbs=[...document.querySelectorAll('.plan button')];
 function plan(i){const p=V.plans[i];pbs.forEach((b,j)=>b.setAttribute('aria-pressed',j==i));pb.innerHTML=`<h3>${esc(p.title)}</h3><p>${esc(p.intro)}</p><ol>${p.stops.map(s=>`<li><a href="${esc(s.h)}"><b>${esc(s.n)}</b></a><small>${esc(s.note)}</small></li>`).join('')}</ol><p class="mt" style="color:var(--mut);font-size:14px;margin:12px 0 0">${esc(V.fine)}</p>`}
-pbs.forEach((b,i)=>b.onclick=()=>plan(i));if(V.plans.length)plan(Math.random()*V.plans.length|0);
+pbs.forEach((b,i)=>{b.onclick=()=>plan(i);if(!inS(V.plans[i]))b.hidden=true});{const ok=V.plans.map((p,i)=>i).filter(i=>inS(V.plans[i]));if(ok.length)plan(ok[Math.random()*ok.length|0]);else{const s=$('#ideas');if(s)s.hidden=true}}
 // pop-up sponsor space: paid messages from popups.json, always labelled; otherwise one quiet note about the space itself
 const pop=$('#pop');let seen=false;try{seen=sessionStorage.getItem('wm-pop')=='1'}catch{}
 function show(list,i){const a=list[i%list.length];pop.querySelector('.lb').textContent=a.house?'WallyMap':'Sponsored';pop.querySelector('b').textContent=a.title;pop.querySelector('p').textContent=a.text;

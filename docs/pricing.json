@@ -1,0 +1,15 @@
+{
+ "_note": "Advertising prices shown on /advertise/. Annual subscriptions. Set by DeWitt 2026-12-03. Edit here and rebuild.",
+ "set": "2026-12-03",
+ "term": "a year",
+ "products": [
+  {"n": "Featured pin", "price": 300, "lead": "Stand out on the map and in the guides.", "points": ["A larger pin that is always on the map, even from far out", "First place in your town's guide", "Your own photo, a few lines in your words, and a link to your site"]},
+  {"n": "Custom page", "price": 250, "also": "$450 a year together with a featured pin", "lead": "Your own page on WallyMap.", "points": ["Your photos, menu or services, and hours", "A booking or ordering link", "Linked from your pin and your town's guide"]},
+  {"n": "Special pin", "price": 600, "lead": "Everything in a featured pin, made to look like your place.", "points": ["A custom 3D marker, or a drawn layout of your property as on the marinas and golf courses", "Includes the featured pin"]},
+  {"n": "Banner or visitor guide message", "price": 750, "lead": "A short sponsored message in front of people planning a visit.", "points": ["A title, a line or two and a button to your site", "Shared with only a few other advertisers", "Change the wording through the year"]},
+  {"n": "Guide sponsor", "price": 1200, "lead": "Your name on a whole guide, such as restaurants, events or winter.", "points": ["One sponsor for each guide", "Named at the top of the guide with a link"]},
+  {"n": "Real estate agent package", "price": 500, "lead": "For agents who sell around the lake.", "points": ["Your own link that opens the map with your name and contact details", "A place on the real estate page"]},
+  {"n": "Community sponsor", "price": 250, "per": "for each community", "lead": "For agents: your name on one lake community's page.", "points": ["One agent for each community", "Does not suggest any tie to the community or its association"]}
+ ],
+ "fine": "Prices are in US dollars for twelve months. Every paid placement is marked 'Sponsored'. Some options are made to order after you sign up."
+}

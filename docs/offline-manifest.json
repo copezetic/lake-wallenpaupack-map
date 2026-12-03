@@ -1,6 +1,6 @@
 {
-  "version": "2b43e2b5e6790804",
-  "bytes": 35744137,
+  "version": "3423f44880e010fa",
+  "bytes": 35747903,
   "files": [
     "./",
     "access.json",
@@ -618,6 +618,7 @@
     "place-details.json",
     "plans.json",
     "popups.json",
+    "pricing.json",
     "rides.json",
     "services.json",
     "sky.js",

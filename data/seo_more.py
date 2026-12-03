@@ -98,7 +98,7 @@ if os.path.exists('../docs/audience.json'):
     _mx = max(v for _, v in _A['daily'])
     _days = '<div class="vb" role="img" aria-label="Visits per day">' + ''.join(f'<div><b>{v}</b><i style="height:{v / _mx * 100:.0f}%"></i><span>{_dd(d).strftime("%a")}<br>{_dd(d).strftime("%b %-d")}</span></div>' for d, v in _A['daily']) + '</div>'
     _ph = next(v for k, v in _A['devices'] if k == 'Phone'); _us = _A['countries'][0][1]
-    _price = _B['contact'].get('price'); _mail = _B['contact'].get('email')
+    _PR = J('pricing'); _price = _B['contact'].get('price'); _mail = _B['contact'].get('email')
     _ask = (f'<a class="btn" href="mailto:{e(_mail)}?subject=Advertising%20on%20WallyMap">Email {e(_mail)}</a>' if _mail else '') + '<a class="btn ghost" href="/?business">For businesses</a>'
     _acss = ('<style>.hb{display:grid;gap:8px;margin:10px 0}.hb div{display:grid;grid-template-columns:minmax(120px,34%) 1fr 54px 44px;gap:10px;align-items:center;font-size:15px}.hb i{display:block;height:14px;background:var(--line);border-radius:7px;overflow:hidden}.hb u{display:block;height:100%;background:var(--sun);border-radius:7px}.hb b{text-align:right;font-variant-numeric:tabular-nums}.hb em{font-style:normal;color:var(--mut);text-align:right;font-size:13.5px}'
              '.vb{display:flex;gap:10px;align-items:flex-end;height:230px;margin:14px 0 6px;padding:12px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:16px}.vb div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}.vb i{display:block;width:min(64px,100%);background:var(--sun);border-radius:8px 8px 0 0;min-height:3px}.vb b{font-size:15px;margin-bottom:4px}.vb span{font-size:12.5px;color:var(--mut);text-align:center;line-height:1.25;padding:6px 0 8px}'
@@ -112,10 +112,9 @@ if os.path.exists('../docs/audience.json'):
 <h2>How they found the map</h2>{_hb(_A["sources"], _A["visits"])}
 <h2>What they use</h2>{_hb(_A["devices"])}
 <h2>What they open</h2>{_hb([r[:2] for r in _A["pages"]], _A["pageviews"])}<p class="fine">Almost everything happens inside the 3D map itself, which counts as one page. Taps on individual pins are not counted yet, so there is no per-business figure to show.</p>
-<h2>What you can buy</h2><div class="of">
-<div><h3>Featured pin</h3><p>Stand out on the map and in the guides.</p><ul>{''.join(f'<li>{e(x)}</li>' for x in _B["featured"])}</ul>{_prc("featured")}</div>
-<div><h3>Visitor guide message</h3><p>A short message that greets people opening the visitor guide.</p><ul><li>A title, a line or two and a button to your site</li><li>Runs for the dates you choose</li><li>Always marked ‘Sponsored’</li></ul>{_prc("popup")}</div>
-<div><h3>Free listing</h3><p>{e(_B["free"])}</p><p class="pr">Free</p></div></div>
+<h2>What you can buy</h2><p>Annual subscriptions. Prices set {_dd(_PR["set"]).strftime("%B %-d, %Y")}.</p><div class="of">
+{''.join(f'<div><h3>{e(q["n"])}</h3><p>{e(q["lead"])}</p><ul>' + ''.join(f'<li>{e(x)}</li>' for x in q["points"]) + f'<li>Always marked ‘Sponsored’</li></ul><p class="pr">${q["price"]:,} {e(_PR["term"])}<small>{e(q.get("per") or q.get("also") or "")}</small></p></div>' for q in _PR["products"])}
+<div><h3>Free listing</h3><p>{e(_B["free"])}</p><p class="pr">Free</p></div></div><p class="fine">{e(_PR["fine"])}</p>
 <p><a href="/?demo">See a sample featured pin on the map</a> · <a href="/visit/?demo">See a sample visitor guide message</a></p>
 <h2>Ask about advertising</h2><p>Tell us the business and what you have in mind.</p><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap">{_ask}</div>
 <p class="fine">Figures are read from {e(_A["source"])} on {_dd(_A["read"]).strftime("%B %-d, %Y")}; counting began {_dd(_A["started"]).strftime("%B %-d, %Y")}. It uses no cookies and does not identify anyone. The counts include the map maker’s own visits. {e(_B["fine"])}</p>'''

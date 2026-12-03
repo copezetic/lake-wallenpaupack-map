@@ -1,6 +1,6 @@
 {
-  "version": "8c4a1c81def0ea40",
-  "bytes": 25663005,
+  "version": "3a200a851ec3823c",
+  "bytes": 25714072,
   "files": [
     "./",
     "access.json",
@@ -101,6 +101,8 @@
     "extras.js",
     "falls.json",
     "favicon-32.png",
+    "favicon-48.png",
+    "favicon-96.png",
     "fishing.js",
     "fishing.json",
     "gas.json",

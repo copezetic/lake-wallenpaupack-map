@@ -7,9 +7,11 @@
 <meta name="description" content="An interactive 3D map of Lake Wallenpaupack, Pennsylvania: every cove, marina, dock, boat launch, restaurant, road and lake community, with fishing, boating and visitor guides.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="theme-color" content="#f1eadb">
 <meta name="apple-mobile-web-app-title" content="Lake Map">
 <meta property="og:title" content="Lake Wallenpaupack Map — The Whole Lake in 3D">
@@ -17,15 +19,16 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://wallymap.com/">
 <meta property="og:url" content="https://wallymap.com/">
-<meta property="og:image" content="https://wallymap.com/og.jpg">
+<meta property="og:image" content="https://wallymap.com/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A 3D map of Lake Wallenpaupack with its marinas, beaches and towns">
 <meta property="og:site_name" content="WallyMap">
-<meta name="twitter:image" content="https://wallymap.com/og.jpg">
+<meta name="twitter:image" content="https://wallymap.com/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"WallyMap","alternateName":"Lake Wallenpaupack 3D map","url":"https://wallymap.com/","description":"A 3D map of Lake Wallenpaupack, Pennsylvania: every cove, marina, boat launch, road and community around the lake.","about":{"@type":"LakeBodyOfWater","name":"Lake Wallenpaupack","geo":{"@type":"GeoCoordinates","latitude":41.43,"longitude":-75.22}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"WallyMap","url":"https://wallymap.com/","logo":"https://wallymap.com/icon-512.png"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+SC:wght@500;600;700&display=swap" rel="stylesheet">
@@ -247,6 +250,26 @@ body.touch .pin .tag{padding:6px 11px 7px}body.touch .pin.minor .tag{padding:5px
 </style>
 <link rel="stylesheet" href="visitor.css?v=2">
 <style>
+/* shared look with the visitor guide: warm accent, rounded shapes, soft shadows */
+:root{--accent:#b54a24;--sun:#c9562c;--soft:0 10px 30px rgba(30,47,58,.16)}
+.hbtn{border-radius:999px;padding:10px 16px 9px}
+#bVisit{background:var(--sun);border-color:var(--sun);color:#fff}#bVisit:hover{background:#b54a24}
+.find input{border-radius:999px;padding-left:36px}.find svg{left:13px}
+#results{border-radius:14px;margin-top:2px}
+#panel{border-radius:18px;border-color:var(--rule);box-shadow:var(--soft)}
+#panel .x{border-color:var(--rule)}
+#panel .acts button,#panel .acts a,#panel button.b,#panel a.b{border-radius:12px}
+#zoom{border-radius:16px;overflow:hidden;border-color:var(--rule);box-shadow:var(--soft)}
+#locate{border-color:var(--rule);box-shadow:var(--soft)}
+#toast{border-radius:999px}
+.navmenu{border-radius:16px;box-shadow:var(--soft)}
+.chip[aria-pressed="true"]{border-color:var(--ink)}
+#vg{border-left-color:var(--rule);box-shadow:-10px 0 34px rgba(30,47,58,.2)}
+#vg .vh{border-bottom-color:var(--rule)}
+#vg .vh a,#vg .vh button,#vgTab{border-radius:999px;padding:9px 14px 8px}
+#vg .vh button,#vgTab{background:var(--sun);border-color:var(--sun);color:#fff}
+#vgTab{box-shadow:var(--soft);padding:13px 20px 12px}
+@media (max-width:760px){#panel{border-radius:18px 18px 0 0}}
 /* the visitor guide rides over the map as a panel that can be put away */
 :root{--vgw:min(500px,42vw)}
 #vg{position:fixed;z-index:8;right:0;top:0;bottom:0;width:var(--vgw);background:var(--paper);border-left:1px solid var(--ink);box-shadow:-10px 0 30px rgba(40,30,10,.22);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .45s ease;visibility:hidden}

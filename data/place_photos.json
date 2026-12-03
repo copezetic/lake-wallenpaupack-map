@@ -50,12 +50,6 @@
    "page": "https://labyrinthgardenpa.com/",
    "credit": "labyrinthgardenpa.com"
   },
-  "lacawac-sanctuary-700750343": {
-   "name": "Lacawac Sanctuary",
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/LACAWAC_%2C_PAUPAK_TWP%2C_WAYNE_COUNTY%2C_PA.jpg/1280px-LACAWAC_%2C_PAUPAK_TWP%2C_WAYNE_COUNTY%2C_PA.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-   "page": "https://en.wikipedia.org/wiki/index.html?curid=36096725",
-   "credit": "en.wikipedia.org"
-  },
   "ov-51c5c731-5b9": {
    "name": "Lake Waynewood",
    "src": "https://www.trulia.com/pictures/thumbs_6/zillowstatic/fp/a44f95ed554b2f306e0514944a58fb91-full.jpg",
@@ -67,12 +61,6 @@
    "src": "https://images.squarespace-cdn.com/content/v1/517e837de4b08478234fba64/1367246188857-WQ3K2EK2L7CKK5RKBGK9/30+Seasons.jpg",
    "page": "http://www.lookingglassartgallery.com/",
    "credit": "lookingglassartgallery.com"
-  },
-  "ov-4a9a0057-910": {
-   "name": "Lord House",
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lord_House_%282%29.JPG/1280px-Lord_House_%282%29.JPG?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-   "page": "https://en.wikipedia.org/wiki/index.html?curid=36002935",
-   "credit": "en.wikipedia.org"
   },
   "ov-4576c27e-bc7": {
    "name": "Pocono Mountain Maple",
@@ -383,6 +371,14 @@
   "ov-854f97f3-c65": {
    "name": "Rubber Duckie Boat Rental",
    "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "lacawac-sanctuary-700750343": {
+   "name": "Lacawac Sanctuary",
+   "why": "picture comes from Wikipedia, not the place's own site, and needs its own author credit"
+  },
+  "ov-4a9a0057-910": {
+   "name": "Lord House",
+   "why": "picture comes from Wikipedia, not the place's own site, and needs its own author credit"
   }
  }
 }

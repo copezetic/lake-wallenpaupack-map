@@ -1,6 +1,6 @@
 {
-  "version": "3a200a851ec3823c",
-  "bytes": 25714072,
+  "version": "c8df9c7ca7c0fbca",
+  "bytes": 32458452,
   "files": [
     "./",
     "access.json",
@@ -143,6 +143,7 @@
     "immersive.js",
     "index.html",
     "lake-data.json",
+    "lake.svg",
     "links.json",
     "listings.json",
     "logo.svg",

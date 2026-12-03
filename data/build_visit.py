@@ -28,7 +28,7 @@ DATA = json.dumps({'pool': POOL, 'plans': plans, 'fine': PLANS.get('fine', '')},
 credit = lambda k: f'{e(CR[k]["artist"].split(" from ")[0])}, {e(CR[k]["licence"])}'
 HERO = ['lake-dawn', 'lake-shore', 'lake-mist', 'lake-dusk']
 CSS = """
-:root{--paper:#f1eadb;--card:#f7f2e6;--ink:#22303a;--mut:#56636b;--lake:#1f4a5f;--deep:#12303f;--sun:#c9562c;--pine:#3f6b4f;--line:#e0d6c0;--shadow:0 10px 30px rgba(30,47,58,.14)}
+:root{--paper:#f6f0e2;--card:#fffdf7;--ink:#1e2f3a;--mut:#5d6b73;--lake:#1f4a5f;--deep:#12303f;--sun:#c9562c;--pine:#3f6b4f;--line:#e0d6c0;--shadow:0 10px 30px rgba(30,47,58,.14)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#10202a;--card:#182c38;--ink:#f1eadb;--mut:#a9b7bd;--lake:#7fc0d6;--deep:#0b1920;--sun:#f08a5d;--pine:#8fc7a1;--line:#2b4250;--shadow:0 10px 30px rgba(0,0,0,.45)}}
 :root[data-theme="dark"]{--paper:#10202a;--card:#182c38;--ink:#f1eadb;--mut:#a9b7bd;--lake:#7fc0d6;--deep:#0b1920;--sun:#f08a5d;--pine:#8fc7a1;--line:#2b4250;--shadow:0 10px 30px rgba(0,0,0,.45)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -89,7 +89,7 @@ function card(o,tag){return `<article class="pc-card"><a class="im" href="${esc(
 function when(v){const a=new Date(v.d0+'T12:00'),b=v.d1?new Date(v.d1+'T12:00'):null;let s=MON[a.getMonth()]+' '+a.getDate();if(b)s+=(b.getMonth()==a.getMonth()?'–':' – '+MON[b.getMonth()]+' ')+b.getDate();return s+(v.time?' · '+v.time:'')}
 function evCard(v,tag){const on=v.d0<TD&&v.d1,a=new Date((on?v.d1:v.d0)+'T12:00'),link=v.url||'/guide/events.html';return `<article class="pc-card"><a class="im date" href="/guide/events.html">${tag?`<span class="tag">${on?'On now':tag}</span>`:''}<span>${on?'Until ':''}${MON[a.getMonth()]}</span><b>${a.getDate()}</b><span>${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][a.getDay()]}</span></a><div class="bd"><h3><a href="${esc(link)}"${v.url?' rel="nofollow noopener"':''}>${esc(v.n)}</a></h3><div class="mt">${esc(when(v))}</div><div class="mt">${esc(v.where||'')}</div><div class="mt">${esc(v.note||'')}</div><div class="ac"><a class="btn sm" href="/guide/events.html">All events</a>${v.url?`<a class="btn sm ghost" href="${esc(v.url)}" rel="nofollow noopener">Organiser's page</a>`:''}</div></div></article>`}
 // inside the map's guide panel: map links talk to the map, everything else opens as a full page
-if(Q.has('embed')&&parent!==window){document.documentElement.dataset.theme='light';document.body.classList.add('emb');document.addEventListener('click',ev=>{const a=ev.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+if(Q.has('embed')&&parent!==window){document.body.classList.add('emb');document.addEventListener('click',ev=>{const a=ev.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
   if(h[0]=='#')return;if(h=='/'){ev.preventDefault();parent.postMessage({wm:'min'},location.origin);return}
   if(h.startsWith('/?p=')){ev.preventDefault();parent.postMessage({wm:'place',id:decodeURIComponent(h.slice(4))},location.origin);return}
   a.target='_top'});

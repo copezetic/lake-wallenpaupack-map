@@ -1,7 +1,7 @@
 """Search pages. The map itself is a canvas a search engine cannot read, so this writes plain pages from the same data: one per
 place (docs/place/), a set of guides (docs/guide/), sitemap.xml and robots.txt. Nothing is written that is not already in the
 map's data files. Run after build.py and whenever the guide JSON files change."""
-import json, re, os, html, math, datetime, glob
+import zlib, json, re, os, html, math, datetime, glob
 SITE = 'https://wallymap.com'; TODAY = str(datetime.date.today())
 D = json.load(open('../docs/lake-data.json')); M = D['meta']; POIS = D['pois']
 DETAILS = json.load(open('../docs/place-details.json')) if os.path.exists('../docs/place-details.json') else {}
@@ -15,15 +15,40 @@ for p in POIS:
     p.update(detail); p['facts'] = list(facts.items())
 J = lambda f: json.load(open(f'../docs/{f}.json'))
 e = lambda s: html.escape(str(s), quote=True)
-CSS = """:root{--bg:#f1eadb;--ink:#22313a;--mut:#5d6a6c;--line:#cfc4aa;--card:#f8f3e7;--acc:#7a3b2e;--navy:#1d2f3d}
-@media (prefers-color-scheme:dark){:root{--bg:#16202a;--ink:#e9e2d0;--mut:#a9b1ad;--line:#33424f;--card:#1d2a36;--acc:#e0a57f;--navy:#e9e2d0}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Cormorant Garamond',Georgia,serif}
-main{max-width:760px;margin:0 auto;padding:22px 16px 60px}a{color:var(--acc)}h1{font-size:34px;line-height:1.15;margin:.3em 0 .2em}h2{font-size:23px;margin:1.5em 0 .3em;border-bottom:1px solid var(--line);padding-bottom:4px}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;font-variant:small-caps;letter-spacing:.08em;font-size:15px}.top a{text-decoration:none}
-.kick{color:var(--mut);font-variant:small-caps;letter-spacing:.1em;font-size:15px}.btn{display:inline-block;background:var(--navy);color:var(--bg);padding:9px 16px;text-decoration:none;font-variant:small-caps;letter-spacing:.1em;margin:10px 8px 4px 0}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;background:var(--card);border:1px solid var(--line);padding:12px 14px;margin:14px 0}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
-ul.l{list-style:none;padding:0;margin:0}ul.l li{padding:9px 0;border-bottom:1px solid var(--line)}ul.l small{color:var(--mut);display:block}
-.fine{color:var(--mut);font-size:14.5px;margin-top:26px}nav.g{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0}"""
+_FCSS = """.ff{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}.ff input,.ff select,.ff button,.fch button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:0}
+.ff input{flex:1 1 220px;min-width:0}.ff button,.fch button{cursor:pointer}.fch{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.fch button{padding:5px 11px;font-size:15px}.fch button[aria-pressed=true],.ff button[aria-pressed=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.fch i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.fl{display:grid;gap:8px 26px}.fmw{position:relative}#fmap{display:block;width:100%;aspect-ratio:1;background:var(--card);border:1px solid var(--line);touch-action:pan-y}
+.lk{fill:var(--wat)}.rd{fill:none;stroke:var(--mut);stroke-opacity:.55}#fmap text{font-size:var(--fs);fill:var(--mut);text-anchor:middle;font-variant:small-caps;letter-spacing:.06em;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:calc(var(--fs)/4)}
+#fd circle{cursor:pointer;stroke:var(--card);stroke-width:1;vector-effect:non-scaling-stroke;transition:r .15s}#fd circle.on{stroke:var(--ink);stroke-width:2.5}#fcount{color:var(--mut);margin:6px 0 0}.fmw small{color:var(--mut);font-size:14px}
+
+.fs h2{scroll-margin-top:10px}ul.fg{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}.fc{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;scroll-margin-top:14px;transition:box-shadow .2s,transform .2s}.fc[hidden],.fs[hidden]{display:none}
+.fc:hover,.fc.hot{box-shadow:0 0 0 2px var(--acc);transform:translateY(-2px)}.pic{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line)}.pic svg,.pic img{width:100%;height:100%;display:block;object-fit:cover}.pic img{position:absolute;inset:0}.pic.ph .ico{display:none}.pic:not(.ph) .cr{display:none}
+.pic .ico{position:absolute;left:8px;top:8px;line-height:1.25;font-size:24px;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}.pic .cr{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;padding:1px 6px}
+.bd{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}.bd h3{margin:0;font-size:20px;line-height:1.2}.bd h3 a{color:var(--ink);text-decoration:none}.bd p{margin:2px 0 0;font-size:15.5px;line-height:1.35}.bd .k{color:var(--mut)}.dist{color:var(--acc)}
+.bt{color:var(--acc);font-variant:small-caps;letter-spacing:.06em}.ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px}.ac a{border:1px solid var(--line);padding:4px 10px;text-decoration:none;font-variant:small-caps;letter-spacing:.07em;font-size:15px}.ac a:first-child{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+@media (min-width:900px){.fl{grid-template-columns:380px 1fr;align-items:start}.fmw{position:sticky;top:12px}}@media (max-width:899px){.fch{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:0 16px 4px;scrollbar-width:none}.fch button{flex:none;white-space:nowrap}#fmap{aspect-ratio:3/2}}@media (max-width:520px){ul.fg{grid-template-columns:1fr 1fr;gap:10px}.bd h3{font-size:18px}.pic .ico{font-size:20px}}
+.ff input,.ff select,.ff button,.fch button{border-radius:99px;padding:9px 15px}.fch button{padding:6px 13px}#fmap{border-radius:16px}
+.fc{border-radius:16px;overflow:hidden}.fc:hover,.fc.hot{box-shadow:var(--shadow),0 0 0 2px var(--sun)}.bd h3{font-size:23px}.bd p{font-size:14.5px}.bd .nt{margin-top:6px}.pic{aspect-ratio:3/2}.pic .cr{border-radius:6px;right:6px;bottom:5px;font-size:10px}
+.ac a{border-radius:99px;padding:5px 12px;font-variant:normal;letter-spacing:0;font-weight:600;font-size:14px;color:var(--ink)}.ac a:first-child{background:var(--sun);border-color:var(--sun);color:#fff}.bt{font-variant:normal;font-weight:700;letter-spacing:0}"""
+CSS = """:root{--bg:#f6f0e2;--card:#fffdf7;--ink:#1e2f3a;--mut:#5d6b73;--line:#e0d6c0;--acc:#b54a24;--sun:#c9562c;--navy:#1f4a5f;--wat:#9fc3d6;--shadow:0 10px 30px rgba(30,47,58,.14)}
+@media (prefers-color-scheme:dark){:root{--bg:#10202a;--card:#182c38;--ink:#f1eadb;--mut:#a9b7bd;--line:#2b4250;--acc:#f08a5d;--sun:#e2703f;--navy:#7fc0d6;--wat:#2f5d78;--shadow:0 10px 30px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}html{scroll-padding-top:64px}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;line-height:1.08}
+main{max-width:1120px;margin:0 auto;padding:18px 16px 60px}a{color:var(--acc)}h1{font-size:clamp(34px,5.5vw,56px);margin:.2em 0 .15em}h2{font-size:clamp(26px,3.6vw,36px);margin:1.5em 0 .4em}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:8px 16px}
+.bar .logo{font:700 24px 'Cormorant Garamond',Georgia,serif;text-decoration:none;white-space:nowrap;color:var(--ink)}.bar .logo img{vertical-align:-8px;margin-right:8px}
+.bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}.bar nav::-webkit-scrollbar{display:none}.bar nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:7px 11px;border-radius:99px;font-size:15px;font-weight:600}.bar nav a:hover{background:var(--line)}
+.kick{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--sun)}
+.btn{display:inline-block;background:var(--sun);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:99px;margin:10px 8px 4px 0;font-size:16px;white-space:nowrap}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;padding:8px 16px}.bar .btn{margin:0;padding:7px 13px;font-size:14px}
+.hero{position:relative;min-height:340px;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(140deg,#12303f,#1f4a5f 60%,#3f6b4f);border-radius:22px;overflow:hidden;margin:0 0 22px;box-shadow:var(--shadow)}
+.hero>img,.hero>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,33,.1) 20%,rgba(10,25,33,.82))}
+.hero.map{--wat:#3d7896;--mut:#9fb3bd}.hero.map:after{background:linear-gradient(180deg,rgba(10,25,33,0) 30%,rgba(10,25,33,.8))}
+.hero .in{position:relative;z-index:2;padding:26px 24px 22px;max-width:46em}.hero .kick{color:#ffd9b8}.hero h1{margin:.1em 0}.hero p{margin:6px 0 4px;font-size:18px}.hero .pc{position:absolute;right:10px;top:8px;z-index:2;font-size:11px;color:#fff;opacity:.85;text-decoration:none;background:rgba(0,0,0,.35);padding:1px 7px;border-radius:8px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+ul.l{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}ul.l li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px}ul.l li>a:first-child,ul.l li>b:first-child{font:700 21px/1.15 'Cormorant Garamond',Georgia,serif;color:var(--ink);text-decoration:none;display:block}ul.l li>a:first-child:hover{color:var(--acc)}ul.l small{color:var(--mut);display:block;font-size:14.5px;margin-top:3px}
+.fine{color:var(--mut);font-size:14px;margin-top:26px}nav.g{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}nav.g a{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}nav.g a:hover{border-color:var(--sun);color:var(--sun)}
+table{border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}@media(max-width:700px){.bar .btn{display:none}.hero{min-height:280px;border-radius:16px}.hero .in{padding:18px 16px}}
+""" + _FCSS
 GUIDES = []   # (slug, title) filled as pages are written
 def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack'):
     nav = ''.join(f'<a href="/guide/{s}.html">{e(t)}</a>' for s, t in NAV)
@@ -32,8 +57,8 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack'):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:158])}"><meta property="og:image" content="{SITE}/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="WallyMap"><meta name="twitter:image" content="{SITE}/og.jpg?v=2"><meta property="og:url" content="{SITE}/{path}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps(ld).replace('</', '<\\/') + '</script>' if ld else ''}</head>
-<body><main><div class="top"><a href="/">WallyMap · the whole lake in 3D</a><span><a href="/visit/">Visitor guide</a> · <a href="/guide/">All guides</a></span></div>
-<div class="kick">{e(kick)}</div>{body}
+<body><header class="bar"><a class="logo" href="/"><img src="/logo.svg" alt="" width="34" height="34">WallyMap</a><nav aria-label="Sections"><a href="/guide/restaurants.html">Eat &amp; drink</a><a href="/guide/events.html">Events</a><a href="/guide/things-to-do.html">Things to do</a><a href="/guide/boat-rentals.html">On the water</a><a href="/guide/places-to-stay.html">Stay</a><a href="/guide/">All guides</a><a href="/visit/">Visitor guide</a></nav><a class="btn" href="/">Open the 3D map</a></header><main>
+{f'<div class="kick">{e(kick)}</div>' if kick else ''}{body}
 <h2>More guides</h2><nav class="g">{nav}</nav>
 <p class="fine">An independent map of Lake Wallenpaupack, not affiliated with the places shown. Details come from the sources named and can be out of date: check with the place before you go. Page built {TODAY}.</p></main><!-- Cloudflare Web Analytics: page views only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "671646e84d3f4599956f46f296fa6530"}}'></script></body></html>"""
     os.makedirs(os.path.dirname('../docs/' + path), exist_ok=True); open('../docs/' + path, 'w').write(doc); URLS.append(path)
@@ -55,6 +80,35 @@ def slug(p):
 PAGED = [p for p in sorted(POIS, key=lambda p: p['name']) if p['cat'] in PCAT and p.get('facts') and p['name'] not in ('Marina', 'Boat launch', 'Beach')]
 for p in PAGED: slug(p)
 plink = lambda pid, name=None: (f'<a href="/place/{slugs[pid]}.html">{e(name or BY[pid]["name"])}</a>' if pid in slugs else e(name or ''))
+# ---- restaurants guide: a card for each place, filters, and a locator map drawn from the map's own data
+_PH = {**json.load(open('food_photos.json'))['photos'], **(json.load(open('place_photos.json'))['photos'] if os.path.exists('place_photos.json') else {})}
+_CC = {'water': '#2f6f8f', 'food': '#8c4a3a', 'stay': '#7a5a9a', 'nature': '#3f6b4f', 'shops': '#9a7a1c'}
+_PAL = ['#c2552d', '#3f8f6b', '#5a8fd0', '#7a5a9a', '#9a7a1c', '#b0456a', '#3f6c9c', '#7a5a3a', '#6b7b84']
+_IK = [(r'Marina', '⚓'), (r'Beach', '🏖️'), (r'Boat|launch', '🚤'), (r'Camp|RV', '⛺'), (r'Golf', '⛳'), (r'[Mm]useum|Historic', '🏛️'), (r'Farm', '🚜'), (r'Art', '🎨'), (r'Music', '🎵'), (r'Amusement', '🎡')]
+def _ico(p): return next((i for r, i in _IK if re.search(r, p.get('kind', ''))), {'water': '⛵', 'stay': '🛏️', 'nature': '🌲', 'shops': '🛍️'}.get(p['cat'], '🍴'))
+_BOAT = {i.get('poi') for s in J('dine')['sections'] for i in s['items']}
+_GC = {'restaurants': '#8c4a3a', 'italian-pizza': '#c2552d', 'bars': '#3f6c9c', 'breweries-wineries': '#9a7a1c', 'asian': '#b0456a', 'quick': '#d08a1e', 'breakfast-coffee': '#7a5a3a', 'sweets': '#b65c98', 'other': '#6b7b84'}
+_GI = {'restaurants': '🍽️', 'italian-pizza': '🍕', 'bars': '🍺', 'breweries-wineries': '🍷', 'asian': '🥢', 'quick': '🍔', 'breakfast-coffee': '☕', 'sweets': '🍦', 'other': '🍴'}
+def _pth(pts, step, close=False):
+    q = pts[::step] if len(pts) > 3 * step else pts
+    if not close and q[-1] != pts[-1]: q = q + [pts[-1]]
+    return 'M' + 'L'.join(f'{x:.0f} {z:.0f}' for x, z in q) + ('Z' if close else '')
+_LK = ''.join(_pth(w['o'], 4 if len(w['o']) > 400 else 2, True) for w in sorted(D['water'], key=lambda w: -len(w['o']))[:70] if len(w['o']) >= 12)
+_RD = ''.join(_pth(r['p'], 3) for r in D['roads'] if r['k'] in ('hwy', 'main'))
+open('../docs/lake.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg"><defs><path id="lk" d="{_LK}"/><path id="rd" fill="none" stroke-width="1.2" vector-effect="non-scaling-stroke" d="{_RD}"/></defs></svg>')
+_tw = lambda p: (lambda t: t.title() if t.isupper() else t)(town(p))
+def _card(p, g=None, note=''):
+    col = _GC.get(g) or _CC.get(p['cat'], '#6b7b84'); ico = _GI.get(g) or _ico(p)
+    f = dict(p.get('facts', [])); tw = _tw(p); ph = _PH.get(p['id']); href = f'/place/{slugs[p["id"]]}.html'
+    pic = f'<svg viewBox="{p["x"] - 2400:.0f} {p["z"] - 1500:.0f} 4800 3000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="140" fill="{col}"/></svg><span class="ico">{ico}</span>'
+    # a photo is shown from the restaurant's own address; if it ever fails to load the drawn map underneath shows instead
+    if ph: pic += f'<img loading="lazy" referrerpolicy="no-referrer" src="{e(ph["src"])}" alt="{e(p["name"])}" onerror="this.parentNode.classList.remove(\'ph\');this.remove()"><span class="cr">Photo: {e(ph["credit"])}</span>'
+    acts = f'<a href="/?p={e(p["id"])}">3D map</a>' + (f'<a href="tel:{e(re.sub(r"[^+0-9]", "", f["Phone"]))}">Call</a>' if f.get('Phone') else '') + (f'<a href="{e(p["url"])}" rel="nofollow noopener">Website</a>' if p.get('url') else '')
+    return (f'<li class="fc" id="f-{e(p["id"])}" data-g="{g or ''}" data-t="{e(tw)}" data-n="{e((p["name"] + " " + p["kind"] + " " + f.get("Serves", "") + " " + tw).lower())}" data-la="{p["dlat"]}" data-lo="{p["dlon"]}" data-x="{p["x"]:.0f}" data-z="{p["z"]:.0f}"{" data-b=1" if p["id"] in _BOAT else ""}>'
+            f'<a class="pic{" ph" if ph else ""}" href="{href}" tabindex="-1" aria-hidden="true">{pic}</a><div class="bd"><h3><a href="{href}">{e(p["name"])}</a></h3><p class="k">{e(p["kind"])}{" · " + e(tw) if tw else ""}<span class="dist"></span></p>'
+            + (f'<p class="ad">{e(f["Address"])}</p>' if f.get('Address') else '') + (f'<p class="ad">Serves {e(f["Serves"])}</p>' if f.get('Serves') else '') + ('<p class="bt">Arrive by boat</p>' if p['id'] in _BOAT else '') + (f'<p class="nt">{e(note)}</p>' if note else '')
+            + f'<div class="ac">{acts}</div></div></li>')
+
 BY = {p['id']: p for p in POIS}
 NAV = [('marinas', 'Marinas'), ('public-access', 'Public beaches and boat launches'), ('dock-and-dine', 'Dock and dine'), ('restaurants', 'Restaurants and bars'),
        ('places-to-stay', 'Places to stay'), ('things-to-do', 'Things to do'), ('hiking-and-outdoors', 'Hiking and outdoors'), ('fishing', 'Fishing'), ('boating-rules', 'Boating rules'),
@@ -69,30 +123,38 @@ for p in PAGED:
     if p.get('url'): rows += f'<dt>Website</dt><dd><a href="{e(p["url"])}" rel="nofollow noopener">{e(re.sub(r"^https?://(www\.)?", "", p["url"]).rstrip("/"))}</a></dd>'
     if p.get('sources'): rows += '<dt>Source check</dt><dd>' + e(p.get('checked','')) + ' · ' + ', '.join(f'<a href="{e(v["url"])}">{e(v["name"])}</a>' for v in p['sources']) + '</dd>'
     pk = PARKS.get(p['id'])
-    body = f"""<h1>{e(p['name'])}</h1><p>{e(p['kind'])}{' in ' + e(tw) if tw else ''}, on the map of Lake Wallenpaupack.</p>
-<a class="btn" href="/?p={e(p['id'])}">See it on the 3D map</a>{f'<a class="btn" href="/?park={e(pk["id"])}">{e(pk.get("button", "A closer look"))}</a>' if pk else ''}
+    ph = _PH.get(p['id'])
+    art = (f'<img src="{e(ph["src"])}" alt="{e(p["name"])}" referrerpolicy="no-referrer" onerror="this.remove()"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a>' if ph else
+           f'<svg viewBox="{p["x"] - 6000:.0f} {p["z"] - 2200:.0f} 12000 4400" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="170" fill="#f08a5d" stroke="#fff" stroke-width="50"/></svg>')
+    body = f"""<div class="hero{'' if ph else ' map'}">{art}<div class="in"><div class="kick">{e(PCAT[p['cat']])}</div><h1>{e(p['name'])}</h1><p>{e(p['kind'])}{' in ' + e(tw) if tw else ''}, on the map of Lake Wallenpaupack.</p>
+<a class="btn" href="/?p={e(p['id'])}">See it on the 3D map</a>{f'<a class="btn ghost" href="/?park={e(pk["id"])}">{e(pk.get("button", "A closer look"))}</a>' if pk else ''}{f'<a class="btn ghost" href="{e(p["url"])}" rel="nofollow noopener">Website</a>' if p.get('url') else ''}</div></div>
 <p>{e(p.get('blurb',''))}</p>{('<p><strong>' + e(p['notice']) + '</strong></p>') if p.get('notice') else ''}<dl>{rows}</dl>{''.join(f'<p>{e(l)}</p>' for l in (pk or {}).get('lines', []))}
-<h2>Nearby</h2><ul class="l">{''.join(f'<li>{plink(q["id"])}<small>{e(q["kind"])} · {math.hypot(q["x"] - p["x"], q["z"] - p["z"]) / 1609.34:.1f} mi</small></li>' for q in near)}</ul>
+<h2>Nearby</h2><ul class="fg">{''.join(_card(q, None, f'{math.hypot(q["x"] - p["x"], q["z"] - p["z"]) / 1609.34:.1f} mi away') for q in near)}</ul>
 <p class="fine">Base map details come from OpenStreetMap and Overture Maps; reviewed additions cite their sources above. Run this place? <a href="/?p={e(p['id'])}">Open it on the map</a> and choose “Claim or correct it”.</p>"""
     ld = {'@context': 'https://schema.org', '@type': {'food': 'FoodEstablishment', 'stay': 'LodgingBusiness'}.get(p['cat'], 'Place'), 'name': p['name'], 'url': f'{SITE}/place/{slugs[p["id"]]}.html',
           'geo': {'@type': 'GeoCoordinates', 'latitude': p['dlat'], 'longitude': p['dlon']}}
     if f.get('Address'): ld['address'] = f['Address'] + ', PA'
     if f.get('Phone'): ld['telephone'] = f['Phone']
     if p.get('url'): ld['sameAs'] = p['url']
-    page(f'place/{slugs[p["id"]]}.html', f"{p['name']}{' · ' + tw if tw else ''} | Lake Wallenpaupack map", desc, body, ld, PCAT[p['cat']])
+    page(f'place/{slugs[p["id"]]}.html', f"{p['name']}{' · ' + tw if tw else ''} | Lake Wallenpaupack map", desc, body, ld, '')
 # ---- guides
-def listing(ps): return '<ul class="l">' + ''.join(f'<li>{plink(p["id"])}<small>{e(p["kind"])}{" · " + e(dict(p["facts"]).get("Address", "")) if dict(p["facts"]).get("Address") else ""}</small></li>' for p in ps) + '</ul>'
+def listing(ps, note=None): return '<ul class="fg">' + ''.join(_card(p, None, note(p) if note else '') for p in ps) + '</ul>'
 def srcs(d): return ('<p class="fine">Sources: ' + ', '.join(f'<a href="{e(s["url"])}" rel="nofollow noopener">{e(s["n"])}</a>' for s in d.get('sources', [])) + f'. Checked {e(d.get("updated", ""))}.</p>') if d.get('sources') else ''
 def sections(d):
     o = ''
     for s in d['sections']:
         o += f'<h2>{e(s["title"])}</h2>' + (f'<p>{e(s["text"])}</p>' if s.get('text') else '')
-        o += '<ul class="l">' + ''.join(f'<li>{plink(i["poi"], i["n"]) if i.get("poi") in slugs else (f"""<a href="{e(i["url"])}" rel="nofollow noopener">{e(i["n"])}</a>""" if i.get("url") else "<b>" + e(i["n"]) + "</b>")}<small>{e(i.get("note", ""))}</small></li>' for i in s.get('items', [])) + '</ul>'
+        its = s.get('items', []); pc = [i for i in its if i.get('poi') in slugs]; ot = [i for i in its if i.get('poi') not in slugs]
+        if pc: o += '<ul class="fg">' + ''.join(_card(BY[i['poi']], None, i.get('note', '')) for i in pc) + '</ul>'
+        if ot: o += '<ul class="l">' + ''.join(f'<li>{(f"""<a href="{e(i["url"])}" rel="nofollow noopener">{e(i["n"])}</a>""" if i.get("url") else "<b>" + e(i["n"]) + "</b>")}<small>{e(i.get("note", ""))}</small></li>' for i in ot) + '</ul>'
     return o
+_CRD = json.load(open('../docs/img/credits.json'))['photos']; _HIMG = ['lake-dawn', 'lake-shore', 'lake-mist', 'lake-dusk', 'lacawac']
+def hero(k, kick, title, desc, btns):
+    c = _CRD[k]; return f'<div class="hero"><img src="/img/{k}.jpg" alt=""><div class="in"><div class="kick">{e(kick)}</div><h1>{e(title)}</h1><p>{e(desc)}</p>{btns}</div><a class="pc" href="{e(c["source"])}" rel="noopener">Photo: {e(c["artist"].split(" from ")[0])}, {e(c["licence"])}</a></div>'
 def guide(sl, title, desc, body, mapq=''):
-    page(f'guide/{sl}.html', f'{title} | Lake Wallenpaupack map', desc, f'<h1>{e(title)}</h1><p>{e(desc)}</p><a class="btn" href="/{mapq}">Open the 3D map</a>{body}', kick='Guide')
+    page(f'guide/{sl}.html', f'{title} | Lake Wallenpaupack map', desc, hero(_HIMG[zlib.crc32(sl.encode()) % len(_HIMG)], 'Guide', title, desc, f'<a class="btn" href="/{mapq}">Open the 3D map</a><a class="btn ghost" href="/guide/">All guides</a>') + body, kick='')
 cat = lambda c, kinds=None: [p for p in PAGED if p['cat'] == c and (kinds is None or p['kind'] in kinds)]
-guide('marinas', 'Marinas on Lake Wallenpaupack', 'Every marina on Lake Wallenpaupack with its address, phone and website, and a traced layout of its docks on the 3D map.', listing(cat('water', ('Marina',))))
+_marina_call = lambda: cardguide('marinas', 'Marinas on Lake Wallenpaupack', 'Every marina on Lake Wallenpaupack with its address, phone and website, and a traced layout of its docks on the 3D map.', [('marinas', 'Marinas', cat('water', ('Marina',)))], 'Search marinas', _PFINE)
 d = J('access'); guide('public-access', 'Public beaches and boat launches on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
 d = J('dine'); guide('dock-and-dine', 'Dock and dine on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
 FOODG = [('restaurants', 'Restaurants', ('Restaurant', 'American restaurant', 'Comfort food restaurant', 'Buffet restaurant', 'Seafood restaurant', 'French restaurant', 'German restaurant', 'Polish restaurant', 'Vegan restaurant', 'Vegetarian restaurant', 'Gastropub', 'Food and drink')),
@@ -120,45 +182,11 @@ def _group(p):
     return next((sl_ for sl_, t, ks in FOODG if p['kind'] in ks), 'other')
 _fg = [(sl_, t, [p for p in _food if _group(p) == sl_]) for sl_, t, ks in FOODG] + [('other', 'Other food and drink', [p for p in _food if _group(p) == 'other'])]
 _fg = [g for g in _fg if g[2]]
-# ---- restaurants guide: a card for each place, filters, and a locator map drawn from the map's own data
-_PH = json.load(open('food_photos.json')).get('photos', {}) if os.path.exists('food_photos.json') else {}
-_BOAT = {i.get('poi') for s in J('dine')['sections'] for i in s['items']}
-_GC = {'restaurants': '#8c4a3a', 'italian-pizza': '#c2552d', 'bars': '#3f6c9c', 'breweries-wineries': '#9a7a1c', 'asian': '#b0456a', 'quick': '#d08a1e', 'breakfast-coffee': '#7a5a3a', 'sweets': '#b65c98', 'other': '#6b7b84'}
-_GI = {'restaurants': '🍽️', 'italian-pizza': '🍕', 'bars': '🍺', 'breweries-wineries': '🍷', 'asian': '🥢', 'quick': '🍔', 'breakfast-coffee': '☕', 'sweets': '🍦', 'other': '🍴'}
-def _pth(pts, step, close=False):
-    q = pts[::step] if len(pts) > 3 * step else pts
-    if not close and q[-1] != pts[-1]: q = q + [pts[-1]]
-    return 'M' + 'L'.join(f'{x:.0f} {z:.0f}' for x, z in q) + ('Z' if close else '')
-_LK = ''.join(_pth(w['o'], 4 if len(w['o']) > 400 else 2, True) for w in sorted(D['water'], key=lambda w: -len(w['o']))[:70] if len(w['o']) >= 12)
-_RD = ''.join(_pth(r['p'], 3) for r in D['roads'] if r['k'] in ('hwy', 'main'))
-_tw = lambda p: (lambda t: t.title() if t.isupper() else t)(town(p))
-def _card(p, g):
-    f = dict(p.get('facts', [])); tw = _tw(p); ph = _PH.get(p['id']); href = f'/place/{slugs[p["id"]]}.html'
-    pic = f'<svg viewBox="{p["x"] - 2400:.0f} {p["z"] - 1500:.0f} 4800 3000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use href="#rd"/><use href="#lk"/><circle cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="140" fill="{_GC[g]}"/></svg><span class="ico">{_GI[g]}</span>'
-    # a photo is shown from the restaurant's own address; if it ever fails to load the drawn map underneath shows instead
-    if ph: pic += f'<img loading="lazy" referrerpolicy="no-referrer" src="{e(ph["src"])}" alt="{e(p["name"])}" onerror="this.parentNode.classList.remove(\'ph\');this.remove()"><span class="cr">Photo: {e(ph["credit"])}</span>'
-    acts = f'<a href="/?p={e(p["id"])}">3D map</a>' + (f'<a href="tel:{e(re.sub(r"[^+0-9]", "", f["Phone"]))}">Call</a>' if f.get('Phone') else '') + (f'<a href="{e(p["url"])}" rel="nofollow noopener">Website</a>' if p.get('url') else '')
-    return (f'<li class="fc" id="f-{e(p["id"])}" data-g="{g}" data-t="{e(tw)}" data-n="{e((p["name"] + " " + p["kind"] + " " + f.get("Serves", "") + " " + tw).lower())}" data-la="{p["dlat"]}" data-lo="{p["dlon"]}" data-x="{p["x"]:.0f}" data-z="{p["z"]:.0f}"{" data-b=1" if p["id"] in _BOAT else ""}>'
-            f'<a class="pic{" ph" if ph else ""}" href="{href}" tabindex="-1" aria-hidden="true">{pic}</a><div class="bd"><h3><a href="{href}">{e(p["name"])}</a></h3><p class="k">{e(p["kind"])}{" · " + e(tw) if tw else ""}<span class="dist"></span></p>'
-            + (f'<p class="ad">{e(f["Address"])}</p>' if f.get('Address') else '') + (f'<p class="ad">Serves {e(f["Serves"])}</p>' if f.get('Serves') else '') + ('<p class="bt">Arrive by boat</p>' if p['id'] in _BOAT else '')
-            + f'<div class="ac">{acts}</div></div></li>')
 _towns = {}
 for p in _food:
     if _tw(p): _towns[_tw(p)] = _towns.get(_tw(p), 0) + 1
 _TL = [t for t in D['towns'] if t['k'] == 'town' and t['n'] in ('Hawley', 'Honesdale', 'Greentown', 'Hamlin', 'Newfoundland', 'Waymart', 'Beach Lake', 'Blooming Grove', 'Mount Cobb')]
 _VB = f'{M["xmin"]:.0f} {M["zmin"]:.0f} {M["xmax"] - M["xmin"]:.0f} {M["zmax"] - M["zmin"]:.0f}'; _VW = M['xmax'] - M['xmin']
-_FCSS = """main{max-width:1120px}.ff{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}.ff input,.ff select,.ff button,.fch button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:0}
-.ff input{flex:1 1 220px;min-width:0}.ff button,.fch button{cursor:pointer}.fch{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.fch button{padding:5px 11px;font-size:15px}.fch button[aria-pressed=true],.ff button[aria-pressed=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
-.fch i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.fl{display:grid;gap:8px 26px}.fmw{position:relative}#fmap{display:block;width:100%;aspect-ratio:1;background:var(--card);border:1px solid var(--line);touch-action:pan-y}
-#lk{fill:var(--wat)}#rd{fill:none;stroke:var(--mut);stroke-opacity:.55;stroke-width:1.2;vector-effect:non-scaling-stroke}#fmap text{font-size:var(--fs);fill:var(--mut);text-anchor:middle;font-variant:small-caps;letter-spacing:.06em;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:calc(var(--fs)/4)}
-#fd circle{cursor:pointer;stroke:var(--card);stroke-width:1;vector-effect:non-scaling-stroke;transition:r .15s}#fd circle.on{stroke:var(--ink);stroke-width:2.5}#fcount{color:var(--mut);margin:6px 0 0}.fmw small{color:var(--mut);font-size:14px}
-:root{--wat:#9fc3d6}@media (prefers-color-scheme:dark){:root{--wat:#2f5d78}}
-.fs h2{scroll-margin-top:10px}ul.fg{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}.fc{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;scroll-margin-top:14px;transition:box-shadow .2s,transform .2s}.fc[hidden],.fs[hidden]{display:none}
-.fc:hover,.fc.hot{box-shadow:0 0 0 2px var(--acc);transform:translateY(-2px)}.pic{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line)}.pic svg,.pic img{width:100%;height:100%;display:block;object-fit:cover}.pic img{position:absolute;inset:0}.pic.ph .ico{display:none}.pic:not(.ph) .cr{display:none}
-.pic .ico{position:absolute;left:8px;top:8px;line-height:1.25;font-size:24px;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}.pic .cr{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;padding:1px 6px}
-.bd{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}.bd h3{margin:0;font-size:20px;line-height:1.2}.bd h3 a{color:var(--ink);text-decoration:none}.bd p{margin:2px 0 0;font-size:15.5px;line-height:1.35}.bd .k{color:var(--mut)}.dist{color:var(--acc)}
-.bt{color:var(--acc);font-variant:small-caps;letter-spacing:.06em}.ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:10px}.ac a{border:1px solid var(--line);padding:4px 10px;text-decoration:none;font-variant:small-caps;letter-spacing:.07em;font-size:15px}.ac a:first-child{background:var(--navy);color:var(--bg);border-color:var(--navy)}
-@media (min-width:900px){.fl{grid-template-columns:380px 1fr;align-items:start}.fmw{position:sticky;top:12px}}@media (max-width:899px){.fch{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:0 16px 4px;scrollbar-width:none}.fch button{flex:none;white-space:nowrap}#fmap{aspect-ratio:3/2}}@media (max-width:520px){ul.fg{grid-template-columns:1fr 1fr;gap:10px}.bd h3{font-size:18px}.pic .ico{font-size:20px}}"""
 _FJS = r"""(()=>{const $=s=>document.querySelector(s),C=[...document.querySelectorAll('.fc')],S=[...document.querySelectorAll('.fs')],D=new Map([...document.querySelectorAll('#fd circle')].map(c=>[c.dataset.id,c]));
 const map=$('#fmap'),FULL=map.getAttribute('viewBox').split(' ').map(Number),AR=FULL[2]/FULL[3];let g='',boat=false,vb=FULL.slice(),raf=0;
 function paint(){map.setAttribute('viewBox',vb.join(' '));const r=vb[2]/130;D.forEach(c=>c.setAttribute('r',r));map.style.setProperty('--fs',vb[2]/30+'px')}
@@ -181,22 +209,36 @@ const nb=$('#fnear');if(!navigator.geolocation)nb.hidden=true;nb.addEventListene
  C.forEach(c=>{const a=+c.dataset.la,b=+c.dataset.lo,h=Math.sin((a-la)*rad/2)**2+Math.cos(a*rad)*Math.cos(la*rad)*Math.sin((b-lo)*rad/2)**2;c._d=2*R*Math.asin(Math.sqrt(h));c.querySelector('.dist').textContent=' · '+(c._d<10?c._d.toFixed(1):Math.round(c._d))+' mi'});
  S.forEach(s=>{const u=s.querySelector('ul');[...u.children].sort((a,b)=>a._d-b._d).forEach(c=>u.appendChild(c))});nb.textContent='Nearest first';nb.setAttribute('aria-pressed','true')},()=>{nb.textContent='Location not available'},{maximumAge:6e5,timeout:1e4})});
 const h=location.hash.slice(1),hb=h&&document.querySelector('#fch button[data-g="'+h+'"]');if(hb)hb.click();else run()})();"""
-_n = len(_food)
-guide('restaurants', 'Restaurants and bars around Lake Wallenpaupack', f'{_n} places to eat and drink around the lake, in Hawley, Honesdale, Greentown, Lake Ariel and along Route 507 and Route 6. Search by name or food, filter by type or town, and tap a dot on the map to find a place.',
-      f'<style>{_FCSS}</style><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="lk" d="{_LK}"/><path id="rd" d="{_RD}"/></defs></svg>'
-      '<div class="ff"><input type="search" id="fq" placeholder="Search by name or food, e.g. pizza" aria-label="Search restaurants"><select id="ft" aria-label="Town"><option value="">All towns</option>'
-      + ''.join(f'<option value="{e(t)}">{e(t)} · {c}</option>' for t, c in sorted(_towns.items(), key=lambda kv: (-kv[1], kv[0]))) + '</select><button type="button" id="fnear">Nearest to me</button></div>'
-      f'<div class="fch" id="fch"><button type="button" data-g="" aria-pressed="true">All · {_n}</button>' + ''.join(f'<button type="button" data-g="{sl_}" aria-pressed="false"><i style="background:{_GC[sl_]}"></i>{e(t)} · {len(l)}</button>' for sl_, t, l in _fg)
-      + f'<button type="button" data-b aria-pressed="false">Arrive by boat · {sum(1 for p in _food if p["id"] in _BOAT)}</button></div>'
-      f'<div class="fl"><div class="fmw"><svg id="fmap" viewBox="{_VB}" style="--fs:{_VW / 30:.0f}px" role="img" aria-label="Map of the places listed"><use href="#rd"/><use href="#lk"/>'
+def cardguide(sl, title, desc, groups, ask, fine, boat=False, mapq=''):
+    groups = [g for g in groups if g[2]]; allp = [p for g in groups for p in g[2]]; n = len(allp); tw = {}
+    for i, g in enumerate(groups): _GC.setdefault(g[0], _PAL[i % len(_PAL)])
+    for p in allp:
+        if _tw(p): tw[_tw(p)] = tw.get(_tw(p), 0) + 1
+    guide(sl, title, desc,
+      f'<div class="ff"><input type="search" id="fq" placeholder="{e(ask)}" aria-label="Search"><select id="ft" aria-label="Town"><option value="">All towns</option>'
+      + ''.join(f'<option value="{e(t)}">{e(t)} · {c}</option>' for t, c in sorted(tw.items(), key=lambda kv: (-kv[1], kv[0]))) + '</select><button type="button" id="fnear">Nearest to me</button></div>'
+      f'<div class="fch" id="fch"><button type="button" data-g="" aria-pressed="true">All · {n}</button>' + (''.join(f'<button type="button" data-g="{s}" aria-pressed="false"><i style="background:{_GC[s]}"></i>{e(t)} · {len(l)}</button>' for s, t, l in groups) if len(groups) > 1 else '')
+      + (f'<button type="button" data-b aria-pressed="false">Arrive by boat · {sum(1 for p in allp if p["id"] in _BOAT)}</button>' if boat else '') + '</div>'
+      f'<div class="fl"><div class="fmw"><svg id="fmap" viewBox="{_VB}" style="--fs:{_VW / 30:.0f}px" role="img" aria-label="Map of the places listed"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/>'
       + ''.join(f'<text x="{t["x"]:.0f}" y="{t["z"] - _VW / 60:.0f}">{e(t["n"])}</text>' for t in _TL)
-      + '<g id="fd">' + ''.join(f'<circle data-id="{e(p["id"])}" data-n="{e(p["name"])}" cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="{_VW / 130:.0f}" fill="{_GC[sl_]}"><title>{e(p["name"])}</title></circle>' for sl_, t, l in _fg for p in l) + '</g></svg>'
+      + '<g id="fd">' + ''.join(f'<circle data-id="{e(p["id"])}" data-n="{e(p["name"])}" cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="{_VW / 130:.0f}" fill="{_GC[s]}"><title>{e(p["name"])}</title></circle>' for s, t, l in groups for p in l) + '</g></svg>'
       '<p id="fcount" aria-live="polite"></p><small><span id="ftip"></span></small> <button type="button" id="fx" hidden style="font:inherit;font-size:15px;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:0">Clear filters</button></div><div>'
-      + ''.join(f'<section class="fs" data-g="{sl_}"><h2 id="{sl_}">{e(t)} · <span>{len(l)}</span></h2><ul class="fg">{"".join(_card(p, sl_) for p in sorted(l, key=lambda p: p["id"] not in _PH))}</ul></section>' for sl_, t, l in _fg) + '</div></div>'
-      '<p class="fine">A photograph on a card is shown from that restaurant\'s own website and belongs to them; the credit names the site. Run the place and want it changed or removed? Open it on the map and choose “Claim or correct it”. Other cards show a small map of where the place is. Grouped by the type each place is listed under in OpenStreetMap and Overture Maps. A place listed only as "Restaurant" is sorted by what the map data says it serves or by its name, and stays under Restaurants when neither says.</p>'
-      f'<script>{_FJS}</script>')
-guide('places-to-stay', 'Places to stay near Lake Wallenpaupack', f'{len(cat("stay"))} hotels, inns, lodges, cabins and campgrounds around Lake Wallenpaupack, each placed on the 3D map.', listing(cat('stay')))
-guide('things-to-do', 'Things to do around Lake Wallenpaupack', 'Parks, golf courses, museums, galleries, farms and historic sites around the lake.', listing(cat('nature')))
+      + ''.join(f'<section class="fs" data-g="{s}"><h2 id="{s}">{e(t)} · <span>{len(l)}</span></h2><ul class="fg">{"".join(_card(p, s) for p in sorted(l, key=lambda p: p["id"] not in _PH))}</ul></section>' for s, t, l in groups) + '</div></div>'
+      + fine + f'<script>{_FJS}</script>', mapq)
+_PFINE = '<p class="fine">A photograph on a card is shown from that place\'s own website and belongs to them; the credit names the site. Run the place and want it changed or removed? Open it on the map and choose “Claim or correct it”. Other cards show a small map of where the place is. Places and their types come from OpenStreetMap and Overture Maps.</p>'
+_marina_call()
+_n = len(_food)
+cardguide('restaurants', 'Restaurants and bars around Lake Wallenpaupack', f'{_n} places to eat and drink around the lake, in Hawley, Honesdale, Greentown, Lake Ariel and along Route 507 and Route 6. Search by name or food, filter by type or town, and tap a dot on the map to find a place.',
+      _fg, 'Search by name or food, e.g. pizza',
+      '<p class="fine">A photograph on a card is shown from that restaurant\'s own website and belongs to them; the credit names the site. Run the place and want it changed or removed? Open it on the map and choose “Claim or correct it”. Other cards show a small map of where the place is. Grouped by the type each place is listed under in OpenStreetMap and Overture Maps. A place listed only as "Restaurant" is sorted by what the map data says it serves or by its name, and stays under Restaurants when neither says.</p>', boat=True)
+def _bykind(ps, G):
+    out = [(s, t, [p for p in ps if re.search(r, p['kind'])]) for s, t, r in G]; used = {p['id'] for g in out for p in g[2]}
+    seen = set(); out = [(s, t, [p for p in l if not (p['id'] in seen or seen.add(p['id']))]) for s, t, l in out]
+    return out + [('other', 'More', [p for p in ps if p['id'] not in used])]
+cardguide('places-to-stay', 'Places to stay near Lake Wallenpaupack', f'{len(cat("stay"))} hotels, inns, lodges, cabins and campgrounds around Lake Wallenpaupack. Search by name, filter by type or town, and tap a dot on the map.',
+    _bykind(cat('stay'), [('hotels', 'Hotels, resorts and lodges', r'Hotel|Resort|Lodg'), ('inns', 'Inns, motels and B&Bs', r'Inn|Motel|Bed and breakfast|Guest'), ('cabins', 'Cabins and rentals', r'Cabin|Cottage|Chalet|rental|Rental'), ('camping', 'Campgrounds', r'Camp|RV')]), 'Search places to stay', _PFINE)
+cardguide('things-to-do', 'Things to do around Lake Wallenpaupack', 'Parks, golf courses, museums, galleries, farms and historic sites around the lake. Search by name, filter by type or town, and tap a dot on the map.',
+    _bykind(cat('nature'), [('parks', 'Parks, trails and nature', r'Park|Nature|trail|Trail|Picnic|Waterfall|Viewpoint|Forest'), ('museums', 'Museums and history', r'[Mm]useum|Historic'), ('arts', 'Arts and music', r'Art|Music|Theat|Cinema|entertainment'), ('farms', 'Farms', r'Farm|Orchard'), ('golf', 'Golf and amusements', r'Golf|Amusement|Bowling|Ski|Sport|Stable|Zoo')]), 'Search things to do', _PFINE)
 d = J('outdoors'); guide('hiking-and-outdoors', 'Hiking and the outdoors at Lake Wallenpaupack', 'Where to hike and get outside around Lake Wallenpaupack, from the organisations that look after each place.', sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
 d = J('fishing'); guide('fishing', 'Fishing Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
 d = J('boating'); guide('boating-rules', 'Boating rules on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))

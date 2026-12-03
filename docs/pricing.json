@@ -11,5 +11,6 @@
   {"n": "Real estate agent package", "price": 500, "lead": "For agents who sell around the lake.", "points": ["Your own link that opens the map with your name and contact details", "A place on the real estate page"]},
   {"n": "Community sponsor", "price": 250, "per": "for each community", "lead": "For agents: your name on one lake community's page.", "points": ["One agent for each community", "Does not suggest any tie to the community or its association"]}
  ],
- "fine": "Prices are in US dollars for twelve months. Every paid placement is marked 'Sponsored'. Some options are made to order after you sign up."
+ "fine": "Prices are in US dollars for twelve months. Every paid placement is marked 'Sponsored'. Some options are made to order after you sign up.",
+ "founding": {"title": "Founding offer", "text": "The first 20 advertisers pay half price for their first year. Renewal is at the listed price.", "limit": 20, "set": "2026-12-03"}
 }

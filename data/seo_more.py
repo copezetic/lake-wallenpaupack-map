@@ -87,3 +87,36 @@ if os.path.exists('../docs/services.json'):
     cardguide('utilities-and-services', 'Utilities and local services around Lake Wallenpaupack', 'Who to call around Lake Wallenpaupack: power outages, plumbers, electricians, septic and trash services, property managers, builders and emergency services. Search by name, filter by trade or town.',
           _sg, 'Search by name or trade, e.g. plumber', f'<p class="fine">{e(_SV["fine"])}</p>', mapq='?services', noun='listing|listings', keep=True,
           pre='<p><b>In an emergency, call 911.</b></p><h2>Power</h2><ul class="l">' + ''.join(f'<li><b>{e(u["n"])}</b><small><a href="{e(u["map"])}" rel="nofollow noopener">Live outage map</a> · <a href="{e(u["report"])}" rel="nofollow noopener">report an outage</a> · {e(u["phone"])}</small></li>' for u in _PW['utilities']) + f'</ul><p>{e(_SV["intro"])}</p>')
+
+# ---- advertising page: who visits (figures read from Cloudflare Web Analytics into audience.json), what is on offer, and the price
+if os.path.exists('../docs/audience.json'):
+    _A = J('audience'); _B = J('business'); _dd = lambda s: datetime.date.fromisoformat(s)
+    _rng = f'{_dd(_A["from"]).strftime("%B %-d")} to {_dd(_A["to"]).strftime("%B %-d, %Y")}'; _nd = len(_A['daily'])
+    def _hb(rows, tot=None):
+        tot = tot or sum(r[1] for r in rows); mx = max(r[1] for r in rows)
+        return '<div class="hb">' + ''.join(f'<div><span>{e(r[0])}</span><i><u style="width:{max(1.5, r[1] / mx * 100):.1f}%"></u></i><b>{r[1]:,}</b><em>{r[1] / tot * 100:.0f}%</em></div>' for r in rows) + '</div>'
+    _mx = max(v for _, v in _A['daily'])
+    _days = '<div class="vb" role="img" aria-label="Visits per day">' + ''.join(f'<div><b>{v}</b><i style="height:{v / _mx * 100:.0f}%"></i><span>{_dd(d).strftime("%a")}<br>{_dd(d).strftime("%b %-d")}</span></div>' for d, v in _A['daily']) + '</div>'
+    _ph = next(v for k, v in _A['devices'] if k == 'Phone'); _us = _A['countries'][0][1]
+    _price = _B['contact'].get('price'); _mail = _B['contact'].get('email')
+    _ask = (f'<a class="btn" href="mailto:{e(_mail)}?subject=Advertising%20on%20WallyMap">Email {e(_mail)}</a>' if _mail else '') + '<a class="btn ghost" href="/?business">For businesses</a>'
+    _acss = ('<style>.hb{display:grid;gap:8px;margin:10px 0}.hb div{display:grid;grid-template-columns:minmax(120px,34%) 1fr 54px 44px;gap:10px;align-items:center;font-size:15px}.hb i{display:block;height:14px;background:var(--line);border-radius:7px;overflow:hidden}.hb u{display:block;height:100%;background:var(--sun);border-radius:7px}.hb b{text-align:right;font-variant-numeric:tabular-nums}.hb em{font-style:normal;color:var(--mut);text-align:right;font-size:13.5px}'
+             '.vb{display:flex;gap:10px;align-items:flex-end;height:230px;margin:14px 0 6px;padding:12px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:16px}.vb div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}.vb i{display:block;width:min(64px,100%);background:var(--sun);border-radius:8px 8px 0 0;min-height:3px}.vb b{font-size:15px;margin-bottom:4px}.vb span{font-size:12.5px;color:var(--mut);text-align:center;line-height:1.25;padding:6px 0 8px}'
+             '.of{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:12px 0}.of>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}.of h3{margin:0 0 6px;font-size:23px}.of ul{margin:8px 0 0;padding-left:18px}.of li{margin:4px 0;font-size:15px}.of .pr{font:700 30px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--sun);margin:10px 0 2px}.of .pr small{display:block;font:14px/1.3 system-ui,sans-serif;color:var(--mut);font-weight:400}</style>')
+    _prc = lambda k: (f'<p class="pr">{e(_price[k] if isinstance(_price, dict) else _price)}</p>' if (_price and (not isinstance(_price, dict) or _price.get(k))) else '<p class="pr">Price on request<small>Rates are being set. Ask and we will send them.</small></p>')
+    _abody = _acss + f'''
+<h2>Who is using the map</h2><p>Counted by {e(_A["source"])} from {_rng}, the first {_nd} full days of counting. Automated traffic is left out.</p>
+<div class="st"><div><b>{_A["visits"]:,}</b><span>Visits in {_nd} days</span></div><div><b>{_A["pageviews"]:,}</b><span>Pages viewed</span></div><div><b>{_ph / sum(v for _, v in _A["devices"]) * 100:.0f}%</b><span>On a phone</span></div><div><b>{_us / _A["visits"] * 100:.0f}%</b><span>In the United States</span></div></div>
+<h2>Visits by day</h2>{_days}
+<h2>Where visitors are</h2>{_hb(_A["countries"], _A["visits"])}<p class="fine">The counter reports the country only, not the state or town.</p>
+<h2>How they found the map</h2>{_hb(_A["sources"], _A["visits"])}
+<h2>What they use</h2>{_hb(_A["devices"])}
+<h2>What they open</h2>{_hb([r[:2] for r in _A["pages"]], _A["pageviews"])}<p class="fine">Almost everything happens inside the 3D map itself, which counts as one page. Taps on individual pins are not counted yet, so there is no per-business figure to show.</p>
+<h2>What you can buy</h2><div class="of">
+<div><h3>Featured pin</h3><p>Stand out on the map and in the guides.</p><ul>{''.join(f'<li>{e(x)}</li>' for x in _B["featured"])}</ul>{_prc("featured")}</div>
+<div><h3>Visitor guide message</h3><p>A short message that greets people opening the visitor guide.</p><ul><li>A title, a line or two and a button to your site</li><li>Runs for the dates you choose</li><li>Always marked ‘Sponsored’</li></ul>{_prc("popup")}</div>
+<div><h3>Free listing</h3><p>{e(_B["free"])}</p><p class="pr">Free</p></div></div>
+<p><a href="/?demo">See a sample featured pin on the map</a> · <a href="/visit/?demo">See a sample visitor guide message</a></p>
+<h2>Ask about advertising</h2><p>Tell us the business and what you have in mind.</p><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap">{_ask}</div>
+<p class="fine">Figures are read from {e(_A["source"])} on {_dd(_A["read"]).strftime("%B %-d, %Y")}; counting began {_dd(_A["started"]).strftime("%B %-d, %Y")}. It uses no cookies and does not identify anyone. The counts include the map maker’s own visits. {e(_B["fine"])}</p>'''
+    guide('advertise', 'Advertise on WallyMap', f'Who uses the Lake Wallenpaupack map, where they come from and what they open, with the advertising options and prices. {_A["visits"]:,} visits in the first {_nd} days of counting.', _abody, path='advertise/index.html')

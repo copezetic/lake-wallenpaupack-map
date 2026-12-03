@@ -1,10 +1,12 @@
 {
-  "version": "c42b86b79caa8427",
-  "bytes": 35674629,
+  "version": "2b43e2b5e6790804",
+  "bytes": 35744137,
   "files": [
     "./",
     "access.json",
+    "advertise/index.html",
     "agents.json",
+    "audience.json",
     "beer-wine.json",
     "boating.json",
     "business.json",

@@ -167,7 +167,7 @@ def build():
 <div class="band"><img src="/img/lacawac.jpg" alt="" loading="lazy"><div><h2>See it all on one map</h2><p>Every place on this page is a pin on a 3D map of the whole lake, with marinas, launches, trails and towns.</p><a class="btn" href="/">Open the 3D map</a></div></div>
 <footer><p>WallyMap is an independent guide to Lake Wallenpaupack, not affiliated with the places shown. Details can be out of date: check with the place before you go.</p>
 <p>Place photos are shown from each place's own website and belong to them; the credit on each photo names the site. Owners can ask for a change or removal at any time through the <a href="/?business">business page</a>.</p>
-<p>Lake photographs: {credits}.</p><p><a href="/?business">Advertise or list your business</a> · <a href="/guide/">All guides</a> · Page built {TODAY}.</p></footer>
+<p>Lake photographs: {credits}.</p><p><a href="/advertise/">Advertise: visitor figures and options</a> · <a href="/?business">List or correct your business</a> · <a href="/guide/">All guides</a> · Page built {TODAY}.</p></footer>
 </main>
 <aside class="pop" id="pop" aria-label="Sponsored message"><button class="x" type="button" aria-label="Close">×</button><span class="lb">Sponsored</span><b></b><p></p><a class="btn sm" href="#">Learn more</a></aside>
 <script type="application/json" id="vd">{DATA}</script><script>{JS}</script>

@@ -153,9 +153,9 @@
  },
  {
   "id": "ov-b6bd7d20-a30",
-  "patch": {
-   "cat": "nature"
-  }
+  "drop": true,
+  "was": "Tanglwood Fun Park and Sledding Mountain",
+  "why": "no site of its own; not confirmed as operating (DeWitt 2026-12-03)"
  },
  {
   "id": "cove-haven-resort-964210110",

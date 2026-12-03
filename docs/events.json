@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-03",
  "fireworks": {
   "lat": 41.4525,
   "lon": -75.187,
@@ -9,15 +9,6 @@
   "07-04"
  ],
  "events": [
-  {
-   "n": "Small Business Saturday and Tree Lighting",
-   "d0": "2026-11-28",
-   "where": "Downtown Hawley",
-   "note": "Shopping day downtown, ending with the borough's tree lighting.",
-   "url": "https://www.poconomountains.com/hawley/events/",
-   "lat": 41.47592,
-   "lon": -75.18212
-  },
   {
    "n": "Hawley Winterfest",
    "d0": "2026-12-11",
@@ -217,9 +208,10 @@
   {
    "n": "Cookie Walk",
    "d0": "2026-12-12",
-   "time": "9 am",
-   "where": "815 Church St, Hawley",
-   "note": "Part of Hawley Winterfest. Listed as a public event on Facebook.",
+   "time": "9 am–12:30 pm",
+   "where": "First Presbyterian Church, 815 Church St, Hawley",
+   "note": "Church sale of more than 30 kinds of cookies by the pound, part of Hawley Winterfest.",
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/",
    "lat": 41.47592,
    "lon": -75.18212
   },
@@ -227,8 +219,9 @@
    "n": "A Winterfest Ring & Sing Christmas",
    "d0": "2026-12-13",
    "time": "2 pm",
-   "where": "315 Church St, Hawley",
-   "note": "Part of Hawley Winterfest. Listed as a public event on Facebook.",
+   "where": "Hawley United Methodist Church, 315 Church St",
+   "note": "Bell choir and chancel choir give their annual Winterfest holiday concert.",
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/",
    "lat": 41.47592,
    "lon": -75.18212
   },
@@ -260,36 +253,6 @@
    "lon": -75.29157
   },
   {
-   "n": "Winter Wonderland Parade and Tree & Star Lighting",
-   "d0": "2026-11-27",
-   "time": "6 pm",
-   "where": "Main Street to Central Park, Honesdale",
-   "note": "Holiday parade down Main Street to Central Park, where the tree and the Irving Cliff star are lit. Rain date November 28; the borough's own calendar lists the 28th, so check before you go.",
-   "url": "https://visithonesdalepa.com/events/calendar-of-events/#!event/2026/11/27/winter-wonderland-paradetree-star-lighting-in-central-park",
-   "lat": 41.57676,
-   "lon": -75.25879
-  },
-  {
-   "n": "Shop Small Saturday in Honesdale",
-   "d0": "2026-11-28",
-   "time": "10 am–4 pm",
-   "where": "Downtown Honesdale",
-   "note": "Downtown shopping day, with Santa at the Fred R. Miller Pavilion.",
-   "url": "https://visithonesdalepa.com/events/calendar-of-events/#!event/2026/11/28/shop-small-saturday",
-   "lat": 41.57676,
-   "lon": -75.25879
-  },
-  {
-   "n": "Winter Wonderland Open House",
-   "d0": "2026-11-28",
-   "time": "11 am–4 pm",
-   "where": "Wayne County Historical Society Museum, 810 Main St, Honesdale",
-   "note": "Free museum open house with exhibits, a local author, live music and cocoa.",
-   "url": "https://www.waynehistorypa.com/news/current/11282026",
-   "lat": 41.57232,
-   "lon": -75.2558
-  },
-  {
    "n": "Images of Hawley exhibit",
    "d0": "2026-11-04",
    "d1": "2026-12-15",
@@ -302,11 +265,11 @@
   },
   {
    "n": "Acoustic Bluegrass Jam",
-   "d0": "2026-12-01",
+   "d0": "2027-01-05",
    "time": "7–9 pm",
    "where": "The Cooperage Project, 1030 Main St, Honesdale",
    "note": "Free first-Tuesday jam, open to acoustic players of any level and to listeners.",
-   "url": "https://thecooperageproject.org/events-news/acoustic-bluegrass-jam-422-433/?occurrence=2026-12-01",
+   "url": "https://thecooperageproject.org/events-news/acoustic-bluegrass-jam-422-433/?occurrence=2027-01-05",
    "lat": 41.57515,
    "lon": -75.25726
   },
@@ -525,6 +488,63 @@
    "url": "https://visithonesdalepa.com/events/calendar-of-events/#!event/2025/10/28/halloween-parade",
    "lat": 41.57676,
    "lon": -75.25879
+  },
+  {
+   "n": "Christmas Tree Express: Krampusnaught",
+   "d0": "2026-12-05",
+   "time": "4 pm",
+   "where": "Stourbridge Line, Honesdale Station",
+   "note": "Holiday excursion train with a spooky Krampus twist, leaving from Honesdale.",
+   "url": "https://www.thestourbridgeline.net/"
+  },
+  {
+   "n": "Author Talk with Evan Brooke",
+   "d0": "2026-12-10",
+   "time": "4:30–6 pm",
+   "where": "The Cooperage Project, 1030 Main St, Honesdale",
+   "note": "Free reading and conversation with the novelist about her debut book.",
+   "url": "https://thecooperageproject.org/events-news/evanbrooke/?occurrence=2026-12-10",
+   "lat": 41.57515,
+   "lon": -75.25726
+  },
+  {
+   "n": "Winterfest Children’s Play",
+   "d0": "2026-12-11",
+   "d1": "2026-12-13",
+   "time": "2:30 pm",
+   "where": "Ritz Company Playhouse, 512 Keystone St, Hawley",
+   "note": "Free annual children’s show at the playhouse, each afternoon of Winterfest.",
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "Winterfest Artisan Market",
+   "d0": "2026-12-12",
+   "d1": "2026-12-13",
+   "time": "10 am–5 pm",
+   "where": "The Hawley Hub, 318 Main Ave, Hawley",
+   "note": "Makers’ market at the Hub on both Winterfest days.",
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/",
+   "lat": 41.47592,
+   "lon": -75.18212
+  },
+  {
+   "n": "Winterfest Horse and Carriage Rides",
+   "d0": "2026-12-12",
+   "d1": "2026-12-13",
+   "time": "Sat 11 am–4 pm · Sun noon–3 pm",
+   "where": "Church Street, Hawley",
+   "note": "Carriage rides through town for a small charge.",
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/",
+   "lat": 41.47592,
+   "lon": -75.18212
+  },
+  {
+   "n": "Runaway Train Beer Tasting Experience",
+   "d0": "2026-12-26",
+   "time": "1 pm",
+   "where": "Stourbridge Line, Honesdale Station",
+   "note": "Train ride along the Lackawaxen River with pints from Runaway Train Brewery.",
+   "url": "https://www.thestourbridgeline.net/"
   }
  ],
  "markets": [

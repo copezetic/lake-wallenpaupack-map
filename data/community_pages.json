@@ -1,0 +1,153 @@
+{
+ "_note": "Full community pages. A community listed here gets its amenities (places in places.json with the same \"com\"), hours, contacts and events on its page; every other community keeps the short page.",
+ "Wallenpaupack Lake Estates": {
+  "checked": "2026-11-22",
+  "source": {
+   "n": "Wallenpaupack Lake Estates Property Owners Association",
+   "url": "https://wleonline.org/"
+  },
+  "lead": "A private lake community on the west shore of Lake Wallenpaupack, with two lakes of its own, three pools, beaches, a marina on the big lake, courts, lodges and a campground.",
+  "access": "Amenities are for property owners and their guests. The association requires a WLE vehicle sticker or hang tag to park and a WLE amenity badge to be on amenity grounds.",
+  "groups": [
+   {
+    "id": "pools",
+    "title": "Pools and lodges"
+   },
+   {
+    "id": "water",
+    "title": "Beaches, boats and the marina"
+   },
+   {
+    "id": "play",
+    "title": "Courts, fields and camping"
+   },
+   {
+    "id": "services",
+    "title": "Office and services"
+   }
+  ],
+  "events": {
+   "source": "WLE activity sheet (November–December 2026) and flyers on the official WLE Facebook page",
+   "checked": "2026-11-22",
+   "weekly": [
+    {
+     "when": "Thursdays",
+     "title": "Weekly Breakfast",
+     "where": "wle-adultlodge",
+     "note": "8:30 – 10 AM · $4 · hot or cold, it varies"
+    },
+    {
+     "when": "Fridays",
+     "title": "Card Bingo",
+     "where": "wle-clubhouse",
+     "note": "Doors 6:30, game 7:00 PM · 21+ · $1 admission · through May 21"
+    },
+    {
+     "when": "Thu & Sat",
+     "title": "Recycling",
+     "where": "wle-sewer",
+     "note": "Thursday 9 – 11 AM · Saturday 9 AM – noon"
+    },
+    {
+     "when": "2nd Saturday",
+     "title": "Recreation Committee",
+     "where": "wle-adultlodge",
+     "note": "10 AM · volunteers and ideas welcome"
+    }
+   ],
+   "dated": [
+    {
+     "date": "2026-11-25",
+     "title": "Recycling (holiday schedule)",
+     "where": "wle-sewer",
+     "note": "Wednesday 9 – 11 AM · closed Thanksgiving Day"
+    },
+    {
+     "date": "2026-11-29",
+     "title": "Wine and Cheese Gathering",
+     "where": "wle-clubhouse",
+     "note": "2 – 5 PM · $15 · tickets were sold at the office through Nov 21"
+    },
+    {
+     "date": "2026-12-01",
+     "title": "Holiday Toy Drive deadline",
+     "where": "wle-office",
+     "note": "New unwrapped gifts, ages 0–18 · collection box in the Administration Building"
+    },
+    {
+     "date": "2026-12-05",
+     "title": "5th Annual WLE Craft Fair",
+     "where": "wle-clubhouse",
+     "note": "11 AM – 3 PM · meet Santa 12 – 1 · kids' craft corner 1 – 2 · badges required"
+    },
+    {
+     "date": "2026-12-10",
+     "title": "Women's Luncheon Club Holiday Dinner",
+     "where": "wle-clubhouse",
+     "note": "4 PM · $27 · BYOB · bring an unwrapped gift for a child"
+    },
+    {
+     "date": "2026-12-12",
+     "title": "Recreation Meeting",
+     "where": "wle-adultlodge",
+     "note": "10 AM"
+    },
+    {
+     "date": "2026-12-19",
+     "title": "Breakfast with Santa",
+     "where": "wle-clubhouse",
+     "note": "9 AM – noon · $2 · tickets at the office until Dec 12"
+    },
+    {
+     "date": "2026-12-19",
+     "title": "Game Show Night",
+     "where": "wle-clubhouse",
+     "note": "7 – 9 PM"
+    },
+    {
+     "date": "2026-12-20",
+     "title": "Holiday Decorating Contest judging",
+     "where": "wle-office",
+     "note": "Sign up at the office by Dec 19"
+    },
+    {
+     "date": "2026-12-31",
+     "title": "New Year Party",
+     "where": "wle-clubhouse",
+     "note": "8 PM – 12:30 AM · $30 · 21+ · BYOB · DJ, finger foods, champagne toast"
+    },
+    {
+     "date": "2027-01-09",
+     "title": "Game Show Night",
+     "where": "wle-clubhouse",
+     "note": "7 – 9 PM"
+    },
+    {
+     "date": "2027-01-30",
+     "title": "Honky Tonk Night",
+     "where": "wle-clubhouse",
+     "note": "6 – 10 PM"
+    },
+    {
+     "date": "2027-02-20",
+     "title": "Game Show Night",
+     "where": "wle-clubhouse",
+     "note": "7 – 9 PM"
+    },
+    {
+     "date": "2027-03-13",
+     "title": "Game Show Night",
+     "where": "wle-clubhouse",
+     "note": "7 – 9 PM"
+    },
+    {
+     "date": "2027-04-10",
+     "title": "Game Show Night",
+     "where": "wle-clubhouse",
+     "note": "7 – 9 PM"
+    }
+   ]
+  },
+  "fine": "Hours, fees and contacts are from the association's own website, wleonline.org. This is not an official page of the association; check with the office before relying on anything here."
+ }
+}

@@ -377,6 +377,7 @@ const CATS = {
   nature: {label:'Parks & Sights', c:'#6f8a4a'},
   shops:  {label:'Shopping',       c:'#9a7426'},
   everyday: {label:'Fuel & Essentials', c:'#5f6f78'},
+  community: {label:'Community amenities', c:'#3f7f7a'},
 };
 const LITE = (()=>{const q=new URLSearchParams(location.search);try{return q.has('lite')?q.get('lite')==='1':localStorage.getItem('wally-lite')==='1';}catch{return q.get('lite')==='1';}})();
 const small = matchMedia('(max-width:760px)').matches;
@@ -798,7 +799,7 @@ function openPlace(p){
   panel.innerHTML = `<button class="x" aria-label="Close">×</button>
     ${p.photo ? `<img class="ph" src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : ''}
     <div class="kick"><i></i>${esc(p.kind || CATS[p.cat].label)}${p.sponsor ? ' · Sponsored' : ''}</div><h2>${esc(p.name)}</h2>${(o => o ? `<p style="margin:-4px 0 8px;font:700 11.5px var(--sc);letter-spacing:.13em;color:${o.open ? '#3f6b3a' : '#7a3b2e'}">${esc(o.text)}</p>` : '')(openNow(p))}
-    ${p.photo && p.photoCredit ? `<div class="cred">Photo: ${esc(p.photoCredit)}</div>` : ''}${p.sponsor && p.sponsor.offer && !(p.sponsor.offer.until && p.sponsor.offer.until < new Date().toISOString().slice(0, 10)) ? `<div class="offer"><b>Offer</b>${esc(p.sponsor.offer.text)}${p.sponsor.offer.until ? ` <small>Until ${esc(new Date(p.sponsor.offer.until + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'}))}.</small>` : ''}</div>` : ''}<p>${esc(p.blurb || '')}</p>
+    ${p.photo && p.photoCredit ? `<div class="cred">Photo: ${esc(p.photoCredit)}</div>` : ''}${p.sponsor && p.sponsor.offer && !(p.sponsor.offer.until && p.sponsor.offer.until < new Date().toISOString().slice(0, 10)) ? `<div class="offer"><b>Offer</b>${esc(p.sponsor.offer.text)}${p.sponsor.offer.until ? ` <small>Until ${esc(new Date(p.sponsor.offer.until + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'}))}.</small>` : ''}</div>` : ''}<p>${esc(p.blurb || '')}</p>${p.com ? `<p class="fine">Part of ${esc(p.com)}, a private community. Amenities are for property owners and their guests.</p>` : ''}
     ${p.facts?.length ? `<dl>${p.facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>` : ''}
     ${p.park ? `<button class="wide" id="goPark" style="margin:0 0 4px">${esc(p.park.button || 'A closer look')}</button>` : ''}
     ${p.cat === 'food' && hooks.food ? hooks.food(p) : ''}

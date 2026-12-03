@@ -556,5 +556,565 @@
   "drop": true,
   "was": "GameStop, Route 6 Plaza, Honesdale",
   "why": "GameStop's own store page says this store is permanently closed (checked 2026-12-01)"
+ },
+ {
+  "id": "wle-office",
+  "name": "Administration Office",
+  "cat": "community",
+  "kind": "Association office",
+  "lat": 41.3986,
+  "lon": -75.27432,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "services",
+  "blurb": "The association office: POA business, stamps, faxes and copies, key fobs, RV registration, and the recreation “Ticketron” desk for every WLE event. Building Compliance is at the side entrance. Public Safety calls are handled here too.",
+  "facts": [
+   [
+    "Hours",
+    "Mon–Sat 8:30 AM – 4:30 PM · closed Sundays"
+   ],
+   [
+    "Address",
+    "1005 Wallenpaupack Drive"
+   ],
+   [
+    "Phone",
+    "570-689-4721"
+   ],
+   [
+    "Emergency",
+    "570-689-7311"
+   ],
+   [
+    "After hours",
+    "570-493-3198"
+   ]
+  ],
+  "url": "https://wleonline.org/site/admin-office/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/03/administration-done-1024x770.jpeg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-clubhouse",
+  "name": "Main Club House · Indoor Pool & Gym",
+  "cat": "community",
+  "kind": "Indoor pool, hall and gym",
+  "lat": 41.39503,
+  "lon": -75.26102,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "pools",
+  "blurb": "Indoor pool with changing rooms, showers, saunas and lifeguards, the Main Club House hall (137 seats, kitchen) where most WLE events happen, and the gym — the Fitness Center, open around the clock with a key fob.",
+  "facts": [
+   [
+    "Mon / Wed / Fri",
+    "Water aerobics 8:15 · laps 9:30 · open swim 10:30 – noon"
+   ],
+   [
+    "Tue / Thu",
+    "Laps 8:00 · open swim 10 – noon"
+   ],
+   [
+    "Weekday evenings",
+    "Open swim 5 – 8 PM"
+   ],
+   [
+    "Sat / Sun",
+    "Open swim noon – 8 PM"
+   ],
+   [
+    "Gym",
+    "24 hours, 7 days · key fob and signed waiver from the office · 12 and up"
+   ]
+  ],
+  "url": "https://wleonline.org/site/indoor-pool-main-club-house/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/04/indpool.jpg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-rockledge",
+  "name": "Rockledge Pool & Snack Shack",
+  "cat": "community",
+  "kind": "Outdoor pool",
+  "lat": 41.39815,
+  "lon": -75.27324,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "pools",
+  "blurb": "The main outdoor pool, with a diving board, the Snack Shack, sand volleyball, a sandbox, BBQs and a large picnic area. The bocce courts are on the rise just above the pool. Palm Park and a school bus stop are here too.",
+  "facts": [
+   [
+    "Summer",
+    "Daily 12 – 8 PM"
+   ],
+   [
+    "Snack Shack",
+    "Open during pool hours · hot and cold food"
+   ],
+   [
+    "Off season",
+    "Closed"
+   ]
+  ],
+  "url": "https://wleonline.org/site/rockledge-pool/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/05/Rockledge-Pool-scaled.jpg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-bocce",
+  "name": "Bocce Courts",
+  "cat": "community",
+  "kind": "Bocce courts",
+  "lat": 41.39786,
+  "lon": -75.27348,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "play",
+  "blurb": "Two bocce lanes on the rise above Rockledge Pool, a short walk up from the pool gate.",
+  "facts": [
+   [
+    "Where",
+    "Uphill from Rockledge Pool, on the south-west side"
+   ]
+  ]
+ },
+ {
+  "id": "wle-adultlodge",
+  "name": "Adult Lodge",
+  "cat": "community",
+  "kind": "Adult lodge",
+  "lat": 41.3981,
+  "lon": -75.27258,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "pools",
+  "blurb": "A lodge for adults (21+) with pool tables, TV, books, couches and a kitchen, beside Rockledge Pool and the sand volleyball court. Home of the Thursday breakfast and the monthly Recreation meeting.",
+  "facts": [
+   [
+    "Open",
+    "6:30 AM – 2:00 AM with a key fob"
+   ],
+   [
+    "Sunday",
+    "Cards · 1:15 PM"
+   ],
+   [
+    "Monday",
+    "Game Night · 7:00 PM"
+   ],
+   [
+    "Tuesday",
+    "Men's Night · 6:30 PM"
+   ],
+   [
+    "Wednesday",
+    "S.C.C. · 1:00 PM"
+   ],
+   [
+    "Thursday",
+    "Breakfast 8:30 – 10 AM · $4"
+   ]
+  ],
+  "url": "https://wleonline.org/site/adult-lodge/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/05/Adult-Lodge-1-scaled.jpg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-kasper",
+  "name": "Kasper Lodge & Skate Park",
+  "cat": "community",
+  "kind": "Kids' lodge and skate park",
+  "lat": 41.39987,
+  "lon": -75.27166,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "play",
+  "blurb": "Ed Smith Field: the kids' game room at Kasper Lodge — video games, pool tables, ping pong, foosball and TV — with the playground, skateboard park, golf nets and playing field right outside. Maintenance and the compactor are here too.",
+  "facts": [
+   [
+    "Tue / Thu",
+    "4 – 9 PM families"
+   ],
+   [
+    "Friday",
+    "4 – 7 PM families · 7 – 10 PM ages 12+"
+   ],
+   [
+    "Saturday",
+    "3 – 7 PM families · 7 – 10 PM ages 12+"
+   ],
+   [
+    "Sunday",
+    "1 – 5 PM families (to 7 PM in summer)"
+   ],
+   [
+    "Skate park",
+    "Open until dusk · ID and parental waiver required"
+   ]
+  ],
+  "url": "https://wleonline.org/site/kasper-lodge/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/05/Kids-Lodge-scaled.jpg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-beaverpool",
+  "name": "Beaver Pool & Lodge",
+  "cat": "community",
+  "kind": "Outdoor pool and lodge",
+  "lat": 41.39552,
+  "lon": -75.28398,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "pools",
+  "blurb": "25-metre outdoor pool with a kiddie pool, diving board, showers, picnic area and the Snack Shack. Home of the swim team in late June and July. Beaver Lodge next door hosts WLE events, owner parties and teen hours.",
+  "facts": [
+   [
+    "Summer",
+    "Daily 12 – 8 PM"
+   ],
+   [
+    "Off season",
+    "Closed"
+   ],
+   [
+    "Lodge teen hours",
+    "Until 10 PM Sun–Thu · 11 PM Fri–Sat"
+   ]
+  ],
+  "url": "https://wleonline.org/site/beaver-pool-lodge/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/05/Beaver-Pool-scaled.jpg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-pickleball",
+  "name": "Beaver Courts · Pickleball",
+  "cat": "community",
+  "kind": "Pickleball courts",
+  "lat": 41.39578,
+  "lon": -75.2843,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "play",
+  "blurb": "The courts behind Beaver Pool: pickleball-only open play. Everyone is welcome — be helpful to beginners, and keep to an hour when people are waiting.",
+  "facts": [
+   [
+    "Scheduled open play",
+    "Mon, Tue, Thu · 5 PM to dusk"
+   ],
+   [
+    "Other times",
+    "Open play, first come first served"
+   ]
+  ],
+  "url": "https://wleonline.org/site/gaming-courts/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/04/beavertennis11.jpg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-courts",
+  "name": "Game Courts at Tennis Lane",
+  "cat": "community",
+  "kind": "Tennis and basketball courts",
+  "lat": 41.398424,
+  "lon": -75.2635134,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "play",
+  "blurb": "Tennis and basketball courts, plus handball, horseshoes and a picnic area. The gate side is open for tennis and pickleball; the basketball side is tennis only. Open daily, first come first played.",
+  "facts": [
+   [
+    "Tennis reservations",
+    "wletennis.com"
+   ]
+  ],
+  "url": "https://wleonline.org/site/gaming-courts/"
+ },
+ {
+  "id": "wle-ballfield",
+  "name": "Ballfield",
+  "cat": "community",
+  "kind": "Ballfield and playground",
+  "lat": 41.40453,
+  "lon": -75.26334,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "play",
+  "blurb": "The baseball field and its parking area, with a playground beside it. Open 9 AM to dusk. The official WLE map also shows the dog park and the leaves-and-branches drop-off right next to it.",
+  "url": "https://wleonline.org/site/ballfield/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/04/004-1024x768.jpg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-deerbeach",
+  "name": "Deer Beach",
+  "cat": "community",
+  "kind": "Community beach",
+  "lat": 41.39636,
+  "lon": -75.27016,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "water",
+  "blurb": "Sand beach on Deer Lake with restrooms and water fountains. No lifeguards — swim at your own risk.",
+  "facts": [
+   [
+    "Open",
+    "Until dusk"
+   ],
+   [
+    "Small boats",
+    "Registered non-power boats only · off the racks by the first Saturday of November"
+   ]
+  ],
+  "url": "https://wleonline.org/site/beaches/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/05/Deer-Beach-1024x791.jpg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-beaverbeach",
+  "name": "Beaver Beach",
+  "cat": "community",
+  "kind": "Community beach",
+  "lat": 41.3916,
+  "lon": -75.2842,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "water",
+  "blurb": "Sand beach on Beaver Lake with restrooms, water fountains, a picnic area with grills and tables, and a playground. No lifeguards — swim at your own risk.",
+  "facts": [
+   [
+    "Open",
+    "Until dusk"
+   ],
+   [
+    "Small boats",
+    "Registered non-power boats only · off the racks by the first Saturday of November"
+   ]
+  ],
+  "url": "https://wleonline.org/site/beaches/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/04/bbeach11.jpg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-beaverdock",
+  "name": "Beaver Lake Dock · Small Boats",
+  "cat": "community",
+  "kind": "Small boat dock",
+  "lat": 41.39465,
+  "lon": -75.2822,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "water",
+  "blurb": "The dock and small boat access at the north end of Beaver Lake. Racks for registered non-power boats, first come first served. Register at the office (January to early April, $50); boats can go out from the first Saturday of April and must be off by the first Saturday of November.",
+  "url": "https://wleonline.org/site/small-boat-area/"
+ },
+ {
+  "id": "wle-marina",
+  "name": "Wallenpaupack Lake Estates Marina",
+  "cat": "community",
+  "kind": "Community marina",
+  "lat": 41.3884257,
+  "lon": -75.2650471,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "water",
+  "blurb": "The community's private marina on Lake Wallenpaupack. Slips are assigned from a waiting list — the wait for a permanent slip can run 7–8 years.",
+  "facts": [
+   [
+    "Season ends",
+    "October — boats off the docks"
+   ],
+   [
+    "Slip fee",
+    "$595 (plus $595 initiation)"
+   ],
+   [
+    "Waiting list",
+    "$100 refundable deposit"
+   ]
+  ],
+  "url": "https://wleonline.org/site/marina-amenities/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/05/Marina-scaled.jpg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-mail-office",
+  "name": "Main Entrance · Mailboxes",
+  "cat": "community",
+  "kind": "Entrance and mailboxes",
+  "lat": 41.39902,
+  "lon": -75.27443,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "services",
+  "blurb": "The main entrance, with the mailboxes and parcel lockers across the parking lot from the Administration Office, and a school bus stop. USPS asks everyone to wait behind the rope while the carrier is loading the boxes."
+ },
+ {
+  "id": "wle-mail-west",
+  "name": "West Entrance · Mailboxes",
+  "cat": "community",
+  "kind": "Entrance and mailboxes",
+  "lat": 41.397,
+  "lon": -75.29355,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "services",
+  "blurb": "The west entrance off Luzerne-Wayne Turnpike, with mailboxes, parcel lockers and a school bus stop. It is the entrance nearest Lakeland Drive and Indian Drive. USPS asks everyone to wait behind the rope while the carrier is loading the boxes."
+ },
+ {
+  "id": "wle-memorial",
+  "name": "9/11 Memorial",
+  "cat": "community",
+  "kind": "Memorial",
+  "lat": 41.3986479,
+  "lon": -75.2746774,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "services",
+  "blurb": "The Wallenpaupack Lake Estates 9/11 Memorial on Marina Drive, near the Administration Office."
+ },
+ {
+  "id": "wle-sewer",
+  "name": "Recycling & Sewer Plant",
+  "cat": "community",
+  "kind": "Recycling and sewer plant",
+  "lat": 41.3886982,
+  "lon": -75.2853406,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "services",
+  "blurb": "The community's water and sewage facility, where Indian Drive, Beaver Lake Drive and Tomahawk Road meet. Recycling drop-off is here.",
+  "facts": [
+   [
+    "Recycling",
+    "Saturday 9 AM – noon · Thursday 9 – 11 AM"
+   ],
+   [
+    "Staffed",
+    "Mon–Fri 8 AM – 4:30 PM · Sat 9 AM – 2:30 PM"
+   ],
+   [
+    "Phone",
+    "570-689-7007"
+   ]
+  ],
+  "url": "https://wleonline.org/site/sewer-treatment-facility/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/04/IMG_0513.jpg2a.jpg",
+  "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "wle-deerdam",
+  "name": "Deer Lake Dam",
+  "cat": "community",
+  "kind": "Dam",
+  "lat": 41.3967629,
+  "lon": -75.266247,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "water",
+  "blurb": "The dam that holds Deer Lake."
+ },
+ {
+  "id": "wle-beaverdam",
+  "name": "Beaver Lake Dam",
+  "cat": "community",
+  "kind": "Dam",
+  "lat": 41.39086,
+  "lon": -75.28173,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "water",
+  "blurb": "The dam that holds Beaver Lake, completed in 1974.",
+  "url": "https://wleonline.org/site/our-history/"
+ },
+ {
+  "id": "wle-craft",
+  "name": "Craft Shop & Laundromat",
+  "cat": "community",
+  "kind": "Craft shop and laundromat",
+  "lat": 41.39933,
+  "lon": -75.27217,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "services",
+  "blurb": "The WLE Clothing & Craft Shop and the community laundromat, between the office and Ed Smith Field.",
+  "facts": [
+   [
+    "Laundromat",
+    "7 AM – 10 PM daily"
+   ],
+   [
+    "Craft Shop",
+    "Seasonal — closed for the winter"
+   ]
+  ]
+ },
+ {
+  "id": "wle-mainbeach",
+  "name": "Main Beach & U-Dock",
+  "cat": "community",
+  "kind": "Community beach",
+  "lat": 41.3948,
+  "lon": -75.25965,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "water",
+  "blurb": "The beach on Lake Wallenpaupack — the Big Lake — below the Main Club House, with a picnic area and the U-Dock."
+ },
+ {
+  "id": "wle-boats-beaver",
+  "name": "Beaver Lake Small Boats",
+  "cat": "community",
+  "kind": "Small boat racks",
+  "lat": 41.39215,
+  "lon": -75.284,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "water",
+  "blurb": "Small boat access on Beaver Lake, just north of the beach. Racks for registered non-power boats, first come first served. Register at the office (January to early April, $50); boats can go out from the first Saturday of April and must be off by the first Saturday of November.",
+  "url": "https://wleonline.org/site/small-boat-area/"
+ },
+ {
+  "id": "wle-genese",
+  "name": "Genese Park · Small Boats",
+  "cat": "community",
+  "kind": "Park and small boat racks",
+  "lat": 41.39905,
+  "lon": -75.27054,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "water",
+  "blurb": "Genese Park at the north tip of Deer Lake, with small boat access. Racks for registered non-power boats, first come first served. Register at the office (January to early April, $50); boats can go out from the first Saturday of April and must be off by the first Saturday of November.",
+  "url": "https://wleonline.org/site/small-boat-area/"
+ },
+ {
+  "id": "wle-boats-deer",
+  "name": "Deer Lake Small Boats",
+  "cat": "community",
+  "kind": "Small boat racks",
+  "lat": 41.3953,
+  "lon": -75.2685,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "water",
+  "blurb": "Small boat access and the T-dock at the south end of Deer Lake, off Mohican Road. Racks for registered non-power boats, first come first served. Register at the office (January to early April, $50); boats can go out from the first Saturday of April and must be off by the first Saturday of November.",
+  "url": "https://wleonline.org/site/small-boat-area/"
+ },
+ {
+  "id": "wle-hatchery",
+  "name": "Fish Hatchery",
+  "cat": "community",
+  "kind": "Fish hatchery",
+  "lat": 41.39566,
+  "lon": -75.27051,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "water",
+  "blurb": "The fish hatchery pond beside Deer Lake."
+ },
+ {
+  "id": "wle-camp",
+  "name": "Campgrounds",
+  "cat": "community",
+  "kind": "Community campground",
+  "lat": 41.3862,
+  "lon": -75.2914,
+  "com": "Wallenpaupack Lake Estates",
+  "grp": "play",
+  "blurb": "The members-only campground at the end of Red Lawn Lane, in the south-west corner of the Estates: 22 sites, four of them for tents and the rest with water and electric for trailers and motor homes, plus restrooms, showers and a small playground.",
+  "facts": [
+   [
+    "Season",
+    "Mid-May to October 15"
+   ],
+   [
+    "Reservations",
+    "Required · members in good standing"
+   ],
+   [
+    "Check-in / out",
+    "Noon / 11 AM"
+   ],
+   [
+    "Quiet hours",
+    "11 PM – 8 AM"
+   ]
+  ],
+  "url": "https://wleonline.org/site/campgrounds-amenities/",
+  "photo": "https://wleonline.org/site/wp-content/uploads/2022/04/camp11.jpg",
+  "photoCredit": "wleonline.org"
  }
 ]

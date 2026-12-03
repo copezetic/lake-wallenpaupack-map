@@ -21,8 +21,35 @@ for s_ in J('access')['sections'][:2]:
         kd = 'Public beach' if s_['title'] == 'Swim' else 'Public boat launch'
         ACC.append({**q, 'name': i['n'], 'kind': kd} if q else _pp(pid, i['n'], kd, la, lo, cat='water', href='/guide/public-access.html', maph=None))
 _lat = lambda t: M['lat0'] - t['z'] / M['kz']; _lon = lambda t: M['lon0'] + t['x'] / M['kx']
+_CPG = {k: v for k, v in json.load(open('community_pages.json')).items() if not k.startswith('_')}
+_CPCSS = ('<style>.cx{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:14px;padding:12px 16px;margin:14px 0}.cx b{display:block;margin-bottom:2px}'
+          '.evl{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.evl li{display:grid;grid-template-columns:118px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.evl b{color:var(--sun)}.evl small{display:block;color:var(--mut);font-size:14px}.fc .ad b{font-weight:600}</style>')
+def _full(t, c, desc):
+    """A full community page: its own places with hours and contacts, and its events. Built for communities listed in community_pages.json."""
+    mine = [p for p in POIS if p.get('com') == t['n']]; sec = ''
+    for g in c['groups']:
+        ps = sorted((p for p in mine if p.get('grp') == g['id']), key=lambda p: (not p.get('photo'), p['name']))
+        if not ps: continue
+        sec += f'<h2>{e(g["title"])}</h2><ul class="fg">' + ''.join(_card({**p, 'href': f'/?p={p["id"]}', 'urlw': 'Association page', **({'ph': {'src': p['photo'], 'credit': p['photoCredit']}} if p.get('photo') else {})}, None, p.get('blurb', ''),
+            ''.join(f'<p class="ad"><b>{e(k)}:</b> {e(v)}</p>' for k, v in p.get('facts', []) if k not in ('Address', 'Phone'))) for p in ps) + '</ul>'
+    ev = c.get('events') or {}; nm = {p['id']: p['name'] for p in mine}
+    _d = lambda x: datetime.date.fromisoformat(x)
+    wk = ''.join(f'<li><b>{e(w["when"])}</b><span>{e(w["title"])}<small>{e(" · ".join(x for x in (nm.get(w.get("where")), w.get("note")) if x))}</small></span></li>' for w in ev.get('weekly', []))
+    dt = ''.join(f'<li data-d="{w["date"]}"><b>{_d(w["date"]).strftime("%a, %b %-d")}</b><span>{e(w["title"])}<small>{e(" · ".join(x for x in (nm.get(w.get("where")), w.get("note")) if x))}</small></span></li>' for w in ev.get('dated', []) if _d(w['date']) >= datetime.date.today())
+    evs = ((f'<h2>Every week</h2><ul class="evl">{wk}</ul>' if wk else '') + (f'<h2>Coming up</h2><ul class="evl" id="cev">{dt}</ul><script>(()=>{{const n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");document.querySelectorAll("#cev li").forEach(l=>{{if(l.dataset.d<t)l.remove()}})}})()</script>' if dt else '')
+           + (f'<p class="fine">Events are from the {e(ev["source"])}, checked {_d(ev["checked"]).strftime("%B %-d, %Y")}. They are for property owners and their guests.</p>' if wk or dt else ''))
+    return (_CPCSS + maphero(t['x'], t['z'], 'Lake community', t['n'], desc, f'<a class="btn" href="/?c={sl(t["n"])}">See {e(t["n"])} on the 3D map</a><a class="btn ghost" href="{e(c["source"]["url"])}" rel="nofollow noopener">Association website</a>')
+            + f'<div class="cx"><b>For property owners and guests</b>{e(c["access"])}</div>' + sec + evs
+            + f'<h2>Around the community</h2><h3>Nearest marinas</h3>{nl(t, MAR, 3)}' + ('<h3>Nearest public beach or launch</h3>' + nl(t, ACC, 3) if ACC else '') + f'<h3>Places to eat nearby</h3>{nl(t, FOOD, 6)}<h3>Things to do nearby</h3>{nl(t, FUN, 4)}'
+            + f'<p><a href="/guide/real-estate.html">Housing market figures for the lake area →</a></p><p class="fine">{e(c["fine"])} Details checked {_d(c["checked"]).strftime("%B %-d, %Y")}. The outline on the map is from the U.S. Census Bureau.</p>')
 _cp = []
 for t in COMS_:
+    if t['n'] in _CPG:
+        tn = nearest(t, TOWNPTS)[0] if TOWNPTS else None; c_ = _CPG[t['n']]
+        desc = f"{t['n']}: {c_['lead'][0].lower() + c_['lead'][1:]}"
+        page(f'community/{sl(t["n"])}.html', f'{t["n"]} · amenities, hours and map | WallyMap', desc, _full(t, c_, c_['lead']), kick='')
+        _cp.append(_pp('c-' + sl(t['n']), t['n'], 'Lake community', _lat(t), _lon(t), cat='stay', sub=f'About {mi(t, tn):.1f} mi from {tn["n"]}' if tn else '', note='Amenities, hours and events', href=f'/community/{sl(t["n"])}.html', maph=f'/?c={sl(t["n"])}', badge='<span class="ico">🏘️</span>'))
+        continue
     tn = nearest(t, TOWNPTS)[0] if TOWNPTS else None
     desc = f"{t['n']} is one of the lake communities around Lake Wallenpaupack{', about ' + format(mi(t, tn), '.1f') + ' miles from ' + tn['n'] if tn else ''}. See it on the 3D map, with the nearest marinas, public access and places to eat."
     body = maphero(t['x'], t['z'], 'Lake community', t['n'], desc, f'<a class="btn" href="/?c={sl(t["n"])}">See {e(t["n"])} on the 3D map</a><a class="btn ghost" href="/guide/communities.html">All lake communities</a>') + f'''
@@ -116,6 +143,9 @@ if os.path.exists('../docs/audience.json'):
 <h2>What you can buy</h2><p>Annual subscriptions. Prices set {_dd(_PR["set"]).strftime("%B %-d, %Y")}.</p>{_fo}<div class="of">
 {''.join(f'<div><h3>{e(q["n"])}</h3><p>{e(q["lead"])}</p><ul>' + ''.join(f'<li>{e(x)}</li>' for x in q["points"]) + f'<li>Always marked ‘Sponsored’</li></ul><p class="pr">${q["price"]:,} {e(_PR["term"])}<small>{e(q.get("per") or q.get("also") or "")}</small></p></div>' for q in _PR["products"])}
 <div><h3>Free listing</h3><p>{e(_B["free"])}</p><p class="pr">Free</p></div></div><p class="fine">{e(_PR["fine"])}</p>
+<h2>For lake communities</h2><p>A full page for your community: every amenity on the 3D map with its hours, contacts and photos from your own website, your events, and the community shown on its own with everything else faded back.</p>
+<div class="of"><div><h3>Community page</h3><p>See how it looks. Wallenpaupack Lake Estates is set up as the example.</p><ul><li>Pools, beaches, courts, lodges and the office, each on the map</li><li>Hours, fees and phone numbers in one place</li><li>Weekly and upcoming events</li></ul><p class="pr">Price on request<small>Built to order for each community</small></p><p><a class="btn" href="/community/wallenpaupack-lake-estates.html">See the example page</a> <a class="btn ghost" href="/?c=wallenpaupack-lake-estates">See it on the map</a></p></div></div>
+<p class="fine">The example was built from the association's public website and is not an official page of the association.</p>
 <p><a href="/?demo">See a sample featured pin on the map</a> · <a href="/visit/?demo">See a sample visitor guide message</a></p>
 <h2>Ask about advertising</h2><p>Tell us the business and what you have in mind.</p><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap">{_ask}</div>
 <p class="fine">Figures are read from {e(_A["source"])} on {_dd(_A["read"]).strftime("%B %-d, %Y")}; counting began {_dd(_A["started"]).strftime("%B %-d, %Y")}. It uses no cookies and does not identify anyone. The counts include the map maker’s own visits. {e(_B["fine"])}</p>'''

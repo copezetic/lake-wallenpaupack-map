@@ -1,6 +1,6 @@
 {
  "_note": "Advertising prices shown on /advertise/. Annual subscriptions. Set by DeWitt 2026-12-03. Edit here and rebuild.",
- "set": "2026-12-03",
+ "set": "2026-12-04",
  "term": "a year",
  "products": [
   {"n": "Featured pin", "price": 300, "lead": "Stand out on the map and in the guides.", "points": ["A larger pin that is always on the map, even from far out", "First place in your town's guide", "Your own photo, a few lines in your words, and a link to your site"]},
@@ -9,7 +9,7 @@
   {"n": "Banner or visitor guide message", "price": 750, "lead": "A short sponsored message in front of people planning a visit.", "points": ["A title, a line or two and a button to your site", "Shared with only a few other advertisers", "Change the wording through the year"]},
   {"n": "Guide sponsor", "price": 1200, "lead": "Your name on a whole guide, such as restaurants, events or winter.", "points": ["One sponsor for each guide", "Named at the top of the guide with a link"]},
   {"n": "Real estate agent package", "price": 500, "lead": "For agents who sell around the lake.", "points": ["Your own link that opens the map with your name and contact details", "A place on the real estate page"]},
-  {"n": "Community sponsor", "price": 250, "per": "for each community", "lead": "For agents: your name on one lake community's page.", "points": ["One agent for each community", "Does not suggest any tie to the community or its association"]}
+  {"n": "Community Real Estate Expert", "price": 1000, "per": "for each community", "lead": "For agents: be the named real estate expert on one lake community's page.", "points": ["One agent for each community, first come, first served", "Your name, photo and contact details on the community's page", "Community pages are still being built out; they fill in as communities send amenities and events", "Does not suggest any tie to the community or its association"]}
  ],
  "founding": {"title": "Founding offer", "text": "The first 20 advertisers pay half price for their first year. Renewal is at the listed price.", "limit": 20, "set": "2026-12-03"},
  "community": {"set": "2026-12-03", "products": [{"n": "Full community page", "setup": 1500, "price": 750, "lead": "For a community with pools, beaches, a marina, lodges and events.", "points": ["Every amenity on the 3D map with hours, fees, contacts and photos from your own website", "The community shown on its own, with the rest of the map faded back", "Weekly and upcoming events, as you send them"]}, {"n": "Small community page", "setup": 750, "price": 400, "lead": "For a community with fewer than about 10 places and no events.", "points": ["Every amenity on the 3D map with hours and contacts", "The community shown on its own"]}, {"n": "Monthly events upkeep", "price": 500, "add": true, "lead": "Optional. We update your events every month.", "points": ["Added to either page"]}], "founding": "The first three communities pay no setup fee on a full community page."},

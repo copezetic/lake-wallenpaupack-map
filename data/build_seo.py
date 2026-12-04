@@ -65,7 +65,7 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack'):
 <body><header class="bar"><a class="logo" href="/"><img src="/logo.svg" alt="" width="34" height="34">WallyMap</a><nav aria-label="Sections"><a href="/guide/restaurants.html">Eat &amp; drink</a><a href="/guide/events.html">Events</a><a href="/guide/things-to-do.html">Things to do</a><a href="/guide/boat-rentals.html">On the water</a><a href="/guide/places-to-stay.html">Stay</a><a href="/guide/">All guides</a><a href="/visit/">Visitor guide</a></nav><a class="btn" href="/">Open the 3D map</a></header><main>
 {f'<div class="kick">{e(kick)}</div>' if kick else ''}{body}
 <h2>More guides</h2><nav class="g">{nav}</nav>
-<p><a href="/advertise/">Advertise on WallyMap: visitor figures and options</a> · <a href="https://www.facebook.com/wallymap" rel="noopener">WallyMap on Facebook</a></p>
+<p><a href="/advertise/">Advertise on WallyMap: visitor figures and options</a> · <a href="https://www.facebook.com/wallymap" rel="noopener">WallyMap on Facebook</a> · <a href="https://www.instagram.com/wallymapcom/" rel="noopener">Instagram</a></p>
 <p class="fine">An independent map of Lake Wallenpaupack, not affiliated with the places shown. Details come from the sources named and can be out of date: check with the place before you go. Page built {TODAY}.</p></main><!-- Cloudflare Web Analytics: page views only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "671646e84d3f4599956f46f296fa6530"}}'></script></body></html>"""
     os.makedirs(os.path.dirname('../docs/' + path), exist_ok=True); open('../docs/' + path, 'w').write(doc); URLS.append(path)
 URLS = []

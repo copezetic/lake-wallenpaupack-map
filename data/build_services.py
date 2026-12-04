@@ -17,6 +17,8 @@ GROUPS = [
  ('Pests, locks and damage repair', ['pest_control_service', 'key_and_locksmith', 'fire_and_water_damage_restoration']),
  ('Towing', ['towing_service']),
  ('Veterinarians', ['veterinarian']),
+ ('Banks and credit unions', ['bank_or_credit_union', 'bank', 'credit_union']),
+ ('Attorneys and notaries', ['attorney_or_law_firm', 'legal_service', 'personal_injury_law', 'criminal_defense_law', 'real_estate_attorney', 'estate_planning_law', 'family_practice_law', 'notary_public']),
 ]
 SKIP = re.compile(r'blue rhino|propane exchange|minutekey|auxiliary|learning center|garden center', re.I)
 KIND = {k: g for g, ks in GROUPS for k in ks}; out = {g: [] for g, _ in GROUPS}; seen = set()
@@ -27,6 +29,7 @@ for l in open('places_overture.geojsonl'):
     lon, lat = f['geometry']['coordinates'][:2]
     if not (A['W'] <= lon <= A['E'] and A['S'] <= lat <= A['N']): continue
     key = re.sub(r'[^a-z0-9]', '', n.lower())[:18]
+    if KIND[pr].startswith('Banks'): key += str(round(lat, 3)) + str(round(lon, 3))      # each branch is its own listing
     if key in seen: continue
     seen.add(key)
     if n.isupper() and len(n) > 4: n = n.title()
@@ -36,6 +39,16 @@ for l in open('places_overture.geojsonl'):
     if p.get('phones'): it['ph'] = p['phones'][0]
     if p.get('websites'): it['url'] = p['websites'][0]
     out[KIND[pr]].append(it)
+# hand corrections: not a bank or law office, or an old name sharing one branch's address and phone with the current name
+DROP = {'Coinstar', 'Dimeco Inc', 'Pennstar Bank', 'FNCB Bank', 'Farmers & Merchants Bank', 'Blooming Grove State Police Department', 'Cjs Violations Services',
+        'Tunlar Agency', 'Meagher Ellis, Inc', 'Farley & Bernathy Llc'}
+RENAME = {'Steven Esq. Burlein': 'Steven Burlein, Esq.', 'Bugaj / Fischer, Pc': 'Bugaj / Fischer, PC'}
+for g in out:
+    keep, sa = [], set()
+    for it in out[g]:
+        if it['n'] in DROP or (it['n'], it.get('a')) in sa: continue
+        sa.add((it['n'], it.get('a'))); it['n'] = RENAME.get(it['n'], it['n']); keep.append(it)
+    out[g] = keep
 groups = [{'t': g, 'items': sorted(v, key=lambda x: x['n'].lower())} for g, v in out.items() if v]
 json.dump({'_note': 'Trades and services inside the map area, from Overture Maps place data. Not pins. Not checked, licensed-verified or recommended.',
            'intro': 'Who to call around the lake. These are listings from public map data, in alphabetical order: nobody has checked licences, insurance or quality, and being listed is not a recommendation.',

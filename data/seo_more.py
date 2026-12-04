@@ -107,11 +107,11 @@ if os.path.exists('../docs/gas.json'):
 if os.path.exists('../docs/services.json'):
     _SV = J('services'); _PW = J('outages')
     _fph = lambda v: (lambda d: f'({d[-10:-7]}) {d[-7:-4]}-{d[-4:]}' if len(d) >= 10 else v)(re.sub(r'\D', '', v))
-    _SI = {'Emergency': '🚒', 'Plumbing': '🚿', 'Electric': '⚡', 'Septic': '💧', 'Trash': '♻️', 'Propane': '🔥', 'Property': '🧹', 'Builders': '🔨', 'Excavation': '🚜', 'Yard': '🌳', 'Pests': '🔐', 'Towing': '🛻', 'Veterinar': '🐾'}
+    _SI = {'Emergency': '🚒', 'Plumbing': '🚿', 'Electric': '⚡', 'Septic': '💧', 'Trash': '♻️', 'Propane': '🔥', 'Property': '🧹', 'Builders': '🔨', 'Excavation': '🚜', 'Yard': '🌳', 'Pests': '🔐', 'Towing': '🛻', 'Veterinar': '🐾', 'Banks': '🏦', 'Attorneys': '⚖️'}
     def _svc(it, gi, ii, ic, kd): return _pp(f'sv-{gi}-{ii}', it['n'], kd, it.get('lat'), it.get('lon'), facts=[v for v in (('Address', it['a']) if it.get('a') else None, ('Phone', it['ph']) if it.get('ph') else None) if v],
                                          sub=_fph(it['ph']) if it.get('ph') else '', url=it.get('url'), href=it.get('url', ''), maph='/?services', badge=f'<span class="ico">{ic}</span>')
     _sg = [(sl(g['t']), g['t'], [_svc(it, gi, ii, next((v for k, v in _SI.items() if g['t'].startswith(k)), '🔧'), g['t']) for ii, it in enumerate(g['items'])]) for gi, g in enumerate(_SV['groups'])]
-    cardguide('utilities-and-services', 'Utilities and local services around Lake Wallenpaupack', 'Who to call around Lake Wallenpaupack: power outages, plumbers, electricians, septic and trash services, property managers, builders and emergency services. Search by name, filter by trade or town.',
+    cardguide('utilities-and-services', 'Utilities and local services around Lake Wallenpaupack', 'Who to call around Lake Wallenpaupack: power outages, plumbers, electricians, septic and trash services, property managers, builders, banks, attorneys and emergency services. Search by name, filter by trade or town.',
           _sg, 'Search by name or trade, e.g. plumber', f'<p class="fine">{e(_SV["fine"])}</p>', mapq='?services', noun='listing|listings', keep=True,
           pre='<p><b>In an emergency, call 911.</b></p><h2>Power</h2><ul class="l">' + ''.join(f'<li><b>{e(u["n"])}</b><small><a href="{e(u["map"])}" rel="nofollow noopener">Live outage map</a> · <a href="{e(u["report"])}" rel="nofollow noopener">report an outage</a> · {e(u["phone"])}</small></li>' for u in _PW['utilities']) + f'</ul><p>{e(_SV["intro"])}</p>')
 

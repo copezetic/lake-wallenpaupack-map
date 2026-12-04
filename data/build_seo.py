@@ -268,14 +268,14 @@ _TDG = ([_SKI] + [_TDG[i] for i in (1, 2, 0, 3, 4)]) if _COLDNOW else (_TDG + [_
 _tdp = [p for p in cat('nature') + [p for p in POIS if p['cat'] != 'nature' and re.search(r'Ski resort', p.get('kind', ''))] if 'Tanglwood' not in p['name']]  # Tanglwood: no site of its own and not confirmed as operating
 _tdw = re.compile(r'Golf|Amusement|Zoo|Fairground|Picnic|Stable')
 cardguide('things-to-do', 'Things to do around Lake Wallenpaupack', ('Museums, galleries, music, winter sports, parks and farms around the lake, with the cold-season choices first.' if _COLDNOW else 'Parks, golf courses, museums, galleries, farms and historic sites around the lake.') + ' Search by name, filter by type or town, and tap a dot on the map.',
-    _bykind(_tdp, [(s_, t_, r_) for s_, t_, r_ in _TDG]), 'Search things to do', _PFINE, keep=False, pre='<p><a class="btn" href="/guide/winter.html">❄️ Winter: ice fishing, snowmobiling, skiing and sledding</a></p>' if _COLDNOW else '',
+    _bykind(_tdp, [(s_, t_, r_) for s_, t_, r_ in _TDG]), 'Search things to do', _PFINE, keep=False, pre='<p><a class="btn" href="/guide/winter.html">❄️ Winter: Winterfest, the Santa train, axe throwing, golf simulators, ice fishing and skiing</a></p>' if _COLDNOW else '',
     notes={p['id']: 'Mainly a warm-weather outing. Check that it is open before going.' for p in _tdp if _COLDNOW and (_tdw.search(p.get('kind', '')) or (p.get('kind') == 'Farm' and not re.search(r'Maple|Tree', p['name'])))})
 d = J('winter')
 def _wc(it, gi, ii, ic):
     q = BY.get(it.get('poi')); la, lo = (q['dlat'], q['dlon']) if q else (it.get('lat'), it.get('lon'))
     return _pp(f'w-{gi}-{ii}', it['n'], it.get('kind', ''), la, lo, cat='nature', badge=f'<span class="ico">{ic}</span>', note=it.get('note', ''), url=it.get('url'), urlw=it.get('link', 'Source'),
                href=(f'/place/{slugs[q["id"]]}.html' if q and q['id'] in slugs else it.get('url', '')), maph=f'/?p={q["id"]}' if q else None, **({'ph': _PH[q['id']]} if q and q['id'] in _PH else {}))
-cardguide('winter', 'Winter at Lake Wallenpaupack: ice fishing, snowmobiling and skiing', 'What to do around Lake Wallenpaupack when it freezes: ice fishing, snowmobile trails, cross-country skiing and snowshoeing, skating, sledding and the nearest ski hill, each from the agency or place that runs it.',
+cardguide('winter', 'Winter at Lake Wallenpaupack: ice fishing, snowmobiling and skiing', 'What to do around Lake Wallenpaupack in winter: Hawley Winterfest and the Santa train, indoor axe throwing, golf simulators and bowling, then ice fishing, snowmobile trails, cross-country skiing, skating, sledding and the nearest ski hill, each from the place that runs it.',
     [(g['id'], g['title'], [_wc(it, gi, ii, g['icon']) for ii, it in enumerate(g['items'])]) for gi, g in enumerate(d['groups'])], 'Search winter activities', f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), noun='idea|ideas', keep=True,
     pre='<h2>How thick is thick enough?</h2><div class="st">' + ''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in d['ice']['tiles'])
         + f'</div><p class="fine" style="margin-top:8px">General guidance from the <a href="{e(d["ice"]["source"]["url"])}" rel="nofollow noopener">{e(d["ice"]["source"]["n"])}</a>, which also says never to assume ice is safe. Nobody measures the ice on Lake Wallenpaupack.</p>')

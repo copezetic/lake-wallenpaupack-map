@@ -1116,5 +1116,11 @@
   "url": "https://wleonline.org/site/campgrounds-amenities/",
   "photo": "https://wleonline.org/site/wp-content/uploads/2022/04/camp11.jpg",
   "photoCredit": "wleonline.org"
+ },
+ {
+  "id": "ov-f509ed4c-5c6",
+  "drop": true,
+  "was": "Rolly's Pizza & Grill",
+  "why": "closed, per DeWitt 2026-12-04"
  }
 ]

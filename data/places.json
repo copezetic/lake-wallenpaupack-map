@@ -1122,5 +1122,140 @@
   "drop": true,
   "was": "Rolly's Pizza & Grill",
   "why": "closed, per DeWitt 2026-12-04"
+ },
+ {
+  "id": "ov-388e1a6d-bd0",
+  "drop": true,
+  "was": "Bà & Me",
+  "why": "closed 2026-06-28 (Radio Catskill, 2026-06-10); per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-a3030e52-b29",
+  "drop": true,
+  "was": "Ba & Me Cafe",
+  "why": "duplicate of the closed Bà & Me; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-c89473e0-4bf",
+  "drop": true,
+  "was": "Brankos Patisserie du Jour",
+  "why": "shown closed on two directories, no activity since June 2025; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-9d792eb3-949",
+  "drop": true,
+  "was": "Cordaro's Restaurant",
+  "why": "listed permanently closed, property for sale, site taken over by spam; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-51876a32-64b",
+  "drop": true,
+  "was": "Angell's Dairy Bar",
+  "why": "old name of Backroads Cafe and Dairy Bar, same spot; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-b4aeea35-e4a",
+  "drop": true,
+  "was": "Ehrhardt's Waterfront Resort",
+  "why": "now Silver Birches (sold 2015), already on the map at the same address; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "rubber-duckie-boat-rentals-693328402",
+  "drop": true,
+  "was": "Rubber Duckie Boat Rentals",
+  "why": "duplicate of Rubber Duckie Boat Rental; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-854f97f3-c65",
+  "patch": {
+   "facts": [
+    [
+     "Address",
+     "106 Bungalow Ln, Hawley"
+    ],
+    [
+     "Phone",
+     "570-226-3930"
+    ]
+   ]
+  },
+  "why": "moved, per its own website; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-a6f1d005-39b",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-dfb4bef7-a28",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-605f9a86-6a4",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-c219e454-45d",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-ad99115e-918",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "spanky-s-country-restaurant-6139566578",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-00053770-d99",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-39744847-c21",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-b38f29e2-603",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-15372b1f-58a",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-f360a0d1-f53",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website now serves spam; per the WallyMap business check 2026-12-04"
  }
 ]

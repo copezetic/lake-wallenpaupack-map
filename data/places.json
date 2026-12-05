@@ -1226,9 +1226,10 @@
  {
   "id": "ov-00053770-d99",
   "patch": {
-   "url": ""
+   "url": "",
+   "name": "Moonshadow Inn"
   },
-  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04; 87 Milanville Rd is the Moonshadow Inn"
  },
  {
   "id": "ov-39744847-c21",
@@ -1247,9 +1248,10 @@
  {
   "id": "ov-15372b1f-58a",
   "patch": {
-   "url": ""
+   "url": "",
+   "name": "Blue Ridge Lumber Co."
   },
-  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04"
+  "why": "listed website was dead, spam or another business; per the WallyMap business check 2026-12-04; Gumble Brothers reopened as Blue Ridge Lumber Co. in February 2023"
  },
  {
   "id": "ov-f360a0d1-f53",
@@ -1257,5 +1259,356 @@
    "url": ""
   },
   "why": "listed website now serves spam; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-6649fd4f-e2a",
+  "drop": true,
+  "was": "BiBimBus",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-55f78ff4-e8c",
+  "drop": true,
+  "was": "CB CB Hot Dogs",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-ac9cdbc3-84f",
+  "drop": true,
+  "was": "Carini Pizza & Pasta",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-bdc85eab-ae5",
+  "drop": true,
+  "was": "Deacon Hill",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-d47374f6-b18",
+  "drop": true,
+  "was": "Grandma's Candy Carousel",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-d62a8d9f-32b",
+  "drop": true,
+  "was": "Greshams Landing",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-d4ad9d07-c90",
+  "drop": true,
+  "was": "Habaneros Tacos",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-3d6d61ee-1c1",
+  "drop": true,
+  "was": "Hollows Hot Dogs",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-5937cc9c-ca1",
+  "drop": true,
+  "was": "Honesdale Candy Mix",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "la-casa-de-brewer-14067346832",
+  "drop": true,
+  "was": "La Casa De Brewer",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-dff810ae-5b6",
+  "drop": true,
+  "was": "Laurel Ridge Restaurant",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-f7c7fb69-430",
+  "drop": true,
+  "was": "Ledgedale BBQ Pit & Country Store",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "limerick-tavern-885546827",
+  "drop": true,
+  "was": "Limerick Tavern",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-695503f3-f3c",
+  "drop": true,
+  "was": "Maple City Beverage",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "oreganato-s-7837410058",
+  "drop": true,
+  "was": "Oreganato's",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-37b5d152-242",
+  "drop": true,
+  "was": "Piero's Pizza",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-ff08d7f8-05a",
+  "drop": true,
+  "was": "Pocono Pizza",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-2a9ad959-976",
+  "drop": true,
+  "was": "Rule 62 Cafe",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-66c12200-e71",
+  "drop": true,
+  "was": "The Beach House at Fawn Lake",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "the-ellendale-1222576113",
+  "drop": true,
+  "was": "The Ellendale",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-c5d4b34e-8c0",
+  "drop": true,
+  "was": "The Summit at Maple Grove",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-5e228963-3cc",
+  "drop": true,
+  "was": "Two Guys From Italy Pizzeria",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-eb0a4dca-f3d",
+  "drop": true,
+  "was": "paradise woods",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-5f70716d-d41",
+  "drop": true,
+  "was": "Albatross Resort",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-3ac28946-e54",
+  "drop": true,
+  "was": "Bigly Rock Inn",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "brass-bed-hotel-7223278496",
+  "drop": true,
+  "was": "Brass Bed Hotel",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-88cce22b-f74",
+  "drop": true,
+  "was": "Camp Beaver",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "camp-ladore-7859476595",
+  "drop": true,
+  "was": "Camp Ladore",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-7e99c54e-0d4",
+  "drop": true,
+  "was": "Camp Sunrise",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-13935cf9-1b3",
+  "drop": true,
+  "was": "Camp Tiewonon",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-0c3c94d5-68e",
+  "drop": true,
+  "was": "Chateau Dunay",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-be80ddc4-d08",
+  "drop": true,
+  "was": "Hideout Main Lodge",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-596eeec9-9fc",
+  "drop": true,
+  "was": "Lakehouse Q",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-a7d4d986-292",
+  "drop": true,
+  "was": "Lukan's Farm Resort",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-4d0a1964-fec",
+  "drop": true,
+  "was": "Maple Ridge Cabin",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-239e439b-2b3",
+  "drop": true,
+  "was": "Oleary Log Cabin Lake Resort",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-d405f2c0-e6a",
+  "drop": true,
+  "was": "Pocono Springs Estates Home",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-9c92e6a6-5e3",
+  "drop": true,
+  "was": "SSCA",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-b00dcf18-dcb",
+  "drop": true,
+  "was": "T&Z's Log Cabin",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-fc23df29-7f2",
+  "drop": true,
+  "was": "Tall Hill Lake House",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-ac6151a4-642",
+  "drop": true,
+  "was": "The Coopie Dog Inn",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-7850696c-2eb",
+  "drop": true,
+  "was": "The Rex Hotel",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-bff72e10-d7b",
+  "drop": true,
+  "was": "Tins Lee Camp",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-636e13be-5f0",
+  "drop": true,
+  "was": "Tranquility Falls, Greentown, Pa",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "white-deer-camp-7857101969",
+  "drop": true,
+  "was": "White Deer Camp",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "marina-710688192",
+  "drop": true,
+  "was": "Marina",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "marina-1290297445",
+  "drop": true,
+  "was": "Marina",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-f20104a7-0cd",
+  "drop": true,
+  "was": "Pine Crest Marina",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-ef7389cc-56a",
+  "drop": true,
+  "was": "Bells Bling Boutique",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "bill-case-polaris-7902775750",
+  "drop": true,
+  "was": "Bill Case Polaris",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "bubble-babez-bath-company-7836352344",
+  "drop": true,
+  "was": "Bubble Babez Bath Company",
+  "why": "duplicate, private or no trace of a public business; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "hayes-s-market-9307614564",
+  "drop": true,
+  "was": "Hayes's Market",
+  "why": "closed for good (WNEP, 2024-09-16); per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-7b4fc259-bf7",
+  "drop": true,
+  "was": "Gordmans",
+  "why": "chain liquidated in 2020; Hobby Lobby lists the address; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-bd1849ea-95d",
+  "drop": true,
+  "was": "Castek Floral Shop-CLOSED",
+  "why": "the listing itself says closed; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-7c68cf1b-fc1",
+  "drop": true,
+  "was": "John's General Store",
+  "why": "placeholder website, listed permanently closed; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-c04ed532-c46",
+  "drop": true,
+  "was": "Three Bakers",
+  "why": "wholesale bakery reported out of business (2025); per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-fac641f3-379",
+  "patch": {
+   "name": "NAPA Auto Parts – Hamlin"
+  },
+  "why": "listed by NAPA at the same address and phone; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-4f46ebee-11d",
+  "patch": {
+   "name": "Gravity Restaurant & Bar",
+   "kind": "Restaurant"
+  },
+  "why": "its own site is now Gravity Restaurant & Bar, no lodging; per the WallyMap business check 2026-12-04"
  }
 ]

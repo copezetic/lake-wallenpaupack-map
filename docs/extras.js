@@ -603,7 +603,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
     const RE = key === 'realtors', C = BZ[key] || {}, mail = CT.email ? `<a class="btn pri" href="mailto:${esc(CT.email)}?subject=${encodeURIComponent(RE ? 'Lake Wallenpaupack map: real estate' : 'Lake Wallenpaupack map: our community')}">Email ${esc(CT.email)}</a>` : '';
     openSheet(RE ? 'For agents' : 'For communities', C.title || 'For lake communities', (BZ.purpose ? `<p>${esc(BZ.purpose)}</p>` : '') + (C.intro ? `<p>${esc(C.intro)}</p>` : '') +
       ((C.now || []).length ? `<div class="sec">Available now</div>${UL(C.now)}` : '') + ((C.coming || []).length ? `<div class="sec">Coming</div>${UL(C.coming)}` : '') +
-      `<div class="acts">${mail}${RE ? '<a class="btn" href="/guide/real-estate.html">Market figures</a>' : ''}<a class="btn" href="/guide/communities.html">All lake communities</a><a class="btn" href="?host">Make a ${RE ? 'house' : 'guest'} link</a></div>` + `<p class="fine">${esc(C.fine || '')}</p>`);
+      `<div class="acts">${mail}${RE ? '<a class="btn" href="/advertise/">Prices and options</a><a class="btn" href="/guide/real-estate.html">Market figures</a>' : ''}<a class="btn" href="/guide/communities.html">All lake communities</a><a class="btn" href="?host">Make a ${RE ? 'house' : 'guest'} link</a></div>` + `<p class="fine">${esc(C.fine || '')}</p>`);
   }
   function bizSheet(){
     const mail = CT.email ? `<a class="btn pri" href="mailto:${esc(CT.email)}?subject=${encodeURIComponent('Lake Wallenpaupack map: featured pin')}">Email ${esc(CT.email)}</a>` : '';

@@ -41,7 +41,7 @@ def _full(t, c, desc):
     return (_CPCSS + maphero(t['x'], t['z'], 'Lake community', t['n'], desc, f'<a class="btn" href="/?c={sl(t["n"])}">See {e(t["n"])} on the 3D map</a><a class="btn ghost" href="{e(c["source"]["url"])}" rel="nofollow noopener">Association website</a>')
             + f'<div class="cx"><b>For property owners and guests</b>{e(c["access"])}</div>' + sec + evs
             + f'<h2>Around the community</h2><h3>Nearest marinas</h3>{nl(t, MAR, 3)}' + ('<h3>Nearest public beach or launch</h3>' + nl(t, ACC, 3) if ACC else '') + f'<h3>Places to eat nearby</h3>{nl(t, FOOD, 6)}<h3>Things to do nearby</h3>{nl(t, FUN, 4)}'
-            + f'<p><a href="/guide/real-estate.html">Housing market figures for the lake area →</a></p><p class="fine">{e(c["fine"])} Details checked {_d(c["checked"]).strftime("%B %-d, %Y")}. The outline on the map is from the U.S. Census Bureau.</p>')
+            + expert_section(t['n']) + f'<p><a href="/guide/real-estate.html">Housing market figures for the lake area →</a></p><p class="fine">{e(c["fine"])} Details checked {_d(c["checked"]).strftime("%B %-d, %Y")}. The outline on the map is from the U.S. Census Bureau.</p>')
 _cp = []
 for t in COMS_:
     if t['n'] in _CPG:
@@ -55,6 +55,7 @@ for t in COMS_:
     body = maphero(t['x'], t['z'], 'Lake community', t['n'], desc, f'<a class="btn" href="/?c={sl(t["n"])}">See {e(t["n"])} on the 3D map</a><a class="btn ghost" href="/guide/communities.html">All lake communities</a>') + f'''
 <h2>Nearest marinas</h2>{nl(t, MAR, 3)}{'<h2>Nearest public beach or launch</h2>' + nl(t, ACC, 3) if ACC else ''}
 <h2>Places to eat nearby</h2>{nl(t, FOOD, 6)}<h2>Things to do nearby</h2>{nl(t, FUN, 4)}
+{expert_section(t['n'])}
 <p><a href="/guide/real-estate.html">Housing market figures for the lake area →</a></p>
 <p class="fine">Community names and positions are from the county's 2012 map of lake developments and landmarks, placed to within about 100 metres; the position marks where the community meets the lake. Most are private. This page is not affiliated with the community or its association, and says nothing about its rules or amenities.</p>'''
     page(f'community/{sl(t["n"])}.html', f'{t["n"]} · Lake Wallenpaupack community | WallyMap', desc, body, kick='')

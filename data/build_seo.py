@@ -325,6 +325,7 @@ guide('beer-wine-trail', d['title'], d['intro'], body, '?trail=beer-wine')
 for old_slug, target in DETAILS.get('pageAliases', {}).items():
     if target in slugs and old_slug != slugs[target]:
         page('place/'+old_slug+'.html', 'Updated place listing | WallyMap', 'This place listing has moved or changed.', '<h1>Updated place listing</h1><p>This old listing has been replaced by '+plink(target)+'.</p><a class="btn" href="/?p='+e(target)+'">Open the current map pin</a>')
+exec(open('seo_agents.py').read())
 if os.path.exists('../docs/market.json'):
     exec(open('seo_market.py').read())
 exec(open('seo_more.py').read())

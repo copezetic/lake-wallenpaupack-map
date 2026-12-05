@@ -1,6 +1,15 @@
 {
-  "_note": "Agents whose listing links work. Key = the code in the link (?ag=code). 'until' is the last paid day (YYYY-MM-DD); after it the link opens the plain map.",
+  "_note": "Agents with a current subscription. Key = the code in their links (?ag=code). 'until' is the last paid day (YYYY-MM-DD); after it links open the plain map and the agent drops off the pages at the next build. Optional: phone, email, url, photo (path under /img/), blurb (their words, one or two lines), page: true (listed on the real estate page), communities: [exact community names] (Community Real Estate Expert, one agent each).",
   "agents": {
-    "demo": {"name": "Sample Agent", "firm": "Sample Realty (demonstration only)", "phone": "", "url": "", "until": "2099-12-31"}
+    "demo": {
+      "name": "Sample Agent",
+      "firm": "Sample Realty (demonstration only)",
+      "phone": "(570) 555-0100",
+      "url": "",
+      "until": "2099-12-31",
+      "email": "agent@example.com",
+      "blurb": "A demonstration entry. This agent does not exist.",
+      "page": true
+    }
   }
 }

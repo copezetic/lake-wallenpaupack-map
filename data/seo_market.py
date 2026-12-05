@@ -11,6 +11,7 @@ for k, hs in MK['history'].items():
 body = f'''<style>{TB}</style><h2>{MN} at a glance</h2>{cty}
 <h2>Around the lake, by ZIP code</h2><div class="tw"><table>{head}{''.join(mrow(z, f"{z['n']} ({z['zip']})") for z in MK['zips'])}</table></div>
 <p class="fine">ZIP codes with only a handful of listings swing widely from month to month.</p>{hist}
+{agents_section()}
 <h2>A second-home market</h2><div class="st">{''.join(f'<div><b>{s["share"]:.1f}%</b><span>{e(s["n"])}: housing units kept for seasonal or occasional use</span></div>' for s in MK['seasonal'])}</div>
 <p class="fine">Listing figures: <a href="{e(MK['source_url'])}" rel="nofollow noopener">{e(MK['source'])}</a>, residential listings data for {MN}. They describe homes listed for sale (asking prices), not recorded sale prices, and cover whole counties and ZIP codes, not just lakefront. Seasonal housing shares: U.S. Census Bureau, American Community Survey 5-year estimates. General information only, not an appraisal or advice.</p>'''
 guide('real-estate', 'Lake Wallenpaupack real estate market', f'Housing market statistics for the Lake Wallenpaupack area in {MN}: asking prices, homes for sale and days on market for Pike and Wayne counties and the ZIP codes around the lake.', body)

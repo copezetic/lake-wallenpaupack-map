@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-05",
  "fireworks": {
   "lat": 41.4525,
   "lon": -75.187,
@@ -562,6 +562,102 @@
    "where": "Stourbridge Line, Honesdale Station",
    "note": "Ninety-minute round trip through the winter countryside. The railroad lists it for December and January; later dates are on its calendar.",
    "url": "https://www.thestourbridgeline.net/"
+  },
+  {
+   "n": "Letters to Santa",
+   "d0": "2026-12-11",
+   "time": "4–6 pm",
+   "where": "520 Church St, Hawley",
+   "note": "Free Winterfest stop where children can write their letters to Santa. Listed by the Downtown Hawley Partnership.",
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "The Lyric Consort",
+   "d0": "2026-12-11",
+   "time": "7:30 pm",
+   "where": "Vault 240, 240 Main Ave, Hawley",
+   "note": "Ticketed Winterfest evening concert at Vault 240. Listed by the Downtown Hawley Partnership.",
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "Hawley Public Library Winterfest Day",
+   "d0": "2026-12-12",
+   "where": "Hawley Public Library, 103 Main Ave",
+   "note": "Author signings, children's crafts and raffle baskets at the library during Winterfest. Listed by the Downtown Hawley Partnership.",
+   "lat": 41.47789,
+   "lon": -75.18368,
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "Pet Photos with the Pike County Humane Society",
+   "d0": "2026-12-12",
+   "where": "Hawley Fire Department, 17 Columbus Ave",
+   "note": "Holiday pet portraits at the firehouse on Winterfest Saturday. Listed by the Downtown Hawley Partnership.",
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "Author Signing at Bluebird Bookstore",
+   "d0": "2026-12-12",
+   "time": "Noon–3 pm",
+   "where": "Bluebird Bookstore, 216 Welwood Ave, Hawley",
+   "note": "Winterfest afternoon book signing at the bookstore. Listed by the Downtown Hawley Partnership.",
+   "lat": 41.47053,
+   "lon": -75.17313,
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "Holiday Open House at Vault 240",
+   "d0": "2026-12-12",
+   "time": "Noon–3 pm",
+   "where": "Vault 240, 240 Main Ave, Hawley",
+   "note": "Winterfest afternoon open house at the venue. Listed by the Downtown Hawley Partnership.",
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "Free Holiday Concert at St. Paul's",
+   "d0": "2026-12-12",
+   "time": "2:30 pm",
+   "where": "St. Paul's Lutheran Church, 401 Church St, Hawley",
+   "note": "Free afternoon holiday concert featuring flute, part of Winterfest. Listed by the Downtown Hawley Partnership.",
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "Rockin' Christmas with Gypsy Trip",
+   "d0": "2026-12-12",
+   "time": "6–9 pm",
+   "where": "Glass - Wine.Bar.Kitchen, 119 Falls Ave, Hawley",
+   "note": "Live holiday rock at the Ledges' wine bar on Winterfest Saturday. Listed by the Downtown Hawley Partnership.",
+   "lat": 41.47224,
+   "lon": -75.17133,
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "Annual Ritz Holiday Concert",
+   "d0": "2026-12-12",
+   "time": "7:30 pm",
+   "where": "Ritz Company Playhouse, 512 Keystone St, Hawley",
+   "note": "The Ritz Holiday Ensemble and guest vocalists give the playhouse's yearly holiday show. Listed by the Downtown Hawley Partnership.",
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "Jake and Friendz",
+   "d0": "2026-12-13",
+   "time": "Noon–3 pm",
+   "where": "Wallenpaupack Brewing Co., 73 Welwood Ave, Hawley",
+   "note": "Sunday afternoon live music at the brewery during Winterfest. Listed by the Downtown Hawley Partnership.",
+   "lat": 41.46572,
+   "lon": -75.18053,
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "Build a Blind Date with a Book Workshop",
+   "d0": "2026-12-13",
+   "time": "Noon–4 pm",
+   "where": "The Grains Bookstore, 305 Penn Ave, Hawley",
+   "note": "Paid craft workshop wrapping a used book as a mystery gift, supplies included. Listed by the Downtown Hawley Partnership.",
+   "lat": 41.47677,
+   "lon": -75.18191,
+   "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
   }
  ],
  "markets": [

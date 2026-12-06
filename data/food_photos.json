@@ -1,6 +1,6 @@
 {
  "_note": "Pictures on the restaurants guide. Each is shown from the restaurant's own website address (never copied here), credited and linked to that site, after a look by eye on the date below. Logos, chain artwork, stock-looking pictures and pictures of staff are left out. Rebuild the candidates with build_food_photos.py fetch, then review before adding.",
- "checked": "2026-12-02",
+ "checked": "2026-12-05",
  "photos": {
   "carini-brick-oven-cafe-7836352315": {
    "name": "Carini Brick Oven Cafe",
@@ -115,6 +115,18 @@
    "src": "https://popmenucloud.com/cdn-cgi/image/width=1200,height=630,format=auto,fit=cover/nusxdghi/f72f9539-f335-4886-9931-2029e8366050.jpg",
    "page": "https://www.summitrestaurant.net/",
    "credit": "summitrestaurant.net"
+  },
+  "ov-04134d5b-ee4": {
+   "name": "Hunter Valley Restaurant",
+   "src": "https://huntervalleyrestaurant.com/assets/images/slider/img_slider_1.jpg",
+   "page": "https://huntervalleyrestaurant.com/",
+   "credit": "huntervalleyrestaurant.com"
+  },
+  "ov-8d502056-163": {
+   "name": "Totem Pole Inn",
+   "src": "https://totempoleinnpa.com/assets/images/index-meta.jpg",
+   "page": "http://totempoleinnpa.com/",
+   "credit": "totempoleinnpa.com"
   }
  },
  "rejected": {

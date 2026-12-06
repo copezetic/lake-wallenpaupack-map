@@ -1610,5 +1610,39 @@
    "kind": "Restaurant"
   },
   "why": "its own site is now Gravity Restaurant & Bar, no lodging; per the WallyMap business check 2026-12-04"
+ },
+ {
+  "id": "ov-7d722515-73a",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed website now serves gambling spam; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-72a4db33-e14",
+  "patch": {
+   "url": ""
+  },
+  "why": "overboards.com is a domain-for-sale page; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-51de4abe-869",
+  "patch": {
+   "url": ""
+  },
+  "why": "shakeplace.com is a domain-for-sale page; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-b38f29e2-603",
+  "patch": {
+   "name": "Tanglwood Resort"
+  },
+  "why": "the resort's own spelling is Tanglwood (9 Crest Dr, Hawley); per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-b2c52693-089",
+  "drop": true,
+  "was": "Sweet Susie's",
+  "why": "same address and phone as Papa's Primo Pizza, 627 Main St Honesdale; no separate listing found; per the WallyMap business check 2026-12-05"
  }
 ]

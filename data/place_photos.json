@@ -1,6 +1,6 @@
 {
  "_note": "Pictures shown from each place's own website, credited and linked, never copied. Reviewed one by one; see build_place_photos.py.",
- "checked": "2026-12-02",
+ "checked": "2026-12-05",
  "photos": {
   "ov-5214c41e-f7a": {
    "name": "Art on the Edge",
@@ -217,6 +217,174 @@
    "src": "https://wbtprod.wpengine.com/wp-content/uploads/2016/02/Wallenpaupack-Boat-Tour.jpg",
    "page": "https://wallenpaupackboattour.com/",
    "credit": "wallenpaupackboattour.com"
+  },
+  "ov-0cacbc3b-091": {
+   "name": "Harmony Presents",
+   "src": "https://harmonyinthewoods.org/wp-content/uploads/2022/04/C246BE54-3270-453E-B279-C04ACFA24887-scaled.jpeg",
+   "page": "https://harmonyinthewoods.org/",
+   "credit": "harmonyinthewoods.org"
+  },
+  "ov-09fd5269-167": {
+   "name": "Maple Hill Farms",
+   "src": "https://images.squarespace-cdn.com/content/v1/58cf25d417bffcb09bd0181a/1490276410030-77XHASLQRFY17JAZTUIO/Banner+Image+Small.jpg",
+   "page": "https://www.maplehillfarmsyrup.com",
+   "credit": "maplehillfarmsyrup.com"
+  },
+  "ov-32d7f5b0-b20": {
+   "name": "Masthope Mountain Community",
+   "src": "https://masthope.org/wp-content/uploads/sites/1856/2022/02/62FC06FD-E935-43D7-B6EF-904BAFC9F818.jpg",
+   "page": "https://masthope.org/",
+   "credit": "masthope.org"
+  },
+  "ov-ffb25bff-9fe": {
+   "name": "The Paupack Blueberry Farm",
+   "src": "https://thepaupackblueberryfarm.files.wordpress.com/2017/01/cropped-blueberry-close-up.jpg",
+   "page": "https://paupackblueberryfarm.com/",
+   "credit": "paupackblueberryfarm.com"
+  },
+  "ov-ad928d2e-b2c": {
+   "name": "Countryside Floral And Greenhouses",
+   "src": "https://countrysidefloral.net/wp-content/uploads/2021/09/Depositphotos_129239154_xl-2015-scaled.jpg",
+   "page": "https://countrysidefloral.net/",
+   "credit": "countrysidefloral.net"
+  },
+  "ov-26806b24-5b7": {
+   "name": "Crum Tree Service",
+   "src": "https://crumtreeservice.com/wp-content/uploads/2024/01/IMG_04.jpg",
+   "page": "https://crumtreeservice.com/",
+   "credit": "crumtreeservice.com"
+  },
+  "dirlam-bros-lumber-7837410027": {
+   "name": "Dirlam Bros. Lumber",
+   "src": "https://dirlams.com/wp-content/uploads/2023/07/boomTruck.jpg",
+   "page": "https://dirlams.com/",
+   "credit": "dirlams.com"
+  },
+  "ov-8ce2ef9a-c85": {
+   "name": "Dirlam Brothers Lumber Co",
+   "src": "https://dirlams.com/wp-content/uploads/2023/07/boomTruck.jpg",
+   "page": "https://dirlams.com/",
+   "credit": "dirlams.com"
+  },
+  "ov-d75618e5-d61": {
+   "name": "Estemerwalt Lumber Products",
+   "src": "https://estemerwaltlumber.com/wp-content/uploads/2026/05/Gemini_Generated_Image_auwgnpauwgnpauwg-1440x959.webp",
+   "page": "https://estemerwaltlumber.com/",
+   "credit": "estemerwaltlumber.com"
+  },
+  "ov-f5333480-e73": {
+   "name": "GCF Arts & Hobbies",
+   "src": "https://images.squarespace-cdn.com/content/v1/6660aa971592122d62379b2b/d8a6965c-bdf8-4199-a7fe-9a21bd0b0769/2e0db435-8f22-4905-9217-8fe7ec137e1b.jpg",
+   "page": "https://www.gcfwebstore.com/",
+   "credit": "gcfwebstore.com"
+  },
+  "ov-184c5868-568": {
+   "name": "Gorgeous Floral",
+   "src": "https://symphony.cdn.tambourine.com/_fusion/gorgeous-floral/media/gorgeousfloral-homepage-header-image-03-6802626741dc1.jpg",
+   "page": "https://www.gorgeous-floral.com/",
+   "credit": "gorgeous-floral.com"
+  },
+  "ov-8bc6c4fe-91d": {
+   "name": "Hawley Antique Exchange",
+   "src": "https://static.wixstatic.com/media/6df9c3_c00d522bdfd64d2e8bad57bb4deb6a3e.png/v1/fill/w_965,h_607,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/6df9c3_c00d522bdfd64d2e8bad57bb4deb6a3e.png",
+   "page": "https://www.haexchange.com/",
+   "credit": "haexchange.com"
+  },
+  "ov-f4d7c836-9d6": {
+   "name": "Hawley Silk Mill",
+   "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-homepage-inhouseexperiences-eat-680f8f3c44c76.jpg",
+   "page": "https://www.hawleysilkmill.com/",
+   "credit": "hawleysilkmill.com"
+  },
+  "ov-2f927eaf-c5a": {
+   "name": "Illumia Skincare Products",
+   "src": "https://illumiaproducts.com/cdn/shop/files/JuliePotterPhotography-IllumiaPhotos-2.jpg?v=1679937676&width=3840",
+   "page": "https://illumiaproducts.com/",
+   "credit": "illumiaproducts.com"
+  },
+  "ov-34d90db9-71a": {
+   "name": "Pet Central",
+   "src": "https://petcentralstores.com/wp-content/uploads/2016/02/pc-1440x578.jpeg",
+   "page": "https://petcentralstores.com/",
+   "credit": "petcentralstores.com"
+  },
+  "ov-d29f4d65-7e0": {
+   "name": "Scrap It Out Weekends",
+   "src": "https://www.scrapitoutweekends.com/uploads/1/3/7/5/137561993/published/staircase.jpg?1713565140",
+   "page": "https://www.scrapitoutweekends.com/",
+   "credit": "scrapitoutweekends.com"
+  },
+  "ov-a1fca46f-c82": {
+   "name": "Serenity & Co.",
+   "src": "https://thisisserenity.com/wp-content/uploads/2026/03/serenity-social-image-1200x630-1.png",
+   "page": "https://thisisserenity.com/",
+   "credit": "thisisserenity.com"
+  },
+  "ski-big-bear-rental-shop-198639309": {
+   "name": "Ski Big Bear Rental Shop",
+   "src": "https://data.ski-bigbear.com/assets/aea20afe-3162-4df9-8e83-228aad34435e?key=og",
+   "page": "https://www.ski-bigbear.com/",
+   "credit": "ski-bigbear.com"
+  },
+  "ov-3b9e3324-dc0": {
+   "name": "Star Spa Services",
+   "src": "https://le-cdn.hibuwebsites.com/dd121d2902634198b372f52e318e277a/dms3rep/multi/opt/Home-Hero-1920w.jpg",
+   "page": "https://www.starspaservices.com/",
+   "credit": "starspaservices.com"
+  },
+  "ov-ffe7a14d-54d": {
+   "name": "The Velvet Maple",
+   "src": "https://static1.squarespace.com/static/5728e3a9f850824dd26eebd0/t/60332fa3ae17b8724c9c096f/1613967269756/30814093_1782568468430984_2732897010009340206_o.jpg?format=1500w",
+   "page": "http://www.thevelvetmaple.com",
+   "credit": "thevelvetmaple.com"
+  },
+  "ov-7546686a-fe9": {
+   "name": "Yarn Over the Falls",
+   "src": "https://yarnoverthefalls.com/cdn/shop/files/social_profile.jpg?v=1757813839",
+   "page": "https://yarnoverthefalls.com/",
+   "credit": "yarnoverthefalls.com"
+  },
+  "ov-54a71ba3-329": {
+   "name": "Camp Havaya",
+   "src": "https://camphavaya.org/wp-content/uploads/2023/09/Copy-of-7-1-23_Saturday-Shabbat-Photos_Z-200-1024x683.jpg",
+   "page": "https://camphavaya.org/",
+   "credit": "camphavaya.org"
+  },
+  "ov-e3b1e91d-537": {
+   "name": "Moshava",
+   "src": "https://moshava.org/wp-content/themes/camp-moshava/images/Machal_hike.JPEG",
+   "page": "https://moshava.org/",
+   "credit": "moshava.org"
+  },
+  "ov-c85ef4f5-c06": {
+   "name": "Poconos, Camelback Mountain Resort",
+   "src": "https://assets.milestoneinternet.com/cdn-cgi/image/f=auto/peregrine-hospitality-parent/392939-camelback-resort/site-images/specials/ski-and-stay-offer-at-camelback-resort-in-tannersville.jpg?width=600&height=315",
+   "page": "https://www.camelbackresort.com/",
+   "credit": "camelbackresort.com"
+  },
+  "ov-790ff68c-632": {
+   "name": "The Lakehouses, Woodloch",
+   "src": "https://www.woodloch.com/wp-content/uploads/2022/07/HERO-pool-poconos-resort-all-inclusive-family-vacations-edited.jpg",
+   "page": "https://www.woodloch.com",
+   "credit": "woodloch.com"
+  },
+  "ov-d9e01c51-d9b": {
+   "name": "Freedom Boat Club",
+   "src": "https://img1.wsimg.com/isteam/ip/f815cf5d-dd79-459a-b780-fb812bf1cacd/i-T4kvczG-X3.jpg",
+   "page": "https://poconoboatclub.com/",
+   "credit": "poconoboatclub.com"
+  },
+  "ov-91ef4002-a9d": {
+   "name": "New Wave Marine",
+   "src": "https://www.newwavemarinepa.com/img/banner-fall-2026.jpg",
+   "page": "https://www.newwavemarinepa.com/",
+   "credit": "newwavemarinepa.com"
+  },
+  "ov-79f4ac97-e71": {
+   "name": "Pocono Action Sports",
+   "src": "https://static.wixstatic.com/media/cdf3c1_6db4a9464354416abde474ff111e1f6f~mv2.jpg/v1/fill/w_2500,h_1666,al_c/cdf3c1_6db4a9464354416abde474ff111e1f6f~mv2.jpg",
+   "page": "https://www.poconoactionsports.com/",
+   "credit": "poconoactionsports.com"
   }
  },
  "rejected": {

@@ -1861,5 +1861,116 @@
    ]
   ],
   "url": "http://www.wakeinthewoods.com/"
+ },
+ {
+  "id": "fdr-towing-441162385",
+  "patch": {
+   "url": "https://fdrtowing.com/",
+   "facts": [
+    [
+     "Address",
+     "1025 Main St, Newfoundland"
+    ]
+   ]
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "guenther-s-ski-haus-9154667342",
+  "patch": {
+   "url": "https://www.guenthersskihaus.com/"
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "jerry-land-jewelers-14029026007",
+  "patch": {
+   "url": "https://jerrylandjewelers.com/",
+   "facts": [
+    [
+     "Address",
+     "901 Main St, Honesdale"
+    ]
+   ]
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "ritter-s-cider-mill-244777417",
+  "patch": {
+   "url": "https://ritterscidermill.com/site/"
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "alice-s-wonderland-7873609155",
+  "patch": {
+   "url": "https://aliceswonderland.com/"
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "keystone-propane-service-7813389784",
+  "patch": {
+   "url": "https://keystonepropane.com/"
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "ov-0dcfe25b-a4a",
+  "patch": {
+   "url": "https://ninthandmaingiftshop.com/"
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "ov-955c502c-bd2",
+  "patch": {
+   "url": "https://www.rent-e-vent.com/",
+   "name": "Rent-E-Vent"
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "ov-4a08a95b-eed",
+  "patch": {
+   "url": "http://www.thestevensfarm.com/"
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "ov-dfa92754-021",
+  "patch": {
+   "url": "https://thebusybeavertreeservice.com/"
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "ov-98cb0ae0-360",
+  "patch": {
+   "url": "https://trashcansunlimited.com/"
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "wallenpaupack-self-storage-7815266262",
+  "patch": {
+   "url": "https://www.wallenpaupackselfstorage.com/"
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "wood-winery-244777418",
+  "patch": {
+   "url": "https://www.woodwines.com/"
+  },
+  "why": "Business check, shops 2026-12-06: own site verified"
+ },
+ {
+  "id": "ov-b33f68fb-6a1",
+  "patch": {
+   "name": "Cloud Hempistry"
+  },
+  "why": "Business check, shops 2026-12-06: BBB and Roadtrippers list 1130 Texas Palmyra Hwy as Cloud Hempistry LLC"
  }
 ]

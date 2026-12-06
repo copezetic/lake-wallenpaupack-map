@@ -805,7 +805,7 @@ function openPlace(p){
     ${p.cat === 'food' && hooks.food ? hooks.food(p) : ''}
     <div class="acts">${p.outside ? '' : '<button class="btn pri" id="goRoute">Route on this map</button>'}${p.url ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.urlLabel || 'Website')}</a>` : ''}
     <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0].toFixed(6)},${ll[1].toFixed(6)}" target="_blank" rel="noopener">Google Maps</a><button class="btn" id="goShare">Share</button></div>
-    <p class="fine"><a href="#" id="goClaim" style="color:inherit">Run this place? Claim or correct it</a></p>`;
+    <button class="wide" id="goClaim" style="width:100%">Run this place? Claim or correct this listing</button>`;
   if (p.park) panel.querySelector('#goPark').onclick = () => hooks.parks[p.id]();
   panel.querySelector('#goClaim').onclick = e => { e.preventDefault(); hooks.claim ? hooks.claim(p) : say('One moment…'); };
   panel.querySelector('#goShare').onclick = () => share(p.name, '?p=' + encodeURIComponent(p.id));
@@ -1037,7 +1037,7 @@ document.getElementById('bComs').onclick = () => {
   panel.querySelectorAll('button[data-com]').forEach(b => b.onclick = () => isolate(COMS[+b.dataset.com]));
 };
 { const id = new URLSearchParams(location.search).get('p'), p = id && D.pois.find(p => p.id === (REDIRECTS[id] || id));
-  if (p && EMBED) setTimeout(() => { pinEls.get(p.id)?.classList.add('sel'); flyTo(p.x, p.z, 1500); }, 600); else if (p) setTimeout(() => openPlace(p), 600); }   // ?p=<id> opens on that place
+  if (p && EMBED) setTimeout(() => { pinEls.get(p.id)?.classList.add('sel'); flyTo(p.x, p.z, 1500); }, 600); else if (p) setTimeout(() => { openPlace(p); if (new URLSearchParams(location.search).has('claim')) setTimeout(() => hooks.claim && hooks.claim(p), 500); }, 600); }   // ?p=<id> opens on that place; &claim goes on to its claim form
 { const c = new URLSearchParams(location.search).get('c'), t = c && COMS.find(t => slugOf(t.n) === c); if (t) setTimeout(() => isolate(t), 600); }   // ?c=indian-rocks opens on that community
 
 /* ---------------- where am I ---------------- */

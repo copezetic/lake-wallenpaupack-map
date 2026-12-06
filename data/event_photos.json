@@ -1,6 +1,6 @@
 {
  "_note": "Pictures on event cards, keyed by event name. Each is shown from the organiser's or venue's own website, credited, never copied. Reviewed one by one (no adverts, flyers, logos alone, identifiable people or Wikipedia). poconomountains.com is not used.",
- "checked": "2026-12-03",
+ "checked": "2026-12-06",
  "photos": {
   "Santa Christmas Tree Express": {
    "src": "https://img1.wsimg.com/isteam/ip/b62fb450-2aba-4138-8b70-48c94085a058/Website%20cover%20christmas-d348bc9.jpg",
@@ -121,6 +121,76 @@
    "src": "https://img1.wsimg.com/isteam/ip/b62fb450-2aba-4138-8b70-48c94085a058/Website%20cover%20christmas-d348bc9.jpg",
    "page": "https://thestourbridgeline.net/",
    "credit": "thestourbridgeline.net"
+  },
+  "Breakfast with Santa": {
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/settlersinn-gallery-01-67ec4ab79610a.jpg",
+   "page": "https://www.thesettlersinn.com/",
+   "credit": "thesettlersinn.com"
+  },
+  "Christkindl Market": {
+   "src": "https://wallenpaupackbrewingco.com/wp-content/uploads/2024/11/IMG_9048-1100x1100.jpg",
+   "page": "https://wallenpaupackbrewingco.com/",
+   "credit": "wallenpaupackbrewingco.com"
+  },
+  "Jake and Friendz": {
+   "src": "https://wallenpaupackbrewingco.com/wp-content/uploads/2024/11/IMG_9048-1100x1100.jpg",
+   "page": "https://wallenpaupackbrewingco.com/",
+   "credit": "wallenpaupackbrewingco.com"
+  },
+  "Winterfest Artisan Market": {
+   "src": "https://images.squarespace-cdn.com/content/v1/6849f218d2d48d4f17e9e89e/23e3ab84-223b-448b-97f6-a20c7c8f9d9c/Hawley-PA-West-Side-of-Main-Ave-c1910.jpg?format=2500w",
+   "page": "https://www.thehawleyhub.com/",
+   "credit": "thehawleyhub.com"
+  },
+  "Breakfast with Santa fundraiser": {
+   "src": "https://images.squarespace-cdn.com/content/v1/6849f218d2d48d4f17e9e89e/23e3ab84-223b-448b-97f6-a20c7c8f9d9c/Hawley-PA-West-Side-of-Main-Ave-c1910.jpg?format=2500w",
+   "page": "https://www.thehawleyhub.com/",
+   "credit": "thehawleyhub.com"
+  },
+  "Rockin' Christmas with Gypsy Trip": {
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/ledgeshotel-homepage-herouvp-hero-image-summer-67f53544bca7d.jpg",
+   "page": "https://www.ledgeshotel.com/",
+   "credit": "ledgeshotel.com"
+  },
+  "Acoustic Bluegrass Jam": {
+   "src": "https://thecooperageproject.org/wp-content/uploads/2023/10/DSCF5140-min-1024x683.png",
+   "page": "https://thecooperageproject.org/programs/markets/main-street-farmers-market/",
+   "credit": "thecooperageproject.org"
+  },
+  "Candlelit Brass Madrigals Holiday Concert": {
+   "src": "https://thecooperageproject.org/wp-content/uploads/2023/10/DSCF5140-min-1024x683.png",
+   "page": "https://thecooperageproject.org/programs/markets/main-street-farmers-market/",
+   "credit": "thecooperageproject.org"
+  },
+  "Author Talk with Evan Brooke": {
+   "src": "https://thecooperageproject.org/wp-content/uploads/2023/10/DSCF5140-min-1024x683.png",
+   "page": "https://thecooperageproject.org/programs/markets/main-street-farmers-market/",
+   "credit": "thecooperageproject.org"
+  },
+  "Historical Society Spring Open House": {
+   "src": "https://www.waynehistorypa.com/application/files/thumbnails/small/4115/9760/5545/WCHS-Building.jpg",
+   "page": "https://www.waynehistorypa.com/",
+   "credit": "waynehistorypa.com"
+  },
+  "Stourbridge Lion Anniversary": {
+   "src": "https://www.waynehistorypa.com/application/files/thumbnails/small/4115/9760/5545/WCHS-Building.jpg",
+   "page": "https://www.waynehistorypa.com/",
+   "credit": "waynehistorypa.com"
+  },
+  "Wayne County Fair": {
+   "src": "https://waynecountyfair.com/site/wp-content/uploads/2026/05/slidelights.jpg",
+   "page": "https://waynecountyfair.com/site/",
+   "credit": "waynecountyfair.com"
+  },
+  "Wally Lake Fest": {
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-homepage-topreasonstostay-seethesunset-68068a4e19a5c.jpg",
+   "page": "https://www.silverbirchesresortpa.com/",
+   "credit": "silverbirchesresortpa.com"
+  },
+  "Cookie Walk": {
+   "src": "https://static.wixstatic.com/media/d7c43d_686698ba36244d25806498cfe8c2dccb%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/d7c43d_686698ba36244d25806498cfe8c2dccb%7Emv2.jpg",
+   "page": "https://www.fpchawley.org/",
+   "credit": "fpchawley.org"
   }
  }
 }

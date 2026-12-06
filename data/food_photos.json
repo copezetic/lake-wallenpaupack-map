@@ -1,6 +1,6 @@
 {
  "_note": "Pictures on the restaurants guide. Each is shown from the restaurant's own website address (never copied here), credited and linked to that site, after a look by eye on the date below. Logos, chain artwork, stock-looking pictures and pictures of staff are left out. Rebuild the candidates with build_food_photos.py fetch, then review before adding.",
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "photos": {
   "carini-brick-oven-cafe-7836352315": {
    "name": "Carini Brick Oven Cafe",
@@ -127,6 +127,18 @@
    "src": "https://totempoleinnpa.com/assets/images/index-meta.jpg",
    "page": "http://totempoleinnpa.com/",
    "credit": "totempoleinnpa.com"
+  },
+  "ov-e749a3be-767": {
+   "name": "California Taco Company",
+   "src": "https://images.unsplash.com:443/photo-1564767655658-4e6b365884ff?crop=entropy&cs=tinysrgb&fit=max&fm=webp&ixid=M3wzMDE3NzV8MHwxfHNlYXJjaHwxM3x8VGFjb3MlMkN8ZW58MHx8fHwxNzQyODM4NDQyfDA&ixlib=rb-4.0.3&q=50&w=1080",
+   "page": "https://calitacopa.com/",
+   "credit": "calitacopa.com"
+  },
+  "ov-01741141-287": {
+   "name": "Sweet Sensations",
+   "src": "https://irp.cdn-website.com/926c6df4/dms3rep/multi/opt/201051071_6359310764094337_826796309030034270_n-be26bd27-1920w.jpg",
+   "page": "http://www.sweetsensationcakes.com/",
+   "credit": "sweetsensationcakes.com"
   }
  },
  "rejected": {
@@ -257,6 +269,38 @@
   "ov-f69c80f1-be2": {
    "name": "China Castle Restaurant",
    "why": "menu platform's generic banner, not the restaurant's picture"
+  },
+  "ov-245abd95-1fe": {
+   "name": "Black & Brass Coffee Roasting",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-917d4d63-ce2": {
+   "name": "Black and Brass Coffee co.",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-0536b9b4-fbf": {
+   "name": "Gravity Restaurant & Bar",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-ccae6b29-a37": {
+   "name": "Gertrude Hawk Chocolates",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-d1b5ba10-f8c": {
+   "name": "LA Rustica Trattoria - Italian Cuisine",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-6ac7fec6-0cf": {
+   "name": "Pat's Bar",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-748eedfe-47f": {
+   "name": "Tsunami Asian Restaurant",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-e940dd18-cd4": {
+   "name": "Belmont Cafe",
+   "why": "picture is from a listing or third-party site, not the place's own"
   }
  }
 }

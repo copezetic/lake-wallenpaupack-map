@@ -1,6 +1,6 @@
 {
  "_note": "Pictures shown from each place's own website, credited and linked, never copied. Reviewed one by one; see build_place_photos.py.",
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "photos": {
   "ov-5214c41e-f7a": {
    "name": "Art on the Edge",
@@ -385,6 +385,168 @@
    "src": "https://static.wixstatic.com/media/cdf3c1_6db4a9464354416abde474ff111e1f6f~mv2.jpg/v1/fill/w_2500,h_1666,al_c/cdf3c1_6db4a9464354416abde474ff111e1f6f~mv2.jpg",
    "page": "https://www.poconoactionsports.com/",
    "credit": "poconoactionsports.com"
+  },
+  "wle-office": {
+   "name": "Administration Office",
+   "src": "https://wleonline.org/site/wp-content/uploads/2022/03/administration-done.jpeg",
+   "page": "https://wleonline.org/site/admin-office/",
+   "credit": "wleonline.org"
+  },
+  "wle-adultlodge": {
+   "name": "Adult Lodge",
+   "src": "https://wleonline.org/site/wp-content/uploads/2022/05/Adult-Lodge-1-scaled.jpg",
+   "page": "https://wleonline.org/site/adult-lodge/",
+   "credit": "wleonline.org"
+  },
+  "wle-beaverpool": {
+   "name": "Beaver Pool & Lodge",
+   "src": "https://wleonline.org/site/wp-content/uploads/2022/05/Beaver-Pool-scaled.jpg",
+   "page": "https://wleonline.org/site/beaver-pool-lodge/",
+   "credit": "wleonline.org"
+  },
+  "future-visions-farms-7813024594": {
+   "name": "Future Visions Farms",
+   "src": "https://images.squarespace-cdn.com/content/v1/5ac42853d274cb58f1dc5d84/1662344625650-G7Q9QRUO7MRKM7FZ43DT/SmithFamilySunflower20-1.jpg",
+   "page": "https://jessica-smith-h8wk.squarespace.com/",
+   "credit": "jessica-smith-h8wk.squarespace.com"
+  },
+  "wle-kasper": {
+   "name": "Kasper Lodge & Skate Park",
+   "src": "https://wleonline.org/site/wp-content/uploads/2022/05/Kids-Lodge-scaled.jpg",
+   "page": "https://wleonline.org/site/kasper-lodge/",
+   "credit": "wleonline.org"
+  },
+  "ov-046e4ef5-882": {
+   "name": "Lock 31 House",
+   "src": "https://www.waynehistorypa.com/application/files/9816/5110/6847/DH_Canal_Park_Lock_31.jpg",
+   "page": "https://www.waynehistorypa.com/museums/canalparklock31",
+   "credit": "waynehistorypa.com"
+  },
+  "ov-8fc0d704-214": {
+   "name": "Masthope Mountain Lackawaxen PA",
+   "src": "https://data.ski-bigbear.com/assets/aea20afe-3162-4df9-8e83-228aad34435e?key=og",
+   "page": "https://ski-bigbear.com/",
+   "credit": "ski-bigbear.com"
+  },
+  "ov-112ce9cc-e85": {
+   "name": "Miss Elly's Antiques & Such",
+   "src": "https://img1.wsimg.com/isteam/ip/fe59515b-6af7-42b8-9105-8230d84f0c27/blob.png/:/rs=h:1000,cg:true,m",
+   "page": "https://missellysantiques.com/",
+   "credit": "missellysantiques.com"
+  },
+  "wle-rockledge": {
+   "name": "Rockledge Pool & Snack Shack",
+   "src": "https://wleonline.org/site/wp-content/uploads/2022/04/DSCN1506-1024x768.jpg",
+   "page": "https://wleonline.org/site/rockledge-pool/",
+   "credit": "wleonline.org"
+  },
+  "ov-65896025-d3b": {
+   "name": "Three Pines Campground",
+   "src": "https://threepinescampground.com/__static/6b92004888518a5d2a2a31daa70932f6/tpc-fall.JPG",
+   "page": "https://threepinescampground.com/",
+   "credit": "threepinescampground.com"
+  },
+  "ov-d4b68db9-e51": {
+   "name": "Across the Tracks Antiques & More",
+   "src": "https://images.squarespace-cdn.com/content/v1/68fa84dc328b4a232b7c7a65/1e1b7851-01f7-445f-a7b5-51d9e05c5719/back+2+copy+2.jpg?format=2500w",
+   "page": "https://www.acrossthetracksantiques.com/",
+   "credit": "acrossthetracksantiques.com"
+  },
+  "ov-9640604b-67e": {
+   "name": "Ghiggeri's Fine Olive Oils & Balsamics",
+   "src": "https://honesdaleoliveoils.com/wp-content/uploads/2026/11/Ghiggeris-olive-oils-on-rustic-brick.webp",
+   "page": "https://honesdaleoliveoils.com/",
+   "credit": "honesdaleoliveoils.com"
+  },
+  "ov-c27d1279-4e5": {
+   "name": "Green Mountain Live Edge",
+   "src": "https://gmliveedge.com/cdn/shop/collections/Oak_Lamp_pic.jpg?v=1697709325",
+   "page": "https://gmliveedge.com/",
+   "credit": "gmliveedge.com"
+  },
+  "ov-1535a86b-d26": {
+   "name": "Greene Dreher Historical Society",
+   "src": "https://www.greenedreherhs.org/wp-content/uploads/2018/04/DSC_2417-2-1-800x500.jpg",
+   "page": "https://www.greenedreherhs.org/",
+   "credit": "greenedreherhs.org"
+  },
+  "honesdale-golf-club-432624706": {
+   "name": "Honesdale Golf Club",
+   "src": "https://honesdalegc.com/application/files/9316/4959/9905/HGCHole9.jpg",
+   "page": "https://honesdalegc.com/",
+   "credit": "honesdalegc.com"
+  },
+  "ov-182d40bc-436": {
+   "name": "Housefly Fishing",
+   "src": "https://houseflyfishing.com/cdn/shop/files/sage_sale.jpg?v=1794427101&width=3000",
+   "page": "https://houseflyfishing.com/",
+   "credit": "houseflyfishing.com"
+  },
+  "ov-839c627e-0b6": {
+   "name": "Hunters Gallery",
+   "src": "https://le-cdn.hibuwebsites.com/678dddaf79bf4393a7e5c76d0730535f/dms3rep/multi/opt/hunters-fbce607c-1920w.jpg",
+   "page": "https://www.huntersgallery.com/",
+   "credit": "huntersgallery.com"
+  },
+  "lords-valley-country-club-7851355200": {
+   "name": "Lords Valley Country Club",
+   "src": "https://www.lordsvalleycountryclub.com/images/dynamic/getImage.gif?ID=124469",
+   "page": "https://www.lordsvalleycountryclub.com/",
+   "credit": "lordsvalleycountryclub.com"
+  },
+  "music-video-express-4563454602": {
+   "name": "Music & Video Express",
+   "src": "https://irp.cdn-website.com//8edd1c91daa84f0e96d12427689d3604/dms3rep/multi/opt/20181112_134239-1920w.jpg",
+   "page": "https://www.musicandvideoexpress.com/",
+   "credit": "musicandvideoexpress.com"
+  },
+  "ov-f2252cfe-04a": {
+   "name": "Pine Grove Cottages",
+   "src": "https://pinegrovecottages.net/wp-content/uploads/2023/03/dsc0252_720.webp",
+   "page": "https://pinegrovecottages.net/",
+   "credit": "pinegrovecottages.net"
+  },
+  "ritter-s-farm-market-443374626": {
+   "name": "Ritter's Farm Market",
+   "src": "https://rittersfarmmarket.com/wp-content/uploads/2020/01/IMG_1466-1-768x576.jpg",
+   "page": "https://rittersfarmmarket.com/",
+   "credit": "rittersfarmmarket.com"
+  },
+  "ov-a9d15435-db1": {
+   "name": "Ritter's Farmer Market",
+   "src": "https://rittersfarmmarket.com/wp-content/uploads/2020/01/IMG_1466-1-768x576.jpg",
+   "page": "https://rittersfarmmarket.com/",
+   "credit": "rittersfarmmarket.com"
+  },
+  "ov-24ef908c-994": {
+   "name": "Safari Farm Petting Zoo & Sanctuary",
+   "src": "https://safarifarmpettingzoo.com/web/wp-content/uploads/2025/02/465644997_1024019746188735_4114641107717035667_n-1.jpg",
+   "page": "https://safarifarmpettingzoo.com/web/",
+   "credit": "safarifarmpettingzoo.com"
+  },
+  "st-tikhon-s-bookstore-cafe-1377088844": {
+   "name": "St. Tikhon's Bookstore & Cafe",
+   "src": "https://sttikhonsmonastery.org/images/assets/photos/122026031_3329042040550500_5250949422307054165_n.jpg",
+   "page": "https://sttikhonsmonastery.org/",
+   "credit": "sttikhonsmonastery.org"
+  },
+  "ov-b7062df6-048": {
+   "name": "The Buffalo Shoppe",
+   "src": "https://images.squarespace-cdn.com/content/v1/690cd6f7a2b0b3147afd3d6e/c1f01f60-e86d-4f87-ab81-20d5a5a9e0db/unsplash-image-ymYs8aQDPYk.jpg?format=2500w",
+   "page": "https://www.thebuffaloshoppe.com/",
+   "credit": "thebuffaloshoppe.com"
+  },
+  "wayne-county-fairgrounds-1301636507": {
+   "name": "Wayne County Fairgrounds",
+   "src": "https://waynecountyfair.com/site/wp-content/uploads/2026/05/slidelights.jpg",
+   "page": "https://waynecountyfair.com/site/",
+   "credit": "waynecountyfair.com"
+  },
+  "ov-5ae907bf-9fc": {
+   "name": "Wayne County Historical Society",
+   "src": "https://www.waynehistorypa.com/application/files/thumbnails/small/4115/9760/5545/WCHS-Building.jpg",
+   "page": "https://www.waynehistorypa.com/",
+   "credit": "waynehistorypa.com"
   }
  },
  "rejected": {
@@ -547,6 +709,378 @@
   "ov-4a9a0057-910": {
    "name": "Lord House",
    "why": "picture comes from Wikipedia, not the place's own site, and needs its own author credit"
+  },
+  "ov-be851d2e-42d": {
+   "name": "Advance Auto Parts",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "advance-auto-parts-505190213": {
+   "name": "Advance Auto Parts",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-2a9a0979-1f2": {
+   "name": "Aura Tie-Dye",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-35a3edd3-a98": {
+   "name": "Aurel's Tv & Appliances",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-c4be09ec-7f9": {
+   "name": "B. Madigan Jewelry and Gifts",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-986520d8-2f9": {
+   "name": "B. Madigan Jewelry and Gifts",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "wle-ballfield": {
+   "name": "Ballfield",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-0d940652-82b": {
+   "name": "Bas Brothers Services & Auctions",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "wle-beaverbeach": {
+   "name": "Beaver Beach",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "wle-pickleball": {
+   "name": "Beaver Courts · Pickleball",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "wle-beaverdock": {
+   "name": "Beaver Lake Dock · Small Boats",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "wle-boats-beaver": {
+   "name": "Beaver Lake Small Boats",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-a7847c2e-786": {
+   "name": "Bridger's Fitness and Physique",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "wle-camp": {
+   "name": "Campgrounds",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-97856160-842": {
+   "name": "Carquest Auto Parts - AUTO PARTS OF HONESDALE",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-dc14792f-492": {
+   "name": "Davis R. Chant Realtors",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "wle-deerbeach": {
+   "name": "Deer Beach",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "wle-boats-deer": {
+   "name": "Deer Lake Small Boats",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-2ac6c73b-9e7": {
+   "name": "Dutch's Market",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "wle-courts": {
+   "name": "Game Courts at Tennis Lane",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "wle-genese": {
+   "name": "Genese Park · Small Boats",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-8c0068f7-891": {
+   "name": "Gershey Appliance Service",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-f72662e3-032": {
+   "name": "Iga",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-267bf441-823": {
+   "name": "JAM Boutique & Salon",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-d35d415b-ae9": {
+   "name": "JoRob's Naturals",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-a6cdb177-fbb": {
+   "name": "John Deere",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-f50926ef-9f7": {
+   "name": "KFG Proshop",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-e3b3cc40-bf4": {
+   "name": "Kahr Firearms Group",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-8f646d5a-600": {
+   "name": "Known Grove Books & More",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-5abd6945-982": {
+   "name": "Kristt Kelly Office Systems Corp.",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-b33775bc-9aa": {
+   "name": "L H Reed & Sons",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-cbe9e034-b83": {
+   "name": "L&L Outdoor Visions",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-7b221a82-692": {
+   "name": "Liberty Petroleum",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "lords-valley-towing-7851463939": {
+   "name": "Lords Valley Towing",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "wle-clubhouse": {
+   "name": "Main Club House · Indoor Pool & Gym",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-d558978a-588": {
+   "name": "Marshall's Hilltop Hobbies",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-5a93625c-c26": {
+   "name": "Mount Pleasant Herbary",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-db8b4ca5-924": {
+   "name": "Northeast Firearms",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-ec4b9b2d-420": {
+   "name": "Onvo Travel Plaza - Lakewood",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-c88fae43-6ad": {
+   "name": "Polaris",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-5abf37ae-dba": {
+   "name": "Re-tique Lady",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "wle-sewer": {
+   "name": "Recycling & Sewer Plant",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-e8a72fec-00b": {
+   "name": "Ridge Outdoors",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-e05877f9-066": {
+   "name": "Roadhouse Camper & RV",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-afc4cc75-ddd": {
+   "name": "Salvation Army Family Store",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-3ec4835c-9b3": {
+   "name": "Shell",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-7f2ee6b2-d36": {
+   "name": "Shell",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-cbf41b3a-6f1": {
+   "name": "Sherwin-Williams",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-a3755f15-384": {
+   "name": "Smart Start Ignition Interlock",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-4f68f3cf-b51": {
+   "name": "Smart Start Ignition Interlock",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-b1baa4c8-66f": {
+   "name": "Stephens Pharmacy",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-8d834f22-358": {
+   "name": "Stephens Pharmacy",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "stickman-bodycare-13462078677": {
+   "name": "Stickman Bodycare",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "sunoco-7815303230": {
+   "name": "Sunoco",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-114b2c37-7cb": {
+   "name": "Sunoco",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-c31df7e9-c81": {
+   "name": "Sunoco",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-26309726-851": {
+   "name": "Sunoco",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-0f3e666d-436": {
+   "name": "Sunoco",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "sunoco-7837509258": {
+   "name": "Sunoco",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-88de99ad-960": {
+   "name": "Sunoco Iron Hill",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-4fa15146-360": {
+   "name": "T & S Small Engine Repair",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-46ac43e8-fc8": {
+   "name": "TCC Honesdale",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-4016306d-1d3": {
+   "name": "Tommy Gun Warehouse",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-44503c0e-e73": {
+   "name": "Top Notch Distributors",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-66dae442-824": {
+   "name": "Trashcans Unlimited",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-7003edbf-390": {
+   "name": "Van Gorders' Furniture",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-703f5884-d28": {
+   "name": "Van Gorders' Furniture",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-23363e9d-083": {
+   "name": "Verizon",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "wle-marina": {
+   "name": "Wallenpaupack Lake Estates Marina",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-a25a65e7-27b": {
+   "name": "Walmart Garden Center",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "walmart-supercenter-505187063": {
+   "name": "Walmart Supercenter",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-48f3cbfe-f04": {
+   "name": "Waymart Food Mart",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ov-909530ea-f4a": {
+   "name": "WeJo Arts at The Grains Book Store and Gift Shop",
+   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
+  },
+  "ulu-lagoon-14125204873": {
+   "name": "ulu Lagoon",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-5b9fd06d-896": {
+   "name": "1st Klas Marina",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-d0966c87-9bc": {
+   "name": "1st Klas Marina",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-45856294-ce5": {
+   "name": "Argyle Floral",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-907c2bfc-335": {
+   "name": "Fins and Feathers",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-20ff96fe-0f5": {
+   "name": "Good Neighbor Pharmacy",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-c3ec8604-f64": {
+   "name": "Hrabstwo Pike (Pensylwania)",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-ddbb378e-2f3": {
+   "name": "J and J Trailer and Auto",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-6372ffe7-7c9": {
+   "name": "Lake Moc-A-Tek Inn",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-7e6442a5-7ca": {
+   "name": "Lighthouse Harbor Marina",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-c38fad35-704": {
+   "name": "Loaf N Jug",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "sawmill-cycles-1681587896": {
+   "name": "Sawmill Cycles",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-85308e72-52a": {
+   "name": "Teeters' Furniture",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-16939773-bb1": {
+   "name": "The Nelstra Gallery",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-48a3d546-0f2": {
+   "name": "Thomas Spinning Lures",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-9f6f89c7-849": {
+   "name": "Time Machine Antiques",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-54745272-3f9": {
+   "name": "Trail's End Camp",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-d4d66f38-7c2": {
+   "name": "Verizon",
+   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
+  },
+  "ov-f2d3fa35-c4f": {
+   "name": "Fawn Hill Family Park",
+   "why": "picture is from a listing or third-party site, not the place's own"
+  },
+  "ov-110fc151-fe2": {
+   "name": "george w childs state park",
+   "why": "picture is from a listing or third-party site, not the place's own"
   }
  }
 }

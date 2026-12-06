@@ -1,0 +1,8 @@
+{
+ "_note": "Pictures on community pages and cards, keyed by community name. Each is shown from the community association's own website, credited and linked, never copied. Reviewed one by one. Most lake communities have no public website, so most have no picture.",
+ "checked": "2026-12-06",
+ "photos": {
+  "Wallenpaupack Lake Estates": {"src": "https://wleonline.org/site/wp-content/uploads/2022/03/1052221_540985049282677_909740815_o.jpeg", "page": "https://wleonline.org/", "credit": "wleonline.org"},
+  "Tanglwood Lakes": {"src": "https://engage.goenumerate.com/s/tanglwoodlakesca/images/8613/misc/photo8_8613.jpg", "page": "https://www.tanglwood.org/", "credit": "tanglwood.org"}
+ }
+}

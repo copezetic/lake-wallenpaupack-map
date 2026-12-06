@@ -1742,5 +1742,77 @@
    "url": "https://www.sylvaniatreefarm.com/"
   },
   "why": "the farm's own site; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-3d17bf99-69a",
+  "drop": true,
+  "was": "Holly Ross Pottery",
+  "why": "Holley Ross Pottery closed for good 2022-10-29 (WNEP); per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-35125817-a2d",
+  "drop": true,
+  "was": "Payless ShoeSource",
+  "why": "Payless closed all its North American stores in 2019 (news); per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-ed06d78e-48f",
+  "drop": true,
+  "was": "Rite Aid (Honesdale)",
+  "why": "Honesdale Rite Aid closed 2025 (WJFF 2025-07-24); Rite Aid closed all stores in 2025; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "rite-aid-9308377960",
+  "drop": true,
+  "was": "Rite Aid (Lake Ariel)",
+  "why": "site listed for lease as 'Former Rite Aid'; Rite Aid closed all stores in 2025; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-52b5ed00-7ff",
+  "patch": {
+   "name": "Walgreens"
+  },
+  "why": "667 Route 739 is Walgreens store 19444 on Walgreens' own locator; Rite Aid closed all stores in 2025; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "shell-1372183387",
+  "patch": {
+   "name": "Gulf"
+  },
+  "why": "GasBuddy and Way.com list 1140 Main St, Honesdale as a Gulf station; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-778b8cca-43d",
+  "patch": {
+   "name": "Chawdhury Farm and Meat Processing"
+  },
+  "why": "USDA FSIS grant of inspection 2024-08-19 at the same address and phone; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ritter-s-farm-market-443374626",
+  "patch": {
+   "url": "https://rittersfarmmarket.com/"
+  },
+  "why": "the market's own site; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-e63a2448-6c9",
+  "patch": {
+   "url": "https://www.truevalue.com/find-a-store/pennsylvania/16787-honesdale-agway-true-value/"
+  },
+  "why": "True Value's page for Honesdale Agway True Value; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "future-visions-farms-7813024594",
+  "patch": {
+   "url": "https://jessica-smith-h8wk.squarespace.com/"
+  },
+  "why": "the farm's own site; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "shell-14028926802",
+  "drop": true,
+  "was": "Shell",
+  "why": "same station as the Gulf at 1140 Main St, Honesdale (no address of its own, 180 m away); per the WallyMap business check 2026-12-05"
  }
 ]

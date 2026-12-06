@@ -1814,5 +1814,52 @@
   "drop": true,
   "was": "Shell",
   "why": "same station as the Gulf at 1140 Main St, Honesdale (no address of its own, 180 m away); per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-68ce6cd1-5dc",
+  "name": "Fork+Forest",
+  "cat": "food",
+  "kind": "Food",
+  "lat": 41.412596,
+  "lon": -75.342631,
+  "facts": [
+   [
+    "Address",
+    "1284 Hamlin Hwy, Lake Ariel"
+   ]
+  ]
+ },
+ {
+  "id": "wallymap-all-churnd-up",
+  "name": "All Churn’d Up",
+  "cat": "food",
+  "kind": "Ice cream shop",
+  "lat": 41.412596,
+  "lon": -75.343111,
+  "facts": [
+   [
+    "Address",
+    "1284 Hamlin Hwy, Lake Ariel"
+   ]
+  ]
+ },
+ {
+  "id": "ov-0f0b5bab-48e",
+  "name": "Wake in the Woods Aquapark and Campground",
+  "cat": "stay",
+  "kind": "Campground",
+  "lat": 41.410797,
+  "lon": -75.341844,
+  "facts": [
+   [
+    "Address",
+    "1284 Hamlin Hwy, Lake Ariel"
+   ],
+   [
+    "Phone",
+    "570-766-0706"
+   ]
+  ],
+  "url": "http://www.wakeinthewoods.com/"
  }
 ]

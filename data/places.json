@@ -1644,5 +1644,103 @@
   "drop": true,
   "was": "Sweet Susie's",
   "why": "same address and phone as Papa's Primo Pizza, 627 Main St Honesdale; no separate listing found; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-73ac73b2-978",
+  "patch": {
+   "url": ""
+  },
+  "why": "paulkelloggsgardencenter.com now serves casino spam; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-32aa2a63-171",
+  "patch": {
+   "url": ""
+  },
+  "why": "waynecountycc.com now serves casino spam; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-623d4c1b-b10",
+  "patch": {
+   "url": ""
+  },
+  "why": "strehlesoutdoorfurniture.com now hosts unrelated SEO content (no local business); per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-39d6909a-278",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed url was a homewyse.com cost guide, not the business; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-d4b6558c-790",
+  "patch": {
+   "url": ""
+  },
+  "why": "listed url was the auctionzip.com home page, not the business; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "wayne-county-fairgrounds-1301636507",
+  "patch": {
+   "url": "https://waynecountyfair.com/"
+  },
+  "why": "the fair's own site; 164th fair held 2026-08-07 to 08-15; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-6128533d-557",
+  "patch": {
+   "url": "https://waynecountyfair.com/"
+  },
+  "why": "the fair's own site; 164th fair held 2026-08-07 to 08-15; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-046e4ef5-882",
+  "patch": {
+   "url": "https://www.waynehistorypa.com/museums/canalparklock31"
+  },
+  "why": "Wayne County Historical Society page for the D&H Canal Park at Lock 31; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-65896025-d3b",
+  "patch": {
+   "url": "https://threepinescampground.com/"
+  },
+  "why": "the campground's own site; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "costa-s-family-fun-park-7863514314",
+  "patch": {
+   "url": "https://costasfamilyfunpark.com/"
+  },
+  "why": "the park's own site; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "lords-valley-country-club-7851355200",
+  "patch": {
+   "url": "https://www.lordsvalleycountryclub.com/"
+  },
+  "why": "the club's own site; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "ov-8fc0d704-214",
+  "patch": {
+   "url": "https://ski-bigbear.com/"
+  },
+  "why": "Ski Big Bear at Masthope Mountain, own site; 2026-27 passes on sale; per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "st-tikhon-s-bookstore-cafe-1377088844",
+  "patch": {
+   "url": "https://sttikhonsmonastery.org/"
+  },
+  "why": "the monastery's own site (bookstore page); per the WallyMap business check 2026-12-05"
+ },
+ {
+  "id": "sylvania-tree-farm-7884454402",
+  "patch": {
+   "url": "https://www.sylvaniatreefarm.com/"
+  },
+  "why": "the farm's own site; per the WallyMap business check 2026-12-05"
  }
 ]

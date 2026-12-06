@@ -70,12 +70,6 @@
    "lon": -75.303461
   },
   {
-   "n": "Salem Park",
-   "k": "community",
-   "lat": 41.372516,
-   "lon": -75.302477
-  },
-  {
    "n": "Lake Crest",
    "k": "community",
    "lat": 41.362849,
@@ -122,18 +116,6 @@
    "k": "island",
    "lat": 41.380013,
    "lon": -75.260494
-  },
-  {
-   "n": "Lake Harbor",
-   "k": "community",
-   "lat": 41.372369,
-   "lon": -75.255129
-  },
-  {
-   "n": "Mangan Cove",
-   "k": "community",
-   "lat": 41.461129,
-   "lon": -75.192265
   },
   {
    "n": "Sunny Point",
@@ -221,12 +203,6 @@
    "lon": -75.334922
   },
   {
-   "n": "Rolling Acres",
-   "k": "community",
-   "lat": 41.368902,
-   "lon": -75.329151
-  },
-  {
    "n": "Otter Springs",
    "k": "community",
    "lat": 41.431433,
@@ -305,7 +281,7 @@
    "lon": -75.270916
   },
   {
-   "n": "Lakeview Acres",
+   "n": "Lake View Acres",
    "k": "community",
    "lat": 41.368321,
    "lon": -75.270649
@@ -341,12 +317,6 @@
    "lon": -75.238885
   },
   {
-   "n": "Loch Highlands",
-   "k": "community",
-   "lat": 41.401875,
-   "lon": -75.243758
-  },
-  {
    "n": "Woodland Hills",
    "k": "community",
    "lat": 41.423142,
@@ -363,18 +333,6 @@
    "k": "community",
    "lat": 41.375233,
    "lon": -75.336404
-  },
-  {
-   "n": "Five Mile Point",
-   "k": "community",
-   "lat": 41.37537,
-   "lon": -75.315773
-  },
-  {
-   "n": "Driftwood Cove",
-   "k": "community",
-   "lat": 41.378043,
-   "lon": -75.308264
   },
   {
    "n": "Lakeland Colony",
@@ -423,12 +381,6 @@
    "k": "community",
    "lat": 41.360547,
    "lon": -75.2548
-  },
-  {
-   "n": "Brunners Landing",
-   "k": "community",
-   "lat": 41.361076,
-   "lon": -75.276465
   },
   {
    "n": "Tanglwood Lakes",

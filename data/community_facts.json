@@ -1,5 +1,5 @@
 {
- "_note": "Short facts on community pages, keyed by community name. 'facts' come from the association's own website ('web'); 'guides' are plain facts paraphrased from local brokerage community guides (robots.txt allows; no listings, no photos, no Zillow/Realtor.com/Redfin), each credited and linked. Nothing inferred.",
+ "_note": "Short facts on community pages, keyed by community name. 'facts' come from the association's own website ('web'); 'guides' are plain facts paraphrased from local brokerage community guides (robots.txt allows; no listings, no photos, no Zillow/Realtor.com/Redfin), each credited and linked. Nothing inferred. 'notes' are facts from news, public records (county planning, tax records, state notices) and published guides, each with its own source link.",
  "Beechwood Cove": {
   "web": "https://beechwoodcove.org/",
   "checked": "2026-12-06",
@@ -281,5 +281,272 @@
     ]
    ]
   }
+ },
+ "Big Woods Two": {
+  "notes": [
+   {
+    "label": "County record",
+    "value": "Pike County lists one Big Woods development (One and Two together) in Palmyra Township: 101 lots, 70 built (2010)",
+    "source": "Pike County planning, 2010",
+    "url": "https://www.pikepa.org/Document%20Center/Living%20&%20Working/Residential%20Subdivision%20Analysis%20&%20Mapping/Subdivision%20County.pdf"
+   },
+   {
+    "label": "Size",
+    "value": "About 97 properties, about 33 of them lakefront, around Ironwood Point Recreation Area",
+    "source": "Gelderman Group lake guide",
+    "url": "https://www.geldermangroup.com/buying-selling-guides/lake-wallenpaupack-real-estate-guide/"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Boulder Point": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Boulder Point Association, Inc., which owns about 6.8 acres of common land",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/Name/BOULDER%20POINT"
+   },
+   {
+    "label": "Township",
+    "value": "Paupack Township, Wayne County",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/33771"
+   },
+   {
+    "label": "Size",
+    "value": "About 55 properties on a large peninsula, about 40 of them lakefront",
+    "source": "Gelderman Group lake guide",
+    "url": "https://www.geldermangroup.com/buying-selling-guides/lake-wallenpaupack-real-estate-guide/"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Colony Cove": {
+  "notes": [
+   {
+    "label": "Township",
+    "value": "Palmyra Township, Pike County",
+    "source": "Pike County planning, 2010",
+    "url": "https://www.pikepa.org/Document%20Center/Living%20&%20Working/Residential%20Subdivision%20Analysis%20&%20Mapping/Subdivision%20County.pdf"
+   },
+   {
+    "label": "Associations",
+    "value": "Three: Colony Cove North, East and South, each with its own bylaws",
+    "source": "Gelderman Group, Colony Cove",
+    "url": "https://www.geldermangroup.com/colony-cove/"
+   },
+   {
+    "label": "Size",
+    "value": "About 155 properties, about 27 lakefront; community water, dock and beach",
+    "source": "Gelderman Group lake guide",
+    "url": "https://www.geldermangroup.com/buying-selling-guides/lake-wallenpaupack-real-estate-guide/"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Deer Haven": {
+  "notes": [
+   {
+    "label": "Township",
+    "value": "Palmyra Township, Pike County, along Route 507 near Greentown",
+    "source": "PA PUC filing, 2024",
+    "url": "https://www.puc.pa.gov/pcdocs/1839685.pdf"
+   },
+   {
+    "label": "Sewer",
+    "value": "The Deer Haven treatment plant, rated 70,000 gallons a day; PL Utilities applied in 2024 to take it over",
+    "source": "PA PUC filing, 2024",
+    "url": "https://www.puc.pa.gov/pcdocs/1839685.pdf"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Lake View Acres": {
+  "notes": [
+   {
+    "label": "County record",
+    "value": "Lakeview Acres, Palmyra Township, Pike County: 73 lots, 49 built (2010)",
+    "source": "Pike County planning, 2010",
+    "url": "https://www.pikepa.org/Document%20Center/Living%20&%20Working/Residential%20Subdivision%20Analysis%20&%20Mapping/Subdivision%20County.pdf"
+   },
+   {
+    "label": "Homes",
+    "value": "About 50 properties, about 18 lakefront, on smaller lots; central water and dock slips for homes off the water",
+    "source": "Gelderman Group lake guide",
+    "url": "https://www.geldermangroup.com/buying-selling-guides/lake-wallenpaupack-real-estate-guide/"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Lynndale": {
+  "notes": [
+   {
+    "label": "County record",
+    "value": "Palmyra Township, Pike County: 83 lots, all built (2010)",
+    "source": "Pike County planning, 2010",
+    "url": "https://www.pikepa.org/Document%20Center/Living%20&%20Working/Residential%20Subdivision%20Analysis%20&%20Mapping/Subdivision%20County.pdf"
+   },
+   {
+    "label": "Water",
+    "value": "Community water system run by the Lynndale POA",
+    "source": "EPA water system records",
+    "url": "https://echo.epa.gov/facilities/facility-search?mediaSelected=sdwa"
+   },
+   {
+    "label": "On the water",
+    "value": "About 13 lakefront homes; 20+ slips for owners off the water (waitlist), a picnic area and boat launch",
+    "source": "Gelderman Group lake guide",
+    "url": "https://www.geldermangroup.com/buying-selling-guides/lake-wallenpaupack-real-estate-guide/"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Millbrook Cove": {
+  "notes": [
+   {
+    "label": "Also the name of",
+    "value": "The Retreat at Millbrook Cove: 16 lakefront suites run by Silver Birches Resort",
+    "source": "Discover NEPA",
+    "url": "https://www.discovernepa.com/thing-to-do/the-retreat-at-millbrook-cove/"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Nemanie Village": {
+  "notes": [
+   {
+    "label": "Township",
+    "value": "Palmyra Township, Pike County",
+    "source": "Pennsylvania Bulletin, 2001",
+    "url": "https://www.pacodeandbulletin.gov/Display/pabull?file=/secure/pabulletin/data/vol31/31-13/552.html&d=reduce"
+   },
+   {
+    "label": "Lake monitoring",
+    "value": "“Nemanie” is one of the watershed district's five long-term lake sampling stations",
+    "source": "Wallenpaupack Watershed plan, 2006",
+    "url": "https://wallenpaupackwatershed.org/wp-content/uploads/2024/04/Watershed-Management-Plan-2006.pdf"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "New Salem": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "New Salem Community Association 2002 Inc.",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/Name/NEW%20SALEM"
+   },
+   {
+    "label": "Township",
+    "value": "Salem Township, Wayne County",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/60692"
+   },
+   {
+    "label": "Homes",
+    "value": "With Parkside, about 91 properties, about 30 lakefront; off Lacawac Road, bordering Lacawac Sanctuary",
+    "source": "Gelderman Group lake guide",
+    "url": "https://www.geldermangroup.com/buying-selling-guides/lake-wallenpaupack-real-estate-guide/"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Paradise Point": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "The Paradise Point Association, with its own water company; Paupack Township, Wayne County",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/Name/PARADISE%20POINT"
+   },
+   {
+    "label": "Water",
+    "value": "Community wells; the water utility passed to the homeowners' association in 1996",
+    "source": "Pennsylvania Bulletin, 1996",
+    "url": "https://www.pacodeandbulletin.gov/Display/pabull?file=/secure/pabulletin/data/vol26/26-11/429.html"
+   },
+   {
+    "label": "Homes",
+    "value": "About 190 properties, about 44 lakefront, in Martin's Cove; about 66 boat slips for owners off the water",
+    "source": "Gelderman Group lake guide",
+    "url": "https://www.geldermangroup.com/buying-selling-guides/lake-wallenpaupack-real-estate-guide/"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Sunset Point": {
+  "notes": [
+   {
+    "label": "County record",
+    "value": "Palmyra Township, Pike County: 74 lots, 66 built (2010)",
+    "source": "Pike County planning, 2010",
+    "url": "https://www.puc.pa.gov/pcdocs/1839685.pdf"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Tanglwood North": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Tanglwood North Community Association",
+    "source": "River Reporter, 2012",
+    "url": "https://riverreporter.com/stories/community-buys-tanglwood-ski-facility-public-access-to-area-shut-down,899"
+   },
+   {
+    "label": "County record",
+    "value": "Palmyra and Blooming Grove townships, Pike County: 730 lots, 296 built (2010)",
+    "source": "Pike County planning, 2010",
+    "url": "https://www.puc.pa.gov/pcdocs/1839685.pdf"
+   },
+   {
+    "label": "Ski hill",
+    "value": "Members voted in June 2012 to buy the 85-acre former Tanglwood Ski Area, which opened as Paper Birch Ski Run and ran about 40 years",
+    "source": "River Reporter, 2012",
+    "url": "https://riverreporter.com/stories/community-buys-tanglwood-ski-facility-public-access-to-area-shut-down,899"
+   },
+   {
+    "label": "Water",
+    "value": "Served by Aqua Pennsylvania",
+    "source": "PA PUC filing, 2024",
+    "url": "https://www.puc.pa.gov/pcdocs/1852891.pdf"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Whispering Pines": {
+  "notes": [
+   {
+    "label": "County record",
+    "value": "Palmyra Township, Pike County: 37 lots, 28 built (2010)",
+    "source": "Pike County planning, 2010",
+    "url": "https://www.puc.pa.gov/pcdocs/1839685.pdf"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Wilson Hill": {
+  "notes": [
+   {
+    "label": "County record",
+    "value": "Palmyra Township, Pike County: 154 lots, 88 built (2010)",
+    "source": "Pike County planning, 2010",
+    "url": "https://www.puc.pa.gov/pcdocs/1839685.pdf"
+   }
+  ],
+  "notesChecked": "2026-12-07"
+ },
+ "Seeley's Landing": {
+  "notes": [
+   {
+    "label": "History",
+    "value": "Owned and run by the Seeley family; called the oldest business on Lake Wallenpaupack",
+    "source": "Scranton Times obituary, 2017",
+    "url": "https://seeley-society.org/?p=14610"
+   }
+  ],
+  "notesChecked": "2026-12-07"
  }
 }

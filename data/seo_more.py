@@ -46,6 +46,9 @@ def _cfacts(n):
         out += (f'<div class="cx">' + ''.join(row(k, v) for k, v in gd['facts']) +
                 f'<p class="fine" style="margin-top:8px">From local real-estate guides: ' + ', '.join(f'<a href="{e(u)}" rel="nofollow noopener">{e(b)}</a>' for b, u in gd['src']) +
                 f', checked {e(gd["checked"])}. Not from the association; confirm fees, rules and rentals with the association.</p></div>')
+    if f.get('notes'):
+        out += (f'<div class="cx">' + ''.join(f'<p style="margin:4px 0"><b style="display:inline">{e(x["label"])}:</b> {e(x["value"])} <small style="opacity:.75">· <a href="{e(x["url"])}" rel="nofollow noopener">{e(x["source"])}</a></small></p>' for x in f['notes']) +
+                f'<p class="fine" style="margin-top:8px">From news reports, public records and other published sources, each linked beside the fact{", checked " + e(f["notesChecked"]) if f.get("notesChecked") else ""}. Not from the association.</p></div>')
     return f'<h2>About {e(n)}</h2>' + out
 _CPCSS = ('<style>.cx{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:14px;padding:12px 16px;margin:14px 0}.cx b{display:block;margin-bottom:2px}'
           '.evl{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.evl li{display:grid;grid-template-columns:118px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.evl b{color:var(--sun)}.evl small{display:block;color:var(--mut);font-size:14px}.fc .ad b{font-weight:600}</style>')

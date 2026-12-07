@@ -656,6 +656,22 @@
         "hiking",
         "trails"
       ]
+    },
+    "ov-91c4cddc-779": {
+      "checked": "2026-12-07",
+      "checkedNote": "Hours and details sent by the owner through the WallyMap claim form, 2026-12-07.",
+      "sources": [
+        {
+          "name": "Owner (Kevin Curran), by email",
+          "url": "https://www.curranbrewing.com/"
+        }
+      ],
+      "url": "https://www.curranbrewing.com/",
+      "facts": {
+        "Hours": "Fridays 4\u201310 pm, May through October",
+        "Dogs": "Dog friendly",
+        "Kids": "Good for kids"
+      }
     }
   },
   "pageAliases": {

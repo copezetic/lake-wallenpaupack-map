@@ -31,13 +31,22 @@ def _cfig(n):
             f'<figcaption class="fine">{'Logo' if ph.get('logo') else 'Photo'}: <a href="{e(ph["page"])}" rel="nofollow noopener">{e(ph["credit"])}</a></figcaption></figure>') if ph else ''
 _CFX = {k: v for k, v in json.load(open('community_facts.json')).items() if not k.startswith('_')} if os.path.exists('community_facts.json') else {}
 def _cfacts(n):
-    """Facts the association publishes on its own website (community_facts.json), with a link to that site."""
+    """Facts the association publishes on its own website, then plain facts from local brokerage community guides (community_facts.json), each credited and linked."""
     f = _CFX.get(n)
     if not f: return ''
     import urllib.parse
-    host = re.sub(r'^www\.', '', urllib.parse.urlparse(f['web']).netloc)
-    return (f'<h2>About {e(n)}</h2><div class="cx">' + ''.join(f'<p style="margin:4px 0"><b style="display:inline">{e(k)}:</b> {e(v)}</p>' for k, v in f['facts']) +
-            f'<p class="fine" style="margin-top:8px">From the association\'s website, <a href="{e(f["web"])}" rel="nofollow noopener">{e(host)}</a>, checked {e(f["checked"])}. Ask the association for current fees and rules.</p></div>')
+    host = lambda u: re.sub(r'^www\.', '', urllib.parse.urlparse(u).netloc)
+    row = lambda k, v: f'<p style="margin:4px 0"><b style="display:inline">{e(k)}:</b> {e(v)}</p>'
+    out = ''
+    if f.get('facts'):
+        out += (f'<div class="cx">' + ''.join(row(k, v) for k, v in f['facts']) +
+                f'<p class="fine" style="margin-top:8px">From the association\'s website, <a href="{e(f["web"])}" rel="nofollow noopener">{e(host(f["web"]))}</a>, checked {e(f["checked"])}. Ask the association for current fees and rules.</p></div>')
+    gd = f.get('guides')
+    if gd:
+        out += (f'<div class="cx">' + ''.join(row(k, v) for k, v in gd['facts']) +
+                f'<p class="fine" style="margin-top:8px">From local real-estate guides: ' + ', '.join(f'<a href="{e(u)}" rel="nofollow noopener">{e(b)}</a>' for b, u in gd['src']) +
+                f', checked {e(gd["checked"])}. Not from the association; confirm fees, rules and rentals with the association.</p></div>')
+    return f'<h2>About {e(n)}</h2>' + out
 _CPCSS = ('<style>.cx{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:14px;padding:12px 16px;margin:14px 0}.cx b{display:block;margin-bottom:2px}'
           '.evl{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.evl li{display:grid;grid-template-columns:118px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.evl b{color:var(--sun)}.evl small{display:block;color:var(--mut);font-size:14px}.fc .ad b{font-weight:600}</style>')
 def _full(t, c, desc):

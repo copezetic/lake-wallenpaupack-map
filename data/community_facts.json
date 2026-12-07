@@ -1,8 +1,285 @@
 {
- "_note": "Short facts on community pages, keyed by community name, each from the association's own website (checked date per entry). Only what the association publishes; nothing inferred.",
- "Beechwood Cove": {"web": "https://beechwoodcove.org/", "checked": "2026-12-06", "facts": [["Association", "Beechwood Cove Property Owners Association"], ["Developed", "1950s"], ["Lots", "41, with 23 homes"], ["On the water", "3 community docks, 26 boat slips, a private boat launch"], ["Also", "Private park and picnic area, kayak and small-boat racks"]]},
- "Cove Point Club": {"web": "https://www.covepointclub.org/", "checked": "2026-12-06", "facts": [["Formed", "1981"], ["Size", "Over 100 acres"], ["Where", "Northeast side of the lake, Paupack Township, Wayne County"], ["Residents", "Full-time and part-time"]]},
- "Lakeland Colony": {"web": "https://lakelandcolony.org/", "checked": "2026-12-06", "facts": [["Association", "Lakeland Colony Corporation, Lake Ariel"], ["Member residences", "113"], ["Common land", "Over 350 acres of woodland for members"]]},
- "Spinnler Point": {"web": "https://www.spinnlerpoint.com/", "checked": "2026-12-06", "facts": [["Association", "Spinnler Point Colony Association, Tafton"], ["Households", "Over 120 families"], ["Lake access", "Four lakefront areaways for members"], ["History", "The Spinnler family farm, sold off in parcels from the 1930s: one of the first communities on the lake"]]},
- "The Escape": {"web": "https://theescapepoa.com/", "checked": "2026-12-06", "facts": [["Association", "The Escape P.O.A., Greentown"], ["Monthly fee", "$175 developed lot, $115 undeveloped (amenities, roads, sewer and water)"], ["Membership dues", "$50 a year"], ["Docks", "$390 a year; jet ski dock $315"], ["On purchase", "Capital improvement fee $1,800 developed, $900 undeveloped"]]}
+ "_note": "Short facts on community pages, keyed by community name. 'facts' come from the association's own website ('web'); 'guides' are plain facts paraphrased from local brokerage community guides (robots.txt allows; no listings, no photos, no Zillow/Realtor.com/Redfin), each credited and linked. Nothing inferred.",
+ "Beechwood Cove": {
+  "web": "https://beechwoodcove.org/",
+  "checked": "2026-12-06",
+  "facts": [
+   [
+    "Association",
+    "Beechwood Cove Property Owners Association"
+   ],
+   [
+    "Developed",
+    "1950s"
+   ],
+   [
+    "Lots",
+    "41, with 23 homes"
+   ],
+   [
+    "On the water",
+    "3 community docks, 26 boat slips, a private boat launch"
+   ],
+   [
+    "Also",
+    "Private park and picnic area, kayak and small-boat racks"
+   ]
+  ]
+ },
+ "Cove Point Club": {
+  "web": "https://www.covepointclub.org/",
+  "checked": "2026-12-06",
+  "facts": [
+   [
+    "Formed",
+    "1981"
+   ],
+   [
+    "Size",
+    "Over 100 acres"
+   ],
+   [
+    "Where",
+    "Northeast side of the lake, Paupack Township, Wayne County"
+   ],
+   [
+    "Residents",
+    "Full-time and part-time"
+   ]
+  ]
+ },
+ "Lakeland Colony": {
+  "web": "https://lakelandcolony.org/",
+  "checked": "2026-12-06",
+  "facts": [
+   [
+    "Association",
+    "Lakeland Colony Corporation, Lake Ariel"
+   ],
+   [
+    "Member residences",
+    "113"
+   ],
+   [
+    "Common land",
+    "Over 350 acres of woodland for members"
+   ]
+  ]
+ },
+ "Spinnler Point": {
+  "web": "https://www.spinnlerpoint.com/",
+  "checked": "2026-12-06",
+  "facts": [
+   [
+    "Association",
+    "Spinnler Point Colony Association, Tafton"
+   ],
+   [
+    "Households",
+    "Over 120 families"
+   ],
+   [
+    "Lake access",
+    "Four lakefront areaways for members"
+   ],
+   [
+    "History",
+    "The Spinnler family farm, sold off in parcels from the 1930s: one of the first communities on the lake"
+   ]
+  ]
+ },
+ "The Escape": {
+  "web": "https://theescapepoa.com/",
+  "checked": "2026-12-06",
+  "facts": [
+   [
+    "Association",
+    "The Escape P.O.A., Greentown"
+   ],
+   [
+    "Monthly fee",
+    "$175 developed lot, $115 undeveloped (amenities, roads, sewer and water)"
+   ],
+   [
+    "Membership dues",
+    "$50 a year"
+   ],
+   [
+    "Docks",
+    "$390 a year; jet ski dock $315"
+   ],
+   [
+    "On purchase",
+    "Capital improvement fee $1,800 developed, $900 undeveloped"
+   ]
+  ]
+ },
+ "Indian Rocks": {
+  "guides": {
+   "checked": "2026-12-07",
+   "src": [
+    [
+     "Davis R. Chant Realtors",
+     "https://www.chantre.com/localguide/indian-rocks-lake-ariel-pa-usa"
+    ],
+    [
+     "Century 21 Select Group",
+     "https://www.century21selectgroup.com/indian-rocks/"
+    ]
+   ],
+   "facts": [
+    [
+     "Established",
+     "1955, on 546 acres bought from PP&L"
+    ],
+    [
+     "Size",
+     "About 1,383 lots and 490 homes"
+    ],
+    [
+     "Township",
+     "Salem Township, Wayne County"
+    ],
+    [
+     "Lake access",
+     "Lake rights, not lakefront: two beaches, picnic grounds, association boat slips rented yearly when available"
+    ],
+    [
+     "Amenities",
+     "Heated outdoor pool, clubhouse, fitness center, tennis, pickleball, playground, fishing pond"
+    ],
+    [
+     "Utilities",
+     "Central water, on-lot septic"
+    ],
+    [
+     "Short-term rentals",
+     "Allowed under the association's 2026 policy, with registration and fees"
+    ],
+    [
+     "School district",
+     "Western Wayne"
+    ]
+   ]
+  }
+ },
+ "The Hideout": {
+  "guides": {
+   "checked": "2026-12-07",
+   "src": [
+    [
+     "Davis R. Chant Realtors",
+     "https://www.chantre.com/localguide/hideout-lake-ariel-pa-usa"
+    ],
+    [
+     "Mark Bond, Century 21 Select Group",
+     "https://www.palakehouse.com/all-about-the-hideout/"
+    ]
+   ],
+   "facts": [
+    [
+     "Size",
+     "About 2,700 acres, about 3,200 homes"
+    ],
+    [
+     "Gated",
+     "Yes, with 24-hour public safety"
+    ],
+    [
+     "Lakes",
+     "Roamingwood Lake (powerboats), Deerfield and Brooks lakes (no motors), and smaller ponds"
+    ],
+    [
+     "Amenities",
+     "Two beaches, two heated outdoor pools, 9-hole golf course, ski hill with tubing, tennis and pickleball, campground, lodge restaurant"
+    ],
+    [
+     "Utilities",
+     "Central water and sewer; over 40 miles of paved roads"
+    ],
+    [
+     "Dues",
+     "About $1,900–$2,100 a year for a lot with a house (2026); golf extra"
+    ],
+    [
+     "School district",
+     "Western Wayne"
+    ]
+   ]
+  }
+ },
+ "Laurel Lane": {
+  "guides": {
+   "checked": "2026-12-07",
+   "src": [
+    [
+     "Davis R. Chant Realtors",
+     "https://www.chantre.com/localguide/laurel-lane-greentown-pa"
+    ]
+   ],
+   "facts": [
+    [
+     "Where",
+     "Ledgedale area of Greentown, off Route 507"
+    ],
+    [
+     "Association",
+     "Property owners association"
+    ],
+    [
+     "Homes",
+     "A mix of lakefront homes and homes with lake privileges"
+    ],
+    [
+     "School district",
+     "Wallenpaupack Area"
+    ]
+   ]
+  }
+ },
+ "Tanglwood Lakes": {
+  "guides": {
+   "checked": "2026-12-07",
+   "src": [
+    [
+     "Davis R. Chant Realtors",
+     "https://www.chantre.com/localguide/tanglwood-lakes"
+    ]
+   ],
+   "facts": [
+    [
+     "Township",
+     "Palmyra Township, Pike County"
+    ],
+    [
+     "Size",
+     "About 900 wooded acres"
+    ],
+    [
+     "On Lake Wallenpaupack",
+     "Community beach and a 106-slip marina (slips rented separately)"
+    ],
+    [
+     "Lake Tanglwood",
+     "About 35 acres: fishing, no gas motors"
+    ],
+    [
+     "Amenities",
+     "Tennis, pickleball, fitness center, community center, trails"
+    ],
+    [
+     "Golf",
+     "Paupack Hills Golf & Country Club, inside the community"
+    ],
+    [
+     "Short-term rentals",
+     "Not permitted"
+    ],
+    [
+     "School district",
+     "Wallenpaupack Area"
+    ]
+   ]
+  }
+ }
 }

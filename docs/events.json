@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-07",
  "fireworks": {
   "lat": 41.4525,
   "lon": -75.187,
@@ -96,7 +96,8 @@
    "d1": "2027-02-07",
    "where": "875 Main St, Newfoundland (south of the map)",
    "note": "Pond hockey weekend with skating, keg curling, bonfire, bands and food. Depends on the ice, so it is sometimes moved.",
-   "url": "https://wallyicefest.com/"
+   "url": "https://wallyicefest.com/",
+   "time": "Music tent Sat 10 am–8 pm · Sun 11 am–3 pm"
   },
   {
    "n": "Run-Walk for the Osprey 10K",
@@ -247,10 +248,11 @@
    "n": "First Day Hike",
    "d0": "2027-01-01",
    "time": "11 am",
-   "where": "Lacawac Sanctuary, 94 Sanctuary Rd",
-   "note": "New Year’s Day hike at the sanctuary. Listed as a public event on Facebook.",
+   "where": "Chatlos Environmental Education Center, Lacawac Sanctuary, 94 Sanctuary Rd, Lake Ariel",
+   "note": "New Year’s Day hike at the sanctuary. Free; registration required.",
    "lat": 41.37928,
-   "lon": -75.29157
+   "lon": -75.29157,
+   "url": "https://lacawac.org/programs-and-events/nature-programs/"
   },
   {
    "n": "Images of Hawley exhibit",
@@ -298,7 +300,7 @@
    "d0": "2026-12-12",
    "time": "6–8 pm",
    "where": "The Cooperage Project, 1030 Main St, Honesdale",
-   "note": "Ticketed NEPA Philharmonic concert of Renaissance madrigals and carols for brass quintet and chamber singers.",
+   "note": "Ticketed NEPA Philharmonic concert of Renaissance madrigals and carols for brass quintet and chamber singers. Sold out.",
    "url": "https://thecooperageproject.org/events-news/holidayconcert/?occurrence=2026-12-12",
    "lat": 41.57515,
    "lon": -75.25726
@@ -658,6 +660,86 @@
    "lat": 41.47677,
    "lon": -75.18191,
    "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+  },
+  {
+   "n": "Santa & His \"Reindeer\" Visit the Library",
+   "d0": "2026-12-12",
+   "time": "11 am–1 pm",
+   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+   "note": "Photos with Santa and local horses dressed as reindeer, plus a small bake sale, raising money for the library.",
+   "url": "https://www.waynelibraries.org/event/santa-his-reindeer-visit-library-1816",
+   "lat": 41.30636,
+   "lon": -75.32062
+  },
+  {
+   "n": "A Cup of Holiday Cheer: Afternoon Tea at Lacawac",
+   "d0": "2026-12-13",
+   "time": "2 pm",
+   "where": "Chatlos Environmental Education Center, Lacawac Sanctuary, 94 Sanctuary Rd, Lake Ariel",
+   "note": "A holiday afternoon tea at the sanctuary; tickets and registration required.",
+   "url": "https://lacawac.org/programs-and-events/nature-programs/",
+   "lat": 41.37928,
+   "lon": -75.29157
+  },
+  {
+   "n": "Crystal Bowl Sound Bath",
+   "d0": "2026-12-14",
+   "time": "6–7 pm",
+   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+   "note": "An hour of relaxation to quartz singing bowls, with mats and blankets provided; suggested donation goes to the library.",
+   "url": "https://www.waynelibraries.org/event/crystal-bowl-sound-bath-1815",
+   "lat": 41.30636,
+   "lon": -75.32062
+  },
+  {
+   "n": "Festival of Lights Public Night",
+   "d0": "2026-12-17",
+   "time": "Wagon rides 5–7 pm; craft fair 4:30–7:30 pm",
+   "where": "The Pines at Woodloch, 731 Welcome Lake Rd, Hawley",
+   "note": "The one night Woodloch opens its lighted wagon rides to non-guests, with a craft and vendor fair; reservations required.",
+   "url": "https://www.woodloch.com/festival/",
+   "lat": 41.52172,
+   "lon": -75.08873
+  },
+  {
+   "n": "Luke's Night of Trivia Games",
+   "d0": "2026-12-18",
+   "time": "7–9 pm",
+   "where": "The Cooperage Project, 1030 Main St, Honesdale",
+   "note": "Team trivia night for adults, teams of up to six, BYOB for 21+.",
+   "url": "https://thecooperageproject.org/events-news/gamemasterluke3-788/?occurrence=2026-12-18",
+   "lat": 41.57515,
+   "lon": -75.25726
+  },
+  {
+   "n": "Eager Beaver Hiking Challenge",
+   "d0": "2027-01-01",
+   "d1": "2027-01-31",
+   "where": "Lacawac Sanctuary and Browning Beaver Meadow Sanctuary",
+   "note": "A self-paced January challenge to hike the trails at Lacawac's two preserves; small registration fee.",
+   "url": "https://lacawac.org/programs-and-events/nature-programs/",
+   "lat": 41.37928,
+   "lon": -75.29157
+  },
+  {
+   "n": "Trail to Trail guided hike",
+   "d0": "2027-01-09",
+   "time": "10 am",
+   "where": "Lacawac Sanctuary Visitor Center, 94 Sanctuary Rd, Lake Ariel",
+   "note": "Free monthly guided hike on the second Saturday; registration required.",
+   "url": "https://lacawac.org/programs-and-events/nature-programs/",
+   "lat": 41.37928,
+   "lon": -75.29157
+  },
+  {
+   "n": "Trail to Trail guided hike",
+   "d0": "2027-02-13",
+   "time": "10 am",
+   "where": "Lacawac Sanctuary, 94 Sanctuary Rd, Lake Ariel",
+   "note": "Free monthly guided hike on the second Saturday; registration required.",
+   "url": "https://lacawac.org/programs-and-events/nature-programs/",
+   "lat": 41.37928,
+   "lon": -75.29157
   }
  ],
  "markets": [

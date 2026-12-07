@@ -1,0 +1,9 @@
+{
+ "_note": "Caterers around the lake for the Utilities & services panel, each checked 2026-12-06 against its own site or at least two current listings. Left out: Follow the Smoke (site gone, likely closed) and 3D's Deli (moved, new spot unconfirmed). Add more here as they're confirmed.",
+ "caterers": [
+  {"n": "Furman's Flavors", "a": "Greentown", "ph": "732-670-4969", "url": "https://furmansflavors.net", "lat": 41.32062, "lon": -75.29892},
+  {"n": "Roadside Bistro", "a": "1026 Main St, Newfoundland", "lat": 41.31134, "lon": -75.31867},
+  {"n": "Elegante Restaurant & Pizzeria", "a": "851 Main St, Honesdale", "ph": "570-253-3244", "lat": 41.57292, "lon": -75.25589},
+  {"n": "Joey C's Restaurant & Banquet Facilities", "a": "1999 Roosevelt Hwy, Honesdale", "ph": "570-253-7260", "lat": 41.5785, "lon": -75.28623}
+ ]
+}

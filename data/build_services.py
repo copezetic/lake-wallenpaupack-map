@@ -18,6 +18,7 @@ GROUPS = [
  ('Towing', ['towing_service']),
  ('Veterinarians', ['veterinarian']),
  ('Banks and credit unions', ['bank_or_credit_union', 'bank', 'credit_union']),
+ ('Caterers', []),   # hand-checked list in caterers.json, not Overture (its caterer listings are thin and low-confidence)
  ('Attorneys and notaries', ['attorney_or_law_firm', 'legal_service', 'personal_injury_law', 'criminal_defense_law', 'real_estate_attorney', 'estate_planning_law', 'family_practice_law', 'notary_public']),
 ]
 SKIP = re.compile(r'blue rhino|propane exchange|minutekey|auxiliary|learning center|garden center', re.I)
@@ -49,6 +50,8 @@ for g in out:
         if it['n'] in DROP or (it['n'], it.get('a')) in sa: continue
         sa.add((it['n'], it.get('a'))); it['n'] = RENAME.get(it['n'], it['n']); keep.append(it)
     out[g] = keep
+for it in json.load(open('caterers.json'))['caterers']:
+    out['Caterers'].append({k: it[k] for k in ('n', 'a', 'ph', 'url', 'lat', 'lon') if it.get(k)})
 groups = [{'t': g, 'items': sorted(v, key=lambda x: x['n'].lower())} for g, v in out.items() if v]
 json.dump({'_note': 'Trades and services inside the map area, from Overture Maps place data. Not pins. Not checked, licensed-verified or recommended.',
            'intro': 'Who to call around the lake. These are listings from public map data, in alphabetical order: nobody has checked licences, insurance or quality, and being listed is not a recommendation.',

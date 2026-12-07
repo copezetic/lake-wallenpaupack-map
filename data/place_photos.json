@@ -547,6 +547,36 @@
    "src": "https://www.waynehistorypa.com/application/files/thumbnails/small/4115/9760/5545/WCHS-Building.jpg",
    "page": "https://www.waynehistorypa.com/",
    "credit": "waynehistorypa.com"
+  },
+  "alice-s-wonderland-7873609155": {
+   "name": "Alice's Wonderland",
+   "src": "https://aliceswonderland.com/cdn/shop/files/SW002091207_20231215134820_58cdf63a-017a-4d23-acc1-4836d22fbaeb.png?v=1781815625&width=800",
+   "page": "https://aliceswonderland.com/",
+   "credit": "aliceswonderland.com"
+  },
+  "fdr-towing-441162385": {
+   "name": "FDR Towing",
+   "src": "https://fdrtowing.com/wp-content/uploads/bb-plugin/cache/Client-Provided_FDR-Towing-17-square-785231acbf4a580f97ae470a4c6bc44d-8s7rc91lb5a6.jpg",
+   "page": "https://fdrtowing.com/",
+   "credit": "fdrtowing.com"
+  },
+  "keystone-propane-service-7813389784": {
+   "name": "Keystone Propane Service",
+   "src": "https://keystonepropane.com/wp-content/uploads/2023/08/Keystone-151-e1692720021206.jpg",
+   "page": "https://keystonepropane.com/",
+   "credit": "keystonepropane.com"
+  },
+  "ov-0dcfe25b-a4a": {
+   "name": "Ninth and Main Gift Shop",
+   "src": "https://ninthandmaingiftshop.com/cdn/shop/files/gc209-styled-blue-crop.jpg?v=1796453745&width=1200",
+   "page": "https://ninthandmaingiftshop.com/",
+   "credit": "ninthandmaingiftshop.com"
+  },
+  "ov-dfa92754-021": {
+   "name": "The Busy Beaver Tree Service & Excavation",
+   "src": "https://thebusybeavertreeservice.com/wp-content/uploads/red-sissor-lift-1025x1200.jpg",
+   "page": "https://thebusybeavertreeservice.com/",
+   "credit": "thebusybeavertreeservice.com"
   }
  },
  "rejected": {
@@ -1081,6 +1111,18 @@
   "ov-110fc151-fe2": {
    "name": "george w childs state park",
    "why": "picture is from a listing or third-party site, not the place's own"
+  },
+  "jerry-land-jewelers-14029026007": {
+   "name": "Jerry Land Jewelers",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-955c502c-bd2": {
+   "name": "Rent-E-Vent",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
+  },
+  "ov-98cb0ae0-360": {
+   "name": "Trash Cans Unlimited",
+   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
   }
  }
 }

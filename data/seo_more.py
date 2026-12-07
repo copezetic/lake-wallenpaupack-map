@@ -1,5 +1,6 @@
 # run inside build_seo.py: lake community pages, town pages, boat rentals and waterfront dining. Everything is computed from the map's
-# own data (positions and listings); nothing is said about a community beyond its name and where it meets the lake.
+# own data (positions and listings); beyond its name and where it meets the lake, a community page says only what its association
+# publishes on its own website (community_facts.json).
 from shapely.geometry import Polygon as _Pg, Point as _Pt
 _W = max((w for w in D['water'] if w.get('n') == 'Lake Wallenpaupack'), key=lambda w: len(w['o'])); _LAKE = _Pg(_W['o'], _W['h']).buffer(0)
 sl = lambda n: re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
@@ -26,8 +27,17 @@ _CPH = json.load(open('community_photos.json'))['photos'] if os.path.exists('com
 def _cfig(n):
     """The community's own picture, shown from the association's website with credit (community_photos.json)."""
     ph = _CPH.get(n)
-    return (f'<figure style="margin:14px 0"><img src="{e(ph["src"])}" alt="{e(n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()" style="width:100%;max-height:420px;object-fit:cover;border-radius:14px;display:block">'
-            f'<figcaption class="fine">Photo: <a href="{e(ph["page"])}" rel="nofollow noopener">{e(ph["credit"])}</a></figcaption></figure>') if ph else ''
+    return (f'<figure style="margin:14px 0"><img src="{e(ph["src"])}" alt="{e(n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()" style="width:100%;{'max-height:170px;object-fit:contain;background:#fff;padding:14px;box-sizing:border-box' if ph.get('logo') else 'max-height:420px;object-fit:cover'};border-radius:14px;display:block">'
+            f'<figcaption class="fine">{'Logo' if ph.get('logo') else 'Photo'}: <a href="{e(ph["page"])}" rel="nofollow noopener">{e(ph["credit"])}</a></figcaption></figure>') if ph else ''
+_CFX = {k: v for k, v in json.load(open('community_facts.json')).items() if not k.startswith('_')} if os.path.exists('community_facts.json') else {}
+def _cfacts(n):
+    """Facts the association publishes on its own website (community_facts.json), with a link to that site."""
+    f = _CFX.get(n)
+    if not f: return ''
+    import urllib.parse
+    host = re.sub(r'^www\.', '', urllib.parse.urlparse(f['web']).netloc)
+    return (f'<h2>About {e(n)}</h2><div class="cx">' + ''.join(f'<p style="margin:4px 0"><b style="display:inline">{e(k)}:</b> {e(v)}</p>' for k, v in f['facts']) +
+            f'<p class="fine" style="margin-top:8px">From the association\'s website, <a href="{e(f["web"])}" rel="nofollow noopener">{e(host)}</a>, checked {e(f["checked"])}. Ask the association for current fees and rules.</p></div>')
 _CPCSS = ('<style>.cx{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:14px;padding:12px 16px;margin:14px 0}.cx b{display:block;margin-bottom:2px}'
           '.evl{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}.evl li{display:grid;grid-template-columns:118px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.evl b{color:var(--sun)}.evl small{display:block;color:var(--mut);font-size:14px}.fc .ad b{font-weight:600}</style>')
 def _full(t, c, desc):
@@ -58,12 +68,12 @@ for t in COMS_:
         continue
     tn = nearest(t, TOWNPTS)[0] if TOWNPTS else None
     desc = f"{t['n']} is one of the lake communities around Lake Wallenpaupack{', about ' + format(mi(t, tn), '.1f') + ' miles from ' + tn['n'] if tn else ''}. See it on the 3D map, with the nearest marinas, public access and places to eat."
-    body = maphero(t['x'], t['z'], 'Lake community', t['n'], desc, f'<a class="btn" href="/?c={sl(t["n"])}">See {e(t["n"])} on the 3D map</a><a class="btn ghost" href="/guide/communities.html">All lake communities</a>') + _cfig(t['n']) + f'''
+    body = maphero(t['x'], t['z'], 'Lake community', t['n'], desc, f'<a class="btn" href="/?c={sl(t["n"])}">See {e(t["n"])} on the 3D map</a><a class="btn ghost" href="/guide/communities.html">All lake communities</a>') + _cfig(t['n']) + _cfacts(t['n']) + f'''
 <h2>Nearest marinas</h2>{nl(t, MAR, 3)}{'<h2>Nearest public beach or launch</h2>' + nl(t, ACC, 3) if ACC else ''}
 <h2>Places to eat nearby</h2>{nl(t, FOOD, 6)}<h2>Things to do nearby</h2>{nl(t, FUN, 4)}
 {expert_section(t['n'])}
 <p><a href="/guide/real-estate.html">Housing market figures for the lake area →</a></p>
-<p class="fine">Community names and positions are from the county's 2012 map of lake developments and landmarks, placed to within about 100 metres; the position marks where the community meets the lake. Most are private. This page is not affiliated with the community or its association, and says nothing about its rules or amenities.</p>'''
+<p class="fine">Community names and positions are from the county's 2012 map of lake developments and landmarks, placed to within about 100 metres; the position marks where the community meets the lake. Most are private. This page is not affiliated with the community or its association{", and says nothing about its rules or amenities" if t["n"] not in _CFX else ""}.</p>'''
     page(f'community/{sl(t["n"])}.html', f'{t["n"]} · Lake Wallenpaupack community | WallyMap', desc, body, kick='')
     _cp.append(_pp('c-' + sl(t['n']), t['n'], 'Lake community', _lat(t), _lon(t), cat='stay', sub=f'About {mi(t, tn):.1f} mi from {tn["n"]}' if tn else '', href=f'/community/{sl(t["n"])}.html', maph=f'/?c={sl(t["n"])}', badge='<span class="ico">🏘️</span>', **({'ph': _CPH[t['n']]} if t['n'] in _CPH else {})))
 cardguide('communities', 'Lake communities on Lake Wallenpaupack', f'{len(COMS_)} named communities and developments around the shore of Lake Wallenpaupack, each placed on the 3D map. Search by name or tap a dot on the map.',

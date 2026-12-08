@@ -345,5 +345,5 @@ for f in glob.glob('../docs/place/*.html') + glob.glob('../docs/guide/*.html') +
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod></url>\n' + f'<url><loc>{SITE}/visit/</loc><lastmod>{TODAY}</lastmod></url>\n' + ''.join(f'<url><loc>{SITE}/{u.replace("guide/index.html", "guide/")}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in URLS) + '</urlset>\n'
 open('../docs/sitemap.xml', 'w').write(sm); open('../docs/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 json.dump(slugs, open('../docs/place/index.json', 'w'), separators=(',', ':'))
-sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups']); sitenav.check()
+sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups'], [(r['n'], 'Real estate' + (' · ' + r['t'] if r.get('t') else ''), '/guide/real-estate.html#agents', 2, 'realtor real estate agent') for r in (J('realtors')['items'] if os.path.exists('../docs/realtors.json') else [])]); sitenav.check()
 print(len(PAGED), 'place pages', len(NAV), 'guides', len(URLS), 'urls', _ns, 'search entries')

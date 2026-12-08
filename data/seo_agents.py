@@ -30,11 +30,19 @@ def agents_section():
     """For the real estate page."""
     ps = sorted((a for a in _LIVE.values() if a.get('page')), key=lambda a: a['name'])
     cards = ''.join(_agcard(a, 'Real estate agent', a.get('communities')) for a in ps)
-    inv = ('<div class="agi" id="agopen"><b>Are you an agent who sells around the lake?</b> Be listed here, give buyers a link for every listing that shows what is nearby, '
+    inv = ('<div class="agi" id="agopen"><b>Are you an agent who sells around the lake?</b> Be featured at the top of this list, give buyers a link for every listing that shows what is nearby, '
            'and claim a lake community as its Community Real Estate Expert. <a href="/advertise/">See what agents get →</a></div>')
     d = _AG.get('demo')
-    return (_AGCSS + '<h2 id="agents">Agents around the lake</h2>' + cards + (inv if not ps else f'<p class="fine">Agents listed here are subscribers. <a href="/advertise/">Be listed here →</a></p>')
-            + (_agdemo(_agcard(d, 'Real estate agent', ['Sample community'])) if d and not ps else ''))
+    # the free list: every agent and office in the public map data, in alphabetical order, under the paid spots
+    R = (J('realtors') if os.path.exists('../docs/realtors.json') else {}).get('items', [])
+    tel = lambda p: (lambda g: f'({g[-10:-7]}) {g[-7:-4]}-{g[-4:]}')(re.sub(r'\D', '', p))
+    free = (f'<h3 style="margin:1.2em 0 .3em;font-size:26px">All agents and offices · {len(R)}</h3><p>In alphabetical order, from public map data. Nobody has checked licences or quality, and being listed is not a recommendation.</p>'
+            '<ul class="agl">' + ''.join('<li><b>' + e(r['n']) + '</b><span>' + e(', '.join(x for x in (r.get('a'), r.get('t')) if x)) + '</span><span>'
+            + ' · '.join(x for x in ((f'<a href="tel:{e(r["ph"])}">{tel(r["ph"])}</a>' if r.get('ph') else ''), (f'<a href="{e(r["url"])}" rel="nofollow noopener">Website</a>' if r.get('url') else '')) if x) + '</span></li>' for r in R) + '</ul>'
+            f'<p class="fine">From Overture Maps place data, read {e(J("realtors")["updated"])}; names, phone numbers and addresses can be out of date. An agent or office here and want it corrected, removed or added? Email info@wallymap.com.</p>') if R else ''
+    return (_AGCSS + '<style>.agl{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.agl li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}.agl b{display:block;font-size:16.5px;line-height:1.25}.agl span{display:block;font-size:14.5px;color:var(--mut);margin-top:2px}.agl a{color:var(--acc)}</style>'
+            + '<h2 id="agents">Real estate agents around the lake</h2>' + cards + (inv if not ps else f'<p class="fine">Agents shown first are subscribers, marked Sponsored. <a href="/advertise/">Be featured here →</a></p>')
+            + (_agdemo(_agcard(d, 'Real estate agent', ['Sample community'])) if d and not ps else '') + free)
 
 def expert_section(name):
     """For a community page: its Community Real Estate Expert, or an open spot."""

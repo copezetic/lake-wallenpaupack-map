@@ -1,6 +1,6 @@
 {
-  "version": "5c0eb1c199c09986",
-  "bytes": 42357219,
+  "version": "4709c7aa6cc5a6f2",
+  "bytes": 42385738,
   "files": [
     "./",
     "access.json",
@@ -595,6 +595,7 @@
     "plans.json",
     "popups.json",
     "pricing.json",
+    "realtors.json",
     "rides.json",
     "search.json",
     "services.json",

@@ -153,7 +153,7 @@ def check():
 # the plain word people type for a kind of place the data files under another name
 _KW = [(r'Wine and spirits', 'liquor store'), (r'Beer distributor', 'beer store'), (r'Grocery', 'supermarket groceries'), (r'Gas station|Fuel', 'gas fuel'), (r'Real estate', 'realtor real estate agent'),
        (r'Pharmacy', 'drugstore drug store'), (r'Bed and breakfast', 'b&b bnb'), (r'Campground', 'camping rv'), (r'Marina', 'boat slip'), (r'Boat rental', 'rent a boat pontoon')]
-def write_search(pois, slugs, town, urls, guides, services=None):
+def write_search(pois, slugs, town, urls, guides, services=None, more=()):
     """[title, what it is, url, rank, extra words]. Rank 0 the sections people ask for by name, 1 guides, 2 places, 3 events and the rest."""
     rows, seen = [], set()
     def add(t, s, u, k, w=''):
@@ -164,6 +164,7 @@ def write_search(pois, slugs, town, urls, guides, services=None):
     for g in (services or []):
         add(g['t'], 'Stock up · services', G + 'utilities-and-services.html#' + re.sub(r'[^a-z0-9]+', '-', g['t'].lower()).strip('-'), 0)
     for s, t in guides: add(t, 'Guide', f'{G}{s}.html', 1)
+    for r in more: add(*r)
     for p in sorted(pois, key=lambda p: p['name']):
         tw = town(p) or ''
         add(p['name'], (p.get('kind') or 'Place') + (' · ' + tw if tw else ''), f'/place/{slugs[p["id"]]}.html' if p['id'] in slugs else '/?p=' + p['id'], 2, ' '.join(x for x in (dict(p.get('facts', [])).get('Serves', ''), next((w for r, w in _KW if re.search(r, p.get('kind') or '')), '')) if x))

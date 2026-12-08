@@ -187,6 +187,14 @@ if os.path.exists('../docs/audience.json'):
 # Search people look for a named event ("Hawley Winterfest", "Ice Fest"); each page says only what the organiser's listing says.
 _EV = J('events'); _MU = J('music') if os.path.exists('../docs/music.json') else {'gigs': [], 'weekly': []}
 _Dt = datetime.date.fromisoformat; _td = datetime.date.fromisoformat(TODAY)
+# pictures: an event shows the one on file under its name (event_photos.json); a gig borrows the one on file for its venue.
+# Each is shown from the organiser's or venue's own website, credited, never copied.
+_VSITE = {'The Settlers Inn': 'thesettlersinn.com', 'The Dock on Wallenpaupack': 'silverbirchesresortpa.com', 'Wallenpaupack Brewing Company': 'wallenpaupackbrewingco.com', 'Glass – wine.bar.kitchen': 'ledgeshotel.com',
+          'The Cooperage': 'thecooperageproject.org', 'Vault 240': 'vault240.com'}
+_vph = lambda venue: next((v for v in _EPH.values() if v['credit'] == _VSITE.get(venue)), None)
+def _phero(ph, alt, kick, title, desc, btns):
+    return (f'<div class="hero"><img src="{e(ph["src"])}" alt="{e(alt)}" referrerpolicy="no-referrer" onerror="this.remove()"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a>'
+            f'<div class="in"><div class="kick">{e(kick)}</div><h1>{e(title)}</h1><p>{e(desc)}</p>{btns}</div></div>')
 _evg = {}
 for x in _EV['events']: _evg.setdefault(sl(x['n']), []).append(x)
 def _ewhen(x):
@@ -214,7 +222,9 @@ for k, xs in _evg.items():
                'location': {'@type': 'Place', 'name': x.get('where', 'Lake Wallenpaupack'), 'address': {'@type': 'PostalAddress', 'streetAddress': x.get('where', ''), 'addressRegion': 'PA', 'addressCountry': 'US'},
                             **({'geo': {'@type': 'GeoCoordinates', 'latitude': x['lat'], 'longitude': x['lon']}} if x.get('lat') else {})}} for x in up]
     more = [(d0, k2, n2) for d0, k2, n2 in _nxt if k2 != k][:8]
-    body = ((maphero(pt['x'], pt['z'], 'Event near Lake Wallenpaupack', x0['n'] + yr, lead, (f'<a class="btn" href="{e(org)}" rel="nofollow noopener">Organiser’s page</a>' if org else '') + '<a class="btn ghost" href="/guide/events.html">All events</a>') if pt['x'] is not None
+    _eb = (f'<a class="btn" href="{e(org)}" rel="nofollow noopener">Organiser’s page</a>' if org else '') + '<a class="btn ghost" href="/guide/events.html">All events</a>'
+    body = ((_phero(_EPH[x0['n']], x0['n'], 'Event near Lake Wallenpaupack', x0['n'] + yr, lead, _eb) if x0['n'] in _EPH
+             else maphero(pt['x'], pt['z'], 'Event near Lake Wallenpaupack', x0['n'] + yr, lead, _eb) if pt['x'] is not None
              else f'<h1>{e(x0["n"] + yr)}</h1><p>{e(lead)}</p>')
             + ('<h2>When</h2>' if up else '<h2>Usual timing</h2>') + dates
             + (f'<p><a href="{e(org)}" rel="nofollow noopener">Tickets, times and details from the organiser →</a></p>' if org else '')
@@ -233,7 +243,7 @@ for x in _EV['events']:
     a = _Dt(x['d0']); b = _Dt(x['d1']) if x.get('d1') else a
     if b < _fri or a > _sun: continue
     k = sl(x['n']); c = _pp('tw-' + k + x['d0'], x['n'], _ewhen(x), x.get('lat'), x.get('lon'), cat='nature', sub=x.get('where', ''), note=x.get('note', ''),
-                            href='/' + _EVP[k] if k in _EVP else x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page', badge='<span class="ico">🎟️</span>')
+                            href='/' + _EVP[k] if k in _EVP else x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page', badge='<span class="ico">🎟️</span>', ph=_EPH.get(x['n']))
     if (b - a).days >= 1 and a <= _fri and b >= _sun: _all.append(c)
     else:
         for d in _days:
@@ -242,10 +252,10 @@ for i, m in enumerate(_EV.get('markets', [])):
     for d in _days:
         if _jd(d) != m['dow'] or (m.get('d1') and not (m.get('d0', '') <= d.isoformat() <= m['d1'])): continue
         se = next((q for q in m['seasons'] if 'm0' not in q or (q['m0'] <= d.month <= q['m1'] if q['m0'] <= q['m1'] else d.month >= q['m0'] or d.month <= q['m1'])), None)
-        if se: _wk[d].append(_pp(f'twm-{i}', m['n'], 'Market · ' + m['time'], se.get('lat'), se.get('lon'), cat='food', sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page', badge='<span class="ico">🧺</span>'))
+        if se: _wk[d].append(_pp(f'twm-{i}', m['n'], 'Market · ' + m['time'], se.get('lat'), se.get('lon'), cat='food', sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page', badge='<span class="ico">🧺</span>', ph=_EPH.get(m['n'])))
 for i, g in enumerate(_MU.get('gigs', [])):
     d = _Dt(g['d'])
-    if d in _wk: _wk[d].append(_pp(f'twg-{i}', f'{g["act"]} at {g["venue"]}', 'Live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>'))
+    if d in _wk: _wk[d].append(_pp(f'twg-{i}', f'{g["act"]} at {g["venue"]}', 'Live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>', ph=_EPH.get(g['act']) or _vph(g['venue'])))
 for i, g in enumerate(_MU.get('weekly', [])):
     for d in _days:
         if _jd(d) == g['dow']: _wk[d].append(_pp(f'tww-{i}', f'{g["act"]} · {g["venue"]}', 'Weekly live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>'))

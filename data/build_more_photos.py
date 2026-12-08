@@ -10,6 +10,7 @@ from build_food_photos import SKIP, UA
 SKIP2 = re.compile(SKIP.pattern + r'|poconomountains\.|wikipedia\.|wikimedia\.|pplelectric|pplweb', re.I)
 BAD = re.compile(r'logo|icon|sprite|badge|pixel|avatar|placeholder|loading|spinner|banner-ad|flyer|poster|coupon|menu[-_]?(page|pdf)|gift-?card|map\.|staff|team|headshot|award|tripadvisor|facebook|instagram|yelp|paypal|visa|mastercard', re.I)
 MORE = re.compile(r'gallery|photos?\b|pictures|menu|about|rooms|accommodations|lodging|cabins|tour|visit|dining|food|the-?(farm|inn|shop|store)', re.I)
+MINW = int(os.environ.get('MINW', 800))        # cards are about 400 px wide, so 560 is still sharp; lower it for a small site
 def get(u, n=900000):
     with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=15) as r: return r.geturl(), r.read(n)
 def imgs(t, base):
@@ -54,7 +55,7 @@ def one(key, name, u, tmp, avoid=()):
             if len(got) >= 4: break
             try: _, raw = get(src, 9000000); im = Image.open(io.BytesIO(raw)); w, h = im.size
             except Exception: continue
-            if w < 800 or h < 450 or not (1.15 <= w / h <= 2.4): continue
+            if w < MINW or h < MINW * .56 or not (1.15 <= w / h <= 2.4): continue
             th = im.convert('RGB').resize((240, 150)); hsh = hashlib.md5(th.resize((16, 10)).tobytes()).hexdigest()
             if hsh in hashes: continue
             px = list(th.resize((24, 15)).getdata()); flat = sum(1 for p in px if max(p) - min(p) < 12 and (max(p) > 235 or max(p) < 25)) / len(px)

@@ -1,5 +1,5 @@
 {
- "_note": "Pictures on event cards, keyed by event name. Each is shown from the organiser's or venue's own website, credited, never copied. Reviewed one by one (no adverts, flyers, logos alone, identifiable people or Wikipedia). poconomountains.com is not used.",
+ "_note": "Pictures on event cards, keyed by event name. Each is shown from the organiser's or venue's own website, credited, never copied. Reviewed one by one (no adverts, flyers, logos alone, identifiable people ). poconomountains.com is not used. Since 2026-12-08, an event with no picture from its organiser may show an openly licensed Wikimedia Commons photograph of the venue, street or lake, credited with author and licence and linked to its Commons page.",
  "checked": "2026-12-08",
  "photos": {
   "Santa Christmas Tree Express": {
@@ -231,6 +231,91 @@
    "src": "https://static.wixstatic.com/media/a9e0c4_3b3c237f106f4f0cad0fd2d0844e5581~mv2.jpg/v1/fill/w_633,h_422,q_90,enc_avif,quality_auto/a9e0c4_3b3c237f106f4f0cad0fd2d0844e5581~mv2.jpg",
    "page": "https://www.vault240.com/gallery",
    "credit": "vault240.com"
+  },
+  "Winterfest Children’s Play": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Hawley%2C_Pennsylvania_%284094601907%29.jpg/960px-Hawley%2C_Pennsylvania_%284094601907%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hawley,_Pennsylvania_(4094601907).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Annual Ritz Holiday Concert": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Hawley%2C_Pennsylvania_%284094601907%29.jpg/960px-Hawley%2C_Pennsylvania_%284094601907%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hawley,_Pennsylvania_(4094601907).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Hawley Winterfest": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg/960px-Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hawley,_Pennsylvania_(4094600627)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Winterfest Victorian Lighted Parade": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg/960px-Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hawley,_Pennsylvania_(4094600627)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Hawley Fourth of July Parade and Picnic": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg/960px-Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hawley,_Pennsylvania_(4094600627)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Hawley Harvest Hoedown": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg/960px-Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hawley,_Pennsylvania_(4094600627)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Visit with Santa": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg/960px-Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hawley,_Pennsylvania_(4094600627)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Winterfest Horse and Carriage Rides": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/af/Hawley%2C_PA_-_Church_Street_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Hawley,_PA_-_Church_Street_View.jpg",
+   "credit": "Jillcarletti, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "Letters to Santa": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/af/Hawley%2C_PA_-_Church_Street_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:Hawley,_PA_-_Church_Street_View.jpg",
+   "credit": "Jillcarletti, CC BY-SA 4.0, Wikimedia Commons"
+  },
+  "Honesdale Indoor Sidewalk Sales": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg/960px-Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Honesdale,_Pennsylvania_(4094617131)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Girls' Night Out in Honesdale": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg/960px-Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Honesdale,_Pennsylvania_(4094617131)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Honesdale Sidewalk Sale Days": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg/960px-Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Honesdale,_Pennsylvania_(4094617131)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Harvest & Heritage Day": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg/960px-Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Honesdale,_Pennsylvania_(4094617131)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Honesdale Halloween Parade": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg/960px-Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Honesdale,_Pennsylvania_(4094617131)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Fireworks over Lake Wallenpaupack": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Lake-Wallenpaupack.jpg/960px-Lake-Wallenpaupack.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lake-Wallenpaupack.jpg",
+   "credit": "Matt Saunders, CC BY-SA 3.0, Wikimedia Commons"
+  },
+  "Paupack Polar Plunge": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Lake_Wallenpaupack%2C_Pennsylvania_%284095488292%29.jpg/960px-Lake_Wallenpaupack%2C_Pennsylvania_%284095488292%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack,_Pennsylvania_(4095488292).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Honesdale Roots & Rhythm Music & Arts Festival": {
+   "src": "https://waynecountyfair.com/site/wp-content/uploads/2026/05/slidelights.jpg",
+   "page": "https://waynecountyfair.com/site/",
+   "credit": "waynecountyfair.com"
   }
  }
 }

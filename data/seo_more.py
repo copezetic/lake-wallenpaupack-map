@@ -182,3 +182,86 @@ if os.path.exists('../docs/audience.json'):
 <h2>Ask about advertising</h2><p>Tell us the business and what you have in mind.</p><div class="cta" style="display:flex;gap:10px;flex-wrap:wrap">{_ask}</div>
 <p class="fine">Figures are read from {e(_A["source"])} on {_dd(_A["read"]).strftime("%B %-d, %Y")}; counting began {_dd(_A["started"]).strftime("%B %-d, %Y")}. It uses no cookies and does not identify anyone. The counts include the map maker’s own visits. {e(_B["fine"])}</p>'''
     guide('advertise', 'Advertise on WallyMap', f'Who uses the Lake Wallenpaupack map, where they come from and what they open, with the advertising options and prices. {_A["visits"]:,} visits in the first {_nd} days of counting.', _abody, path='advertise/index.html')
+
+# ---- one page per event (docs/event/), and "This weekend at the lake" (guide/this-weekend.html), from events.json and music.json.
+# Search people look for a named event ("Hawley Winterfest", "Ice Fest"); each page says only what the organiser's listing says.
+_EV = J('events'); _MU = J('music') if os.path.exists('../docs/music.json') else {'gigs': [], 'weekly': []}
+_Dt = datetime.date.fromisoformat; _td = datetime.date.fromisoformat(TODAY)
+_evg = {}
+for x in _EV['events']: _evg.setdefault(sl(x['n']), []).append(x)
+def _ewhen(x):
+    if not x.get('d0'): return 'Usually ' + x['usual'][0].lower() + x['usual'][1:] + ('. Last held ' + x['last'] if x.get('last') else '') + '. Next date not yet published.'
+    a = _Dt(x['d0']); b = _Dt(x['d1']) if x.get('d1') else a
+    s = a.strftime('%A, %B %-d, %Y') if b == a else a.strftime('%B %-d') + ' to ' + b.strftime('%B %-d, %Y' if b.month != a.month else '%-d, %Y')
+    return s + (' · ' + x['time'] if x.get('time') else '')
+def _eup(xs): return [x for x in xs if x.get('d0') and (x.get('d1') or x['d0']) >= TODAY]
+_EVP = {}                                           # slug -> page path, for events that get a page
+for k, xs in _evg.items():
+    up = _eup(xs); yr = [x for x in xs if x.get('usual')]
+    if up or yr: _EVP[k] = f'event/{k}.html'
+_nxt = sorted(((min(x['d0'] for x in _eup(xs)), k, xs[0]['n']) for k, xs in _evg.items() if _eup(xs)))
+for k, xs in _evg.items():
+    if k not in _EVP: continue
+    up = sorted(_eup(xs), key=lambda x: x['d0']); x0 = (up or xs)[0]
+    pt = _pp('evp-' + k, x0['n'], 'Event', x0.get('lat'), x0.get('lon'), cat='nature')
+    yr = f' {_Dt(up[0]["d0"]).year}' if up else ''
+    lead = f'{x0["n"]}{": " + _ewhen(up[0]) if up else ""}{" at " + x0["where"] if x0.get("where") else ""}. {x0.get("note", "")}'.strip()
+    dates = '<ul class="evl">' + ''.join(f'<li><b>{e(_ewhen(x))}</b><span>{e(x.get("where", ""))}<small>{e(x.get("note", ""))}</small></span></li>' for x in (up or xs)) + '</ul>'
+    org = x0.get('url'); ld = None
+    if up:
+        ld = [{'@context': 'https://schema.org', '@type': 'Event', 'name': x['n'], 'startDate': x['d0'], 'endDate': x.get('d1') or x['d0'], 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+               'eventStatus': 'https://schema.org/EventScheduled', 'description': x.get('note', ''), 'url': x.get('url', f'{SITE}/{_EVP[k]}'),
+               'location': {'@type': 'Place', 'name': x.get('where', 'Lake Wallenpaupack'), 'address': {'@type': 'PostalAddress', 'streetAddress': x.get('where', ''), 'addressRegion': 'PA', 'addressCountry': 'US'},
+                            **({'geo': {'@type': 'GeoCoordinates', 'latitude': x['lat'], 'longitude': x['lon']}} if x.get('lat') else {})}} for x in up]
+    more = [(d0, k2, n2) for d0, k2, n2 in _nxt if k2 != k][:8]
+    body = ((maphero(pt['x'], pt['z'], 'Event near Lake Wallenpaupack', x0['n'] + yr, lead, (f'<a class="btn" href="{e(org)}" rel="nofollow noopener">Organiser’s page</a>' if org else '') + '<a class="btn ghost" href="/guide/events.html">All events</a>') if pt['x'] is not None
+             else f'<h1>{e(x0["n"] + yr)}</h1><p>{e(lead)}</p>')
+            + ('<h2>When</h2>' if up else '<h2>Usual timing</h2>') + dates
+            + (f'<p><a href="{e(org)}" rel="nofollow noopener">Tickets, times and details from the organiser →</a></p>' if org else '')
+            + (f'<h2>Places to eat nearby</h2>{nl(pt, FOOD, 6)}<h2>Places to stay nearby</h2>{nl(pt, STAY, 3)}' if pt['x'] is not None else '')
+            + ('<h2>Also coming up</h2><ul class="l">' + ''.join(f'<li><a href="/{_EVP[k2]}">{e(n2)}</a><small>{_Dt(d0).strftime("%a, %b %-d")}</small></li>' for d0, k2, n2 in more) + '</ul>' if more else '')
+            + '<p><a href="/guide/this-weekend.html">This weekend at the lake →</a></p>'
+            + f'<p class="fine">From the organiser’s own listing, checked {e(_EV["updated"])}. WallyMap is not the organiser; dates, times and prices can change, so confirm on the organiser’s page before you go.</p>')
+    page(_EVP[k], f'{x0["n"]}{yr} · {_ewhen(up[0]).split(" · ")[0] if up else "Lake Wallenpaupack"} | WallyMap', lead, body, ld, kick='')
+# this weekend: Friday to Sunday, the current one from Friday on, otherwise the next
+_fri = _td + datetime.timedelta(days=(4 - _td.weekday()) % 7 if _td.weekday() < 4 else -(_td.weekday() - 4))
+_days = [_fri + datetime.timedelta(days=i) for i in range(3)]; _sun = _days[-1]
+_jd = lambda d: (d.weekday() + 1) % 7                # events.json and music.json count Sunday as 0
+_wk = {d: [] for d in _days}; _all = []
+for x in _EV['events']:
+    if not x.get('d0'): continue
+    a = _Dt(x['d0']); b = _Dt(x['d1']) if x.get('d1') else a
+    if b < _fri or a > _sun: continue
+    k = sl(x['n']); c = _pp('tw-' + k + x['d0'], x['n'], _ewhen(x), x.get('lat'), x.get('lon'), cat='nature', sub=x.get('where', ''), note=x.get('note', ''),
+                            href='/' + _EVP[k] if k in _EVP else x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page', badge='<span class="ico">🎟️</span>')
+    if (b - a).days >= 1 and a <= _fri and b >= _sun: _all.append(c)
+    else:
+        for d in _days:
+            if a <= d <= b: _wk[d].append(c); break
+for i, m in enumerate(_EV.get('markets', [])):
+    for d in _days:
+        if _jd(d) != m['dow'] or (m.get('d1') and not (m.get('d0', '') <= d.isoformat() <= m['d1'])): continue
+        se = next((q for q in m['seasons'] if 'm0' not in q or (q['m0'] <= d.month <= q['m1'] if q['m0'] <= q['m1'] else d.month >= q['m0'] or d.month <= q['m1'])), None)
+        if se: _wk[d].append(_pp(f'twm-{i}', m['n'], 'Market · ' + m['time'], se.get('lat'), se.get('lon'), cat='food', sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page', badge='<span class="ico">🧺</span>'))
+for i, g in enumerate(_MU.get('gigs', [])):
+    d = _Dt(g['d'])
+    if d in _wk: _wk[d].append(_pp(f'twg-{i}', f'{g["act"]} at {g["venue"]}', 'Live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>'))
+for i, g in enumerate(_MU.get('weekly', [])):
+    for d in _days:
+        if _jd(d) == g['dow']: _wk[d].append(_pp(f'tww-{i}', f'{g["act"]} · {g["venue"]}', 'Weekly live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>'))
+_rng = _fri.strftime('%B %-d') + '–' + (_sun.strftime('%-d') if _sun.month == _fri.month else _sun.strftime('%B %-d'))
+_n = len(_all) + sum(len(v) for v in _wk.values())
+_twd = f'What is on around Lake Wallenpaupack this weekend, {_rng}: events, markets and live music in Hawley, Honesdale and around the lake, each linked to the organiser.'
+_twb = (f'<div class="cx" id="twold" style="display:none"><b>This page is for the weekend of {_rng}.</b> It is refreshed every Thursday; see <a href="/guide/events.html">all upcoming events</a>.</div>'
+        + f'<script>(()=>{{const n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");if(t>"{_sun.isoformat()}")document.getElementById("twold").style.display="block"}})()</script>'
+        + f'<p><b>{_n} things on</b> for the weekend of {_rng}.</p>'
+        + (f'<h2>All weekend</h2><ul class="fg">{"".join(_card(c) for c in _all)}</ul>' if _all else '')
+        + ''.join(f'<h2>{d.strftime("%A, %B %-d")}</h2><ul class="fg">{"".join(_card(c) for c in v)}</ul>' for d, v in _wk.items() if v)
+        + ('' if _n else '<p>Nothing dated is listed yet for this weekend. See <a href="/guide/events.html">all upcoming events</a>.</p>')
+        + '<p><a href="/guide/events.html">All upcoming events →</a> · <a href="/guide/restaurants.html">Where to eat →</a> · <a href="/guide/winter.html">Winter at the lake →</a></p>'
+        + f'<p class="fine">Events and music come from the organisers’ and venues’ own pages, checked {e(_EV["updated"])}. Weekly music is listed when the venue says it plays every week; confirm before you go. Page refreshed {TODAY}.</p>')
+guide('this-weekend', f'This weekend at Lake Wallenpaupack ({_rng})', _twd, _twb, ptitle=f'This weekend at Lake Wallenpaupack, {_rng} | WallyMap')
+if ('this-weekend', 'This weekend') not in NAV: NAV.insert(next((i for i, (s, t) in enumerate(NAV) if s == 'events'), len(NAV)), ('this-weekend', 'This weekend'))
+for f in glob.glob('../docs/event/*.html'):
+    if f[len('../docs/'):] not in URLS: os.remove(f)
+print(len(_EVP), 'event pages;', _n, 'things this weekend', _rng)

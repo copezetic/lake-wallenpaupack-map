@@ -9,14 +9,15 @@ export function initVisitor(c) {
   function marks(){ for(const [id,el] of pinEls) el.classList.toggle('trip-pin',trip.stops.includes(id)); }
   const menu = document.getElementById('nav');
   const M = (id, label, body) => `<details id="${id}Menu"><summary>${label}</summary><div class="navmenu">${body}</div></details>`, T = t => `<span class="menu-title">${t}</span>`, R = id => `<div class="navrow" id="${id}"></div>`;
-  menu.innerHTML = M('explore', 'Explore', T('Show on the map') + R('catItems') + T('Around the lake') + R('exploreItems')) +
-    M('guides', 'Guides', T('Guides to the lake: plain pages to read, print or share') + R('guideItems')) +
-    M('events', 'Events', T('What is on around the lake') + R('eventItems')) +
-    M('plan', 'Plan Your Weekend', T('Save places and build a day') + `<div class="navrow" id="planItems"><button class="chip" id="myWeekend">My weekend</button></div>`) +
-    M('services', 'Services', T('Stocking up and practical things') + R('serviceItems')) +
-    M('conditions', 'Conditions', T('Right now at the lake') + R('conditionItems')) +
-    M('experience', 'Map', T('Map settings') + R('experienceItems'));
-  const G = id => document.getElementById(id), groups = {cats:G('catItems'),explore:G('exploreItems'),events:G('eventItems'),plan:G('planItems'),services:G('serviceItems'),conditions:G('conditionItems'),experience:G('experienceItems')};
+  // the menus follow what a visitor is trying to do; the same six headings as the guide pages (data/sitenav.py), then the map's own controls
+  menu.innerHTML = M('eat', 'Eat & drink', T('Find a good place to eat: on the map') + R('eatItems') + T('Lists to read') + R('eatLinks')) +
+    M('do', 'Things to do', T('What is on, and ways to fill a day: on the map') + `<div class="navrow" id="doItems"><button class="chip" id="myWeekend">My weekend</button></div>` + T('Lists to read') + R('doLinks')) +
+    M('water', 'On the water', T('Boats, beaches and fishing: on the map') + R('waterItems') + T('Lists to read') + R('waterLinks')) +
+    M('stay', 'Stay', T('Somewhere to wake up: on the map') + R('stayItems') + T('Lists to read') + R('stayLinks')) +
+    M('stock', 'Stock up', T('Groceries, liquor, gas and help: on the map') + R('stockItems') + T('Lists to read') + R('stockLinks')) +
+    M('homes', 'Homes', T('Buying or owning at the lake: on the map') + R('homesItems') + T('Lists to read') + R('homesLinks')) +
+    M('experience', 'Map', T('Show on the map') + R('catItems') + T('Find and browse') + R('exploreItems') + T('Right now at the lake') + R('conditionItems') + T('Map settings') + R('experienceItems'));
+  const G = id => document.getElementById(id), groups = {cats:G('catItems'),explore:G('exploreItems'),eat:G('eatItems'),do:G('doItems'),water:G('waterItems'),stay:G('stayItems'),stock:G('stockItems'),homes:G('homesItems'),conditions:G('conditionItems'),experience:G('experienceItems')};
   const closeMenus = () => menu.querySelectorAll('details').forEach(d=>d.open=false);
   menu.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) menu.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false;}); }));
   document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))closeMenus();});
@@ -25,7 +26,8 @@ export function initVisitor(c) {
   function move(b){
     if(b.dataset.grouped) return; b.dataset.grouped='true';
     const label=b.textContent.trim(); const group = b.dataset.menu || (/^(Traffic|Weather|\d+°|Conditions|Forecast)/.test(label)|| b.title==='Weather at the lake' ? 'conditions' : /^(Ride|Sound|Time & season|About)$/.test(label) ? 'experience'
-      : b.id==='bEvents'||/^Live music/.test(label) ? 'events' : /^(Day plans|Beer & wine trail)/.test(label) ? 'plan' : /^(Groceries|Beer, wine|Gas prices|Utilities|Essentials|Getting here|Market|Homes for sale|Open houses)/.test(label) ? 'services'
+      : b.id==='bEvents'||/^(Live music|Day plans|Trails|History|Towns|Take the tour)/.test(label) ? 'do' : /^Beer & wine trail/.test(label) ? 'eat' : b.id==='bFish'||/^(Boating|Public access|Fishing)/.test(label) ? 'water' : b.id==='bComs' ? 'stay'
+      : /^(Groceries|Beer, wine|Gas prices|Utilities|Essentials|Getting here)/.test(label) ? 'stock' : /^(Market|Homes for sale|Open houses)/.test(label) ? 'homes'
       : !b.classList.contains('sky')&&b.hasAttribute('aria-pressed') ? 'cats' : 'explore');
     b.classList.replace('hbtn','chip'); if(label==='Market') b.textContent='Real estate market'; if(b.id==='bEvents') b.textContent='Events calendar';
     if(b.id==='bInfo') groups.experience.append(b); else groups[group].append(b);
@@ -44,9 +46,9 @@ export function initVisitor(c) {
     if(/^Towns/.test(label))return;
     hooks.frame(null);
   }
-  fetch('guides.json').then(r=>r.ok?r.json():null).then(g=>{ if(!g)return; const box=document.getElementById('guideItems');
-    for(const [slug,title] of g.guides){const a=document.createElement('a');a.className='chip';a.href='/guide/'+slug+'.html';a.textContent=title;box.append(a);}
-    const all=document.createElement('a');all.className='chip sky';all.href='/guide/';all.textContent='All guides';box.append(all);
+  fetch('nav.json').then(r=>r.ok?r.json():null).then(g=>{ if(!g)return;
+    for(const m of g.menu){const box=document.getElementById(m.k+'Links'); if(!box)continue;
+      for(const [title,href] of m.items){const a=document.createElement('a');a.className='chip';a.href=href;a.textContent=title;box.append(a);}}
   }).catch(()=>{});
   ['bFish','bEvents','bComs','bInfo'].forEach(id=>move(document.getElementById(id)));
   const chips=document.getElementById('chips');

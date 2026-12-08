@@ -33,7 +33,7 @@ def agents_section():
     inv = ('<div class="agi" id="agopen"><b>Are you an agent who sells around the lake?</b> Be listed here, give buyers a link for every listing that shows what is nearby, '
            'and claim a lake community as its Community Real Estate Expert. <a href="/advertise/">See what agents get →</a></div>')
     d = _AG.get('demo')
-    return (_AGCSS + '<h2>Agents around the lake</h2>' + cards + (inv if not ps else f'<p class="fine">Agents listed here are subscribers. <a href="/advertise/">Be listed here →</a></p>')
+    return (_AGCSS + '<h2 id="agents">Agents around the lake</h2>' + cards + (inv if not ps else f'<p class="fine">Agents listed here are subscribers. <a href="/advertise/">Be listed here →</a></p>')
             + (_agdemo(_agcard(d, 'Real estate agent', ['Sample community'])) if d and not ps else ''))
 
 def expert_section(name):

@@ -33,6 +33,7 @@ for pl in PLANS['plans'] if PLANS.get('approved') else []:
     if st: plans.append({'id': pl['id'], 'short': pl['short'], 'title': pl['title'], 'intro': pl['intro'], 'stops': st, **({'z': 's'} if pl.get('season') == 'warm' else {'z': 'w'} if pl.get('season') == 'cold' else {})})
 DATA = json.dumps({'pool': POOL, 'plans': plans, 'fine': PLANS.get('fine', '')}, separators=(',', ':')).replace('</', '<\\/')
 credit = lambda k: f'{e(CR[k]["artist"].split(" from ")[0])}, {e(CR[k]["licence"])}'
+import sitenav
 HERO = ['lake-dawn', 'lake-shore', 'lake-mist', 'lake-dusk']
 CSS = """
 :root{--paper:#f6f0e2;--card:#fffdf7;--ink:#1e2f3a;--mut:#5d6b73;--lake:#1f4a5f;--deep:#12303f;--sun:#c9562c;--pine:#3f6b4f;--line:#e0d6c0;--shadow:0 10px 30px rgba(30,47,58,.14)}
@@ -44,8 +45,6 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;l
 a{color:inherit}
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:8px 16px}
 .bar .logo img{vertical-align:-8px;margin-right:8px}.bar .logo{font:700 24px 'Cormorant Garamond',Georgia,serif;text-decoration:none;white-space:nowrap}
-.bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}.bar nav::-webkit-scrollbar{display:none}
-.bar nav a{white-space:nowrap;text-decoration:none;padding:7px 11px;border-radius:99px;font-size:15px;font-weight:600}.bar nav a:hover{background:var(--line)}
 .btn{display:inline-block;background:var(--sun);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:99px;border:0;cursor:pointer;font-size:16px;white-space:nowrap}
 .btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}.btn.sm{padding:7px 13px;font-size:14px}
 .hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;color:#fff;background:#12303f;overflow:hidden}
@@ -83,7 +82,7 @@ footer{color:var(--mut);font-size:13.5px;padding:34px 0 90px}footer a{color:inhe
 .pop.on{transform:none}.pop .lb{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--sun)}.pop b{display:block;font:700 23px/1.1 'Cormorant Garamond',Georgia,serif;margin:3px 0}.pop p{margin:0 0 8px;font-size:14.5px}
 .pop .x{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:inherit;font-size:22px;cursor:pointer;border-radius:99px}.pop .x:hover{background:var(--line)}
 @media(max-width:700px){.bar .btn{display:none}}
-.emb .bar .logo,.emb .bar .btn,.emb .band,.emb .bar nav a[href^="/"]{display:none}.emb .hero{min-height:300px}.emb .hero h1{font-size:clamp(40px,11vw,60px)}.emb .hero .in{padding-top:24px}.emb footer{padding-bottom:70px}
+.emb .bar,.emb .band{display:none}.emb .wl{margin-top:18px}.emb .hero{min-height:300px}.emb .hero h1{font-size:clamp(40px,11vw,60px)}.emb .hero .in{padding-top:24px}.emb footer{padding-bottom:70px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 """
 JS = r"""
@@ -153,10 +152,11 @@ def build():
 <title>Visit Lake Wallenpaupack: Where to Eat, Events and Things to Do | WallyMap</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="https://wallymap.com/visit/">
 <meta property="og:title" content="Visit Lake Wallenpaupack"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://wallymap.com/img/lake-dawn.jpg"><meta property="og:url" content="https://wallymap.com/visit/"><meta property="og:site_name" content="WallyMap"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body>
-<header class="bar"><a class="logo" href="/visit/"><img src="/logo.svg" alt="" width="34" height="34">WallyMap</a><nav aria-label="Sections"><a href="#eat">Eat &amp; drink</a><a href="#events">Events</a><a href="#do">Things to do</a><a href="#water">On the water</a><a href="#stay">Stay</a><a href="/guide/">All guides</a></nav><a class="btn sm" href="/">Open the 3D map</a></header>
+<style>{CSS}{sitenav.CSS}</style></head><body>
+{sitenav.header('/visit/', ' sm')}<script>{sitenav.JS}</script>
 <div class="hero">{hero}<div class="in"><div class="kick">Pocono lake country · Pennsylvania</div><h1>Lake Wallenpaupack</h1><p>Where to eat, what's on and what to do around the lake, with new ideas every time you look.</p><div class="cta"><a class="btn" href="#picks">Give me ideas</a><a class="btn ghost" href="/">Open the 3D map</a></div></div><span class="pc" id="hcr">Photo: {credit(HERO[0])}</span></div>
 <main>
+{sitenav.tiles()}
 <div class="picks" id="picks"><div class="hd"><h2>Three ideas for today</h2><button class="btn sm" id="more" type="button">Show me three more</button></div><div class="grid" id="pk" aria-live="polite"></div></div>
 {sec('eat', 'Eat &amp; drink', 'Tables worth the drive', 'A different handful each visit. The full guide lists every restaurant, bar, cafe and brewery around the lake, sorted by type and town.', 'sEat', '/guide/restaurants.html', 'All restaurants', [('/guide/restaurants.html', 'Restaurants and bars'), ('/guide/dock-and-dine.html', 'Arrive by boat'), ('/guide/waterfront-dining.html', 'By the water'), ('/guide/beer-wine-trail.html', 'Beer and wine trail')])}
 <section id="events"><div class="kick">What's on</div><div class="sh"><h2>Coming up at the lake</h2><a class="btn sm ghost" href="/guide/events.html">All events</a></div><p class="lead">The next dated events on the map's list, soonest first.</p><div class="strip" id="sEv"></div></section>

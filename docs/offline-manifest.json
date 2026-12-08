@@ -1,6 +1,6 @@
 {
-  "version": "44fa6985d369c763",
-  "bytes": 35318796,
+  "version": "5c0eb1c199c09986",
+  "bytes": 42357219,
   "files": [
     "./",
     "access.json",
@@ -179,6 +179,7 @@
     "markers.json",
     "market.json",
     "music.json",
+    "nav.json",
     "og.jpg",
     "outages.json",
     "outdoors.json",
@@ -595,6 +596,7 @@
     "popups.json",
     "pricing.json",
     "rides.json",
+    "search.json",
     "services.json",
     "sky.js",
     "sponsors.json",

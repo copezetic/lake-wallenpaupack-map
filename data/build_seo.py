@@ -37,7 +37,6 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;line-hei
 main{max-width:1120px;margin:0 auto;padding:18px 16px 60px}a{color:var(--acc)}h1{font-size:clamp(34px,5.5vw,56px);margin:.2em 0 .15em}h2{font-size:clamp(26px,3.6vw,36px);margin:1.5em 0 .4em}
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:8px 16px}
 .bar .logo{font:700 24px 'Cormorant Garamond',Georgia,serif;text-decoration:none;white-space:nowrap;color:var(--ink)}.bar .logo img{vertical-align:-8px;margin-right:8px}
-.bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}.bar nav::-webkit-scrollbar{display:none}.bar nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:7px 11px;border-radius:99px;font-size:15px;font-weight:600}.bar nav a:hover{background:var(--line)}
 .kick{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--sun)}
 .btn{display:inline-block;background:var(--sun);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:99px;margin:10px 8px 4px 0;font-size:16px;white-space:nowrap}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;padding:8px 16px}.bar .btn{margin:0;padding:7px 13px;font-size:14px}
 .hero{position:relative;min-height:340px;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(140deg,#12303f,#1f4a5f 60%,#3f6b4f);border-radius:22px;overflow:hidden;margin:0 0 22px;box-shadow:var(--shadow)}
@@ -55,6 +54,7 @@ table{border-collapse:collapse;background:var(--card);border-radius:12px;overflo
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:10px 0 4px}.st div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.st b{display:block;font:700 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--sun)}.st span{display:block;font-size:14px;color:var(--mut);margin-top:4px}.st em{display:block;font-style:normal;font-size:13px;margin-top:2px}
 """ + _FCSS
 GUIDES = []   # (slug, title) filled as pages are written
+import sitenav; CSS += sitenav.CSS      # the header menus, search box and footer shared with the visitor page
 def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack'):
     nav = ''.join(f'<a href="/guide/{s}.html">{e(t)}</a>' for s, t in NAV)
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -62,9 +62,9 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack'):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:158])}"><meta property="og:image" content="{SITE}/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="WallyMap"><meta name="twitter:image" content="{SITE}/og.jpg?v=2"><meta property="og:url" content="{SITE}/{path}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps(ld).replace('</', '<\\/') + '</script>' if ld else ''}</head>
-<body><header class="bar"><a class="logo" href="/"><img src="/logo.svg" alt="" width="34" height="34">WallyMap</a><nav aria-label="Sections"><a href="/guide/restaurants.html">Eat &amp; drink</a><a href="/guide/events.html">Events</a><a href="/guide/things-to-do.html">Things to do</a><a href="/guide/boat-rentals.html">On the water</a><a href="/guide/places-to-stay.html">Stay</a><a href="/guide/">All guides</a><a href="/visit/">Visitor guide</a></nav><a class="btn" href="/">Open the 3D map</a></header><main>
+<body>{sitenav.header()}<script>{sitenav.JS}</script><main>
 {f'<div class="kick">{e(kick)}</div>' if kick else ''}{body}
-<h2>More guides</h2><nav class="g">{nav}</nav>
+{sitenav.footer()}
 <p><a href="/advertise/">Advertise on WallyMap: visitor figures and options</a> · <a href="https://www.facebook.com/wallymap" rel="noopener">WallyMap on Facebook</a> · <a href="https://www.instagram.com/wallymapcom/" rel="noopener">Instagram</a></p>
 <p class="fine">An independent map of Lake Wallenpaupack, not affiliated with the places shown. Details come from the sources named and can be out of date: check with the place before you go. Page built {TODAY}.</p></main><!-- Cloudflare Web Analytics: page views only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "671646e84d3f4599956f46f296fa6530"}}'></script></body></html>"""
     os.makedirs(os.path.dirname('../docs/' + path), exist_ok=True); open('../docs/' + path, 'w').write(doc); URLS.append(path)
@@ -261,10 +261,10 @@ def _bykind(ps, G):
 cardguide('places-to-stay', 'Places to stay near Lake Wallenpaupack', f'{len(cat("stay"))} hotels, inns, lodges, cabins and campgrounds around Lake Wallenpaupack. Search by name, filter by type or town, and tap a dot on the map.',
     _bykind(cat('stay'), [('hotels', 'Hotels, resorts and lodges', r'Hotel|Resort|Lodg'), ('inns', 'Inns, motels and B&Bs', r'Inn|Motel|Bed and breakfast|Guest'), ('cabins', 'Cabins and rentals', r'Cabin|Cottage|Chalet|rental|Rental'), ('camping', 'Campgrounds', r'Camp|RV')]), 'Search places to stay', _PFINE)
 _COLDNOW = datetime.date.today().month in (11, 12, 1, 2, 3)
-_TDG = [('parks', 'Parks, trails and nature', r'Park|Nature|trail|Trail|Picnic|Waterfall|Viewpoint|Forest'), ('museums', 'Museums and history', r'[Mm]useum|Historic'), ('arts', 'Arts and music', r'Art|Music|Theat|Cinema|entertainment'), ('farms', 'Farms', r'Farm|Orchard'), ('golf', 'Golf and amusements', r'Golf|Amusement|Bowling|Sport|Stable|Zoo')]
+_TDG = [('parks', 'Parks, trails and nature', r'Park|Nature|trail|Trail|Picnic|Waterfall|Viewpoint|Forest'), ('museums', 'Museums and history', r'[Mm]useum|Historic'), ('arts', 'Arts and music', r'Art|Music|Theat|Cinema|entertainment'), ('farms', 'Farms', r'Farm|Orchard'), ('golf', 'Golf', r'Golf'), ('fun', 'Amusements, animals and stables', r'Amusement|Bowling|Sport|Stable|Zoo')]
 _SKI = ('winter', 'Skiing and sledding', r'Ski')
 # the season decides the order: indoors and winter sports lead from November to March, the outdoors the rest of the year
-_TDG = ([_SKI] + [_TDG[i] for i in (1, 2, 0, 3, 4)]) if _COLDNOW else (_TDG + [_SKI])
+_TDG = ([_SKI] + [_TDG[i] for i in (1, 2, 0, 3, 4, 5)]) if _COLDNOW else (_TDG + [_SKI])
 _tdp = [p for p in cat('nature') + [p for p in POIS if p['cat'] != 'nature' and re.search(r'Ski resort', p.get('kind', ''))] if 'Tanglwood' not in p['name']]  # Tanglwood: no site of its own and not confirmed as operating
 _tdw = re.compile(r'Golf|Amusement|Zoo|Fairground|Picnic|Stable')
 cardguide('things-to-do', 'Things to do around Lake Wallenpaupack', ('Museums, galleries, music, winter sports, parks and farms around the lake, with the cold-season choices first.' if _COLDNOW else 'Parks, golf courses, museums, galleries, farms and historic sites around the lake.') + ' Search by name, filter by type or town, and tap a dot on the map.',
@@ -335,6 +335,7 @@ _GE = {'marinas': '⚓', 'public-access': '🏖️', 'dock-and-dine': '🚤', 'r
 _idesc = 'Guides to Lake Wallenpaupack: where to eat, what is on, things to do, marinas, public beaches and launches, places to stay, fishing, boating rules, history and the towns around the lake.'
 page('guide/index.html', 'Guides to Lake Wallenpaupack | WallyMap', _idesc,
      hero('lake-shore', 'WallyMap', 'Guides to Lake Wallenpaupack', 'Everything on the 3D map, sorted by what you came for.', '<a class="btn" href="/">Open the 3D map</a><a class="btn ghost" href="/visit/">Visitor guide</a>')
+     + sitenav.tiles() + ''.join(f'<h2>{ic} {e(t)}</h2><p class="snl">' + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h, _ in items) + '</p>' for k, t, ic, sub, items in sitenav.MENU) + '<h2>Every guide</h2>'
      + '<ul class="fg">' + ''.join(f'<li class="fc"><a class="pic" href="/guide/{s}.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/{_HIMG[i % len(_HIMG)]}.jpg" alt=""><span class="ico">{_GE.get(s, "🗺️")}</span></a><div class="bd"><h3><a href="/guide/{s}.html">{e(t)}</a></h3><p class="k">{e(GDESC.get(s, ""))}</p></div></li>' for i, (s, t) in enumerate(NAV)) + '</ul>'
      + '<p class="fine">Lake photographs: ' + '; '.join(f'<a href="{e(c["source"])}" rel="noopener">{e(c["title"])}</a> by {e(c["artist"].split(" from ")[0])}, {e(c["licence"])}' for k, c in _CRD.items() if k in _HIMG) + '.</p>', kick='')
 # drop pages for places that no longer exist
@@ -344,4 +345,5 @@ for f in glob.glob('../docs/place/*.html') + glob.glob('../docs/guide/*.html') +
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod></url>\n' + f'<url><loc>{SITE}/visit/</loc><lastmod>{TODAY}</lastmod></url>\n' + ''.join(f'<url><loc>{SITE}/{u.replace("guide/index.html", "guide/")}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in URLS) + '</urlset>\n'
 open('../docs/sitemap.xml', 'w').write(sm); open('../docs/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 json.dump(slugs, open('../docs/place/index.json', 'w'), separators=(',', ':'))
-print(len(PAGED), 'place pages', len(NAV), 'guides', len(URLS), 'urls')
+sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups']); sitenav.check()
+print(len(PAGED), 'place pages', len(NAV), 'guides', len(URLS), 'urls', _ns, 'search entries')

@@ -206,7 +206,7 @@ for k, xs in _evg.items():
     pt = _pp('evp-' + k, x0['n'], 'Event', x0.get('lat'), x0.get('lon'), cat='nature')
     yr = f' {_Dt(up[0]["d0"]).year}' if up else ''
     lead = f'{x0["n"]}{": " + _ewhen(up[0]) if up else ""}{" at " + x0["where"] if x0.get("where") else ""}. {x0.get("note", "")}'.strip()
-    dates = '<ul class="evl">' + ''.join(f'<li><b>{e(_ewhen(x))}</b><span>{e(x.get("where", ""))}<small>{e(x.get("note", ""))}</small></span></li>' for x in (up or xs)) + '</ul>'
+    dates = ''.join(f'<p><b>{e(_ewhen(x))}</b>' + (f'<br>{e(x["where"])}' if x.get('where') else '') + (f'<br><small>{e(x["note"])}</small>' if x.get('note') and len(up or xs) > 1 else '') + '</p>' for x in (up or xs))
     org = x0.get('url'); ld = None
     if up:
         ld = [{'@context': 'https://schema.org', '@type': 'Event', 'name': x['n'], 'startDate': x['d0'], 'endDate': x.get('d1') or x['d0'], 'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',

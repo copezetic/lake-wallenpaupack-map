@@ -1,6 +1,6 @@
 {
  "_note": "Pictures on event cards, keyed by event name. Each is shown from the organiser's or venue's own website, credited, never copied. Reviewed one by one (no adverts, flyers, logos alone, identifiable people or Wikipedia). poconomountains.com is not used.",
- "checked": "2026-12-06",
+ "checked": "2026-12-08",
  "photos": {
   "Santa Christmas Tree Express": {
    "src": "https://img1.wsimg.com/isteam/ip/b62fb450-2aba-4138-8b70-48c94085a058/Website%20cover%20christmas-d348bc9.jpg",
@@ -191,6 +191,16 @@
    "src": "https://static.wixstatic.com/media/d7c43d_686698ba36244d25806498cfe8c2dccb%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/d7c43d_686698ba36244d25806498cfe8c2dccb%7Emv2.jpg",
    "page": "https://www.fpchawley.org/",
    "credit": "fpchawley.org"
+  },
+  "Festival of Lights Public Night": {
+   "src": "https://www.woodloch.com/wp-content/uploads/2021/04/Woodloch-Festival-of-Lights-2018_0002_DSC09884-800x500-1.jpg",
+   "page": "https://www.woodloch.com/festival/",
+   "credit": "woodloch.com"
+  },
+  "Luke's Night of Trivia Games": {
+   "src": "https://thecooperageproject.org/wp-content/uploads/2025/12/red-doors.webp",
+   "page": "https://thecooperageproject.org/about-us/news-updates/",
+   "credit": "thecooperageproject.org"
   }
  }
 }

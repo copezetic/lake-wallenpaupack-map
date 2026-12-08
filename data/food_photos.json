@@ -1,6 +1,6 @@
 {
  "_note": "Pictures on the restaurants guide. Each is shown from the restaurant's own website address (never copied here), credited and linked to that site, after a look by eye on the date below. Logos, chain artwork, stock-looking pictures and pictures of staff are left out. Rebuild the candidates with build_food_photos.py fetch, then review before adding.",
- "checked": "2026-12-06",
+ "checked": "2026-12-08",
  "photos": {
   "carini-brick-oven-cafe-7836352315": {
    "name": "Carini Brick Oven Cafe",
@@ -139,6 +139,42 @@
    "src": "https://irp.cdn-website.com/926c6df4/dms3rep/multi/opt/201051071_6359310764094337_826796309030034270_n-be26bd27-1920w.jpg",
    "page": "http://www.sweetsensationcakes.com/",
    "credit": "sweetsensationcakes.com"
+  },
+  "cocoon-coffeehouse-12386300565": {
+   "name": "Cocoon Coffeehouse",
+   "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/untitled-design---2025-05-06t163021_083-681a7258951b7.png",
+   "page": "https://www.hawleysilkmill.com/hawley-silk-mill-hawley-pa",
+   "credit": "hawleysilkmill.com"
+  },
+  "ov-761e3405-3a0": {
+   "name": "Elements Cafe",
+   "src": "https://elementscafepa.com/wp-content/uploads/2025/10/IMG_9886-1.jpeg",
+   "page": "https://elementscafepa.com/",
+   "credit": "elementscafepa.com"
+  },
+  "ov-2504add0-108": {
+   "name": "Native",
+   "src": "https://images.squarespace-cdn.com/content/v1/5d8614803b70111fc6b2be75/1659463343410-LU2P12S8P95WDUING76L/615A1262+copy.jpg",
+   "page": "https://www.nativehonesdale.com/",
+   "credit": "nativehonesdale.com"
+  },
+  "ov-e2752bad-ed0": {
+   "name": "Nurnberger Bierhaus",
+   "src": "https://le-cdn.website-editor.net/s/af6139b8db0444c7b261937fb08bd545/dms3rep/multi/opt/FullSizeRender-2304w.jpg?Expires=1798599872&Signature=oDmqlATTrPnSNhpPqoVzMPRYCkJADsiONjvuZzVR1Qg40mvcsGPoEcUA2vmhZ0J0BukVIQQ7b7j7fUU3vfQwXRRiNGZ84qktapft9LcuNCR85kph3air03zUkYHt0uxrcjFWo4Cmy9Vkc3ZtHzfiqcnsdkJ1C-iTv1QOAhIizQYmiIiRQOJkxbG83W5eTlkh7p8kystYkAs9Nds2TxsKJbil0Wwhs9jFmKrIO3RECYnE4mYYixyYmsZ5TgKOjQv96DizY4Zx-bS~8Z8wN6F4x5JXm-zTFzaG-ihgHxQ~wle-A1mlATb6u7V9qSjn5tXLZSwIfLDwd9Npet921DHV3g__&Key-Pair-Id=K2NXBXLF010TJW",
+   "page": "https://www.nurnbergerbierhaus.info/",
+   "credit": "nurnbergerbierhaus.info"
+  },
+  "ov-fadb379b-186": {
+   "name": "The Mustard Seed Cafe",
+   "src": "https://images.squarespace-cdn.com/content/v1/5d31d7822528ec000193cc1e/1718286684911-4G7MG4B48A9XDEWY8HEG/MS-241.jpg",
+   "page": "https://mustardseedwaymart.com/",
+   "credit": "mustardseedwaymart.com"
+  },
+  "ov-72693bb5-e77": {
+   "name": "The Wake Zone - Indoor Golf + Taproom",
+   "src": "https://thewakezone-pa.com/wp-content/uploads/2024/09/slider4.webp",
+   "page": "https://thewakezone-pa.com/",
+   "credit": "thewakezone-pa.com"
   }
  },
  "rejected": {

@@ -1,6 +1,6 @@
 {
  "_note": "Pictures shown from each place's own website, credited and linked, never copied. Reviewed one by one; see build_place_photos.py.",
- "checked": "2026-12-06",
+ "checked": "2026-12-08",
  "photos": {
   "ov-5214c41e-f7a": {
    "name": "Art on the Edge",
@@ -577,6 +577,114 @@
    "src": "https://thebusybeavertreeservice.com/wp-content/uploads/red-sissor-lift-1025x1200.jpg",
    "page": "https://thebusybeavertreeservice.com/",
    "credit": "thebusybeavertreeservice.com"
+  },
+  "cc-at-woodloch-springs-689050736": {
+   "name": "CC at Woodloch Springs",
+   "src": "https://www.woodloch.com/wp-content/uploads/2024/11/09_2024_SPRINGS_COURSE_SUNSET_BY_ANDREA_KILLAM-5-1024x683.jpg",
+   "page": "https://www.woodloch.com/golf-spa/golf/",
+   "credit": "woodloch.com"
+  },
+  "ov-50fa4ef4-631": {
+   "name": "Camp Ladore",
+   "src": "https://ladore.org/wp-content/uploads/2024/08/Lodge-drone-scaled.jpg",
+   "page": "https://ladore.org/",
+   "credit": "ladore.org"
+  },
+  "ov-239ab530-f70": {
+   "name": "Claws 'N' Paws Wild Animal Park",
+   "src": "https://clawsnpaws.com/wp-content/uploads/sites/7299/2026/07/Babs-Jethro-1.jpeg?w=1600&zoom=2",
+   "page": "https://clawsnpaws.com/",
+   "credit": "clawsnpaws.com"
+  },
+  "ov-f8a6f73c-19d": {
+   "name": "Driftwood Cove Marina",
+   "src": "https://driftwoodcovemarina.net/site/wp-content/uploads/2023/10/FB_IMG_1557688501080.jpg",
+   "page": "https://driftwoodcovemarina.com/site/",
+   "credit": "driftwoodcovemarina.com"
+  },
+  "ov-7667c49e-6f5": {
+   "name": "Hearty Hill Farm",
+   "src": "https://images.squarespace-cdn.com/content/v1/658c6ce84653aa6a5c29ffd1/129d862d-8589-4761-bf29-7aed640d2fe1/IMG_4115.jpeg",
+   "page": "https://www.heartyhillfarm.com/about-us",
+   "credit": "heartyhillfarm.com"
+  },
+  "ov-cc2c116c-bfd": {
+   "name": "Journey's End Farm Camp",
+   "src": "https://images.squarespace-cdn.com/content/v1/5521c706e4b04cf2fe2936ae/1739460668227-ZWH4FL4686U60TCDBE7G/IMG_2806.JPG",
+   "page": "https://www.journeysendfarm.org/",
+   "credit": "journeysendfarm.org"
+  },
+  "lacawac-sanctuary-700750343": {
+   "name": "Lacawac Sanctuary",
+   "src": "https://lacawac.org/wp-content/uploads/2025/11/Hero-01-scaled.jpg",
+   "page": "https://lacawac.org/",
+   "credit": "lacawac.org"
+  },
+  "ledges-hotel-417768323": {
+   "name": "Ledges Hotel",
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/ledgeshotel-homepage-herouvp-hero-image-summer-67f53544bca7d.jpg",
+   "page": "https://www.ledgeshotel.com/",
+   "credit": "ledgeshotel.com"
+  },
+  "ov-faa3c5ff-2fa": {
+   "name": "Natural Wood Frames Gallery",
+   "src": "https://images.squarespace-cdn.com/content/v1/5cd1e37a9d41490a6046e078/1561565783546-PU6GY0TGCDSBP5IXFR6D/NATURAL_WOOD_FRAMES_EXTERIOR-4.jpg",
+   "page": "https://www.naturalwoodframes.com/",
+   "credit": "naturalwoodframes.com"
+  },
+  "ov-37c54f17-b49": {
+   "name": "New Wave Marina",
+   "src": "https://newwavemarina.com/wp-content/uploads/2026/03/front-rent.jpg",
+   "page": "https://newwavemarina.com/",
+   "credit": "newwavemarina.com"
+  },
+  "ov-9496f356-464": {
+   "name": "Soggy Meadows Farm",
+   "src": "https://soggymeadowsfarm.com/cdn/shop/files/smoke.png?v=1737934068&width=3840",
+   "page": "https://soggymeadowsfarm.com/pages/about-us",
+   "credit": "soggymeadowsfarm.com"
+  },
+  "ov-de15bee7-76c": {
+   "name": "Trail's End Retreats",
+   "src": "https://trailsendretreats.com/wp-content/uploads/2026/01/Chestnut_lake_exterior_1.jpg",
+   "page": "https://trailsendretreats.com/",
+   "credit": "trailsendretreats.com"
+  },
+  "wle-marina": {
+   "name": "Wallenpaupack Lake Estates Marina",
+   "src": "https://wleonline.org/site/wp-content/uploads/2022/05/Marina-scaled.jpg",
+   "page": "https://wleonline.org/site/marina-amenities/",
+   "credit": "wleonline.org"
+  },
+  "ov-eff6b6f8-169": {
+   "name": "East Shore Gift Shop on Lake Wallenpaupack",
+   "src": "https://eslprod.wpengine.com/wp-content/uploads/2016/06/untitled-4.jpg",
+   "page": "https://eastshorelodging.com/gift-shop/",
+   "credit": "eastshorelodging.com"
+  },
+  "ov-8f646d5a-600": {
+   "name": "Known Grove Books & More",
+   "src": "https://i0.wp.com/knowngrove.com/wp-content/uploads/2023/06/floorshadow-scaled.jpeg?fit=2560%2C1920&ssl=1",
+   "page": "https://knowngrove.com/",
+   "credit": "knowngrove.com"
+  },
+  "ov-5abd6945-982": {
+   "name": "Kristt Kelly Office Systems Corp.",
+   "src": "https://kristtkelly.com/wp-content/uploads/2022/06/frame_game-1024x649.jpg",
+   "page": "https://kristtkelly.com/about/",
+   "credit": "kristtkelly.com"
+  },
+  "ov-e8a72fec-00b": {
+   "name": "Ridge Outdoors",
+   "src": "https://images.squarespace-cdn.com/content/v1/6a13a7ce662db312ba39ad4e/308f9470-8435-40f4-a294-a77f04d2358d/shop1.jpg",
+   "page": "https://ridge-outdoors.com/",
+   "credit": "ridge-outdoors.com"
+  },
+  "ov-4016306d-1d3": {
+   "name": "Tommy Gun Warehouse",
+   "src": "https://i0.wp.com/tommygunwarehouse.com/wp-content/uploads/2020/09/TGW092917-IMG_1364.jpg?resize=1024%2C683&ssl=1",
+   "page": "https://tommygunwarehouse.com/elementor-2175/",
+   "credit": "tommygunwarehouse.com"
   }
  },
  "rejected": {

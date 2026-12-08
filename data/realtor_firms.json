@@ -1,0 +1,155 @@
+{
+ "_note": "Brokerage for each agent or team in realtors.json, keyed by the name shown. 'src' is the page where it was read; 'seen' the date. Bud Smitchel: not confirmed (own site gone; one directory snippet said Joseph J. O'Brien Realtor), so none shown.",
+ "firms": {
+  "Ann Alexander": {
+   "firm": "Joseph J. O'Brien Realtor, Inc.",
+   "src": "https://www.lakewallenpaupackproperties.com/",
+   "seen": "2026-12-08"
+  },
+  "Anne Marie Bartlett Team": {
+   "firm": "Keller Williams Real Estate",
+   "src": "https://abartlettteam.kw.com/",
+   "seen": "2026-12-08"
+  },
+  "Anne McCausland": {
+   "firm": "Keller Williams Real Estate",
+   "src": "https://www.yourmovemymissionpa.com/",
+   "seen": "2026-12-08"
+  },
+  "Bernie Wright": {
+   "firm": "Keller Williams",
+   "src": "https://wrightathome.kw.com/ (a Keller Williams agent address; office not read)",
+   "seen": "2026-12-08"
+  },
+  "Bill O'Neill": {
+   "firm": "RE/MAX Wayne",
+   "src": "https://www.billoneill.net/",
+   "seen": "2026-12-08"
+  },
+  "Bob Carmody": {
+   "firm": "RE/MAX Wayne",
+   "src": "http://bobcarmody.remax.com/ and the name in the map data",
+   "seen": "2026-12-08"
+  },
+  "Claudia Kovaleski": {
+   "firm": "RE/MAX Best",
+   "src": "https://www.kovaleskiteam.com/",
+   "seen": "2026-12-08"
+  },
+  "David and Marie The Kovaleski Team": {
+   "firm": "RE/MAX Best",
+   "src": "https://www.kovaleskiteam.com/",
+   "seen": "2026-12-08"
+  },
+  "Debbie Friese, Broker Associate": {
+   "firm": "Iron Valley Real Estate Innovate",
+   "src": "https://www.debbiefriese.realtor/",
+   "seen": "2026-12-08"
+  },
+  "Eric Ehrhardt and Brett Ehrhardt": {
+   "firm": "Davis R. Chant Realtors",
+   "src": "https://www.ericerealestate.com/ (page title \"Chant Realtors\", chantre.com email)",
+   "seen": "2026-12-08"
+  },
+  "Jack Gomez (Go with Gomez)": {
+   "firm": "Century 21 Select Group",
+   "src": "https://www.poconojack.com/",
+   "seen": "2026-12-08"
+  },
+  "Hideout Homes": {
+   "firm": "RE/MAX Best",
+   "src": "https://www.remax.com/real-estate-agents/lake-ariel-pa",
+   "seen": "2026-12-08"
+  },
+  "James Hoot": {
+   "firm": "RE/MAX of Lake Wallenpaupack",
+   "src": "name in the map data; site wallenpaupackproperties.com is that office's",
+   "seen": "2026-12-08"
+  },
+  "Jessica A. Black": {
+   "firm": "Davis R. Chant Realtors",
+   "src": "name in the map data",
+   "seen": "2026-12-08"
+  },
+  "Jessica Morigl": {
+   "firm": "RE/MAX Best",
+   "src": "https://www.remax.com/real-estate-agents/lake-ariel-pa",
+   "seen": "2026-12-08"
+  },
+  "Joe Sledzinski (Joe Sells The Poconos)": {
+   "firm": "Century 21 Select Group",
+   "src": "https://www.joesellsthepoconos.com/",
+   "seen": "2026-12-08"
+  },
+  "Karen Rice": {
+   "firm": "Keller Williams Real Estate",
+   "src": "https://lakelivingpa.com/",
+   "seen": "2026-12-08"
+  },
+  "Kevin Orr": {
+   "firm": "Iron Valley Real Estate Innovate",
+   "src": "name in the map data",
+   "seen": "2026-12-08"
+  },
+  "Kira Rozman": {
+   "firm": "Century 21 Country Lake Homes",
+   "src": "https://www.century21.com/real-estate-agent/profile/kira-rozman-P25306933",
+   "seen": "2026-12-08"
+  },
+  "Kristin Terrones": {
+   "firm": "Keller Williams Real Estate",
+   "src": "https://kristinterrones.kw.com/",
+   "seen": "2026-12-08"
+  },
+  "Lisa Perry Smith": {
+   "firm": "Century 21 Country Lake Homes",
+   "src": "https://lisaperrysmith.sites.c21.homes/",
+   "seen": "2026-12-08"
+  },
+  "Maxwell Stevens": {
+   "firm": "Berkshire Hathaway HomeServices Pocono Real Estate",
+   "src": "http://www.maxwell.realtor/",
+   "seen": "2026-12-08"
+  },
+  "Meghan Gapp": {
+   "firm": "RE/MAX Best",
+   "src": "https://www.poconoshomesbymeghan.com/",
+   "seen": "2026-12-08"
+  },
+  "Ron Thieme": {
+   "firm": "RE/MAX Wayne",
+   "src": "name in the map data",
+   "seen": "2026-12-08"
+  },
+  "Sarah Tigue": {
+   "firm": "Keller Williams Real Estate",
+   "src": "https://hometowngirl.kw.com/",
+   "seen": "2026-12-08"
+  },
+  "The Kevin Sives Team": {
+   "firm": "Keller Williams Real Estate",
+   "src": "https://lakewallyhomes.kw.com/ (listings credit \"Keller Williams RE Hawley\")",
+   "seen": "2026-12-08"
+  },
+  "The Meagher Team": {
+   "firm": "RE/MAX Wayne",
+   "src": "https://www.meagherteam.com/",
+   "seen": "2026-12-08"
+  },
+  "Greg Pollock": {
+   "firm": "Lewith & Freeman Real Estate",
+   "src": "https://gpollock.lewith-freeman.com/",
+   "seen": "2026-12-08"
+  },
+  "Wendy Schurgot": {
+   "firm": "Lake Homes Realty",
+   "src": "https://www.lakehomes.com/pennsylvania/lake-wallenpaupack/wendy-schurgot",
+   "seen": "2026-12-08"
+  },
+  "Will Clauss": {
+   "firm": "Davis R. Chant Realtors",
+   "src": "https://www.will.realtor",
+   "seen": "2026-12-08"
+  }
+ }
+}

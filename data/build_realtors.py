@@ -6,15 +6,27 @@ import json, re, datetime
 A = json.load(open('area.json'))
 DROP = {  # not an agent or brokerage
  'The Pocono Rental Vacation Home', 'The Hideout', 'Poconos Rental - Lake Wallenpaupack', 'Statewide Abstract Company', "Dawn's Tag and Title", 'Pike-Wayne Association of Realtors', 'Pocono Ranchettes', 'Ashley Gager Learning Center',
+ # checked 2026-12-08 and not shown to be a working agent or brokerage: Schoenagel is a land surveyor; the Premutos are not on the Realty Executives roster their link points to;
+ # McVeigh's and Ferretti's sites are no longer real estate sites; Peter Porter Realty's site is gone and its building was listed for sale
+ 'Schoenagel & Schoenagel', 'Al and Maria Elena Premuto, Realtors', 'Elizabeth Giglio McVeigh, Realtor', 'Jeffrey Ferretti Real Estate', 'Peter Porter Realty Inc',
  # a second listing of an agent or office already here
  'The Hideout Specialist', 'The Hideout in Lake Ariel Pa', 'Debbie Friese Broker Associate', 'Kevin Sives, Jr. - Associate Broker at Keller Williams | Lake Wallenpaupack Real Estate',
  '1ST CLASS REALTY', 'Lake Wallenpaupack Real Estate W/karen Rice', 'Jim Hoot with Remax of lake wallenpaupack', 'PMLR - Pike / Wayne', 'C21 Country Lake Homes, Hawley'}
 RENAME = {'Lake Wallenpaupack Lakeville Hawley Neighborhood Page by Debbie Friese': 'Debbie Friese, Broker Associate', 'CENTURY 21 Select Group': 'Century 21 Select Group',
- 'Wendy Schurgot, Realtor on Lake Wallenpaupack with Lake Homes Realty': 'Wendy Schurgot, Lake Homes Realty', 'Lake Wallenpaupack Realtor Ann Alexander': 'Ann Alexander',
- 'Bud Smitchel - Lake Wallenpaupack Realtor': 'Bud Smitchel', 'Lisa Perry Smith, Realtor Pocono Mountains, PA': 'Lisa Perry Smith', 'Kevin Orr- Iron Valley Real Estate Innovate': 'Kevin Orr, Iron Valley Real Estate Innovate',
- 'Ron Thieme | Re/Max Wayne': 'Ron Thieme, RE/MAX Wayne', 'Bob Carmody - RE/MAX Wayne - Realtor': 'Bob Carmody, RE/MAX Wayne', 'Anne McCausland, Realtor @ Keller Williams Real Estate': 'Anne McCausland, Keller Williams Real Estate',
- 'Jessica A. Black, Realtor: Davis R. Chant Realtors': 'Jessica A. Black, Davis R. Chant Realtors', 'James Hoot, REMAX Realtor': 'James Hoot, RE/MAX of Lake Wallenpaupack', 'Jessica Morigl, Realtor': 'Jessica Morigl',
- 'Elizabeth Giglio McVeigh, Realtor': 'Elizabeth Giglio McVeigh', 'Al and Maria Elena Premuto, Realtors': 'Al and Maria Elena Premuto', 'Bernie Wright Realtor': 'Bernie Wright'}
+ 'Wendy Schurgot, Realtor on Lake Wallenpaupack with Lake Homes Realty': 'Wendy Schurgot', 'Lake Wallenpaupack Realtor Ann Alexander': 'Ann Alexander',
+ 'Bud Smitchel - Lake Wallenpaupack Realtor': 'Bud Smitchel', 'Lisa Perry Smith, Realtor Pocono Mountains, PA': 'Lisa Perry Smith', 'Kevin Orr- Iron Valley Real Estate Innovate': 'Kevin Orr',
+ 'Ron Thieme | Re/Max Wayne': 'Ron Thieme', 'Bob Carmody - RE/MAX Wayne - Realtor': 'Bob Carmody', 'Anne McCausland, Realtor @ Keller Williams Real Estate': 'Anne McCausland',
+ 'Jessica A. Black, Realtor: Davis R. Chant Realtors': 'Jessica A. Black', 'James Hoot, REMAX Realtor': 'James Hoot', 'Jessica Morigl, Realtor': 'Jessica Morigl',
+ 'Elizabeth Giglio McVeigh, Realtor': 'Elizabeth Giglio McVeigh', 'Al and Maria Elena Premuto, Realtors': 'Al and Maria Elena Premuto', 'Bernie Wright Realtor': 'Bernie Wright', 'Go with Gomez': 'Jack Gomez (Go with Gomez)', 'Joe Sells The Poconos': 'Joe Sledzinski (Joe Sells The Poconos)', 'Kira Pocono Homes': 'Kira Rozman',
+ 'Wallenpaupack Area Homes': 'Greg Pollock', 'The Kevin Sives Team at KW': 'The Kevin Sives Team', 'The Meagher Team at REMAX': 'The Meagher Team'}
+# details read from the agent's own or brokerage's page on 2026-12-08, where the map data was out of date ('' removes a field)
+FIX = {'Jack Gomez (Go with Gomez)': {'a': '1226 Hamlin Hwy', 't': 'Lake Ariel', 'ph': '+15708789646', 'url': 'https://www.poconojack.com/'},
+ 'Kira Rozman': {'url': 'https://www.century21.com/real-estate-agent/profile/kira-rozman-P25306933'}, 'Lisa Perry Smith': {'url': 'https://lisaperrysmith.sites.c21.homes/'},
+ 'Greg Pollock': {'a': '8 Silk Mill Drive', 't': 'Hawley', 'ph': '+12722078134', 'url': 'https://gpollock.lewith-freeman.com/'},
+ 'Kristin Terrones': {'a': '', 't': '', 'url': 'https://kristinterrones.kw.com/'}, 'Bud Smitchel': {'url': ''}, 'Century 21 Country Lake Homes': {'url': ''}, 'Anne Marie Bartlett Team': {'url': 'https://abartlettteam.kw.com/'}}
+# the brokerage each agent or team is with, and where that was read (the agent's own site unless noted). An agent with no entry
+# shows no brokerage rather than a guess. Offices and brokerages themselves are not in this table.
+FIRM = json.load(open('realtor_firms.json'))['firms']
 rows = []
 for l in open('places_overture.geojsonl'):
     f = json.loads(l); p = f['properties']; pr = (p.get('taxonomy') or {}).get('primary') or ''; n = (p.get('names') or {}).get('primary')
@@ -26,7 +38,9 @@ for l in open('places_overture.geojsonl'):
     if not ph and not url: continue                                   # nothing a reader could act on
     if url and not url.startswith('http'): url = 'https://' + url
     ad = (p.get('addresses') or [{}])[0]; a = (ad.get('freeform') or '').strip(); t = ad.get('locality') or ''
-    rows.append({'n': RENAME.get(n, n).strip(), 'a': a, 't': t, 'ph': ph, 'url': url, 'lat': round(lat, 5), 'lon': round(lon, 5), 'c': p.get('confidence') or 0})
+    n = RENAME.get(n, n).strip()
+    fx = FIX.get(n, {}); a, t, ph, url = fx.get('a', a), fx.get('t', t), fx.get('ph', ph), fx.get('url', url)
+    rows.append({'n': n, 'k': 'agent' if n in FIRM or n in ('Bud Smitchel',) else 'office', 'f': (FIRM.get(n) or {}).get('firm', ''), 'a': a, 't': t, 'ph': ph, 'url': url, 'lat': round(lat, 5), 'lon': round(lon, 5), 'c': p.get('confidence') or 0})
 out, seen = [], set()
 for r in sorted(rows, key=lambda r: (-bool(r['url']), -r['c'])):        # of two listings with one name and phone, keep the fuller
     k = (r['n'].lower(), r['ph'])
@@ -38,5 +52,5 @@ out = [r for r in out if not (len(names[r['n'].lower()]) > 1 and not r.get('url'
 out.sort(key=lambda r: r['n'].lower())
 json.dump({'_note': 'Real estate agents and offices inside the map area, from Overture Maps place data. Not checked, licence-verified or recommended. Hand corrections in data/build_realtors.py.',
            'updated': datetime.date.today().isoformat(), 'items': out}, open('../docs/realtors.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-for r in out: print(r['n'], '|', r.get('a', ''), r.get('t', ''), '|', r.get('ph', ''), '|', r.get('url', ''))
-print(len(out))
+for r in out: print(r['n'], '|', r.get('f', '-'), '|', r.get('a', ''), r.get('t', ''), '|', r.get('ph', ''), '|', r.get('url', ''))
+print(len(out), 'listed;', sum(1 for r in out if r.get('f')), 'with a brokerage;', 'unused FIRM keys:', sorted(set(FIRM) - {r['n'] for r in out}))

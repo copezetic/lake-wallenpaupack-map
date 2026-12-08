@@ -36,11 +36,15 @@ def agents_section():
     # the free list: every agent and office in the public map data, in alphabetical order, under the paid spots
     R = (J('realtors') if os.path.exists('../docs/realtors.json') else {}).get('items', [])
     tel = lambda p: (lambda g: f'({g[-10:-7]}) {g[-7:-4]}-{g[-4:]}')(re.sub(r'\D', '', p))
-    free = (f'<h3 style="margin:1.2em 0 .3em;font-size:26px">All agents and offices · {len(R)}</h3><p>In alphabetical order, from public map data. Nobody has checked licences or quality, and being listed is not a recommendation.</p>'
-            '<ul class="agl">' + ''.join('<li><b>' + e(r['n']) + '</b><span>' + e(', '.join(x for x in (r.get('a'), r.get('t')) if x)) + '</span><span>'
-            + ' · '.join(x for x in ((f'<a href="tel:{e(r["ph"])}">{tel(r["ph"])}</a>' if r.get('ph') else ''), (f'<a href="{e(r["url"])}" rel="nofollow noopener">Website</a>' if r.get('url') else '')) if x) + '</span></li>' for r in R) + '</ul>'
-            f'<p class="fine">From Overture Maps place data, read {e(J("realtors")["updated"])}; names, phone numbers and addresses can be out of date. An agent or office here and want it corrected, removed or added? Email info@wallymap.com.</p>') if R else ''
-    return (_AGCSS + '<style>.agl{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.agl li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}.agl b{display:block;font-size:16.5px;line-height:1.25}.agl span{display:block;font-size:14.5px;color:var(--mut);margin-top:2px}.agl a{color:var(--acc)}</style>'
+    _li = lambda r: ('<li><b>' + e(r['n']) + '</b>' + (f'<span class="fm">{e(r["f"])}</span>' if r.get('f') else ('<span>Brokerage not confirmed</span>' if r.get('k') == 'agent' else ''))
+                     + '<span>' + e(', '.join(x for x in (r.get('a'), r.get('t')) if x)) + '</span><span>'
+                     + ' · '.join(x for x in ((f'<a href="tel:{e(r["ph"])}">{tel(r["ph"])}</a>' if r.get('ph') else ''), (f'<a href="{e(r["url"])}" rel="nofollow noopener">Website</a>' if r.get('url') else '')) if x) + '</span></li>')
+    _ag = [r for r in R if r.get('k') == 'agent']; _of = [r for r in R if r.get('k') != 'agent']; _h3 = '<h3 style="margin:1.2em 0 .3em;font-size:26px">'
+    free = ('<p>In alphabetical order, from public map data. Nobody has checked licences or quality, and being listed is not a recommendation.</p>'
+            f'{_h3}Agents and teams · {len(_ag)}</h3><p>Each with the brokerage they are with, read from their own or the brokerage\'s website.</p><ul class="agl">' + ''.join(map(_li, _ag)) + '</ul>'
+            f'{_h3}Brokerages and offices · {len(_of)}</h3><ul class="agl">' + ''.join(map(_li, _of)) + '</ul>'
+            f'<p class="fine">From Overture Maps place data, with brokerages checked {e(J("realtors")["updated"])}; names, phone numbers, addresses and affiliations can be out of date. An agent or office here and want it corrected, removed or added? Email info@wallymap.com.</p>') if R else ''
+    return (_AGCSS + '<style>.agl{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}.agl li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px}.agl b{display:block;font-size:16.5px;line-height:1.25}.agl span{display:block;font-size:14.5px;color:var(--mut);margin-top:2px}.agl a{color:var(--acc)}.agl .fm{color:var(--ink);font-weight:600}</style>'
             + '<h2 id="agents">Real estate agents around the lake</h2>' + cards + (inv if not ps else f'<p class="fine">Agents shown first are subscribers, marked Sponsored. <a href="/advertise/">Be featured here →</a></p>')
             + (_agdemo(_agcard(d, 'Real estate agent', ['Sample community'])) if d and not ps else '') + free)
 

@@ -1,7 +1,7 @@
 {
  "title": "Lake beer & wine trail",
- "updated": "2026-11-27",
- "intro": "Nine brewery, wine and cider stops around Hawley, Tafton, Greentown, Honesdale and Mt. Cobb. Pick a small outing, check current opening hours, and save the places you want to visit.",
+ "updated": "2026-12-08",
+ "intro": "Ten brewery, wine and cider stops around Hawley, Tafton, Greentown, Honesdale, Mt. Cobb and Madison Township. Pick a small outing, check current opening hours, and save the places you want to visit.",
  "transport": "Arrange a designated driver or transport before tasting. These stops are spread across several towns; this is not a walking or boating route.",
  "regional": {
   "name": "Official Pocono Beverage Trail",
@@ -61,6 +61,12 @@
    "name": "Ritter's Farm Winery & Cidery",
    "note": "Farm winery and cidery on Mt. Cobb Road, west of Hamlin, making red, white and fruit wines and hard ciders, with food on site. No pets on the winery grounds and no outside food or drink. Its site says it is closed for the season, with its products sold at The Shoppes at Ritter's Farm until Christmas.",
    "url": "https://ritterswinery.com/"
+  },
+  {
+   "poi": "ov-91c4cddc-779",
+   "name": "Curran Brewing Company",
+   "note": "Outdoor taproom on Bloomington Road in Madison Township, south-west of the lake. Its site says it is closed for the season and reopens in May 2027; updates are posted on its Facebook page.",
+   "url": "https://www.curranbrewing.com/"
   }
  ],
  "outings": [
@@ -91,6 +97,15 @@
     "ov-cd22cda3-f2c",
     "ov-f69f9f1e-01e",
     "ov-4a380575-0e3"
+   ]
+  },
+  {
+   "id": "west",
+   "title": "Mt. Cobb & Madison Township",
+   "note": "Ritter’s farm winery and cidery and Curran’s outdoor taproom, about six miles apart west and south-west of the lake. Both are seasonal, so check that each is open before you go.",
+   "stops": [
+    "ov-01dad947-fbf",
+    "ov-91c4cddc-779"
    ]
   }
  ]

@@ -1,6 +1,6 @@
 {
-  "version": "38fda1d6f96da1ae",
-  "bytes": 35318316,
+  "version": "44fa6985d369c763",
+  "bytes": 35318796,
   "files": [
     "./",
     "access.json",
@@ -155,6 +155,7 @@
     "guide/waterfront-dining.html",
     "guide/winter.html",
     "guides.json",
+    "hello/index.html",
     "historic.jpg",
     "historic.json",
     "history.json",
@@ -1011,6 +1012,7 @@
     "visitor.css",
     "visitor.js",
     "weekend.html",
+    "welcome.html",
     "winter.json",
     "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
     "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/MapControls.js",

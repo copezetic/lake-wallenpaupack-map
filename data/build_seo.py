@@ -329,13 +329,14 @@ exec(open('seo_agents.py').read())
 if os.path.exists('../docs/market.json'):
     exec(open('seo_market.py').read())
 exec(open('seo_more.py').read())
+exec(open('seo_answers.py').read())      # one page per search question; after seo_more because it uses the lake outline
 json.dump({'guides': NAV}, open('../docs/guides.json', 'w'), indent=0)      # the Guides menu on the map reads this
 _GE = {'marinas': '⚓', 'public-access': '🏖️', 'dock-and-dine': '🚤', 'restaurants': '🍽️', 'places-to-stay': '🛏️', 'things-to-do': '🎡', 'hiking-and-outdoors': '🥾', 'winter': '❄️', 'fishing': '🎣', 'boating-rules': '🛟', 'history': '🏛️', 'events': '🎟️', 'beer-wine-trail': '🍺',
        'real-estate': '🏡', 'groceries-beer-and-liquor': '🛒', 'gas-prices': '⛽', 'utilities-and-services': '🔧', 'boat-rentals': '⛵', 'waterfront-dining': '🌅', 'communities': '🏘️', 'towns': '📍'}
 _idesc = 'Guides to Lake Wallenpaupack: where to eat, what is on, things to do, marinas, public beaches and launches, places to stay, fishing, boating rules, history and the towns around the lake.'
 page('guide/index.html', 'Guides to Lake Wallenpaupack | WallyMap', _idesc,
      hero('lake-shore', 'WallyMap', 'Guides to Lake Wallenpaupack', 'Everything on the 3D map, sorted by what you came for.', '<a class="btn" href="/">Open the 3D map</a><a class="btn ghost" href="/visit/">Visitor guide</a>')
-     + sitenav.tiles() + ''.join(f'<h2>{ic} {e(t)}</h2><p class="snl">' + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h, _ in items) + '</p>' for k, t, ic, sub, items in sitenav.MENU) + '<h2>Every guide</h2>'
+     + sitenav.tiles() + ''.join(f'<h2>{ic} {e(t)}</h2><p class="snl">' + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h, _ in items) + '</p>' for k, t, ic, sub, items in sitenav.MENU) + answers_block() + '<h2>Every guide</h2>'
      + '<ul class="fg">' + ''.join(f'<li class="fc"><a class="pic" href="/guide/{s}.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/{_HIMG[i % len(_HIMG)]}.jpg" alt=""><span class="ico">{_GE.get(s, "🗺️")}</span></a><div class="bd"><h3><a href="/guide/{s}.html">{e(t)}</a></h3><p class="k">{e(GDESC.get(s, ""))}</p></div></li>' for i, (s, t) in enumerate(NAV)) + '</ul>'
      + '<p class="fine">Lake photographs: ' + '; '.join(f'<a href="{e(c["source"])}" rel="noopener">{e(c["title"])}</a> by {e(c["artist"].split(" from ")[0])}, {e(c["licence"])}' for k, c in _CRD.items() if k in _HIMG) + '.</p>', kick='')
 # drop pages for places that no longer exist
@@ -345,5 +346,5 @@ for f in glob.glob('../docs/place/*.html') + glob.glob('../docs/guide/*.html') +
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod></url>\n' + f'<url><loc>{SITE}/visit/</loc><lastmod>{TODAY}</lastmod></url>\n' + ''.join(f'<url><loc>{SITE}/{u.replace("guide/index.html", "guide/")}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in URLS) + '</urlset>\n'
 open('../docs/sitemap.xml', 'w').write(sm); open('../docs/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 json.dump(slugs, open('../docs/place/index.json', 'w'), separators=(',', ':'))
-sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups'], [(r['n'], 'Real estate' + (' · ' + r['t'] if r.get('t') else ''), '/guide/real-estate.html#agents', 2, 'realtor real estate agent') for r in (J('realtors')['items'] if os.path.exists('../docs/realtors.json') else [])]); sitenav.check()
+sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups'], [(q_, 'Quick answer', f'/guide/{s_}.html', 1) for s_, q_, g_ in ANSWERS] + [(r['n'], 'Real estate' + (' · ' + r['t'] if r.get('t') else ''), '/guide/real-estate.html#agents', 2, 'realtor real estate agent') for r in (J('realtors')['items'] if os.path.exists('../docs/realtors.json') else [])]); sitenav.check()
 print(len(PAGED), 'place pages', len(NAV), 'guides', len(URLS), 'urls', _ns, 'search entries')

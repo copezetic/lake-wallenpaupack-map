@@ -85,7 +85,7 @@ def tiles(h='What are you looking for?'):
 
 def footer():
     """Every link in the menus, set out in columns at the foot of a page."""
-    return '<nav class="sf" aria-label="All sections">' + ''.join(f'<div><b>{e(t)}</b>' + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h, _ in items) + '</div>' for k, t, ic, sub, items in MENU) + '</nav>'
+    return '<nav class="sf" aria-label="All sections">' + ''.join(f'<div><b>{e(t)}</b>' + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h, _ in items) + '</div>' for k, t, ic, sub, items in MENU) + '<div><b>Answers</b><a href="/guide/answers.html">Lake questions, answered</a></div></nav>'
 
 # colours come from whichever page carries the bar: --bg on the guide pages, --paper on the visitor page
 CSS = """

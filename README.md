@@ -148,3 +148,10 @@ After changing site files, run from `data/`:
 `worker/gas-worker.js` is a small Cloudflare Worker that stores visitors' gas price reports (numbers only) in one KV namespace bound as `GAS`.
 `node worker/test.mjs` runs its checks; `node worker/local.mjs` runs it locally on port 8790. Once it is deployed, put its address in
 `data/gas_api.txt` and run `data/build_gas.py`: the Gas prices panel then shows a report form instead of the email link.
+
+## Homes for sale
+
+`worker/homes-worker.js` is a second small Cloudflare Worker (config `worker/homes.toml`, KV namespace `HOMES`, secrets `ADMIN_KEY` and `SALT`).
+It takes the form on `/guide/homes-for-sale.html`, holds each home in a queue, and serves the approved ones to that page and to the map,
+where a paid home's own building is lit up (`lightHouse` in `docs/extras.js`). Nothing shows until it is approved at `/admin?k=<ADMIN_KEY>`.
+`node worker/homes-test.mjs` runs its checks; deploy with `npx wrangler deploy -c homes.toml` from `worker/`.

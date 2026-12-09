@@ -4,6 +4,7 @@
 #  2. shows homes that the listing agent or brokerage sent in themselves (../docs/listings.json):
 #       free entries  : "free": true with by / firm / phone, t, town, optional price, note, url, open, until. A line on this page only.
 #       subscriber    : "ag": a code in agents.json. Also a pin on the map (docs/extras.js).
+#  3. a form: the home goes to the homes service's queue and shows (here and, if paid, lit up on the map) once approved by hand.
 #     Nothing is ever read from a listing website. Entries past "until" drop off at the next build; demo entries never show here.
 _HL = [l for l in (J('listings').get('listings') or []) if not l.get('demo') and not (l.get('until') and l['until'] < _TODAY)
        and (l.get('free') or l.get('ag') in _LIVE)]
@@ -23,24 +24,60 @@ def _hli(l):
                                      (f'<a href="/?home={l["lat"]},{l["lon"]}&amp;t={urllib.parse.quote(l["t"])}&amp;ag={e(l["ag"])}">See it on the 3D map</a>' if l.get('ag') and l.get('lat') is not None else '')) if x) + '</span></li>')
 _hmail = ('mailto:info@wallymap.com?subject=' + urllib.parse.quote('Home for sale for WallyMap') + '&body=' + urllib.parse.quote(
     'Address or a label for the home:\nTown:\nAsking price:\nOne or two lines about it:\nLink to the listing on your own or your brokerage\'s website:\nOpen house dates and times, if any:\n\nYour name:\nBrokerage:\nPhone:\n\nI am the listing agent for this home, or I am sending it for the listing brokerage.\n'))
+HOMES_API = 'https://wallymap-homes.dewitt-bf3.workers.dev/'      # worker/homes-worker.js: takes the form, serves approved homes
 _hbody = _AGCSS + f'''<style>{TB}td:last-child{{white-space:nowrap}}td a,.hl a{{color:var(--acc)}}.hl{{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}}
 .hl li{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px}}.hl b{{font-size:17px;line-height:1.25}}.hl li>b{{display:block}}.hl span{{display:block;font-size:14.5px;color:var(--mut);margin-top:3px}}
-.hl .pz{{font:600 20px var(--serif,Georgia),serif;color:var(--ink)}}.hl .oh{{margin:5px 0 0;font-size:14.5px}}.hl .oh b{{display:inline;font-size:14.5px;color:var(--sun)}}</style>
+.hl .pz{{font:600 20px var(--serif,Georgia),serif;color:var(--ink)}}.hl .oh{{margin:5px 0 0;font-size:14.5px}}.hl .oh b{{display:inline;font-size:14.5px;color:var(--sun)}}.hl .spn{{display:inline;font:400 12px system-ui;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin-left:4px;vertical-align:2px}}
+.hx b{{font-size:22px}}.hf{{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}}
+.hf label{{display:block;font-size:14.5px;color:var(--mut)}}.hf .w{{grid-column:1/-1}}.hf input:not([type=checkbox]),.hf textarea{{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:16px system-ui;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg,transparent);color:var(--ink)}}
+.hf .ck{{color:var(--ink);font-size:15.5px;display:flex;gap:9px;align-items:flex-start}}.hf .ck input{{margin-top:4px;flex:none;width:18px;height:18px}}.hf .hp{{position:absolute;left:-9999px}}.hf button{{border:0;cursor:pointer;font:inherit;font-weight:700}}#hfm.ok{{color:var(--acc)}}#hfm.er{{color:#e0705a}}</style>
 <h2>Search every home for sale, by ZIP code</h2>
 <p>These are the eight ZIP codes around the lake. Each link opens that ZIP code's current homes for sale on the listing site itself, where the listings are complete and up to date.</p>
 <div class="tw"><table><thead><tr><th>ZIP code</th><th>Homes for sale, {MN}</th><th>Median asking price</th><th>See them on</th></tr></thead>{_zt}</table></div>
 <p class="fine">WallyMap does not hold or copy these listings and is not affiliated with either site. The counts and prices are <a href="{e(MK['source_url'])}" rel="nofollow noopener">{e(MK['source'])}</a> figures for {MN}, so the number you see today will differ. <a href="/guide/real-estate.html">All the market figures →</a></p>
 <h2 id="sent">Homes sent in by their agents</h2>
 {('<ul class="hl">' + ''.join(_hli(l) for l in sorted(_HL, key=lambda l: l["t"])) + '</ul><p class="fine">Each home here was sent in by its listing agent or brokerage, named on the card. Details are theirs: confirm everything with them. In alphabetical order.</p>') if _HL
-  else '<div class="agi"><b>None yet.</b> This is where homes appear when the agent selling them sends them in. Agents: it is free, and the details are just below.</div>'}
-<h2 id="agents-add">Agents: list a home here, free</h2>
-<p>If you are the listing agent, or you are sending it for the listing brokerage, your home can be on this page at no charge.</p>
-<ul><li>Send the address or a label, the town, the asking price, a line or two about it, and a link to the listing on your own or your brokerage's website.</li>
-<li>Add open house dates and times and they show on the card until the day has passed.</li>
-<li>The card names you and your brokerage, with your phone number.</li>
-<li>It stays up for 60 days, or until you tell us it has sold. Send it again to keep it up.</li></ul>
-<p><a class="btn" href="{e(_hmail)}">Email a home to info@wallymap.com</a> <a class="btn ghost" href="/advertise/">Pins on the 3D map and other paid options</a></p>
-<p class="fine">Only the listing agent or brokerage may send a home, and nothing is ever copied from a listing website. A free card is a line on this page; a pin on the 3D map with what is nearby comes with an agent subscription and is marked Sponsored.</p>
+  else '<div class="agi" id="hnone"><b>None yet.</b> This is where homes appear when the agent selling them sends them in. Agents: it is free, and the details are just below.</div>'}
+<h2 id="agents-add">Agents: add a home</h2>
+<p>If you are the listing agent, or you are sending it for the listing brokerage, add your home here. Each one is checked against your own listing page before it appears, usually within a day.</p>
+<div class="st hx"><div><b>Free</b><span>A card on this page: address, price, your line or two, open houses, and your name, brokerage and phone. Up for 60 days.</span></div>
+<div><b>Lit up on the map</b><span>The house itself glows on the 3D map with a For sale flag, so buyers see which cove it sits in and what is nearby. A paid option, marked Sponsored.</span></div></div>
+<form id="hf" class="hf" novalidate onsubmit="return false">
+<label>Address of the home<input name="t" required maxlength="90" autocomplete="off" placeholder="12 Maple Lane"></label>
+<label>Town<input name="town" required maxlength="40" placeholder="Hawley"></label>
+<label>Asking price<input name="price" maxlength="24" inputmode="numeric" placeholder="$399,000"></label>
+<label class="w">One or two lines about it<textarea name="note" maxlength="220" rows="2"></textarea></label>
+<label class="w">Link to the listing on your own or your brokerage's website<input name="url" type="url" maxlength="300" placeholder="https://"></label>
+<label>Open house date<input name="od" type="date"></label>
+<label>Open house time<input name="ot" maxlength="30" placeholder="1–3 pm"></label>
+<label>Your name<input name="by" required maxlength="70" autocomplete="name"></label>
+<label>Brokerage<input name="firm" required maxlength="90" autocomplete="organization"></label>
+<label>Phone, shown on the card<input name="phone" type="tel" maxlength="24" autocomplete="tel"></label>
+<label>Email, never shown<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<label class="w ck"><input type="checkbox" name="want" value="map"> Also light the house up on the 3D map. This is a paid option: we will reply with the price first, and nothing is charged until you say yes.</label>
+<label class="w ck"><input type="checkbox" name="listing" required> I am the listing agent for this home, or I am sending it for the listing brokerage.</label>
+<div class="w"><button class="btn" type="submit">Send the home</button> <span id="hfm" role="status"></span></div>
+</form>
+<p class="fine">Only the listing agent or brokerage may send a home, and nothing is ever copied from a listing website. Your email is used only to reply to you. Prefer email? <a href="{e(_hmail)}">Send it to info@wallymap.com</a>. Other paid options for agents are on the <a href="/advertise/">advertising page</a>.</p>
+<script>(()=>{{const API='{HOMES_API}',E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
+const T=new Intl.DateTimeFormat('en-CA',{{timeZone:'America/New_York'}}).format(new Date()),D=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{{weekday:'short',month:'short',day:'numeric'}});
+fetch(API).then(r=>r.json()).then(j=>{{const L=(j.listings||[]).filter(l=>!(l.until&&l.until<T));if(!L.length)return;
+let ul=document.querySelector('ul.hl');const no=document.getElementById('hnone');if(no)no.remove();
+if(!ul){{ul=document.createElement('ul');ul.className='hl';document.getElementById('sent').after(ul);
+ul.insertAdjacentHTML('afterend','<p class="fine">Each home here was sent in by its listing agent or brokerage, named on the card. Details are theirs: confirm everything with them. Homes lit up on the map are paid placements, marked Sponsored.</p>');}}
+L.sort((a,b)=>(a.plan==='map'?0:1)-(b.plan==='map'?0:1)||a.t.localeCompare(b.t));
+for(const l of L){{const tel=(l.phone||'').replace(/\D/g,''),u=/^https:\/\//.test(l.url||'')?l.url:'';
+ul.insertAdjacentHTML('beforeend','<li><b>'+E(l.t)+(l.plan==='map'?' <span class="spn">Sponsored</span>':'')+'</b><span>'+E(l.town)+'</span>'+(l.price?'<span class="pz">'+E(l.price)+'</span>':'')+(l.note?'<span>'+E(l.note)+'</span>':'')
++(l.open||[]).filter(o=>o.d>=T).map(o=>'<p class="oh"><b>Open house</b> '+E(D(o.d))+(o.time?' · '+E(o.time):'')+'</p>').join('')
++'<span>Listed by '+E([l.by,l.firm].filter(Boolean).join(', '))+(tel?' · <a href="tel:'+tel+'">'+E(l.phone)+'</a>':'')+'</span><span>'
++[u?'<a href="'+E(u)+'" rel="nofollow noopener">The agent’s listing page</a>':'',l.plan==='map'?'<a href="/?hs='+encodeURIComponent(l.id)+'">See the house on the 3D map</a>':''].filter(Boolean).join(' · ')+'</span></li>');}}}}).catch(()=>{{}});
+const f=document.getElementById('hf'),m=document.getElementById('hfm');f.addEventListener('submit',async ev=>{{ev.preventDefault();const v=Object.fromEntries(new FormData(f));
+const b={{t:v.t,town:v.town,price:v.price,note:v.note,url:v.url,by:v.by,firm:v.firm,phone:v.phone,email:v.email,website:v.website,want:v.want==='map'?'map':'free',listing:f.listing.checked,open:v.od?[{{d:v.od,time:v.ot||''}}]:[]}};
+const bt=f.querySelector('button');bt.disabled=true;m.textContent='Sending…';m.className='';
+try{{const r=await fetch(API+'submit',{{method:'POST',headers:{{'Content-Type':'text/plain'}},body:JSON.stringify(b)}}),j=await r.json();
+if(r.ok){{f.reset();m.textContent='Thank you. We will check it against your listing page and reply by email, usually within a day.';m.className='ok';}}else{{m.textContent=j.error||'That did not go through.';m.className='er';}}}}
+catch(e){{m.textContent='Could not reach the service. Please email info@wallymap.com instead.';m.className='er';}}bt.disabled=false;}});}})()</script>
 <h2>Compare where a home sits</h2>
 <p><a href="/guide/communities.html">Every lake community, on the map →</a><br><a href="/guide/real-estate.html#agents">Real estate agents around the lake →</a><br><a href="/guide/real-estate.html">Asking prices and days on market, month by month →</a></p>'''
 guide('homes-for-sale', 'Homes for sale around Lake Wallenpaupack', f'Where to see every home for sale around Lake Wallenpaupack: a search link for each of the eight lake ZIP codes with {MN} counts and asking prices, plus homes sent in by their listing agents.', _hbody)

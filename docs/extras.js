@@ -110,27 +110,67 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   if (TOWNS.length) addChip('Towns', () => townSheet(TOWNS[0].n));
 
   /* ---------- homes for sale and open houses, for agents with a current subscription ---------- */
-  const [LS, AG] = await Promise.all([getJSON('listings.json'), getJSON('agents.json')]);
+  const HOMES_API = 'https://wallymap-homes.dewitt-bf3.workers.dev/';     // homes their listing agents sent in through the form, once approved (worker/homes-worker.js)
+  const [LS, AG, HW] = await Promise.all([getJSON('listings.json'), getJSON('agents.json'), getJSON(HOMES_API)]);
   const fmtDay = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
   const homes = ((LS && LS.listings) || []).filter(l => { const a = AG && AG.agents && AG.agents[l.ag];
     return a && !(a.until && a.until < TODAY) && !(l.demo && !DEMO) && !(l.until && l.until < TODAY) && l.lat != null; });
-  for (const l of homes){ l.agent = AG.agents[l.ag]; [l.x, l.z] = toXZ(l.lat, l.lon); l.opens = (l.open || []).filter(o => o.d >= TODAY).sort((a, b) => a.d.localeCompare(b.d)); }
-  const linkOf = l => `?home=${l.lat},${l.lon}&t=${encodeURIComponent(l.t)}&ag=${encodeURIComponent(l.ag)}`;
+  for (const l of homes) l.agent = AG.agents[l.ag];
+  for (const l of (HW && HW.listings) || []) if (l.plan === 'map' && l.lat != null && !(l.until && l.until < TODAY)) homes.push({...l, agent: {name: l.by, firm: l.firm, phone: l.phone}});
+  for (const l of homes){ [l.x, l.z] = toXZ(l.lat, l.lon); l.opens = (l.open || []).filter(o => o.d >= TODAY).sort((a, b) => a.d.localeCompare(b.d)); }
+  const linkOf = l => l.ag ? `?home=${l.lat},${l.lon}&t=${encodeURIComponent(l.t)}&ag=${encodeURIComponent(l.ag)}` : `?hs=${encodeURIComponent(l.id)}`;
+
+  /* the listed house itself, lit up: its own outline from the building tiles, drawn a little larger in a warm colour so it stands out among its neighbours */
+  const NTX = M.ntx, NTZ = M.ntz, tileOf = (x, z) => [Math.min(NTX - 1, Math.max(0, Math.floor((x - M.xmin) / (M.xmax - M.xmin) * NTX))), Math.min(NTZ - 1, Math.max(0, Math.floor((z - M.zmin) / (M.zmax - M.zmin) * NTZ)))];
+  const litGroup = new THREE.Group(); scene.add(litGroup);
+  async function lightHouse(x, z){
+    const [ti, tj] = tileOf(x, z), near = new Set([`${ti}_${tj}`]);
+    for (const [dx, dz] of [[-70, 0], [70, 0], [0, -70], [0, 70]]) near.add(tileOf(x + dx, z + dz).join('_'));      // a house near a tile edge may be filed next door
+    let best = null, bd = 70;                                                                                           // nothing within 70 m: no house is lit
+    for (const k of near) for (const b of (await getJSON(`tiles/b_${k}.json`)) || []){
+      if (b.p.length < 3) continue;
+      const cx = b.p.reduce((a, q) => a + q[0], 0) / b.p.length, cz = b.p.reduce((a, q) => a + q[1], 0) / b.p.length, d = Math.hypot(cx - x, cz - z);
+      if (d < bd){ bd = d; best = {b, cx, cz}; }
+    }
+    if (!best) return null;
+    const {b, cx, cz} = best, p = b.p.map(q => [cx + (q[0] - cx) * 1.12, cz + (q[1] - cz) * 1.12]), n = p.length;
+    let lo = Infinity, hi = -Infinity; for (const q of p){ const y = Y(q[0], q[1]); if (y < lo) lo = y; if (y > hi) hi = y; }
+    const topY = hi + Math.min(8, Math.max(4, b.h)) * 1.25 + 1.6, pos = [], col = [], idx = [], roof = new THREE.Color('#ffd27a');
+    for (const q of p){ pos.push(q[0], topY, q[1]); col.push(roof.r, roof.g, roof.b); }
+    for (const t of THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q[0], q[1])), [])) idx.push(t[0], t[1], t[2]);
+    for (let i = 0; i < n; i++){
+      const a = p[i], c2 = p[(i + 1) % n], w = pos.length / 3; let nx = c2[1] - a[1], nz = -(c2[0] - a[0]); const len = Math.hypot(nx, nz) || 1;
+      const s = .78 + .22 * Math.abs(nx / len * -.6 + nz / len * -.8);
+      pos.push(a[0], topY, a[1], c2[0], topY, c2[1], a[0], lo - 1, a[1], c2[0], lo - 1, c2[1]);
+      for (let k = 0; k < 4; k++) col.push(.96 * s, .56 * s, .30 * s);
+      idx.push(w, w + 2, w + 1, w + 1, w + 2, w + 3);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+    const house = new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide}));
+    const r = Math.max(...p.map(q => Math.hypot(q[0] - cx, q[1] - cz))) + 7, ring = new THREE.Mesh(new THREE.RingGeometry(r, r + 3.5, 40), new THREE.MeshBasicMaterial({color: '#f08a5d', transparent: true, opacity: .85, side: THREE.DoubleSide, depthWrite: false}));
+    ring.rotation.x = -Math.PI / 2; ring.position.set(cx, hi + 1.2, cz); ring.renderOrder = 3;
+    litGroup.add(house, ring); return {x: cx, z: cz};
+  }
+  if (Q.has('hp')){                                           // ?hp=lat,lon: a preview of the lit house at a spot, for checking a home's position before it is approved
+    const [la, lo] = (Q.get('hp') || '').split(',').map(Number);
+    if (Number.isFinite(la) && Number.isFinite(lo)){ const [x, z] = toXZ(la, lo); lightHouse(x, z).then(h => { say(h ? 'This is the house that would be lit.' : 'No building within 70 m of that spot.'); setTimeout(() => flyTo(h ? h.x : x, h ? h.z : z, 520), 600); }); }
+  }
   function homeSheet(l){
     const a = l.agent;
     openSheet(l.opens.length ? 'Open house' : 'Home for sale', l.t,
       (l.price ? `<p style="font:600 22px var(--serif);margin:0 0 6px">${esc(l.price)}</p>` : '') + (l.note ? `<p>${esc(l.note)}</p>` : '') +
       (l.opens.length ? `<div class="sec">Open house</div>${l.opens.map(o => `<p style="margin:3px 0"><b>${esc(fmtDay(o.d))}</b>${o.time ? ' · ' + esc(o.time) : ''}</p>`).join('')}` : '') +
       `<div class="sec">Presented by</div><p><b>${esc(a.name)}</b>${a.firm ? '<br>' + esc(a.firm) : ''}${a.phone ? '<br>' + esc(a.phone) : ''}</p>
-       <div class="acts"><a class="btn pri" href="${esc(linkOf(l))}">What's nearby</a>${l.url ? `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Listing</a>` : ''}<button class="btn" id="hShare">Share</button></div>
-       <p class="fine">Shown for a subscribing agent. Details come from the agent; confirm everything with them. Position is approximate.</p>`);
+       <div class="acts">${l.ag ? `<a class="btn pri" href="${esc(linkOf(l))}">What's nearby</a>` : ''}${l.url ? `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Listing</a>` : ''}<button class="btn" id="hShare">Share</button></div>
+       <p class="fine">Sponsored: a paid placement for the listing agent. Details come from the agent; confirm everything with them.</p>`);
     panel.querySelector('#hShare').onclick = () => share(l.t, linkOf(l));
-    flyTo(l.x, l.z, 1700);
+    flyTo(l.x, l.z, l.lit ? 620 : 1700);
   }
   if (!Q.has('home')) for (const l of homes){
+    lightHouse(l.x, l.z).then(h => { if (h){ l.lit = true; l.x = h.x; l.z = h.z; if (l.it) l.it.v.set(h.x, Y(h.x, h.z) + 16, h.z); if (Q.get('hs') === l.id) homeSheet(l); } else if (Q.get('hs') === l.id) homeSheet(l); });
     const el = document.createElement('button'); el.className = 'lb pin sale'; el.innerHTML = `<span class="tag"></span><span class="stem"></span><span class="dot"></span>`;
     el.firstChild.textContent = l.opens.length ? 'Open house' : 'For sale'; el.onclick = e => { e.stopPropagation(); homeSheet(l); };
-    const it = addLabel(el, l.x, l.z, 6); it.ring = true; it.maxD = 26000;
+    const it = addLabel(el, l.x, l.z, 6); it.ring = true; it.maxD = 26000; l.it = it;
   }
   function homesSheet(){
     const open = homes.filter(l => l.opens.length).sort((a, b) => a.opens[0].d.localeCompare(b.opens[0].d)), rest = homes.filter(l => !l.opens.length);
@@ -138,7 +178,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
     const all = [...open, ...rest];
     openSheet('Homes', 'Open houses and homes for sale', (open.length ? `<div class="sec">Open houses</div><div class="plist">${open.map((l, i) => row(l, i)).join('')}</div>` : '') +
       (rest.length ? `<div class="sec">For sale</div><div class="plist">${rest.map((l, i) => row(l, open.length + i)).join('')}</div>` : '') +
-      `<p class="fine">Only homes listed by subscribing agents appear here; this is not every home for sale around the lake.</p>`);
+      `<p class="fine">Sponsored: homes placed here by their listing agents. This is not every home for sale around the lake. <a href="/guide/homes-for-sale.html">Search every home for sale →</a></p>`);
     panel.querySelectorAll('button[data-h]').forEach(b => b.onclick = () => homeSheet(all[+b.dataset.h]));
   }
   if (homes.length) addChip(homes.some(l => l.opens.length) ? 'Open houses' : 'Homes for sale', homesSheet, 'fx');

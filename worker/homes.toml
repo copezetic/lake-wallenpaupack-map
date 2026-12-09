@@ -1,0 +1,5 @@
+name = "wallymap-homes"
+main = "homes-worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+kv_namespaces = [{ binding = "HOMES", id = "4b2fab9362a846c59119bf4aa42c9221" }]

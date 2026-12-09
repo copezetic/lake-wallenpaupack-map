@@ -67,7 +67,7 @@ let ul=document.querySelector('ul.hl');const no=document.getElementById('hnone')
 if(!ul){{ul=document.createElement('ul');ul.className='hl';document.getElementById('sent').after(ul);
 ul.insertAdjacentHTML('afterend','<p class="fine">Each home here was sent in by its listing agent or brokerage, named on the card. Details are theirs: confirm everything with them. Homes lit up on the map are paid placements, marked Sponsored.</p>');}}
 L.sort((a,b)=>(a.plan==='map'?0:1)-(b.plan==='map'?0:1)||a.t.localeCompare(b.t));
-for(const l of L){{const tel=(l.phone||'').replace(/\D/g,''),u=/^https:\/\//.test(l.url||'')?l.url:'';
+for(const l of L){{const tel=(l.phone||'').replace(/\\D/g,''),u=/^https:\\/\\//.test(l.url||'')?l.url:'';
 ul.insertAdjacentHTML('beforeend','<li><b>'+E(l.t)+(l.plan==='map'?' <span class="spn">Sponsored</span>':'')+'</b><span>'+E(l.town)+'</span>'+(l.price?'<span class="pz">'+E(l.price)+'</span>':'')+(l.note?'<span>'+E(l.note)+'</span>':'')
 +(l.open||[]).filter(o=>o.d>=T).map(o=>'<p class="oh"><b>Open house</b> '+E(D(o.d))+(o.time?' · '+E(o.time):'')+'</p>').join('')
 +'<span>Listed by '+E([l.by,l.firm].filter(Boolean).join(', '))+(tel?' · <a href="tel:'+tel+'">'+E(l.phone)+'</a>':'')+'</span><span>'

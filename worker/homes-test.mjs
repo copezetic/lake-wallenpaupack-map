@@ -13,6 +13,7 @@ let r = await post(ok); assert.equal(r.status, 200);
 assert.deepEqual((await get()).listings, []);                                              // nothing shows until approved
 assert.equal((await post({...ok, listing: false})).status, 400);                           // must confirm they are the listing agent
 assert.equal((await post({...ok, url: 'javascript:alert(1)'})).status, 400);               // link must be https
+assert.equal((await post({...ok, url: ''})).status, 400);                                  // link is required: it is how each home is checked
 assert.equal((await post({...ok, email: 'nope'})).status, 400);
 assert.equal((await post({...ok, firm: ''})).status, 400);
 assert.equal((await post('not json')).status, 400);

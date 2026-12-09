@@ -41,7 +41,8 @@ function clean(b){                                            // -> a home, or a
   if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(h.email)) return 'Add an email address we can reach you at.';
   if (h.phone && h.phone.replace(/\D/g, '').length < 10) return 'That phone number looks short.';
   if (h.price && !/\d/.test(h.price)) return 'The asking price should be a number.';
-  if (h.url){ let u; try { u = new URL(h.url); } catch { return 'The listing link should be a full web address.'; }
+  if (!h.url) return 'Add the link to the listing on your own or your brokerage\'s website. We check every home against it.';
+  { let u; try { u = new URL(h.url); } catch { return 'The listing link should be a full web address.'; }
     if (u.protocol !== 'https:') return 'The listing link should start with https://.'; h.url = u.href; }
   if (b.listing !== true) return 'Tick the box to confirm you are the listing agent or brokerage.';
   h.open = (Array.isArray(b.open) ? b.open : []).slice(0, 4).map(o => ({d: txt(o && o.d, 10), time: txt(o && o.time, 30)})).filter(o => /^\d{4}-\d{2}-\d{2}$/.test(o.d));

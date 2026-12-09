@@ -47,7 +47,7 @@ _hbody = _AGCSS + f'''<style>{TB}td:last-child{{white-space:nowrap}}td a,.hl a{{
 <label>Town<input name="town" required maxlength="40" placeholder="Hawley"></label>
 <label>Asking price<input name="price" maxlength="24" inputmode="numeric" placeholder="$399,000"></label>
 <label class="w">One or two lines about it<textarea name="note" maxlength="220" rows="2"></textarea></label>
-<label class="w">Link to the listing on your own or your brokerage's website<input name="url" type="url" maxlength="300" placeholder="https://"></label>
+<label class="w">Link to the listing on your own or your brokerage's website (required: we check every home against it)<input name="url" type="url" required pattern="https://.+" maxlength="300" placeholder="https://"></label>
 <label>Open house date<input name="od" type="date"></label>
 <label>Open house time<input name="ot" maxlength="30" placeholder="1–3 pm"></label>
 <label>Your name<input name="by" required maxlength="70" autocomplete="name"></label>

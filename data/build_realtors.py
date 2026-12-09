@@ -25,14 +25,18 @@ RENAME = {'Lake Wallenpaupack Lakeville Hawley Neighborhood Page by Debbie Fries
 FIX = {'Jack Gomez (Go with Gomez)': {'a': '1226 Hamlin Hwy', 't': 'Lake Ariel', 'ph': '+15708789646', 'url': 'https://www.poconojack.com/'},
  'Kira Rozman': {'url': 'https://www.century21.com/real-estate-agent/profile/kira-rozman-P25306933'}, 'Lisa Perry Smith': {'url': 'https://lisaperrysmith.sites.c21.homes/'},
  'Greg Pollock': {'a': '8 Silk Mill Drive', 't': 'Hawley', 'ph': '+12722078134', 'url': 'https://gpollock.lewith-freeman.com/'},
- 'Kristin Terrones': {'a': '', 't': '', 'url': 'https://kristinterrones.kw.com/'}, 'Bud Smitchel': {'url': ''}, 'Century 21 Country Lake Homes': {'url': ''}, 'Anne Marie Bartlett Team': {'url': 'https://abartlettteam.kw.com/'}}
+ 'Kristin Terrones': {'a': '', 't': '', 'url': 'https://kristinterrones.kw.com/'}, 'Bud Smitchel': {'url': ''}, 'Century 21 Country Lake Homes': {'url': ''}, 'Anne Marie Bartlett Team': {'url': 'https://abartlettteam.kw.com/'},
+ 'Bridget Gelderman': {'t': 'Hawley'}}   # the office's own postal town, as it asked 2026-12-09
 # the brokerage each agent or team is with, and where that was read (the agent's own site unless noted). An agent with no entry
 # shows no brokerage rather than a guess. Offices and brokerages themselves are not in this table.
 FIRM = json.load(open('realtor_firms.json'))['firms']
+# in the map data but under the 0.6 confidence bar; kept because the office itself asked to be listed and gave these details
+# (Iron Valley Real Estate Innovate, by email 2026-12-09; address and phone also on geldermangroup.com/contact)
+KEEP = {'Iron Valley Real Estate Innovate', 'Bridget Gelderman'}
 rows = []
 for l in open('places_overture.geojsonl'):
     f = json.loads(l); p = f['properties']; pr = (p.get('taxonomy') or {}).get('primary') or ''; n = (p.get('names') or {}).get('primary')
-    if pr not in ('real_estate_agent', 'real_estate_service') or not n or (p.get('confidence') or 0) < 0.6 or n in DROP: continue
+    if pr not in ('real_estate_agent', 'real_estate_service') or not n or ((p.get('confidence') or 0) < 0.6 and n not in KEEP) or n in DROP: continue
     if p.get('operating_status') in ('permanently_closed', 'temporarily_closed'): continue
     lon, lat = f['geometry']['coordinates'][:2]
     if not (A['W'] <= lon <= A['E'] and A['S'] <= lat <= A['N']): continue

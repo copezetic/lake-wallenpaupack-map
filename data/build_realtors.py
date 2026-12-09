@@ -9,6 +9,8 @@ DROP = {  # not an agent or brokerage
  # checked 2026-12-08 and not shown to be a working agent or brokerage: Schoenagel is a land surveyor; the Premutos are not on the Realty Executives roster their link points to;
  # McVeigh's and Ferretti's sites are no longer real estate sites; Peter Porter Realty's site is gone and its building was listed for sale
  'Schoenagel & Schoenagel', 'Al and Maria Elena Premuto, Realtors', 'Elizabeth Giglio McVeigh, Realtor', 'Jeffrey Ferretti Real Estate', 'Peter Porter Realty Inc',
+ # 2026-12-09: Keller Williams (Kristin Terrones, by email) says Bernie Wright has not been with them for a while; removed at DeWitt's request
+ 'Bernie Wright Realtor',
  # a second listing of an agent or office already here
  'The Hideout Specialist', 'The Hideout in Lake Ariel Pa', 'Debbie Friese Broker Associate', 'Kevin Sives, Jr. - Associate Broker at Keller Williams | Lake Wallenpaupack Real Estate',
  '1ST CLASS REALTY', 'Lake Wallenpaupack Real Estate W/karen Rice', 'Jim Hoot with Remax of lake wallenpaupack', 'PMLR - Pike / Wayne', 'C21 Country Lake Homes, Hawley'}

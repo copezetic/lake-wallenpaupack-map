@@ -24,6 +24,16 @@ def _hli(l):
                                      (f'<a href="/?home={l["lat"]},{l["lon"]}&amp;t={urllib.parse.quote(l["t"])}&amp;ag={e(l["ag"])}">See it on the 3D map</a>' if l.get('ag') and l.get('lat') is not None else '')) if x) + '</span></li>')
 _hmail = ('mailto:info@wallymap.com?subject=' + urllib.parse.quote('Home for sale for WallyMap') + '&body=' + urllib.parse.quote(
     'Address or a label for the home:\nTown:\nAsking price:\nOne or two lines about it:\nLink to the listing on your own or your brokerage\'s website:\nOpen house dates and times, if any:\n\nYour name:\nBrokerage:\nPhone:\n\nI am the listing agent for this home, or I am sending it for the listing brokerage.\n'))
+_PR = {p['n']: p for p in json.load(open('../docs/pricing.json'))['products']}
+_PF = json.load(open('../docs/pricing.json')).get('founding') or {}
+def _offer(n):
+    p = _PR[n]
+    return (f'<div><b>${p["price"]:,} a year</b><span><strong>{e(n)}</strong>' + (f', {e(p["per"])}' if p.get('per') else '') + '. '
+            + '. '.join(e(x) for x in p['points'][:2]) + '.</span></div>')
+_hmore = ('<h2 id="agents-more">More for agents</h2><p>Two ways to be the agent people around the lake see first. Both are marked Sponsored.</p>'
+          '<div class="st hx">' + _offer('Real estate agent package') + _offer('Community Real Estate Expert') + '</div>'
+          + '<p>' + (f'<b>{e(_PF["title"])}:</b> {e(_PF["text"])} ' if _PF.get('text') else '')
+          + '<a href="/advertise/">See every option and price →</a> or write to <a href="mailto:info@wallymap.com?subject=' + urllib.parse.quote('WallyMap for agents') + '">info@wallymap.com</a>.</p>')
 HOMES_API = 'https://wallymap-homes.dewitt-bf3.workers.dev/'      # worker/homes-worker.js: takes the form, serves approved homes
 _hbody = _AGCSS + f'''<style>{TB}td:last-child{{white-space:nowrap}}td a,.hl a{{color:var(--acc)}}.hl{{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}}
 .hl li{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px}}.hl b{{font-size:17px;line-height:1.25}}.hl li>b{{display:block}}.hl span{{display:block;font-size:14.5px;color:var(--mut);margin-top:3px}}
@@ -59,7 +69,8 @@ _hbody = _AGCSS + f'''<style>{TB}td:last-child{{white-space:nowrap}}td a,.hl a{{
 <label class="w ck"><input type="checkbox" name="listing" required> I am the listing agent for this home, or I am sending it for the listing brokerage.</label>
 <div class="w"><button class="btn" type="submit">Send the home</button> <span id="hfm" role="status"></span></div>
 </form>
-<p class="fine">Only the listing agent or brokerage may send a home, and nothing is ever copied from a listing website. Your email is used only to reply to you. Prefer email? <a href="{e(_hmail)}">Send it to info@wallymap.com</a>. Other paid options for agents are on the <a href="/advertise/">advertising page</a>.</p>
+<p class="fine">Only the listing agent or brokerage may send a home, and nothing is ever copied from a listing website. Your email is used only to reply to you. Prefer email? <a href="{e(_hmail)}">Send it to info@wallymap.com</a>.</p>
+{_hmore}
 <script>(()=>{{const API='{HOMES_API}',E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
 const T=new Intl.DateTimeFormat('en-CA',{{timeZone:'America/New_York'}}).format(new Date()),D=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{{weekday:'short',month:'short',day:'numeric'}});
 fetch(API).then(r=>r.json()).then(j=>{{const L=(j.listings||[]).filter(l=>!(l.until&&l.until<T));if(!L.length)return;
@@ -76,7 +87,7 @@ const f=document.getElementById('hf'),m=document.getElementById('hfm');f.addEven
 const b={{t:v.t,town:v.town,price:v.price,note:v.note,url:v.url,by:v.by,firm:v.firm,phone:v.phone,email:v.email,website:v.website,want:v.want==='map'?'map':'free',listing:f.listing.checked,open:v.od?[{{d:v.od,time:v.ot||''}}]:[]}};
 const bt=f.querySelector('button');bt.disabled=true;m.textContent='Sending…';m.className='';
 try{{const r=await fetch(API+'submit',{{method:'POST',headers:{{'Content-Type':'text/plain'}},body:JSON.stringify(b)}}),j=await r.json();
-if(r.ok){{f.reset();m.textContent='Thank you. We will check it against your listing page and reply by email, usually within a day.';m.className='ok';}}else{{m.textContent=j.error||'That did not go through.';m.className='er';}}}}
+if(r.ok){{f.reset();m.innerHTML='Thank you. We will check it against your listing page and reply by email, usually within a day. While you are here: <a href="#agents-more">more ways for agents to be seen on WallyMap</a>.';m.className='ok';}}else{{m.textContent=j.error||'That did not go through.';m.className='er';}}}}
 catch(e){{m.textContent='Could not reach the service. Please email info@wallymap.com instead.';m.className='er';}}bt.disabled=false;}});}})()</script>
 <h2>Compare where a home sits</h2>
 <p><a href="/guide/communities.html">Every lake community, on the map →</a><br><a href="/guide/real-estate.html#agents">Real estate agents around the lake →</a><br><a href="/guide/real-estate.html">Asking prices and days on market, month by month →</a></p>'''

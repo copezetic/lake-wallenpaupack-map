@@ -8,13 +8,17 @@ const post = (body, origin = 'https://wallymap.com', ip = '1.1.1.1') => handle(n
 const get = () => handle(new Request('https://x/'), env, fetcher, T).then(r => r.json());
 const admin = (b, k = env.ADMIN_KEY) => handle(new Request('https://x/admin?k=' + k, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(b)}), env, fetcher, T);
 const queue = async () => (await (await handle(new Request('https://x/admin?f=json&k=' + env.ADMIN_KEY), env, fetcher, T)).json()).homes;
-const ok = {t: '12 Maple Lane', town: 'Hawley', price: '$399,000', note: 'Three bedrooms <b>and</b> a dock.', url: 'https://example.com/12-maple', by: 'Pat Agent', firm: 'Sample Realty', phone: '(570) 555-0100', email: 'pat@example.com', listing: true, open: [{d: '2026-12-13', time: '1–3 pm'}, {d: 'soon'}]};
+const ok = {t: '12 Maple Lane', town: 'Hawley', zip: '18428', price: '$399,000', note: 'Three bedrooms <b>and</b> a dock.', url: 'https://example.com/12-maple', by: 'Pat Agent', firm: 'Sample Realty', phone: '(570) 555-0100', email: 'pat@example.com', listing: true, open: [{d: '2026-12-13', time: '1–3 pm'}, {d: 'soon'}]};
 let r = await post(ok); assert.equal(r.status, 200);
 assert.deepEqual((await get()).listings, []);                                              // nothing shows until approved
 assert.equal((await post({...ok, listing: false})).status, 400);                           // must confirm they are the listing agent
 assert.equal((await post({...ok, url: 'javascript:alert(1)'})).status, 400);               // link must be https
 assert.equal((await post({...ok, url: ''})).status, 400);                                  // link is required: it is how each home is checked
 assert.equal((await post({...ok, email: 'nope'})).status, 400);
+assert.equal((await post({...ok, zip: ''})).status, 400);                                  // ZIP code is required
+r = await post({...ok, town: 'Dingmans Ferry', zip: '18328'}); assert.equal(r.status, 400); assert.ok((await r.json()).error.includes('eight ZIP codes'));   // outside the lake ZIP codes
+{ const g0 = geo; geo = {result: {addressMatches: [{coordinates: {x: -75.05, y: 41.215}, addressComponents: {zip: '18328'}}]}};
+  assert.equal((await post(ok, undefined, '4.4.4.4')).status, 400); geo = g0; }                 // right ZIP typed, but the address is in another
 assert.equal((await post({...ok, firm: ''})).status, 400);
 assert.equal((await post('not json')).status, 400);
 assert.equal((await post(ok, 'https://evil.example')).status, 403);                        // wrong site

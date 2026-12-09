@@ -50,12 +50,13 @@ _hbody = _AGCSS + f'''<style>{TB}td:last-child{{white-space:nowrap}}td a,.hl a{{
 {('<ul class="hl">' + ''.join(_hli(l) for l in sorted(_HL, key=lambda l: l["t"])) + '</ul><p class="fine">Each home here was sent in by its listing agent or brokerage, named on the card. Details are theirs: confirm everything with them. In alphabetical order.</p>') if _HL
   else '<div class="agi" id="hnone"><b>None yet.</b> This is where homes appear when the agent selling them sends them in. Agents: it is free, and the details are just below.</div>'}
 <h2 id="agents-add">Agents: add a home</h2>
-<p>If you are the listing agent, or you are sending it for the listing brokerage, add your home here. Each one is checked against your own listing page before it appears, usually within a day.</p>
+<p>If you are the listing agent, or you are sending it for the listing brokerage, add your home here. Each one is checked against your own listing page before it appears, usually within a day. Homes need to be in one of the eight ZIP codes around the lake listed above: {', '.join(sorted(z['zip'] for z in MK['zips']))}.</p>
 <div class="st hx"><div><b>Free</b><span>A card on this page: address, price, your line or two, open houses, and your name, brokerage and phone. Up for 60 days.</span></div>
 <div><b>Lit up on the map</b><span>The house itself glows on the 3D map with a For sale flag, so buyers see which cove it sits in and what is nearby. ${_LIT['price']} for each home {e(_LIT['per'])}, or included in the agent package. Marked Sponsored.</span></div></div>
 <form id="hf" class="hf" novalidate onsubmit="return false">
 <label>Address of the home<input name="t" required maxlength="90" autocomplete="off" placeholder="12 Maple Lane"></label>
 <label>Town<input name="town" required maxlength="40" placeholder="Hawley"></label>
+<label>ZIP code<input name="zip" required maxlength="5" inputmode="numeric" pattern="[0-9]{{5}}" placeholder="18428"></label>
 <label>Asking price<input name="price" maxlength="24" inputmode="numeric" placeholder="$399,000"></label>
 <label class="w">One or two lines about it<textarea name="note" maxlength="220" rows="2"></textarea></label>
 <label class="w">Link to the listing on your own or your brokerage's website (required: we check every home against it)<input name="url" type="url" required pattern="https://.+" maxlength="300" placeholder="https://"></label>
@@ -85,7 +86,7 @@ ul.insertAdjacentHTML('beforeend','<li><b>'+E(l.t)+(l.plan==='map'?' <span class
 +'<span>Listed by '+E([l.by,l.firm].filter(Boolean).join(', '))+(tel?' · <a href="tel:'+tel+'">'+E(l.phone)+'</a>':'')+'</span><span>'
 +[u?'<a href="'+E(u)+'" rel="nofollow noopener">The agent’s listing page</a>':'',l.plan==='map'?'<a href="/?hs='+encodeURIComponent(l.id)+'">See the house on the 3D map</a>':''].filter(Boolean).join(' · ')+'</span></li>');}}}}).catch(()=>{{}});
 const f=document.getElementById('hf'),m=document.getElementById('hfm');f.addEventListener('submit',async ev=>{{ev.preventDefault();const v=Object.fromEntries(new FormData(f));
-const b={{t:v.t,town:v.town,price:v.price,note:v.note,url:v.url,by:v.by,firm:v.firm,phone:v.phone,email:v.email,website:v.website,want:v.want==='map'?'map':'free',listing:f.listing.checked,open:v.od?[{{d:v.od,time:v.ot||''}}]:[]}};
+const b={{t:v.t,town:v.town,zip:v.zip,price:v.price,note:v.note,url:v.url,by:v.by,firm:v.firm,phone:v.phone,email:v.email,website:v.website,want:v.want==='map'?'map':'free',listing:f.listing.checked,open:v.od?[{{d:v.od,time:v.ot||''}}]:[]}};
 const bt=f.querySelector('button');bt.disabled=true;m.textContent='Sending…';m.className='';
 try{{const r=await fetch(API+'submit',{{method:'POST',headers:{{'Content-Type':'text/plain'}},body:JSON.stringify(b)}}),j=await r.json();
 if(r.ok){{f.reset();m.innerHTML='Thank you. We will check it against your listing page and reply by email, usually within a day. While you are here: <a href="#agents-more">more ways for agents to be seen on WallyMap</a>.';m.className='ok';}}else{{m.textContent=j.error||'That did not go through.';m.className='er';}}}}

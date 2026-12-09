@@ -5,12 +5,15 @@
 //   GET  /admin?k=KEY      -> the queue, for the map's owner: approve (free card or lit-up house), fix the position, reject, remove
 //   POST /admin?k=KEY      <- {id, act: approve|reject|remove|edit, plan?, lat?, lon?, days?}
 // Guards: only the site may post, a hidden field catches robots, one connection may send only a few homes an hour, every field
-// is length-limited plain text, the listing link must be an https address, and the sender must tick that they are the listing
+// is length-limited plain text, the home must be in one of the eight lake ZIP codes, the listing link must be an https address, and the sender must tick that they are the listing
 // agent or brokerage. The position comes from the U.S. Census Bureau's public geocoder and can be corrected before approval.
 // Nothing is read from a listing website.
 const SITE = 'https://wallymap.com', PER_HOUR = 5, DAYS = 60, MAX_PENDING = 200;
 const ORIGINS = new Set([SITE, 'https://www.wallymap.com', 'http://localhost:8768']);
-const BOX = {lat0: 41.20, lat1: 41.70, lon0: -75.60, lon1: -74.90};        // the map's area, generously
+const BOX = {lat0: 41.20, lat1: 41.80, lon0: -75.60, lon1: -74.90};        // the eight ZIP codes' area, generously
+// Homes are taken only in the eight ZIP codes around the lake, the same eight the homes page lists.
+const ZIPS = new Set(['18426', '18428', '18431', '18436', '18438', '18445', '18451', '18464']);
+const OUTSIDE = 'WallyMap lists homes in the eight ZIP codes around Lake Wallenpaupack: ' + [...ZIPS].join(', ') + '. This home is outside them, so we cannot add it.';
 const cors = o => ({'Access-Control-Allow-Origin': ORIGINS.has(o) ? o : SITE, 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Vary': 'Origin'});
 const json = (body, status, o, extra = {}) => new Response(JSON.stringify(body), {status, headers: {'Content-Type': 'application/json', ...cors(o), ...extra}});
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -24,19 +27,22 @@ const live = (h, now) => h.status === 'approved' && h.until >= day(now);
 const pub = h => ({id: h.id, t: h.t, town: h.town, price: h.price, note: h.note, url: h.url, by: h.by, firm: h.firm, phone: h.phone, plan: h.plan, until: h.until,
   open: h.open, ...(h.plan === 'map' && h.lat != null ? {lat: h.lat, lon: h.lon} : {})});
 
-async function geocode(addr, town, fetcher){                 // -> {lat, lon} or null; a street-level estimate, checked by eye before approval
+async function geocode(addr, town, zip, fetcher){            // -> {lat, lon, zip} (lat, lon null when off the map) or null; a street-level estimate, checked by eye before approval
   try {
-    const u = 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=' + encodeURIComponent(`${addr}, ${town}, PA`);
+    const u = 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=json&address=' + encodeURIComponent(`${addr}, ${town}, PA ${zip}`);
     const r = await fetcher(u); if (!r.ok) return null;
     const m = ((await r.json()).result || {}).addressMatches || []; if (!m.length) return null;
-    const lat = +m[0].coordinates.y, lon = +m[0].coordinates.x; return inBox(lat, lon) ? {lat: +lat.toFixed(6), lon: +lon.toFixed(6)} : null;
+    const lat = +m[0].coordinates.y, lon = +m[0].coordinates.x, z = String((m[0].addressComponents || {}).zip || '');
+    return inBox(lat, lon) ? {lat: +lat.toFixed(6), lon: +lon.toFixed(6), zip: z} : {lat: null, lon: null, zip: z};
   } catch { return null; }
 }
 function clean(b){                                            // -> a home, or a string saying what is wrong
-  const h = {t: txt(b.t, 90), town: txt(b.town, 40), price: txt(b.price, 24), note: txt(b.note, 220), url: txt(b.url, 300),
+  const h = {t: txt(b.t, 90), town: txt(b.town, 40), zip: txt(b.zip, 10).slice(0, 5), price: txt(b.price, 24), note: txt(b.note, 220), url: txt(b.url, 300),
     by: txt(b.by, 70), firm: txt(b.firm, 90), phone: txt(b.phone, 24), email: txt(b.email, 120), want: b.want === 'map' ? 'map' : 'free'};
   if (h.t.length < 4) return 'Add the address of the home.';
   if (!h.town) return 'Add the town.';
+  if (!/^\d{5}$/.test(h.zip)) return 'Add the five-digit ZIP code of the home.';
+  if (!ZIPS.has(h.zip)) return OUTSIDE;
   if (!h.by || !h.firm) return 'Add your name and your brokerage.';
   if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(h.email)) return 'Add an email address we can reach you at.';
   if (h.phone && h.phone.replace(/\D/g, '').length < 10) return 'That phone number looks short.';
@@ -51,7 +57,7 @@ function clean(b){                                            // -> a home, or a
 const FIELD = 'font:16px system-ui;padding:6px 8px;border:1px solid #bbb;border-radius:8px';
 function adminPage(all, key, now){
   const row = h => `<form method="post" action="/admin?k=${esc(key)}" style="border:1px solid #ccc;border-left:6px solid ${h.status === 'pending' ? '#e08a3c' : '#4a8f6a'};border-radius:12px;padding:12px 16px;margin:12px 0">
-<input type="hidden" name="id" value="${esc(h.id)}"><b style="font-size:19px">${esc(h.t)}, ${esc(h.town)}</b> · ${esc(h.price || 'no price')}<br>${esc(h.note)}
+<input type="hidden" name="id" value="${esc(h.id)}"><b style="font-size:19px">${esc(h.t)}, ${esc(h.town)}${h.zip ? ' ' + esc(h.zip) : ''}</b> · ${esc(h.price || 'no price')}<br>${esc(h.note)}
 <p style="margin:6px 0">${esc(h.by)}, ${esc(h.firm)} · ${esc(h.phone)} · <a href="mailto:${esc(h.email)}">${esc(h.email)}</a><br>
 ${h.url ? `<a href="${esc(h.url)}" target="_blank" rel="noopener">Their listing page</a> · ` : '<b>no listing link</b> · '}<a href="https://www.zillow.com/homes/${encodeURIComponent(h.t + ' ' + h.town + ' PA')}_rb/" target="_blank" rel="noopener">Look it up on Zillow</a>
 ${h.lat != null ? ` · <a href="https://www.google.com/maps?q=${h.lat},${h.lon}" target="_blank" rel="noopener">Position on Google Maps</a> · <a href="${SITE}/?hp=${h.lat},${h.lon}" target="_blank" rel="noopener">Preview the lit house</a>` : ' · <b>no position found</b>'}</p>
@@ -102,7 +108,8 @@ export async function handle(request, env, fetcher = fetch, now = Date.now()){
   await env.HOMES.put(who, String(n + 1), {expirationTtl: 3700});
   const all = await load(env);
   if (all.filter(x => x.status === 'pending').length >= MAX_PENDING) return json({error: 'The queue is full for now. Please email info@wallymap.com.'}, 503, o);
-  const g = await geocode(h.t, h.town, fetcher);
+  const g = await geocode(h.t, h.town, h.zip, fetcher);
+  if (g && /^\d{5}$/.test(g.zip) && !ZIPS.has(g.zip)) return json({error: OUTSIDE}, 400, o);   // the address itself sits in another ZIP code
   Object.assign(h, {id: await hash(h.t + '|' + h.email + '|' + now), at: now, status: 'pending', lat: g ? g.lat : null, lon: g ? g.lon : null});
   all.push(h); await save(env, all);
   return json({ok: true}, 200, o);

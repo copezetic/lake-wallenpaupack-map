@@ -30,7 +30,8 @@ def load(name):
 
 A = json.load(open(p('area.json')))
 W, S, E, N = A['W'], A['S'], A['E'], A['N']
-lat0, lon0 = (S + N) / 2, (W + E) / 2
+# the map's origin stays at the lake (the centre of the first, smaller rectangle) so every hand-placed position keeps its place
+lat0, lon0 = A.get('lat0', (S + N) / 2), A.get('lon0', (W + E) / 2)
 KX = math.cos(math.radians(lat0)) * 111320.0
 KZ = 110574.0
 

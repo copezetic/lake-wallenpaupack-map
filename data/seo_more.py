@@ -69,7 +69,7 @@ def _full(t, c, desc):
     return (_CPCSS + maphero(t['x'], t['z'], 'Lake community', t['n'], desc, f'<a class="btn" href="/?c={sl(t["n"])}">See {e(t["n"])} on the 3D map</a><a class="btn ghost" href="{e(c["source"]["url"])}" rel="nofollow noopener">Association website</a>')
             + _cfig(t['n']) + f'<div class="cx"><b>For property owners and guests</b>{e(c["access"])}</div>' + sec + evs
             + f'<h2>Around the community</h2><h3>Nearest marinas</h3>{nl(t, MAR, 3)}' + ('<h3>Nearest public beach or launch</h3>' + nl(t, ACC, 3) if ACC else '') + f'<h3>Places to eat nearby</h3>{nl(t, FOOD, 6)}<h3>Things to do nearby</h3>{nl(t, FUN, 4)}'
-            + expert_section(t['n']) + f'<p><a href="/guide/real-estate.html">Housing market figures for the lake area →</a></p><p class="fine">{e(c["fine"])} Details checked {_d(c["checked"]).strftime("%B %-d, %Y")}. The outline on the map is from the U.S. Census Bureau.</p>')
+            + expert_section(t['n']) + f'<p><a href="/guide/homes-for-sale.html">Homes for sale around the lake →</a><br><a href="/guide/real-estate.html">Housing market figures for the lake area →</a></p><p class="fine">{e(c["fine"])} Details checked {_d(c["checked"]).strftime("%B %-d, %Y")}. The outline on the map is from the U.S. Census Bureau.</p>')
 _cp = []
 for t in COMS_:
     if t['n'] in _CPG:
@@ -84,7 +84,7 @@ for t in COMS_:
 <h2>Nearest marinas</h2>{nl(t, MAR, 3)}{'<h2>Nearest public beach or launch</h2>' + nl(t, ACC, 3) if ACC else ''}
 <h2>Places to eat nearby</h2>{nl(t, FOOD, 6)}<h2>Things to do nearby</h2>{nl(t, FUN, 4)}
 {expert_section(t['n'])}
-<p><a href="/guide/real-estate.html">Housing market figures for the lake area →</a></p>
+<p><a href="/guide/homes-for-sale.html">Homes for sale around the lake →</a><br><a href="/guide/real-estate.html">Housing market figures for the lake area →</a></p>
 <p class="fine">Community names and positions are from the county's 2012 map of lake developments and landmarks, placed to within about 100 metres; the position marks where the community meets the lake. Most are private. This page is not affiliated with the community or its association{", and says nothing about its rules or amenities" if t["n"] not in _CFX else ""}.</p>'''
     page(f'community/{sl(t["n"])}.html', f'{t["n"]} · Lake Wallenpaupack community | WallyMap', desc, body, kick='')
     _cp.append(_pp('c-' + sl(t['n']), t['n'], 'Lake community', _lat(t), _lon(t), cat='stay', sub=f'About {mi(t, tn):.1f} mi from {tn["n"]}' if tn else '', href=f'/community/{sl(t["n"])}.html', maph=f'/?c={sl(t["n"])}', badge='<span class="ico">🏘️</span>', **({'ph': _CPH[t['n']]} if t['n'] in _CPH else {})))
@@ -101,7 +101,7 @@ for n in TOWNS_:
     if not ps: continue
     pt = next((t for t in TOWNPTS if t['n'] == n), None) or {'x': sum(p['x'] for p in ps) / len(ps), 'z': sum(p['z'] for p in ps) / len(ps)}
     desc = f'{len(ps)} places to eat, shop, stay and visit in {n}, Pennsylvania, near Lake Wallenpaupack. Search by name, filter by type, and tap a dot on the map.'
-    cardguide(sl(n), f'Things to do in {n}, PA', desc, [(s_, lab, [p for p in ps if p['cat'] == c_]) for c_, s_, lab in _TG], f'Search {n}', '<p class="fine">Listings are from OpenStreetMap and Overture Maps, grouped by the town in each address. A photograph on a card is shown from that place\'s own website and belongs to them.</p>',
+    cardguide(sl(n), f'Things to do in {n}, PA', desc, [(s_, lab, [p for p in ps if p['cat'] == c_]) for c_, s_, lab in _TG], f'Search {n}', (f'<p><a href="/guide/homes-for-sale.html#z{HOMEZ[n]}">Homes for sale in {n} →</a></p>' if n in globals().get('HOMEZ', {}) else '') + '<p class="fine">Listings are from OpenStreetMap and Overture Maps, grouped by the town in each address. A photograph on a card is shown from that place\'s own website and belongs to them.</p>',
               mapq='?town=' + n.replace(' ', '%20'), path=f'town/{sl(n)}.html', mapw=f'See {n} on the 3D map', top=lambda btns, pt=pt, n=n, desc=desc: maphero(pt['x'], pt['z'], 'Town', f'Things to do in {n}, PA', desc, btns))
     cn = {c_: sum(1 for p in ps if p['cat'] == c_) for c_, s_, lab in _TG}
     _tp.append(_pp('t-' + sl(n), n, f'{len(ps)} places', _lat(pt), _lon(pt), cat='nature', col='#c2552d', badge='<span class="ico">📍</span>', href=f'/town/{sl(n)}.html', maph='/?town=' + n.replace(' ', '%20'),

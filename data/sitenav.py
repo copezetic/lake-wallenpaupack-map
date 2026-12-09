@@ -60,6 +60,7 @@ MENU = [
  ('homes', 'Homes', '🏡', 'Buying or owning at the lake', [
   ('Find a real estate agent', G + 'real-estate.html#agents', 'realtor realtors real estate agent broker buy a house'),
   ('Real estate market', G + 'real-estate.html', 'home prices sales median market'),
+  ('Homes for sale', G + 'homes-for-sale.html', 'houses for sale listings buy a home open house zillow realtor'),
   ('Lake communities', G + 'communities.html', 'hoa association neighbourhood neighborhood'),
   ('Services for owners', G + 'utilities-and-services.html', 'property management cleaning builder roofer'),
  ]),

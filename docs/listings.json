@@ -1,5 +1,5 @@
 {
- "_note": "Homes shown on the main map for subscribing agents. Each entry: ag (a code in agents.json), t (label), lat, lon, optional price, note, url, until (last day to show), and open: [{d: YYYY-MM-DD, time}]. Entries marked demo only show when the address ends in ?demo.",
+ "_note": "Homes for sale. Two kinds. Subscriber: ag (a code in agents.json), shown as a pin on the main map and on /guide/homes-for-sale.html. Free: free: true with by (agent name), firm, phone; a card on /guide/homes-for-sale.html only, no pin. Both: t (address or label), town, optional price, note, url (the agent's own listing page), until (last day to show; free cards get 60 days), open: [{d: YYYY-MM-DD, time}], and lat, lon for a pin. Only what the listing agent or brokerage sent in; nothing copied from listing websites. Entries marked demo only show on the map when the address ends in ?demo.",
  "listings": [
   {
    "ag": "demo",

@@ -1,6 +1,6 @@
 {
-  "version": "d3950657a3304010",
-  "bytes": 43556741,
+  "version": "dc4dc70bd22149b0",
+  "bytes": 43658286,
   "files": [
     "./",
     "access.json",
@@ -152,6 +152,7 @@
     "guide/grocery-stores-near-lake-wallenpaupack.html",
     "guide/hiking-and-outdoors.html",
     "guide/history.html",
+    "guide/homes-for-sale.html",
     "guide/hospital-and-pharmacy-near-lake-wallenpaupack.html",
     "guide/hotels-on-lake-wallenpaupack.html",
     "guide/how-big-and-how-deep-is-lake-wallenpaupack.html",

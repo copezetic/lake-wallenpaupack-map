@@ -1,7 +1,7 @@
 """Search pages. The map itself is a canvas a search engine cannot read, so this writes plain pages from the same data: one per
 place (docs/place/), a set of guides (docs/guide/), sitemap.xml and robots.txt. Nothing is written that is not already in the
 map's data files. Run after build.py and whenever the guide JSON files change."""
-import zlib, json, re, os, html, math, datetime, glob
+import zlib, json, re, os, html, math, datetime, glob, urllib.parse
 SITE = 'https://wallymap.com'; TODAY = str(datetime.date.today())
 D = json.load(open('../docs/lake-data.json')); M = D['meta']; POIS = D['pois']
 DETAILS = json.load(open('../docs/place-details.json')) if os.path.exists('../docs/place-details.json') else {}
@@ -130,7 +130,7 @@ BY = {p['id']: p for p in POIS}
 NAV = [('marinas', 'Marinas'), ('public-access', 'Public beaches and boat launches'), ('dock-and-dine', 'Dock and dine'), ('restaurants', 'Restaurants and bars'),
        ('places-to-stay', 'Places to stay'), ('things-to-do', 'Things to do'), ('hiking-and-outdoors', 'Hiking and outdoors'), ('winter', 'Winter: ice fishing, snowmobiling, skiing'), ('fishing', 'Fishing'), ('boating-rules', 'Boating rules'),
        ('history', 'History'), ('events', 'Events'), ('beer-wine-trail', 'Beer and wine trail')]
-if os.path.exists('../docs/market.json'): NAV.append(('real-estate', 'Real estate market'))
+if os.path.exists('../docs/market.json'): NAV += [('real-estate', 'Real estate market'), ('homes-for-sale', 'Homes for sale')]
 NAV += [('groceries-beer-and-liquor', 'Groceries, beer and liquor'), ('gas-prices', 'Gas prices and stations'), ('utilities-and-services', 'Utilities and services'), ('boat-rentals', 'Boat rentals and tours'), ('waterfront-dining', 'By the water'), ('communities', 'Lake communities'), ('towns', 'Towns')]
 PARKS = {p['poi']: p for p in J('parks')['parks']}
 for p in PAGED:
@@ -328,11 +328,12 @@ for old_slug, target in DETAILS.get('pageAliases', {}).items():
 exec(open('seo_agents.py').read())
 if os.path.exists('../docs/market.json'):
     exec(open('seo_market.py').read())
+    exec(open('seo_homes.py').read())       # homes for sale: search links per ZIP code and homes agents send in
 exec(open('seo_more.py').read())
 exec(open('seo_answers.py').read())      # one page per search question; after seo_more because it uses the lake outline
 json.dump({'guides': NAV}, open('../docs/guides.json', 'w'), indent=0)      # the Guides menu on the map reads this
 _GE = {'marinas': '⚓', 'public-access': '🏖️', 'dock-and-dine': '🚤', 'restaurants': '🍽️', 'places-to-stay': '🛏️', 'things-to-do': '🎡', 'hiking-and-outdoors': '🥾', 'winter': '❄️', 'fishing': '🎣', 'boating-rules': '🛟', 'history': '🏛️', 'events': '🎟️', 'beer-wine-trail': '🍺',
-       'real-estate': '🏡', 'groceries-beer-and-liquor': '🛒', 'gas-prices': '⛽', 'utilities-and-services': '🔧', 'boat-rentals': '⛵', 'waterfront-dining': '🌅', 'communities': '🏘️', 'towns': '📍'}
+       'real-estate': '🏡', 'homes-for-sale': '🔑', 'groceries-beer-and-liquor': '🛒', 'gas-prices': '⛽', 'utilities-and-services': '🔧', 'boat-rentals': '⛵', 'waterfront-dining': '🌅', 'communities': '🏘️', 'towns': '📍'}
 _idesc = 'Guides to Lake Wallenpaupack: where to eat, what is on, things to do, marinas, public beaches and launches, places to stay, fishing, boating rules, history and the towns around the lake.'
 page('guide/index.html', 'Guides to Lake Wallenpaupack | WallyMap', _idesc,
      hero('lake-shore', 'WallyMap', 'Guides to Lake Wallenpaupack', 'Everything on the 3D map, sorted by what you came for.', '<a class="btn" href="/">Open the 3D map</a><a class="btn ghost" href="/visit/">Visitor guide</a>')

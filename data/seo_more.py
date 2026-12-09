@@ -172,8 +172,8 @@ if os.path.exists('../docs/audience.json'):
 <h2>How they found the map</h2>{_hb(_A["sources"], _A["visits"])}
 <h2>What they use</h2>{_hb(_A["devices"])}
 <h2>What they open</h2>{_hb([r[:2] for r in _A["pages"]], _A["pageviews"])}<p class="fine">Almost everything happens inside the 3D map itself, which counts as one page. Taps on individual pins are not counted yet, so there is no per-business figure to show.</p>
-<h2>What you can buy</h2><p>Annual subscriptions. Prices set {_dd(_PR["set"]).strftime("%B %-d, %Y")}.</p>{_fo}<div class="of">
-{''.join(f'<div><h3>{e(q["n"])}</h3><p>{e(q["lead"])}</p><ul>' + ''.join(f'<li>{e(x)}</li>' for x in q["points"]) + f'<li>Always marked ‘Sponsored’</li></ul><p class="pr">${q["price"]:,} {e(_PR["term"])}<small>{e(q.get("per") or q.get("also") or "")}</small></p></div>' for q in _PR["products"])}
+<h2>What you can buy</h2><p>Annual subscriptions, except where a price says otherwise. Prices set {_dd(_PR["set"]).strftime("%B %-d, %Y")}.</p>{_fo}<div class="of">
+{''.join(f'<div><h3>{e(q["n"])}</h3><p>{e(q["lead"])}</p><ul>' + ''.join(f'<li>{e(x)}</li>' for x in q["points"]) + f'<li>Always marked ‘Sponsored’</li></ul><p class="pr">${q["price"]:,} {e(q.get("term") or _PR["term"])}<small>{e(q.get("per") or q.get("also") or "")}</small></p></div>' for q in _PR["products"])}
 <div><h3>Free listing</h3><p>{e(_B["free"])}</p><p class="pr">Free</p></div></div><p class="fine">{e(_PR["fine"])}</p>
 <h2>For lake communities</h2><p>A full page for your community: every amenity on the 3D map with its hours, contacts and photos from your own website, your events, and the community shown on its own with everything else faded back.</p>
 {_cfo}<div class="of">{_cpr}</div><p><a class="btn" href="/community/wallenpaupack-lake-estates.html">See the example page</a> <a class="btn ghost" href="/?c=wallenpaupack-lake-estates">See it on the map</a></p><p>Wallenpaupack Lake Estates is set up as the example.</p>

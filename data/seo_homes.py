@@ -25,13 +25,14 @@ def _hli(l):
 _hmail = ('mailto:info@wallymap.com?subject=' + urllib.parse.quote('Home for sale for WallyMap') + '&body=' + urllib.parse.quote(
     'Address or a label for the home:\nTown:\nAsking price:\nOne or two lines about it:\nLink to the listing on your own or your brokerage\'s website:\nOpen house dates and times, if any:\n\nYour name:\nBrokerage:\nPhone:\n\nI am the listing agent for this home, or I am sending it for the listing brokerage.\n'))
 _PR = {p['n']: p for p in json.load(open('../docs/pricing.json'))['products']}
+_LIT = _PR['Lit-up house']
 _PF = json.load(open('../docs/pricing.json')).get('founding') or {}
-def _offer(n):
+def _offer(n, k=2):
     p = _PR[n]
     return (f'<div><b>${p["price"]:,} a year</b><span><strong>{e(n)}</strong>' + (f', {e(p["per"])}' if p.get('per') else '') + '. '
-            + '. '.join(e(x) for x in p['points'][:2]) + '.</span></div>')
+            + '. '.join(e(x) for x in p['points'][:k]) + '.</span></div>')
 _hmore = ('<h2 id="agents-more">More for agents</h2><p>Two ways to be the agent people around the lake see first. Both are marked Sponsored.</p>'
-          '<div class="st hx">' + _offer('Real estate agent package') + _offer('Community Real Estate Expert') + '</div>'
+          '<div class="st hx">' + _offer('Real estate agent package', 3) + _offer('Community Real Estate Expert') + '</div>'
           + '<p>' + (f'<b>{e(_PF["title"])}:</b> {e(_PF["text"])} ' if _PF.get('text') else '')
           + '<a href="/advertise/">See every option and price →</a> or write to <a href="mailto:info@wallymap.com?subject=' + urllib.parse.quote('WallyMap for agents') + '">info@wallymap.com</a>.</p>')
 HOMES_API = 'https://wallymap-homes.dewitt-bf3.workers.dev/'      # worker/homes-worker.js: takes the form, serves approved homes
@@ -51,7 +52,7 @@ _hbody = _AGCSS + f'''<style>{TB}td:last-child{{white-space:nowrap}}td a,.hl a{{
 <h2 id="agents-add">Agents: add a home</h2>
 <p>If you are the listing agent, or you are sending it for the listing brokerage, add your home here. Each one is checked against your own listing page before it appears, usually within a day.</p>
 <div class="st hx"><div><b>Free</b><span>A card on this page: address, price, your line or two, open houses, and your name, brokerage and phone. Up for 60 days.</span></div>
-<div><b>Lit up on the map</b><span>The house itself glows on the 3D map with a For sale flag, so buyers see which cove it sits in and what is nearby. A paid option, marked Sponsored.</span></div></div>
+<div><b>Lit up on the map</b><span>The house itself glows on the 3D map with a For sale flag, so buyers see which cove it sits in and what is nearby. ${_LIT['price']} for each home {e(_LIT['per'])}, or included in the agent package. Marked Sponsored.</span></div></div>
 <form id="hf" class="hf" novalidate onsubmit="return false">
 <label>Address of the home<input name="t" required maxlength="90" autocomplete="off" placeholder="12 Maple Lane"></label>
 <label>Town<input name="town" required maxlength="40" placeholder="Hawley"></label>
@@ -65,7 +66,7 @@ _hbody = _AGCSS + f'''<style>{TB}td:last-child{{white-space:nowrap}}td a,.hl a{{
 <label>Phone, shown on the card<input name="phone" type="tel" maxlength="24" autocomplete="tel"></label>
 <label>Email, never shown<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<label class="w ck"><input type="checkbox" name="want" value="map"> Also light the house up on the 3D map. This is a paid option: we will reply with the price first, and nothing is charged until you say yes.</label>
+<label class="w ck"><input type="checkbox" name="want" value="map"> Also light the house up on the 3D map. ${_LIT['price']} for each home {e(_LIT['per'])}, or included in the <a href="#agents-more">real estate agent package</a>. We confirm by email first, and nothing is charged until you say yes.</label>
 <label class="w ck"><input type="checkbox" name="listing" required> I am the listing agent for this home, or I am sending it for the listing brokerage.</label>
 <div class="w"><button class="btn" type="submit">Send the home</button> <span id="hfm" role="status"></span></div>
 </form>

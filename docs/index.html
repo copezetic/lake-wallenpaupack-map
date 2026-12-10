@@ -360,7 +360,7 @@ import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=11';
 import { initFishing } from './fishing.js?v=1';
-import { initExtras, openNow } from './extras.js?v=32';
+import { initExtras, openNow } from './extras.js?v=33';
 import { initVisitor } from './visitor.js?v=5';
 import { searchEntries, applyPlaceDetails } from './discovery.js';
 import { initImmersive } from './immersive.js?v=4';
@@ -783,6 +783,7 @@ function layout(){
   const live = items.filter(it => it.shown && !it.el.classList.contains('off') && !it.el.classList.contains('search-off')).sort((a, b) => rank(a) - rank(b));
   for (const it of live){
     if (it.poi && !it.poi.major && far){ it.el.classList.remove('tuck'); continue; }
+    if (it.dot) continue;                                     // a bare dot (a home for sale) never steps aside for a name tag
     const hit = kept.some(k => it.r[0] < k[2] && it.r[2] > k[0] && it.r[1] < k[3] && it.r[3] > k[1]);
     if (it.poi) it.el.classList.toggle('tuck', hit); else if (!it.ring) it.el.style.visibility = hit ? 'hidden' : '';
     if (!hit || it.ring) kept.push(it.r);

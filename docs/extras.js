@@ -175,7 +175,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
     const el = document.createElement('button'); el.className = 'lb pin sale'; el.innerHTML = `<span class="tag"></span><span class="stem"></span><span class="dot"></span>`;
     el.firstChild.textContent = l.opens.length ? 'Open house' : 'For sale'; el.setAttribute('aria-label', (l.opens.length ? 'Open house: ' : 'Home for sale: ') + l.t); el.title = l.t; el.onclick = e => { e.stopPropagation(); homeSheet(l); };
     if (l.free){ el.classList.add('off'); el.firstChild.remove(); el.firstChild.remove(); el.lastChild.style.cssText = 'width:15px;height:15px;background:var(--accent);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.45)'; }      // plain: a dot with no words; on the map only while Homes for sale is switched on
-    const it = addLabel(el, l.x, l.z, 6); it.ring = !l.free; it.maxD = l.free ? 60000 : 26000; l.it = it;
+    const it = addLabel(el, l.x, l.z, 6); it.ring = !l.free; it.dot = !!l.free; it.maxD = l.free ? 0 : 26000; l.it = it;
   }
   if (c.hooks) c.hooks.homesOff = () => showHomes(false);
   function homesSheet(){

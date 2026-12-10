@@ -24,7 +24,9 @@ const inBox = (lat, lon) => Number.isFinite(lat) && Number.isFinite(lon) && lat 
 const load = async env => JSON.parse(await env.HOMES.get('homes') || '[]');
 const save = (env, all) => env.HOMES.put('homes', JSON.stringify(all));
 const live = (h, now) => h.status === 'approved' && h.until >= day(now);
-const pub = h => ({id: h.id, t: h.t, town: h.town, price: h.price, note: h.note, url: h.url, by: h.by, firm: h.firm, phone: h.phone, plan: h.plan, until: h.until,
+// a price typed as a plain number ("399000", "249,000", "$1,299,900.00") is shown as dollars; anything else stays as the agent typed it
+const usd = p => { const m = /^\$?\s*(\d[\d,]*)(\.\d\d?)?$/.exec(String(p || '').trim()); if (!m) return p; const n = +m[1].replace(/,/g, ''); return n >= 1000 ? '$' + n.toLocaleString('en-US') : p; };
+const pub = h => ({id: h.id, t: h.t, town: h.town, price: usd(h.price), note: h.note, url: h.url, by: h.by, firm: h.firm, phone: h.phone, plan: h.plan, until: h.until,
   open: h.open, ...(h.lat != null ? {lat: h.lat, lon: h.lon} : {})});
 
 async function geocode(addr, town, zip, fetcher){            // -> {lat, lon, zip} (lat, lon null when off the map) or null; a street-level estimate, checked by eye before approval

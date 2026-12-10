@@ -73,13 +73,13 @@ TILES = [('🍽️', 'A place to eat', G + 'restaurants.html'), ('🗓️', 'Wha
          ('🍷', 'A liquor store', G + 'groceries-beer-and-liquor.html#wine-and-spirits-stores'), ('⛽', 'Gas', G + 'gas-prices.html'),
          ('🏡', 'A real estate agent', G + 'real-estate.html#agents'), ('🔧', 'A plumber or other help', G + 'utilities-and-services.html')]
 
-def header(logo='/', btn=''):
+def header(logo='/', btn='', maph='/', mapw='Open the 3D map'):
     """The bar on every page: the six menus, a search box, the map button and (on a phone) one Menu button."""
     groups = ''.join(f'<div class="sg"><button type="button" aria-expanded="false">{e(t)}</button><div class="sd"><span class="sdh">{ic} {e(sub)}</span>'
                      + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h, _ in items) + '</div></div>' for k, t, ic, sub, items in MENU)
     return (f'<header class="bar"><a class="logo" href="{logo}"><img src="/logo.svg" alt="" width="34" height="34">WallyMap</a>'
             f'<nav class="sn" id="sn" aria-label="Sections"><form class="ss" role="search" action="/guide/"><input type="search" name="q" id="sq" placeholder="Search: golf, pizza, liquor store…" aria-label="Search WallyMap" autocomplete="off"><div class="sr" id="sr" hidden></div></form>{groups}</nav>'
-            f'<a class="btn{btn}" href="/">Open the 3D map</a><button class="smb" id="smb" type="button" aria-expanded="false" aria-controls="sn">Menu</button></header>')
+            f'<a class="btn{btn}" href="{e(maph)}">{e(mapw)}</a><button class="smb" id="smb" type="button" aria-expanded="false" aria-controls="sn">Menu</button></header>')
 
 def tiles(h='What are you looking for?'):
     return (f'<section class="wl" id="find"><h2>{e(h)}</h2><div class="wlg">' + ''.join(f'<a href="{e(u)}"><span>{ic}</span>{e(t)}</a>' for ic, t, u in TILES) + '</div></section>')

@@ -89,7 +89,7 @@ for t in COMS_:
     page(f'community/{sl(t["n"])}.html', f'{t["n"]} · Lake Wallenpaupack community | WallyMap', desc, body, kick='')
     _cp.append(_pp('c-' + sl(t['n']), t['n'], 'Lake community', _lat(t), _lon(t), cat='stay', sub=f'About {mi(t, tn):.1f} mi from {tn["n"]}' if tn else '', href=f'/community/{sl(t["n"])}.html', maph=f'/?c={sl(t["n"])}', badge='<span class="ico">🏘️</span>', **({'ph': _CPH[t['n']]} if t['n'] in _CPH else {})))
 cardguide('communities', 'Lake communities on Lake Wallenpaupack', f'{len(COMS_)} named communities and developments around the shore of Lake Wallenpaupack, each placed on the 3D map. Search by name or tap a dot on the map.',
-      [('communities', 'Lake communities', _cp)], 'Search communities', '<p class="fine">Community names and positions are from the county\'s 2012 map of lake developments and landmarks. Most are private; these pages are not affiliated with any community or association.</p>', mapq='?c=' + sl(COMS_[0]['n']) if COMS_ else '', noun='community|communities', keep=True)
+      [('communities', 'Lake communities', _cp)], 'Search communities', '<p class="fine">Community names and positions are from the county\'s 2012 map of lake developments and landmarks. Most are private; these pages are not affiliated with any community or association.</p>', mapq='?open=communities', mapw='See the communities on the map', noun='community|communities', keep=True)
 # ---- towns
 TOWNS_ = ['Hawley', 'Honesdale', 'Greentown', 'Lake Ariel', 'Hamlin', 'Tafton', 'Lakeville', 'Newfoundland']
 def intown(n): return [p for p in sorted(POIS, key=lambda p: p['name']) if town(p) == n]
@@ -106,12 +106,12 @@ for n in TOWNS_:
     cn = {c_: sum(1 for p in ps if p['cat'] == c_) for c_, s_, lab in _TG}
     _tp.append(_pp('t-' + sl(n), n, f'{len(ps)} places', _lat(pt), _lon(pt), cat='nature', col='#c2552d', badge='<span class="ico">📍</span>', href=f'/town/{sl(n)}.html', maph='/?town=' + n.replace(' ', '%20'),
                    sub=' · '.join(f'{v} {w}' for v, w in ((cn['food'], 'to eat and drink'), (cn['nature'], 'things to do'), (cn['stay'], 'to stay'), (cn['shops'], 'shops and services')) if v)))
-guide('towns', 'Towns around Lake Wallenpaupack', 'The towns around Lake Wallenpaupack and what is in each: where to eat, shop, stay and what to do.', '<ul class="fg">' + ''.join(_card(p) for p in _tp) + '</ul>')
+guide('towns', 'Towns around Lake Wallenpaupack', 'The towns around Lake Wallenpaupack and what is in each: where to eat, shop, stay and what to do.', '<ul class="fg">' + ''.join(_card(p) for p in _tp) + '</ul>', mapq='?open=towns', mapw='See the towns on the map')
 # ---- boat rentals and tours; food by the water
 RENT = [p for p in PAGED if 'boat' in p['kind'].lower() and any(k in p['kind'].lower() for k in ('rental', 'hire', 'tour'))]
 ONL = [p for p in RENT if _LAKE.distance(_Pt(p['x'], p['z'])) <= 1500]; OFF = [p for p in RENT if p not in ONL]
 guide('boat-rentals', 'Boat rentals and tours on Lake Wallenpaupack', f'{len(ONL)} listings for boat rentals and boat tours on Lake Wallenpaupack, with address, phone and website. Call ahead: seasons, prices and what each rents are not listed here.',
-      listing(ONL) + ('<h2>On other lakes nearby</h2>' + listing(OFF) if OFF else ''))
+      listing(ONL) + ('<h2>On other lakes nearby</h2>' + listing(OFF) if OFF else ''), mapq=pinq(ONL + OFF))
 SHORE = sorted((p for p in FOOD if _LAKE.distance(_Pt(p['x'], p['z'])) <= 150), key=lambda p: _LAKE.distance(_Pt(p['x'], p['z'])))
 _ft = lambda p: max(10, round(_LAKE.distance(_Pt(p["x"], p["z"])) * 3.281 / 10) * 10)
 cardguide('waterfront-dining', 'Restaurants by the water on Lake Wallenpaupack', f'{len(SHORE)} places to eat and drink within about 500 feet of the Lake Wallenpaupack shoreline, nearest the water first. Being close to the shore does not mean a place has a lake view or a dock: see Dock and dine for those that say boaters can arrive by water.',
@@ -142,7 +142,7 @@ if os.path.exists('../docs/services.json'):
     _sg = [(sl(g['t']), g['t'], [_svc(it, gi, ii, next((v for k, v in _SI.items() if g['t'].startswith(k)), '🔧'), g['t']) for ii, it in enumerate(g['items'])]) for gi, g in enumerate(_SV['groups'])]
     cardguide('utilities-and-services', 'Utilities and local services around Lake Wallenpaupack', 'Who to call around Lake Wallenpaupack: power outages, plumbers, electricians, septic and trash services, property managers, builders, banks, attorneys and emergency services. Search by name, filter by trade or town.',
           _sg, 'Search by name or trade, e.g. plumber', f'<p class="fine">{e(_SV["fine"])}</p>', mapq='?services', noun='listing|listings', keep=True,
-          pre='<p><b>In an emergency, call 911.</b></p><h2>Power</h2><ul class="l">' + ''.join(f'<li><b>{e(u["n"])}</b><small><a href="{e(u["map"])}" rel="nofollow noopener">Live outage map</a> · <a href="{e(u["report"])}" rel="nofollow noopener">report an outage</a> · {e(u["phone"])}</small></li>' for u in _PW['utilities']) + f'</ul><p>{e(_SV["intro"])}</p>')
+          pre='<p><b>In an emergency, call 911.</b></p><h2>Power</h2><ul class="l">' + ''.join(f'<li><b>{e(u["n"])}</b><small><a href="{e(u["map"])}" rel="nofollow noopener">Live outage map</a> · <a href="{e(u["report"])}" rel="nofollow noopener">report an outage</a> · {e(u["phone"])}</small></li>' for u in _PW['utilities']) + f'</ul><p>{e(_SV["intro"])}</p>', mapw='See services on the map')
 
 # ---- advertising page: who visits (figures read from Cloudflare Web Analytics into audience.json), what is on offer, and the price
 if os.path.exists('../docs/audience.json'):
@@ -270,7 +270,7 @@ _twb = (f'<div class="cx" id="twold" style="display:none"><b>This page is for th
         + ('' if _n else '<p>Nothing dated is listed yet for this weekend. See <a href="/guide/events.html">all upcoming events</a>.</p>')
         + '<p><a href="/guide/events.html">All upcoming events →</a> · <a href="/guide/restaurants.html">Where to eat →</a> · <a href="/guide/winter.html">Winter at the lake →</a></p>'
         + f'<p class="fine">Events and music come from the organisers’ and venues’ own pages, checked {e(_EV["updated"])}. Weekly music is listed when the venue says it plays every week; confirm before you go. Page refreshed {TODAY}.</p>')
-guide('this-weekend', f'This weekend at Lake Wallenpaupack ({_rng})', _twd, _twb, ptitle=f'This weekend at Lake Wallenpaupack, {_rng} | WallyMap')
+guide('this-weekend', f'This weekend at Lake Wallenpaupack ({_rng})', _twd, _twb, mapq='?open=events', mapw='See events on the map', ptitle=f'This weekend at Lake Wallenpaupack, {_rng} | WallyMap')
 if ('this-weekend', 'This weekend') not in NAV: NAV.insert(next((i for i, (s, t) in enumerate(NAV) if s == 'events'), len(NAV)), ('this-weekend', 'This weekend'))
 for f in glob.glob('../docs/event/*.html'):
     if f[len('../docs/'):] not in URLS: os.remove(f)

@@ -55,14 +55,14 @@ table{border-collapse:collapse;background:var(--card);border-radius:12px;overflo
 """ + _FCSS
 GUIDES = []   # (slug, title) filled as pages are written
 import sitenav; CSS += sitenav.CSS      # the header menus, search box and footer shared with the visitor page
-def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack'):
+def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None):
     nav = ''.join(f'<a href="/guide/{s}.html">{e(t)}</a>' for s, t in NAV)
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc[:158])}"><link rel="canonical" href="{SITE}/{path}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:158])}"><meta property="og:image" content="{SITE}/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="WallyMap"><meta name="twitter:image" content="{SITE}/og.jpg?v=2"><meta property="og:url" content="{SITE}/{path}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps(ld).replace('</', '<\\/') + '</script>' if ld else ''}</head>
-<body>{sitenav.header()}<script>{sitenav.JS}</script><main>
+<body>{sitenav.header(maph='/' + mapb[0], mapw=mapb[1]) if mapb else sitenav.header()}<script>{sitenav.JS}</script><main>
 {f'<div class="kick">{e(kick)}</div>' if kick else ''}{body}
 {sitenav.footer()}
 <p><a href="/advertise/">Advertise on WallyMap: visitor figures and options</a> · <a href="https://www.facebook.com/wallymap" rel="noopener">WallyMap on Facebook</a> · <a href="https://www.instagram.com/wallymapcom/" rel="noopener">Instagram</a></p>
@@ -172,14 +172,23 @@ GDESC = {}
 _gimg = lambda sl: _HIMG[zlib.crc32(sl.encode()) % len(_HIMG)]
 def maphero(x, z, kick, title, desc, btns):
     return f'<div class="hero map"><svg viewBox="{x - 6000:.0f} {z - 1150:.0f} 12000 4400" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="{x:.0f}" cy="{z:.0f}" r="170" fill="#f08a5d" stroke="#fff" stroke-width="50"/></svg><div class="in"><div class="kick">{e(kick)}</div><h1>{e(title)}</h1><p>{e(desc)}</p>{btns}</div></div>'
-def guide(sl, title, desc, body, mapq='', path=None, top=None, ptitle=None, mapw='Open the 3D map'):
+def pinq(ps):
+    """The map link that shows just these places: ?pins=id,id for a short list, ?show=cat when they are one whole category's worth."""
+    ids = list(dict.fromkeys(p['id'] for p in ps if p.get('id') in BY and p.get('cat') in ('water', 'food', 'stay', 'nature', 'shops', 'everyday', 'community')))
+    if not ids or len(ids) < len(ps) * .6: return ''
+    if len(ids) <= 90: return '?pins=' + ','.join(ids)
+    cs = {BY[i]['cat'] for i in ids}
+    return '?show=' + cs.pop() if len(cs) == 1 else ''
+def secq(d): return pinq([BY[i['poi']] for s in d['sections'] for i in s.get('items', []) if i.get('poi') in BY])
+def guide(sl, title, desc, body, mapq='', path=None, top=None, ptitle=None, mapw=None):
+    mapw = mapw or ('See these on the map' if mapq else 'Open the 3D map')      # the button says what it does: a guide with places opens the map on them
     btns = f'<a class="btn" href="/{mapq}">{e(mapw)}</a><a class="btn ghost" href="/guide/">All guides</a>'
     if not path: GDESC[sl] = desc
-    page(path or f'guide/{sl}.html', ptitle or f'{title} | Lake Wallenpaupack map', desc, (top(btns) if top else hero(_gimg(sl), 'Guide', title, desc, btns)) + body, kick='')
+    page(path or f'guide/{sl}.html', ptitle or f'{title} | Lake Wallenpaupack map', desc, (top(btns) if top else hero(_gimg(sl), 'Guide', title, desc, btns)) + body, kick='', mapb=(mapq, mapw) if mapq else None)
 cat = lambda c, kinds=None: [p for p in PAGED if p['cat'] == c and (kinds is None or p['kind'] in kinds)]
 _marina_call = lambda: cardguide('marinas', 'Marinas on Lake Wallenpaupack', 'Every marina on Lake Wallenpaupack with its address, phone and website, and a traced layout of its docks on the 3D map.', [('marinas', 'Marinas', cat('water', ('Marina',)))], 'Search marinas', _PFINE)
-d = J('access'); guide('public-access', 'Public beaches and boat launches on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
-d = J('dine'); guide('dock-and-dine', 'Dock and dine on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
+d = J('access'); guide('public-access', 'Public beaches and boat launches on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq=secq(d))
+d = J('dine'); guide('dock-and-dine', 'Dock and dine on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq=secq(d))
 FOODG = [('restaurants', 'Restaurants', ('Restaurant', 'American restaurant', 'Comfort food restaurant', 'Buffet restaurant', 'Seafood restaurant', 'French restaurant', 'German restaurant', 'Polish restaurant', 'Vegan restaurant', 'Vegetarian restaurant', 'Gastropub', 'Food and drink')),
     ('italian-pizza', 'Italian and pizza', ('Italian restaurant', 'Pizza restaurant')),
     ('bars', 'Bars, pubs and grills', ('Bar', 'Bar and grill restaurant', 'Pub', 'Dive bar', 'Beer bar', 'Wine bar')),
@@ -234,6 +243,8 @@ const nb=$('#fnear');if(!navigator.geolocation)nb.hidden=true;nb.addEventListene
 const h=location.hash.slice(1),hb=h&&document.querySelector('#fch button[data-g="'+h+'"]');if(hb)hb.click();else run()})();"""
 def cardguide(sl, title, desc, groups, ask, fine, boat=False, mapq='', pre='', notes=None, noun='place|places', keep=False, **gk):
     groups = [g for g in groups if g[2]]; allp = [p for g in groups for p in g[2]]; n = len(allp); tw = {}; notes = notes or {}
+    mapq = mapq or pinq(allp)
+    if not mapq and sl == 'things-to-do': mapq = '?show=nature'      # too many, of mixed kinds, to list in a link: the parks and sights category covers most of them
     for i, g in enumerate(groups): _GC.setdefault(g[0], _PAL[i % len(_PAL)])
     for p in allp:
         if _tw(p): tw[_tw(p)] = tw.get(_tw(p), 0) + 1
@@ -279,9 +290,9 @@ cardguide('winter', 'Winter at Lake Wallenpaupack: ice fishing, snowmobiling and
     [(g['id'], g['title'], [_wc(it, gi, ii, g['icon']) for ii, it in enumerate(g['items'])]) for gi, g in enumerate(d['groups'])], 'Search winter activities', f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), noun='idea|ideas', keep=True,
     pre='<h2>How thick is thick enough?</h2><div class="st">' + ''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in d['ice']['tiles'])
         + f'</div><p class="fine" style="margin-top:8px">General guidance from the <a href="{e(d["ice"]["source"]["url"])}" rel="nofollow noopener">{e(d["ice"]["source"]["n"])}</a>, which also says never to assume ice is safe. Nobody measures the ice on Lake Wallenpaupack.</p>')
-d = J('outdoors'); guide('hiking-and-outdoors', 'Hiking and the outdoors at Lake Wallenpaupack', 'Where to hike and get outside around Lake Wallenpaupack, from the organisations that look after each place.', sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
-d = J('fishing'); guide('fishing', 'Fishing Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
-d = J('boating'); guide('boating-rules', 'Boating rules on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d))
+d = J('outdoors'); guide('hiking-and-outdoors', 'Hiking and the outdoors at Lake Wallenpaupack', 'Where to hike and get outside around Lake Wallenpaupack, from the organisations that look after each place.', sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq=secq(d) or '?open=trails')
+d = J('fishing'); guide('fishing', 'Fishing Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq=secq(d) or '?open=fishing')
+d = J('boating'); guide('boating-rules', 'Boating rules on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq='?open=boating', mapw='See the boating rules on the map')
 HS = J('history')
 hist = '<p>' + e(HS['intro']) + '</p>' + ''.join('<h2>' + e(er['t']) + '</h2><ol class="tl">' + ''.join('<li><b>' + e(i['y']) + '</b><div>' + e(i['text']) + '<small>Source: ' + ', '.join(f'<a href="{e(x["u"])}" rel="nofollow noopener">{e(x["n"])}</a>' for x in i['src']) + '</small></div></li>' for i in er['items']) + '</ol>' for er in HS['eras']) + '<p class="fine">' + e(HS['fine']) + '</p>'
 d = J('markers'); guide('history', 'The history of Lake Wallenpaupack', 'How Lake Wallenpaupack was built in 1924-26: the name, the valley and village of Wilsonville before the water, the dam and flow line, and the lake since, each line with its source.',
@@ -315,7 +326,7 @@ for i, m in enumerate(d.get('markets', [])):
                    sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page', ph=_EPH.get(m['n'])))
 cardguide('events', 'Events around Lake Wallenpaupack', 'What is on in Hawley, Honesdale and around the lake: dated events by month, the weekly farmers markets, and the yearly events whose next date is not out yet. Each links to its organiser.',
     ([('on-now', 'On now', _now)] if _now else []) + [('m' + k, t, l) for k, (t, l) in sorted(_mon.items())] + [('weekly', 'Every week', _mk), ('yearly', 'Every year, date to come', _yr)],
-    'Search events, e.g. market, Santa, concert', f'<p class="fine">Dates come from the organisers\' own listings, checked {e(d["updated"])}. A card with "date to come" is a yearly event whose next date has not been published; the usual timing and the last date held are shown. Confirm before you travel. A picture is shown from the organiser’s or venue’s own website, or is a Wikimedia Commons photograph of the place used under the Creative Commons licence named on it; the event’s own page links to the source.</p>', noun='event|events', keep=True)
+    'Search events, e.g. market, Santa, concert', f'<p class="fine">Dates come from the organisers\' own listings, checked {e(d["updated"])}. A card with "date to come" is a yearly event whose next date has not been published; the usual timing and the last date held are shown. Confirm before you travel. A picture is shown from the organiser’s or venue’s own website, or is a Wikimedia Commons photograph of the place used under the Creative Commons licence named on it; the event’s own page links to the source.</p>', noun='event|events', keep=True, mapq='?open=events', mapw='See events on the map')
 d = J('beer-wine')
 _bs = {t['poi']: t for t in d['stops']}
 body = ''.join('<h2>' + e(o['title']) + '</h2><p>' + e(o['note']) + '</p><ul class="fg">' + ''.join(_card(BY[pid], None, _bs[pid]['note'], '<p class="nt"><a href="' + e(_bs[pid]['url']) + '" rel="nofollow noopener">Official site and current hours</a></p>') for pid in o['stops'] if pid in BY) + '</ul>' for o in d['outings'])

@@ -26,7 +26,40 @@ FIX = {'Jack Gomez (Go with Gomez)': {'a': '1226 Hamlin Hwy', 't': 'Lake Ariel',
  'Kira Rozman': {'url': 'https://www.century21.com/real-estate-agent/profile/kira-rozman-P25306933'}, 'Lisa Perry Smith': {'url': 'https://lisaperrysmith.sites.c21.homes/'},
  'Greg Pollock': {'a': '8 Silk Mill Drive', 't': 'Hawley', 'ph': '+12722078134', 'url': 'https://gpollock.lewith-freeman.com/'},
  'Kristin Terrones': {'a': '', 't': '', 'url': 'https://kristinterrones.kw.com/'}, 'Bud Smitchel': {'url': ''}, 'Century 21 Country Lake Homes': {'url': ''}, 'Anne Marie Bartlett Team': {'url': 'https://abartlettteam.kw.com/'},
- 'Bridget Gelderman': {'t': 'Hawley'}}   # the office's own postal town, as it asked 2026-12-09
+ 'Bridget Gelderman': {'a': '2456 Route 6', 't': 'Hawley'}, 'Iron Valley Real Estate Innovate': {'a': '2456 Route 6'},   # (address written the way the office writes it)
+  # the office's own postal town, as it asked 2026-12-09
+ # 2026-12-10: the brokerage (Karen Field, by email) says both now work from its Hawley office, 2456 Route 6
+ 'Debbie Friese, Broker Associate': {'a': '2456 Route 6', 't': 'Hawley', 'lat': 41.44309, 'lon': -75.1775}, 'Kevin Orr': {'a': '2456 Route 6', 't': 'Hawley', 'lat': 41.44309, 'lon': -75.1775}}
+# Iron Valley Real Estate Innovate's own agent list, sent by the brokerage (Rachel Thompson, by email 2026-12-10): name, mobile and
+# the office each works from. Not in the map data, so added here as given. Debbie Friese and Kevin Orr are already listed above.
+IV = 'Iron Valley Real Estate Innovate'
+IVO = {'H': ('2456 Route 6', 'Hawley', 41.44309, -75.1775), 'N': ('501 Main St', 'Honesdale', 41.56948, -75.25406), 'L': ('110 Hemlock Farms Rd', 'Lords Valley', 41.34681, -75.04521)}
+ADD = [(n, ph, o) for n, ph, o in (l.split('|') for l in '''Alyson Burkavage|5704703469|N
+Caleb Vogler|5703522322|H
+Carly Seana|5702418314|N
+Corinna Huelbig|8458935565|L
+Cynthia Blanchard|3177276201|L
+Ethel Schmitt|5704930570|H
+Irene Englert|5704707603|H
+Jennifer Simpson|5704701077|H
+Jerry Romanik|5702414080|H
+Jill Saylor|5705044437|H
+Joe Scarpaci|5704990185|H
+Joey Ward|5706047004|H
+Kristina McMenimon|9144202968|L
+Lindsey Bamford|5703526889|N
+Maryann Collins|7186894724|L
+Michele Talbot|9147723742|L
+Megan Gustafson|5702800377|N
+Michael Wheatley|5703900370|H
+Pam Wheatley|5709724323|H
+Peter Schmitt|5703522656|H
+Richard Caridi|5704700920|L
+Scott Reinhart|2723895095|L
+Tina Haser|4843573871|H
+Tom Kelly|5704930085|H
+Trudessa Batzel|5706162090|N
+Al Ryan|5702418075|H'''.split('\n'))]
 # the brokerage each agent or team is with, and where that was read (the agent's own site unless noted). An agent with no entry
 # shows no brokerage rather than a guess. Offices and brokerages themselves are not in this table.
 FIRM = json.load(open('realtor_firms.json'))['firms']
@@ -46,7 +79,9 @@ for l in open('places_overture.geojsonl'):
     ad = (p.get('addresses') or [{}])[0]; a = (ad.get('freeform') or '').strip(); t = ad.get('locality') or ''
     n = RENAME.get(n, n).strip()
     fx = FIX.get(n, {}); a, t, ph, url = fx.get('a', a), fx.get('t', t), fx.get('ph', ph), fx.get('url', url)
+    lat, lon = fx.get('lat', lat), fx.get('lon', lon)
     rows.append({'n': n, 'k': 'agent' if n in FIRM or n in ('Bud Smitchel',) else 'office', 'f': (FIRM.get(n) or {}).get('firm', ''), 'a': a, 't': t, 'ph': ph, 'url': url, 'lat': round(lat, 5), 'lon': round(lon, 5), 'c': p.get('confidence') or 0})
+for n, ph, o in ADD: rows.append({'n': n, 'k': 'agent', 'f': IV, 'a': IVO[o][0], 't': IVO[o][1], 'ph': '+1' + ph, 'url': '', 'lat': IVO[o][2], 'lon': IVO[o][3], 'c': 1})
 out, seen = [], set()
 for r in sorted(rows, key=lambda r: (-bool(r['url']), -r['c'])):        # of two listings with one name and phone, keep the fuller
     k = (r['n'].lower(), r['ph'])

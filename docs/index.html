@@ -128,18 +128,20 @@ body.aerial #credit,body.aerial #hint{background:color-mix(in srgb,var(--card) 9
 .lake.big{font-size:25px;letter-spacing:.1em}
 .pin{pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;
   display:flex;flex-direction:column;align-items:center}
-.pin .tag{font:600 15px var(--serif);background:var(--card);border:1px solid var(--ink);padding:1px 8px 2px;
-  box-shadow:2px 2px 0 rgba(34,48,58,.22);letter-spacing:.01em}
-.pin .stem{width:1px;height:16px;background:var(--ink)}
-.pin .dot{width:9px;height:9px;border-radius:50%;background:var(--c);border:1.5px solid var(--ink);margin-top:-1px}
-.pin.minor .tag{font-size:13px;font-style:italic;border-color:var(--ink-soft);box-shadow:none;background:color-mix(in srgb,var(--card) 90%,transparent)}
-.pin.minor .stem{height:10px;background:var(--ink-soft)}
+.pin .tag{font:600 12.5px var(--serif);background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);padding:0 6px 1px;
+  border-radius:3px;box-shadow:0 1px 2px rgba(34,48,58,.25);letter-spacing:.01em}
+.pin .stem{width:1px;height:9px;background:color-mix(in srgb,var(--ink) 70%,transparent)}
+.pin .dot{width:9px;height:9px;border-radius:50%;background:var(--c);border:1.5px solid var(--card);box-shadow:0 0 0 1px rgba(34,48,58,.55),0 1px 2px rgba(34,48,58,.35);margin-top:-1px}
+.pin.minor .tag{font-size:11.5px;font-weight:500;border-color:color-mix(in srgb,var(--ink-soft) 60%,transparent);box-shadow:none;background:color-mix(in srgb,var(--card) 92%,transparent)}
+.pin.minor .stem{height:6px;background:var(--ink-soft)}
+.pin.minor .dot{width:7px;height:7px;border-width:1px}
+body.onecat .pin.minor .dot{width:8px;height:8px}
 .pin:hover .tag,.pin.sel .tag{background:var(--ink);color:var(--card)}
 body.far .pin.minor .tag,body.far .pin.minor .stem,.pin.tuck .tag,.pin.tuck .stem{visibility:hidden}
 .pin .dot{position:relative}.pin .dot::after{content:'';position:absolute;inset:-12px;border-radius:50%}
 .lake.tuck{visibility:hidden}
 .pin.off{display:none}
-.pin.home .tag{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}.pin.home .stem{height:26px;background:var(--accent)}.pin.home .dot{width:13px;height:13px}
+.pin.home .tag{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}.pin.home .stem{height:16px;background:var(--accent)}.pin.home .dot{width:11px;height:11px}
 #panel .lnk{all:unset;cursor:pointer;text-decoration:underline;color:var(--accent)}
 #panel .plist.near button{display:flex;gap:8px;align-items:baseline;width:100%;box-sizing:border-box}#panel .plist.near b{font:700 10.5px var(--sc);letter-spacing:.12em;color:var(--ink-soft);min-width:92px}#panel .plist.near small{margin-left:auto;white-space:nowrap}
 .found{display:flex;flex-direction:column;align-items:center}
@@ -200,7 +202,7 @@ body.embed header .tools,body.embed #chips,body.embed #hint,body.embed #locate,b
 #zoom button:hover{background:var(--paper-2)}
 #zoom button.tl{height:32px;font:700 10px/1 var(--sc);letter-spacing:.12em}
 /* fingers are blunter than a mouse: on a touch screen the name tags, dots and small buttons get more room to hit */
-body.touch .pin .tag{padding:6px 11px 7px}body.touch .pin.minor .tag{padding:5px 9px 6px}body.touch .pin .dot{width:12px;height:12px}body.touch .pin .dot::after{inset:-17px}body.touch #zoom button.tl{height:40px;font-size:11px}body.touch .lb.pick{padding:5px 8px}#zoom button.tl.on{background:var(--ink);color:var(--card)}body.sheet #zoom .tl,body.tour #zoom .tl{display:none}
+body.touch .pin .tag{padding:3px 8px 4px}body.touch .pin.minor .tag{padding:3px 7px 4px}body.touch .pin .dot{width:10px;height:10px}body.touch .pin .dot::after{inset:-17px}body.touch #zoom button.tl{height:40px;font-size:11px}body.touch .lb.pick{padding:5px 8px}#zoom button.tl.on{background:var(--ink);color:var(--card)}body.sheet #zoom .tl,body.tour #zoom .tl{display:none}
 #zoom,#locate,#compass{transition:bottom .35s cubic-bezier(.2,.8,.2,1)}
 #load{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--paper);transition:opacity .6s}
 #load span{font:italic 600 22px var(--serif);color:var(--ink-soft)}
@@ -358,8 +360,8 @@ import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=11';
 import { initFishing } from './fishing.js?v=1';
-import { initExtras, openNow } from './extras.js?v=28';
-import { initVisitor } from './visitor.js?v=4';
+import { initExtras, openNow } from './extras.js?v=29';
+import { initVisitor } from './visitor.js?v=5';
 import { searchEntries, applyPlaceDetails } from './discovery.js';
 import { initImmersive } from './immersive.js?v=4';
 
@@ -759,12 +761,12 @@ function markFound(name, x, z){
 }
 const v = new THREE.Vector3();
 function layout(){
-  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const w = canvas.clientWidth, h = canvas.clientHeight, one = document.body.classList.contains('onecat');   // one category chosen: every pin of it shows at any zoom
   for (const it of items){
     it.shown = false;
     if(it.el.classList.contains('search-off')){it.el.style.visibility='hidden';continue;}
     if (iso && it.isoOut){ it.el.style.visibility = 'hidden'; continue; }
-    if (it.maxD && camD > it.maxD && !it.el.classList.contains('sel') && !it.el.classList.contains('collection-pin')){ it.el.style.visibility = 'hidden'; continue; }
+    if (it.maxD && camD > it.maxD && !(one && it.poi) && !it.el.classList.contains('sel') && !it.el.classList.contains('collection-pin')){ it.el.style.visibility = 'hidden'; continue; }
     v.copy(it.v).project(camera);
     if (v.z > 1 || v.x < -1.15 || v.x > 1.15 || v.y < -1.2 || v.y > 1.2){ it.el.style.visibility = 'hidden'; continue; }
     it.el.style.visibility = '';

@@ -28,6 +28,7 @@ export function initVisitor(c) {
   function setCats(only){
     for(const k of Object.keys(CATS)) only&&k!==only ? hidden.add(k) : hidden.delete(k);
     catChips.forEach((b,k)=>b.setAttribute('aria-pressed',String(!hidden.has(k))));
+    document.body.classList.toggle('onecat',!!only); hooks.homesOff?.();
     for(const p of D.pois) pinEls.get(p.id)?.classList.toggle('off',hidden.has(p.cat));
     hooks.categoryChanged?.();
   }

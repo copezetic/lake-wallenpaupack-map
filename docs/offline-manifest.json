@@ -1,6 +1,6 @@
 {
-  "version": "b236fc7bb2189239",
-  "bytes": 52873090,
+  "version": "0ca366c046af8718",
+  "bytes": 52951686,
   "files": [
     "./",
     "access.json",
@@ -93,6 +93,7 @@
     "event/jake-and-friendz.html",
     "event/letters-to-santa.html",
     "event/luke-s-night-of-trivia-games.html",
+    "event/new-year-s-eve-bash.html",
     "event/paupack-polar-plunge.html",
     "event/pet-photos-with-the-pike-county-humane-society.html",
     "event/pocono-winter-wonderland-express.html",
@@ -116,6 +117,7 @@
     "event/wayne-county-fair.html",
     "event/white-mills-brilliant-weekend.html",
     "event/wildflower-concert-series.html",
+    "event/wine-cheese-experience.html",
     "event/winter-solstice-celebration.html",
     "event/winterfest-artisan-fair.html",
     "event/winterfest-artisan-market.html",

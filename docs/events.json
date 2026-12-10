@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "fireworks": {
   "lat": 41.4525,
   "lon": -75.187,
@@ -276,26 +276,6 @@
    "lon": -75.25726
   },
   {
-   "n": "Great Honesdale Cookie Stroll",
-   "d0": "2026-12-05",
-   "time": "11 am–4 pm",
-   "where": "Downtown Honesdale",
-   "note": "Ticketed self-guided walk collecting a cookie from each of 13 downtown businesses.",
-   "url": "https://app.seemylegacy.com/community/2727/campaign/10845/overview",
-   "lat": 41.57676,
-   "lon": -75.25879
-  },
-  {
-   "n": "Pick Your Own Christmas Tree",
-   "d0": "2026-12-05",
-   "time": "10 am–2 pm",
-   "where": "D&H Canal Park at Lock 31, Route 6, Hawley",
-   "note": "Historical society sale where you choose and cut a white pine from the park's field. Cash only, weather permitting.",
-   "url": "https://www.waynehistorypa.com/news/current/12052026",
-   "lat": 41.49398,
-   "lon": -75.19471
-  },
-  {
    "n": "Candlelit Brass Madrigals Holiday Concert",
    "d0": "2026-12-12",
    "time": "6–8 pm",
@@ -492,14 +472,6 @@
    "lon": -75.25879
   },
   {
-   "n": "Christmas Tree Express: Krampusnaught",
-   "d0": "2026-12-05",
-   "time": "4 pm",
-   "where": "Stourbridge Line, Honesdale Station",
-   "note": "Holiday excursion train with a spooky Krampus twist, leaving from Honesdale.",
-   "url": "https://www.thestourbridgeline.net/"
-  },
-  {
    "n": "Author Talk with Evan Brooke",
    "d0": "2026-12-10",
    "time": "4:30–6 pm",
@@ -550,20 +522,21 @@
   },
   {
    "n": "Santa Christmas Tree Express from Honesdale",
-   "d0": "2026-12-05",
+   "d0": "2026-12-19",
    "d1": "2026-12-24",
    "time": "10 am and 1 pm; also 4 pm on Dec 19",
    "where": "Stourbridge Line, Honesdale Station",
-   "note": "Two-hour round-trip Santa train with a layover, leaving from Honesdale. The railroad's calendar lists Dec 5, 6, 19, 20 and 24; Winterfest weekend trains leave from Hawley.",
+   "note": "Two-hour round-trip Santa train with a layover, leaving from Honesdale. The railroad's calendar lists Dec 19, 20 and 24.",
    "url": "https://www.thestourbridgeline.net/"
   },
   {
    "n": "Pocono Winter Wonderland Express",
-   "d0": "2026-12-27",
+   "d0": "2026-12-26",
    "time": "1 pm",
    "where": "Stourbridge Line, Honesdale Station",
-   "note": "Ninety-minute round trip through the winter countryside. The railroad lists it for December and January; later dates are on its calendar.",
-   "url": "https://www.thestourbridgeline.net/"
+   "note": "Ninety-minute round trip through the winter countryside. The railroad's calendar lists Dec 26, 27, 28 and 30 and Jan 2.",
+   "url": "https://www.thestourbridgeline.net/",
+   "d1": "2027-01-02"
   },
   {
    "n": "Letters to Santa",
@@ -740,6 +713,24 @@
    "url": "https://lacawac.org/programs-and-events/nature-programs/",
    "lat": 41.37928,
    "lon": -75.29157
+  },
+  {
+   "n": "Wine & Cheese Experience",
+   "d0": "2026-12-30",
+   "time": "1 pm",
+   "where": "Stourbridge Line, Honesdale Station",
+   "note": "Afternoon train ride from Honesdale with wine and cheese on board.",
+   "url": "https://www.thestourbridgeline.net/"
+  },
+  {
+   "n": "New Year's Eve Bash",
+   "d0": "2026-12-31",
+   "time": "8:30 pm–1 am",
+   "where": "The Waterfront at Silver Birches, 205 Route 507, Hawley",
+   "note": "Ticketed lakeside party with a DJ, buffet, dancing and a champagne toast; $99 per person plus tax and service.",
+   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+   "lat": 41.43196,
+   "lon": -75.18024
   }
  ],
  "markets": [

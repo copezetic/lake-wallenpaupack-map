@@ -156,7 +156,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
     if (Number.isFinite(la) && Number.isFinite(lo)){ const [x, z] = toXZ(la, lo); lightHouse(x, z).then(h => { say(h ? 'This is the house that would be lit.' : 'No building within 70 m of that spot.'); setTimeout(() => flyTo(h ? h.x : x, h ? h.z : z, 520), 600); }); }
   }
   function homeSheet(l){
-    if (l.free && l.it) l.it.el.classList.remove('off');
+    if (l.free && !homesOn) showHomes(true);
     const a = l.agent;
     openSheet(l.opens.length ? 'Open house' : 'Home for sale', l.t,
       (l.price ? `<p style="font:600 22px var(--serif);margin:0 0 6px">${esc(l.price)}</p>` : '') + (l.note ? `<p>${esc(l.note)}</p>` : '') +
@@ -167,15 +167,16 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
     panel.querySelector('#hShare').onclick = () => share(l.t, linkOf(l));
     flyTo(l.x, l.z, l.lit ? 620 : 1700);
   }
+  let homesOn = false, homesChip = null;
+  const showHomes = on => { homesOn = on; for (const l of homes) if (l.free && l.it) l.it.el.classList.toggle('off', !on); if (homesChip) homesChip.textContent = homesChip.textContent.split(':')[0] + (on ? ': take off the map' : ''); };      // agents' free homes are pinned only once someone asks for homes
   if (!Q.has('home')) for (const l of homes){
-    if (l.free){ if (Q.get('hs') === l.id) homeSheet(l); }
+    if (l.free){ if (Q.get('hs') === l.id) setTimeout(() => homeSheet(l), 0); }
     else lightHouse(l.x, l.z).then(h => { if (h){ l.lit = true; l.x = h.x; l.z = h.z; if (l.it) l.it.v.set(h.x, Y(h.x, h.z) + 16, h.z); if (Q.get('hs') === l.id) homeSheet(l); } else if (Q.get('hs') === l.id) homeSheet(l); });
     const el = document.createElement('button'); el.className = 'lb pin sale'; el.innerHTML = `<span class="tag"></span><span class="stem"></span><span class="dot"></span>`;
-    el.firstChild.textContent = l.opens.length ? 'Open house' : 'For sale'; el.onclick = e => { e.stopPropagation(); homeSheet(l); };
-    if (l.free){ el.classList.add('off'); el.firstChild.style.cssText = 'font-size:11px;font-weight:500;box-shadow:none'; el.lastChild.style.cssText = 'background:var(--card);border-color:#7a3b2e;box-shadow:none'; }      // plain: smaller tag, hollow dot, no glow; on the map only while Homes for sale is open
+    el.firstChild.textContent = l.opens.length ? 'Open house' : 'For sale'; el.setAttribute('aria-label', (l.opens.length ? 'Open house: ' : 'Home for sale: ') + l.t); el.title = l.t; el.onclick = e => { e.stopPropagation(); homeSheet(l); };
+    if (l.free){ el.classList.add('off'); el.firstChild.remove(); el.firstChild.remove(); el.lastChild.style.cssText = 'width:12px;height:12px;background:#7a3b2e'; }      // plain: a dot with no words; on the map only while Homes for sale is switched on
     const it = addLabel(el, l.x, l.z, 6); it.ring = !l.free; it.maxD = l.free ? 60000 : 26000; l.it = it;
   }
-  const showHomes = on => { for (const l of homes) if (l.free && l.it) l.it.el.classList.toggle('off', !on); };      // agents' free homes are pinned only once someone asks for homes
   if (c.hooks) c.hooks.homesOff = () => showHomes(false);
   function homesSheet(){
     showHomes(true);
@@ -187,7 +188,9 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       `<p class="fine">Homes sent in by their listing agents. Houses lit up on the map are paid placements, marked Sponsored. This is not every home for sale around the lake. <a href="/guide/homes-for-sale.html">Search every home for sale →</a></p>`);
     panel.querySelectorAll('button[data-h]').forEach(b => b.onclick = () => homeSheet(all[+b.dataset.h]));
   }
-  if (homes.length) addChip(homes.some(l => l.opens.length) ? 'Open houses' : 'Homes for sale', homesSheet, 'fx');
+  if (homes.length) homesChip = addChip(homes.some(l => l.opens.length) ? 'Open houses' : 'Homes for sale', () => {      // a switch: on puts the homes on the map with their list, off takes them away
+    if (!homesOn) return homesSheet();
+    showHomes(false); if (panel.classList.contains('open') && /homes for sale/i.test(panel.textContent)) panel.querySelector('.x')?.click(); say('Homes for sale are off the map.'); }, 'fx');
   if (Q.has('homes')){                                        // ?homes: the map pulled back to take in every home, with the list open (the Homes for sale page's button)
     if (homes.length){ const xs = homes.map(l => l.x), zs = homes.map(l => l.z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
       homesSheet(); setTimeout(() => flyTo((x0 + x1) / 2, (z0 + z1) / 2, Math.max(9000, Math.hypot(x1 - x0, z1 - z0) * 1.25)), 500); }

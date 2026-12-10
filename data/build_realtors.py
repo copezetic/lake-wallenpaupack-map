@@ -37,7 +37,7 @@ IVO = {'H': ('2456 Route 6', 'Hawley', 41.44309, -75.1775), 'N': ('501 Main St',
 ADD = [(n, ph, o) for n, ph, o in (l.split('|') for l in '''Alyson Burkavage|5704703469|N
 Caleb Vogler|5703522322|H
 Carly Seana|5702418314|N
-Corinna Huelbig|8458935565|L
+Corinna Huelbig|8458935565|H
 Cynthia Blanchard|3177276201|L
 Ethel Schmitt|5704930570|H
 Irene Englert|5704707603|H
@@ -55,7 +55,7 @@ Michael Wheatley|5703900370|H
 Pam Wheatley|5709724323|H
 Peter Schmitt|5703522656|H
 Richard Caridi|5704700920|L
-Scott Reinhart|2723895095|L
+Scott Reinhart|2723895095|H
 Tina Haser|4843573871|H
 Tom Kelly|5704930085|H
 Trudessa Batzel|5706162090|N

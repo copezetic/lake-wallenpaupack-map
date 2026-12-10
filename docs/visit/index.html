@@ -158,6 +158,7 @@ pbs.forEach((b,i)=>{b.onclick=()=>plan(i);if(!inS(V.plans[i]))b.hidden=true});{c
 const pop=$('#pop');let seen=false;try{seen=sessionStorage.getItem('wm-pop')=='1'}catch{}
 function show(list,i){const a=list[i%list.length];pop.querySelector('.lb').textContent=a.house?'WallyMap':'Sponsored';pop.querySelector('b').textContent=a.title;pop.querySelector('p').textContent=a.text;
   const l=pop.querySelector('a');l.textContent=a.cta||'Learn more';l.href=a.url;l.rel=a.house?'':'sponsored noopener';pop.classList.add('on');
+  if(list.length<2)setTimeout(()=>{if(pop.matches(':hover,:focus-within'))return;pop.classList.remove('on');if(a.house)try{sessionStorage.setItem('wm-pop','1')}catch{}},8000);   // a lone message slides away again after 8 seconds
   if(list.length>1&&!still)setTimeout(()=>{if(!pop.classList.contains('on'))return;pop.classList.remove('on');setTimeout(()=>show(list,i+1),700)},12000)}
 pop.querySelector('.x').onclick=()=>{pop.classList.remove('on');pop.dataset.off=1;try{sessionStorage.setItem('wm-pop','1')}catch{}};
 fetch('/popups.json').then(r=>r.json()).then(j=>{const t=new Date().toISOString().slice(0,10),demo=Q.has('demo');

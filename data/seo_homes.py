@@ -84,7 +84,7 @@ for(const l of L){{const tel=(l.phone||'').replace(/\\D/g,''),u=/^https:\\/\\//.
 ul.insertAdjacentHTML('beforeend','<li><b>'+E(l.t)+(l.plan==='map'?' <span class="spn">Sponsored</span>':'')+'</b><span>'+E(l.town)+'</span>'+(l.price?'<span class="pz">'+E(l.price)+'</span>':'')+(l.note?'<span>'+E(l.note)+'</span>':'')
 +(l.open||[]).filter(o=>o.d>=T).map(o=>'<p class="oh"><b>Open house</b> '+E(D(o.d))+(o.time?' · '+E(o.time):'')+'</p>').join('')
 +'<span>Listed by '+E([l.by,l.firm].filter(Boolean).join(', '))+(tel?' · <a href="tel:'+tel+'">'+E(l.phone)+'</a>':'')+'</span><span>'
-+[u?'<a href="'+E(u)+'" rel="nofollow noopener">The agent’s listing page</a>':'',l.plan==='map'?'<a href="/?hs='+encodeURIComponent(l.id)+'">See the house on the 3D map</a>':''].filter(Boolean).join(' · ')+'</span></li>');}}}}).catch(()=>{{}});
++[u?'<a href="'+E(u)+'" rel="nofollow noopener">The agent’s listing page</a>':'',l.lat!=null?'<a href="/?hs='+encodeURIComponent(l.id)+'">'+(l.plan==='map'?'See the house on the 3D map':'See it on the map')+'</a>':''].filter(Boolean).join(' · ')+'</span></li>');}}}}).catch(()=>{{}});
 const f=document.getElementById('hf'),m=document.getElementById('hfm');f.addEventListener('submit',async ev=>{{ev.preventDefault();const v=Object.fromEntries(new FormData(f));
 const b={{t:v.t,town:v.town,zip:v.zip,price:v.price,note:v.note,url:v.url,by:v.by,firm:v.firm,phone:v.phone,email:v.email,website:v.website,want:v.want==='map'?'map':'free',listing:f.listing.checked,open:v.od?[{{d:v.od,time:v.ot||''}}]:[]}};
 const bt=f.querySelector('button');bt.disabled=true;m.textContent='Sending…';m.className='';
@@ -93,4 +93,4 @@ if(r.ok){{f.reset();m.innerHTML='Thank you. We will check it against your listin
 catch(e){{m.textContent='Could not reach the service. Please email info@wallymap.com instead.';m.className='er';}}bt.disabled=false;}});}})()</script>
 <h2>Compare where a home sits</h2>
 <p><a href="/guide/communities.html">Every lake community, on the map →</a><br><a href="/guide/real-estate.html#agents">Real estate agents around the lake →</a><br><a href="/guide/real-estate.html">Asking prices and days on market, month by month →</a></p>'''
-guide('homes-for-sale', 'Homes for sale around Lake Wallenpaupack', f'Where to see every home for sale around Lake Wallenpaupack: a search link for each of the eight lake ZIP codes with {MN} counts and asking prices, plus homes sent in by their listing agents.', _hbody)
+guide('homes-for-sale', 'Homes for sale around Lake Wallenpaupack', f'Where to see every home for sale around Lake Wallenpaupack: a search link for each of the eight lake ZIP codes with {MN} counts and asking prices, plus homes sent in by their listing agents.', _hbody, mapq='?homes', mapw='See these homes on the map')

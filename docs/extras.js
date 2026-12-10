@@ -116,7 +116,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   const homes = ((LS && LS.listings) || []).filter(l => { const a = AG && AG.agents && AG.agents[l.ag];
     return a && !(a.until && a.until < TODAY) && !(l.demo && !DEMO) && !(l.until && l.until < TODAY) && l.lat != null; });
   for (const l of homes) l.agent = AG.agents[l.ag];
-  for (const l of (HW && HW.listings) || []) if (l.plan === 'map' && l.lat != null && !(l.until && l.until < TODAY)) homes.push({...l, agent: {name: l.by, firm: l.firm, phone: l.phone}});
+  for (const l of (HW && HW.listings) || []) if (l.lat != null && l.lat > M.S && l.lat < M.N && l.lon > M.W && l.lon < M.E && !(l.until && l.until < TODAY)) homes.push({...l, free: l.plan !== 'map', agent: {name: l.by, firm: l.firm, phone: l.phone}});      // free cards get a plain pin; only paid ones (plan 'map') have the house lit
   for (const l of homes){ [l.x, l.z] = toXZ(l.lat, l.lon); l.opens = (l.open || []).filter(o => o.d >= TODAY).sort((a, b) => a.d.localeCompare(b.d)); }
   const linkOf = l => l.ag ? `?home=${l.lat},${l.lon}&t=${encodeURIComponent(l.t)}&ag=${encodeURIComponent(l.ag)}` : `?hs=${encodeURIComponent(l.id)}`;
 
@@ -162,26 +162,33 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       (l.opens.length ? `<div class="sec">Open house</div>${l.opens.map(o => `<p style="margin:3px 0"><b>${esc(fmtDay(o.d))}</b>${o.time ? ' · ' + esc(o.time) : ''}</p>`).join('')}` : '') +
       `<div class="sec">Presented by</div><p><b>${esc(a.name)}</b>${a.firm ? '<br>' + esc(a.firm) : ''}${a.phone ? '<br>' + esc(a.phone) : ''}</p>
        <div class="acts">${l.ag ? `<a class="btn pri" href="${esc(linkOf(l))}">What's nearby</a>` : ''}${l.url ? `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Listing</a>` : ''}<button class="btn" id="hShare">Share</button></div>
-       <p class="fine">Sponsored: a paid placement for the listing agent. Details come from the agent; confirm everything with them.</p>`);
+       <p class="fine">${l.free ? 'Sent in by the listing agent. The pin is placed from the street address and may not sit exactly on the house.' : 'Sponsored: a paid placement for the listing agent.'} Details come from the agent; confirm everything with them.</p>`);
     panel.querySelector('#hShare').onclick = () => share(l.t, linkOf(l));
     flyTo(l.x, l.z, l.lit ? 620 : 1700);
   }
   if (!Q.has('home')) for (const l of homes){
-    lightHouse(l.x, l.z).then(h => { if (h){ l.lit = true; l.x = h.x; l.z = h.z; if (l.it) l.it.v.set(h.x, Y(h.x, h.z) + 16, h.z); if (Q.get('hs') === l.id) homeSheet(l); } else if (Q.get('hs') === l.id) homeSheet(l); });
+    if (l.free){ if (Q.get('hs') === l.id) homeSheet(l); }
+    else lightHouse(l.x, l.z).then(h => { if (h){ l.lit = true; l.x = h.x; l.z = h.z; if (l.it) l.it.v.set(h.x, Y(h.x, h.z) + 16, h.z); if (Q.get('hs') === l.id) homeSheet(l); } else if (Q.get('hs') === l.id) homeSheet(l); });
     const el = document.createElement('button'); el.className = 'lb pin sale'; el.innerHTML = `<span class="tag"></span><span class="stem"></span><span class="dot"></span>`;
     el.firstChild.textContent = l.opens.length ? 'Open house' : 'For sale'; el.onclick = e => { e.stopPropagation(); homeSheet(l); };
-    const it = addLabel(el, l.x, l.z, 6); it.ring = true; it.maxD = 26000; l.it = it;
+    if (l.free){ el.firstChild.style.cssText = 'font-size:12.5px;font-weight:500;box-shadow:none'; el.lastChild.style.background = 'var(--card)'; }      // plain: smaller tag, hollow dot, no glow
+    const it = addLabel(el, l.x, l.z, 6); it.ring = !l.free; it.maxD = l.free ? 60000 : 26000; l.it = it;
   }
   function homesSheet(){
     const open = homes.filter(l => l.opens.length).sort((a, b) => a.opens[0].d.localeCompare(b.opens[0].d)), rest = homes.filter(l => !l.opens.length);
-    const row = (l, i) => `<button data-h="${i}">${esc(l.t)}<small>${l.opens.length ? esc(fmtDay(l.opens[0].d)) + (l.opens[0].time ? ' · ' + esc(l.opens[0].time) : '') : esc(l.price || '')}</small></button>`;
+    const row = (l, i) => `<button data-h="${i}">${esc(l.t)}<small>${l.opens.length ? esc(fmtDay(l.opens[0].d)) + (l.opens[0].time ? ' · ' + esc(l.opens[0].time) : '') : esc(l.price || '') + (l.free ? '' : ' · Sponsored')}</small></button>`;
     const all = [...open, ...rest];
     openSheet('Homes', 'Open houses and homes for sale', (open.length ? `<div class="sec">Open houses</div><div class="plist">${open.map((l, i) => row(l, i)).join('')}</div>` : '') +
       (rest.length ? `<div class="sec">For sale</div><div class="plist">${rest.map((l, i) => row(l, open.length + i)).join('')}</div>` : '') +
-      `<p class="fine">Sponsored: homes placed here by their listing agents. This is not every home for sale around the lake. <a href="/guide/homes-for-sale.html">Search every home for sale →</a></p>`);
+      `<p class="fine">Homes sent in by their listing agents. Houses lit up on the map are paid placements, marked Sponsored. This is not every home for sale around the lake. <a href="/guide/homes-for-sale.html">Search every home for sale →</a></p>`);
     panel.querySelectorAll('button[data-h]').forEach(b => b.onclick = () => homeSheet(all[+b.dataset.h]));
   }
   if (homes.length) addChip(homes.some(l => l.opens.length) ? 'Open houses' : 'Homes for sale', homesSheet, 'fx');
+  if (Q.has('homes')){                                        // ?homes: the map pulled back to take in every home, with the list open (the Homes for sale page's button)
+    if (homes.length){ const xs = homes.map(l => l.x), zs = homes.map(l => l.z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+      homesSheet(); setTimeout(() => flyTo((x0 + x1) / 2, (z0 + z1) / 2, Math.max(9000, Math.hypot(x1 - x0, z1 - z0) * 1.25)), 500); }
+    else say('No homes are on the map yet.');
+  }
 
   /* ---------- trails ---------- */
   const OUT = await getJSON('outdoors.json');

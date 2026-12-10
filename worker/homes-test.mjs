@@ -28,7 +28,7 @@ assert.equal((await handle(new Request('https://x/admin?k=wrong'), env, fetcher,
 assert.equal((await handle(new Request('https://x/admin'), env, fetcher, T)).status, 404);
 const page = await (await handle(new Request('https://x/admin?k=' + env.ADMIN_KEY), env, fetcher, T)).text(); assert.ok(page.includes('12 Maple Lane') && page.includes('Waiting · 1'));
 await admin({id: q[0].id, act: 'approve-free'});
-let L = (await get()).listings; assert.equal(L.length, 1); assert.equal(L[0].plan, 'free'); assert.ok(!('email' in L[0]) && !('lat' in L[0])); assert.equal(L[0].until, '2027-02-06');
+let L = (await get()).listings; assert.equal(L.length, 1); assert.equal(L[0].plan, 'free'); assert.ok(!('email' in L[0])); assert.equal(L[0].lat, 41.4702);   // a free card has a position too (a plain pin), but is never lit assert.equal(L[0].until, '2027-02-06');
 await admin({id: q[0].id, act: 'approve-map', ll: '41.4711, -75.2011', days: 30});
 L = (await get()).listings; assert.equal(L[0].plan, 'map'); assert.equal(L[0].lat, 41.4711); assert.equal(L[0].until, '2027-01-07');
 await admin({id: q[0].id, act: 'edit', ll: '10, 10'}); assert.equal((await get()).listings[0].lat, 41.4711);   // a position off the map is ignored

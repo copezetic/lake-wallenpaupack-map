@@ -49,7 +49,7 @@ export async function initExtras(c){
 #panel .gi h3 button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(122,59,46,.5);text-underline-offset:3px}
 #panel .gi p{margin:2px 0 0;font-size:15.5px;line-height:1.32}#panel .gi a{color:#7a3b2e}
 .pin.feat .tag{font-weight:700;border-width:2px;border-color:#7a3b2e;padding:2px 10px 3px;font-size:16px}.pin.feat .dot{width:12px;height:12px;border-color:#7a3b2e}.pin.feat .stem{height:22px;background:#7a3b2e}
-.pin.sale .tag{background:#7a3b2e;color:var(--card);border-color:#7a3b2e;font-weight:600;font-size:11.5px}.pin.sale .stem{height:9px;background:#7a3b2e}.pin.sale .dot{background:#7a3b2e}
+.pin.sale .tag{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:600;font-size:11.5px}.pin.sale .stem{height:9px;background:var(--accent)}.pin.sale .dot{background:var(--accent)}
 body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.tour #compass,body.tour #hint,body.tour #panel,body.tour #credit .long,body.tour #bLegal{display:none!important}
 .lb.pk{font:700 10.5px var(--sc);letter-spacing:.12em;color:var(--ink);background:rgba(247,242,230,.92);border:1px solid var(--ink);padding:2px 6px 1px;pointer-events:none}.lb.pk.hm{border-color:#5a4a8c;color:#3d2f6b;font-style:italic;letter-spacing:.04em;font-family:var(--serif);font-size:12.5px}.measuring .pin{pointer-events:none}.lb.mdot{width:10px;height:10px;border-radius:50%;background:#b0351f;border:2px solid #fff;pointer-events:none}
 .lb.pk.an{font:italic 600 13px var(--serif);letter-spacing:0;border-color:#7a3b2e;color:#5a2a20}
@@ -174,7 +174,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
     else lightHouse(l.x, l.z).then(h => { if (h){ l.lit = true; l.x = h.x; l.z = h.z; if (l.it) l.it.v.set(h.x, Y(h.x, h.z) + 16, h.z); if (Q.get('hs') === l.id) homeSheet(l); } else if (Q.get('hs') === l.id) homeSheet(l); });
     const el = document.createElement('button'); el.className = 'lb pin sale'; el.innerHTML = `<span class="tag"></span><span class="stem"></span><span class="dot"></span>`;
     el.firstChild.textContent = l.opens.length ? 'Open house' : 'For sale'; el.setAttribute('aria-label', (l.opens.length ? 'Open house: ' : 'Home for sale: ') + l.t); el.title = l.t; el.onclick = e => { e.stopPropagation(); homeSheet(l); };
-    if (l.free){ el.classList.add('off'); el.firstChild.remove(); el.firstChild.remove(); el.lastChild.style.cssText = 'width:12px;height:12px;background:#7a3b2e'; }      // plain: a dot with no words; on the map only while Homes for sale is switched on
+    if (l.free){ el.classList.add('off'); el.firstChild.remove(); el.firstChild.remove(); el.lastChild.style.cssText = 'width:12px;height:12px;background:var(--accent)'; }      // plain: a dot with no words; on the map only while Homes for sale is switched on
     const it = addLabel(el, l.x, l.z, 6); it.ring = !l.free; it.maxD = l.free ? 60000 : 26000; l.it = it;
   }
   if (c.hooks) c.hooks.homesOff = () => showHomes(false);

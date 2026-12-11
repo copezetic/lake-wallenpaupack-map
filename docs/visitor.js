@@ -22,6 +22,8 @@ export function initVisitor(c) {
   menu.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) menu.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false;}); }));
   document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))closeMenus();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus();});
+  // On a phone the ideas sheet covers the lower screen, where a menu choice shows its list: put the sheet away first.
+  menu.addEventListener('click',e=>{if(innerWidth<=760&&document.body.classList.contains('vg-open')&&e.target.closest('button.chip'))document.getElementById('vgMin')?.click();},true);
   function button(text,group,fn){const b=document.createElement('button');b.className='chip';b.textContent=text;b.onclick=()=>{closeMenus();fn();};groups[group].append(b);return b;}
   const catChips=new Map();
   const clearCollection=()=>{mapFilter=false;collectionBack=null;setSearchIds(null);pinEls.forEach(el=>el.classList.remove('collection-pin'));};

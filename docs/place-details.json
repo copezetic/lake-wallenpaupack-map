@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-12-10",
   "_note": "Only stated fields were checked. Source links do not imply a site visit, complete verification, or permission to reproduce photography. Redirects preserve old shared place links.",
   "redirects": {
     "ov-ec9ff207-f5b": "ov-9ff88f25-004",
@@ -109,8 +109,8 @@
         "Address": "645 Main Street, Honesdale",
         "Phone": "570-253-0700",
         "Hours": null,
-        "Kitchen": "Tue\u2013Wed 5\u20138 pm; Thu 5\u20139 pm; Fri\u2013Sat 4\u20139 pm. Closed Sun\u2013Mon.",
-        "Bar": "Tue\u2013Thu 5\u201311 pm; Fri\u2013Sat 3 pm\u2013midnight. Closed Sun\u2013Mon."
+        "Kitchen": "Tue–Wed 5–8 pm; Thu 5–9 pm; Fri–Sat 4–9 pm. Closed Sun–Mon.",
+        "Bar": "Tue–Thu 5–11 pm; Fri–Sat 3 pm–midnight. Closed Sun–Mon."
       },
       "keywords": [
         "beer",
@@ -156,7 +156,7 @@
           "url": "https://threehammerswinery.com/contact-us"
         }
       ],
-      "blurb": "Three Hammers\u2019 Wine Lounge on Main in downtown Honesdale. This is separate from the winery on Welcome Lake Road.",
+      "blurb": "Three Hammers’ Wine Lounge on Main in downtown Honesdale. This is separate from the winery on Welcome Lake Road.",
       "url": "https://threehammerswinery.com/contact-us",
       "facts": {
         "Address": "542 Main Street, Honesdale",
@@ -209,7 +209,7 @@
       "facts": {
         "Address": "670 Texas Palmyra Highway, Hawley / White Mills",
         "Phone": "570-253-0220",
-        "Hours": "Apr 15\u2013Dec 15: Wed\u2013Sat 10 am\u20135 pm; Sun 1\u20135 pm. Mon\u2013Tue closed. Winter by appointment.",
+        "Hours": "Apr 15–Dec 15: Wed–Sat 10 am–5 pm; Sun 1–5 pm. Mon–Tue closed. Winter by appointment.",
         "Access": "Barrier-free rear entrance; accessible gallery and restrooms."
       },
       "keywords": [
@@ -262,7 +262,7 @@
         {
           "from": "2026-11-28T00:00:00-05:00",
           "until": "2026-12-12T12:00:00-05:00",
-          "text": "Closed for hunting season \u00b7 reopens December 12 at noon"
+          "text": "Closed for hunting season · reopens December 12 at noon"
         }
       ],
       "keywords": [
@@ -302,7 +302,7 @@
           "url": "https://www.silverbirchesresortpa.com/"
         }
       ],
-      "blurb": "Lakefront resort with rooms, suites and cottages, plus dining at The Dock and TJ\u2019s.",
+      "blurb": "Lakefront resort with rooms, suites and cottages, plus dining at The Dock and TJ’s.",
       "url": "https://www.silverbirchesresortpa.com/",
       "facts": {
         "Address": "205 Route 507, Hawley",
@@ -394,7 +394,7 @@
       "blurb": "Coffeehouse and bakery at the Hawley Silk Mill, serving sandwiches, soups and baked goods.",
       "url": "https://www.hawleysilkmill.com/cocoon-coffee-house-hawley-pa",
       "facts": {
-        "Hours": "Daily 7:30 am\u20134 pm, Labor Day to Memorial Day; 7:30 am\u20135 pm in summer.",
+        "Hours": "Daily 7:30 am–4 pm, Labor Day to Memorial Day; 7:30 am–5 pm in summer.",
         "Phone": "570-226-6130"
       },
       "keywords": [
@@ -459,7 +459,7 @@
       "url": "https://palmyrapike.org/parks-recreation/",
       "facts": {
         "Hours": null,
-        "Season": "Warm-weather swimming; confirm the current season\u2019s dates."
+        "Season": "Warm-weather swimming; confirm the current season’s dates."
       },
       "notice": "The township page still displays 2024 beach dates. Those are not current opening hours.",
       "tags": [
@@ -668,10 +668,197 @@
       ],
       "url": "https://www.curranbrewing.com/",
       "facts": {
-        "Hours": "Fridays 4\u201310 pm, May through October",
+        "Hours": "Fridays 4–10 pm, May through October",
         "Dogs": "Dog friendly",
         "Kids": "Good for kids"
       }
+    },
+    "ov-9a38b6a1-7db": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://www.breezewoodacres.com/"
+        }
+      ],
+      "url": "https://www.breezewoodacres.com/"
+    },
+    "camp-timber-tops-1238474388": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://www.timbertops.com/"
+        }
+      ],
+      "url": "https://www.timbertops.com/"
+    },
+    "ov-30a0ba84-318": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://centralhouseresort.com/"
+        }
+      ],
+      "url": "https://centralhouseresort.com/"
+    },
+    "cove-haven-resort-964210110": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://www.covepoconoresorts.com/cove-haven-resort"
+        }
+      ],
+      "url": "https://www.covepoconoresorts.com/cove-haven-resort"
+    },
+    "ov-ba8e76db-e97": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://www.waynehistorypa.com/museums/canalparklock31"
+        }
+      ],
+      "url": "https://www.waynehistorypa.com/museums/canalparklock31"
+    },
+    "gibbons-park-575743005": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://honesdaleborough.com/departments-and-services/park-rules/gibbons-park/"
+        }
+      ],
+      "url": "https://honesdaleborough.com/departments-and-services/park-rules/gibbons-park/"
+    },
+    "ov-9294ac68-b5a": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://gpsr.nepabsa.org/"
+        }
+      ],
+      "url": "https://gpsr.nepabsa.org/"
+    },
+    "ov-ff91e97e-5bb": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://lhva.org/blog/lackawanna-river-heritage-trail-trailheads-and-trail-parking/"
+        }
+      ],
+      "url": "https://lhva.org/blog/lackawanna-river-heritage-trail-trailheads-and-trail-parking/"
+    },
+    "lake-adventure-community-association-4577380596": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://lakeadventure.net/"
+        }
+      ],
+      "url": "https://lakeadventure.net/"
+    },
+    "lake-owego-camp-7873685640": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://www.lakeowego.com/"
+        }
+      ],
+      "url": "https://www.lakeowego.com/"
+    },
+    "ov-6d00a37d-8d4": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/stay"
+        }
+      ],
+      "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/stay"
+    },
+    "ov-a50adb1b-979": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/stay"
+        }
+      ],
+      "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/stay"
+    },
+    "ov-eb8badbd-a3d": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/stay"
+        }
+      ],
+      "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/stay"
+    },
+    "the-tony-and-marie-berris-memorial-park-1372183395": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://honesdaleborough.com/departments-and-services/park-rules/the-tony-and-marie-berris-memorial-park/"
+        }
+      ],
+      "url": "https://honesdaleborough.com/departments-and-services/park-rules/the-tony-and-marie-berris-memorial-park/"
+    },
+    "ov-6128533d-557": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://waynecountyfair.com/"
+        }
+      ],
+      "url": "https://waynecountyfair.com/"
+    },
+    "woodloch-pines-resort-5739918293": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://www.woodloch.com/"
+        }
+      ],
+      "url": "https://www.woodloch.com/"
+    },
+    "promised-land-inn-7802372923": {
+      "checked": "2026-12-10",
+      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "sources": [
+        {
+          "name": "Official website",
+          "url": "https://thepromisedlandinn.com"
+        }
+      ],
+      "url": "https://thepromisedlandinn.com"
     }
   },
   "pageAliases": {

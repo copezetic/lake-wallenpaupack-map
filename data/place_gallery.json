@@ -1,5 +1,5 @@
 {
- "_note": "More pictures for a place's own page, on top of the one in food_photos.json / place_photos.json. Each is shown from the place's own website (never copied here), credited and linked to the page it is on. Chosen by eye from build_more_photos.py candidates: no logos, flyers, stock or manufacturer pictures, no third-party listing sites, no close pictures of children or guests.",
+ "_note": "More pictures for a place's own page, on top of the one in food_photos.json / place_photos.json. Each is shown from the place's own website (never copied here), credited and linked to the page it is on. Chosen by eye from build_more_photos.py candidates: no logos, flyers, stock or manufacturer pictures, no third-party listing sites, no close pictures of children or guests. Since 2026-12-10 a public place (park, launch, overlook, museum, historic district) may also show openly licensed Wikimedia Commons photographs taken at that place, marked cc, credited with author and licence and linked to the Commons page; road-sign and passing-street pictures are not used.",
  "checked": "2026-12-10",
  "photos": {
   "ov-29496025-18d": [
@@ -318,6 +318,12 @@
   "ov-1535a86b-d26": [
    {
     "name": "Greene Dreher Historical Society",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Greene-Dreher_Historical_Society%2C_PA%2C_April_2025.jpg/960px-Greene-Dreher_Historical_Society%2C_PA%2C_April_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Greene-Dreher_Historical_Society,_PA,_April_2025.jpg",
+    "credit": "Mr. Matt\u00e9, CC BY-SA 4.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
     "src": "https://www.greenedreherhs.org/wp-content/uploads/2018/01/img713.jpg",
     "page": "https://www.greenedreherhs.org/about/",
     "credit": "greenedreherhs.org"
@@ -421,6 +427,12 @@
   "honesdale-golf-club-432624706": [
    {
     "name": "Honesdale Golf Club",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Honesdale_Golf_Club%2C_Honesdale%2C_Pa_%2864984%29.jpg/960px-Honesdale_Golf_Club%2C_Honesdale%2C_Pa_%2864984%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Honesdale_Golf_Club,_Honesdale,_Pa_(64984).jpg",
+    "credit": "The Mebane Greeting Card Co., Wilkes-Barre, PA., Public domain, Wikimedia Commons",
+    "cc": 1
+   },
+   {
     "src": "https://honesdalegc.com/application/files/4815/5724/0776/05072019.jpg",
     "page": "https://honesdalegc.com/",
     "credit": "honesdalegc.com"
@@ -488,6 +500,18 @@
   "lacawac-sanctuary-700750343": [
    {
     "name": "Lacawac Sanctuary",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Flickr_-_Nicholas_T_-_Lacawac_Sanctuary_%281%29.jpg/960px-Flickr_-_Nicholas_T_-_Lacawac_Sanctuary_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Nicholas_T_-_Lacawac_Sanctuary_(1).jpg",
+    "credit": "Nicholas A. Tonelli, CC BY 2.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Flickr_-_Nicholas_T_-_Lacawac_Sanctuary_%282%29.jpg/960px-Flickr_-_Nicholas_T_-_Lacawac_Sanctuary_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Nicholas_T_-_Lacawac_Sanctuary_(2).jpg",
+    "credit": "Nicholas A. Tonelli, CC BY 2.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
     "src": "https://lacawac.org/wp-content/uploads/2025/11/connell-park-page-05-.jpg",
     "page": "https://lacawac.org/about/history/",
     "credit": "lacawac.org"
@@ -1507,6 +1531,141 @@
     "src": "https://www.thewayneinn.com/media/cache/87/f5/87f58fe4b5b36a058959b5f1f73a748b.jpg",
     "page": "https://www.thewayneinn.com/",
     "credit": "thewayneinn.com"
+   }
+  ],
+  "ov-791a4246-4db": [
+   {
+    "name": "Dorflinger Factory Museum",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Dorflinger_Factory_Museum%2C_White_Mills%2C_PA%2C_July_2026.jpg/960px-Dorflinger_Factory_Museum%2C_White_Mills%2C_PA%2C_July_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Dorflinger_Factory_Museum,_White_Mills,_PA,_July_2026.jpg",
+    "credit": "Mr. Matt\u00e9, CC BY-SA 4.0, Wikimedia Commons",
+    "cc": 1
+   }
+  ],
+  "ov-4724eac9-ec3": [
+   {
+    "name": "High Knob Summit",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Flickr_-_Nicholas_T_-_Expanse.jpg/960px-Flickr_-_Nicholas_T_-_Expanse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Nicholas_T_-_Expanse.jpg",
+    "credit": "Nicholas A. Tonelli, CC BY 2.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Flickr_-_Nicholas_T_-_Power-Lined.jpg/960px-Flickr_-_Nicholas_T_-_Power-Lined.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Nicholas_T_-_Power-Lined.jpg",
+    "credit": "Nicholas A. Tonelli, CC BY 2.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Flickr_-_Nicholas_T_-_Horizonal.jpg/960px-Flickr_-_Nicholas_T_-_Horizonal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Nicholas_T_-_Horizonal.jpg",
+    "credit": "Nicholas A. Tonelli, CC BY 2.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Flickr_-_Nicholas_T_-_Advancing.jpg/960px-Flickr_-_Nicholas_T_-_Advancing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Nicholas_T_-_Advancing.jpg",
+    "credit": "Nicholas A. Tonelli, CC BY 2.0, Wikimedia Commons",
+    "cc": 1
+   }
+  ],
+  "ov-abe255bd-afd": [
+   {
+    "name": "Honesdale Residential Historic District",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Honesdale_PA_Hist_Res_Dist_2.jpg/960px-Honesdale_PA_Hist_Res_Dist_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Honesdale_PA_Hist_Res_Dist_2.jpg",
+    "credit": "Vonsky87, CC BY-SA 3.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Honesdale_PA_Hist_Res_Dist_3.JPG/960px-Honesdale_PA_Hist_Res_Dist_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Honesdale_PA_Hist_Res_Dist_3.JPG",
+    "credit": "Vonsky87, CC BY-SA 3.0, Wikimedia Commons",
+    "cc": 1
+   }
+  ],
+  "ov-fbd0b712-4c7": [
+   {
+    "name": "Lake Wallenpaupack Dam Overlook",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Lake_Wallenpaupack_Dam_from_PA_590%2C_Nov._2026.jpg/960px-Lake_Wallenpaupack_Dam_from_PA_590%2C_Nov._2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack_Dam_from_PA_590,_Nov._2026.jpg",
+    "credit": "Mr. Matt\u00e9, CC BY-SA 4.0, Wikimedia Commons",
+    "cc": 1
+   }
+  ],
+  "lake-wallenpaupack-visitor-center-199030220": [
+   {
+    "name": "Lake Wallenpaupack Visitor Center",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Lake_Wallenpaupack%2C_Pennsylvania_%284094727825%29.jpg/960px-Lake_Wallenpaupack%2C_Pennsylvania_%284094727825%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack,_Pennsylvania_(4094727825).jpg",
+    "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Lake_Wallenpaupack%2C_Pennsylvania_%284095488292%29.jpg/960px-Lake_Wallenpaupack%2C_Pennsylvania_%284095488292%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack,_Pennsylvania_(4095488292).jpg",
+    "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Lake_Wallenpaupack%2C_Pennsylvania_%284095488190%29.jpg/960px-Lake_Wallenpaupack%2C_Pennsylvania_%284095488190%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack,_Pennsylvania_(4095488190).jpg",
+    "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Lake_Wallenpaupack%2C_Pennsylvania_%284095488566%29.jpg/960px-Lake_Wallenpaupack%2C_Pennsylvania_%284095488566%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack,_Pennsylvania_(4095488566).jpg",
+    "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons",
+    "cc": 1
+   }
+  ],
+  "ov-9bec8a65-864": [
+   {
+    "name": "Palmyra Township Public Beach",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Lake_Wallenpaupack%2C_Pennsylvania_%284095488190%29.jpg/960px-Lake_Wallenpaupack%2C_Pennsylvania_%284095488190%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack,_Pennsylvania_(4095488190).jpg",
+    "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Lake_Wallenpaupack%2C_Pennsylvania_%284094727825%29.jpg/960px-Lake_Wallenpaupack%2C_Pennsylvania_%284094727825%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack,_Pennsylvania_(4094727825).jpg",
+    "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons",
+    "cc": 1
+   }
+  ],
+  "boat-launch-1594858525": [
+   {
+    "name": "Ledgedale Recreation Area boat launch",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Early_Morning_on_the_Wallenpaupack_%2850606635458%29.jpg/960px-Early_Morning_on_the_Wallenpaupack_%2850606635458%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Early_Morning_on_the_Wallenpaupack_(50606635458).jpg",
+    "credit": "John Brighenti, CC BY 2.0, Wikimedia Commons",
+    "cc": 1
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Misty_Morning_on_the_Wallenpaupack_%2850619335426%29.jpg/960px-Misty_Morning_on_the_Wallenpaupack_%2850619335426%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Misty_Morning_on_the_Wallenpaupack_(50619335426).jpg",
+    "credit": "John Brighenti, CC BY 2.0, Wikimedia Commons",
+    "cc": 1
+   }
+  ],
+  "varden-conservation-area-12135615": [
+   {
+    "name": "Varden Conservation Area",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Varden%2C_PA_Conservation_Area_marshland%2C_Nov._2026.jpg/960px-Varden%2C_PA_Conservation_Area_marshland%2C_Nov._2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Varden,_PA_Conservation_Area_marshland,_Nov._2026.jpg",
+    "credit": "Mr. Matt\u00e9, CC BY-SA 4.0, Wikimedia Commons",
+    "cc": 1
+   }
+  ],
+  "ov-314c5729-512": [
+   {
+    "name": "Varden Conservation Area",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Varden%2C_PA_Conservation_Area_marshland%2C_Nov._2026.jpg/960px-Varden%2C_PA_Conservation_Area_marshland%2C_Nov._2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Varden,_PA_Conservation_Area_marshland,_Nov._2026.jpg",
+    "credit": "Mr. Matt\u00e9, CC BY-SA 4.0, Wikimedia Commons",
+    "cc": 1
    }
   ]
  }

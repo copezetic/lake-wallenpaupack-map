@@ -145,8 +145,11 @@ for p in PAGED:
     ph = _PH.get(p['id'])
     # more pictures, each shown from the place's own website with a credit that links to the page it is on; one that fails to load is dropped
     gal = _GAL.get(p['id'], [])
+    if not ph and gal and gal[0].get('cc'): ph, gal = gal[0], gal[1:]          # no picture of its own: the first Commons photograph leads the page
+    own = sorted({g['credit'] for g in gal if not g.get('cc')}); cc = any(g.get('cc') for g in gal)
     galh = ('<h2>Photos</h2><div class="gal">' + ''.join(f'<figure><img loading="lazy" referrerpolicy="no-referrer" src="{e(g["src"])}" alt="{e(p["name"])}, photo {i + 2 if ph else i + 1}" onerror="var f=this.parentNode,d=f.parentNode;f.remove();if(!d.children.length){{d.previousElementSibling.remove();d.nextElementSibling.remove();d.remove()}}"><a class="pc" href="{e(g["page"])}" rel="nofollow noopener">Photo: {e(g["credit"])}</a></figure>' for i, g in enumerate(gal))
-            + f'</div><p class="fine">These photographs are shown from {e(gal[0]["credit"])} and belong to that business. Run the place and want one changed or removed? <a href="/?p={e(p["id"])}&amp;claim">Claim or correct this listing</a>.</p>') if gal else ''
+            + '</div><p class="fine">' + (f'Photographs credited to {e(" and ".join(own))} are shown from that website and belong to that business. ' if own else '') + ('Photographs credited to Wikimedia Commons are used under the Creative Commons or public-domain terms named in the credit, which links to the source. ' if cc else '')
+            + f'Run the place and want one changed or removed? <a href="/?p={e(p["id"])}&amp;claim">Claim or correct this listing</a>.</p>') if gal else ''
     art = (f'<img src="{e(ph["src"])}" alt="{e(p["name"])}" referrerpolicy="no-referrer" onerror="this.remove()"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a>' if ph else
            f'<svg viewBox="{p["x"] - 6000:.0f} {p["z"] - 2200:.0f} 12000 4400" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="170" fill="#f08a5d" stroke="#fff" stroke-width="50"/></svg>')
     body = f"""<div class="hero{'' if ph else ' map'}">{art}<div class="in"><div class="kick">{e(PCAT[p['cat']])}</div><h1>{e(p['name'])}</h1><p>{e(p['kind'])}{' in ' + e(tw) if tw else ''}, on the map of Lake Wallenpaupack.</p>

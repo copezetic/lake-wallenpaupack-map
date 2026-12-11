@@ -90,6 +90,8 @@ plink = lambda pid, name=None: (f'<a href="/place/{slugs[pid]}.html">{e(name or 
 # ---- restaurants guide: a card for each place, filters, and a locator map drawn from the map's own data
 _PH = {**json.load(open('food_photos.json'))['photos'], **(json.load(open('place_photos.json'))['photos'] if os.path.exists('place_photos.json') else {})}
 _GAL = json.load(open('place_gallery.json'))['photos'] if os.path.exists('place_gallery.json') else {}
+for _k in list(_GAL):                       # a place with no lead picture of its own takes the first of its gallery, on its page and on cards
+    if _k not in _PH and _GAL[_k]: _PH[_k] = _GAL[_k][0]; _GAL[_k] = _GAL[_k][1:]
 _CC = {'water': '#2f6f8f', 'food': '#8c4a3a', 'stay': '#7a5a9a', 'nature': '#3f6b4f', 'shops': '#9a7a1c'}
 _PAL = ['#c2552d', '#3f8f6b', '#5a8fd0', '#7a5a9a', '#9a7a1c', '#b0456a', '#3f6c9c', '#7a5a3a', '#6b7b84']
 _IK = [(r'Marina', '⚓'), (r'Beach', '🏖️'), (r'Boat|launch', '🚤'), (r'Camp|RV', '⛺'), (r'Golf', '⛳'), (r'[Mm]useum|Historic', '🏛️'), (r'Farm', '🚜'), (r'Art', '🎨'), (r'Music', '🎵'), (r'Amusement', '🎡'), (r'Fuel|Gas station', '⛽'), (r'Grocery', '🛒'), (r'Beer distributor', '🍺'), (r'Wine and spirits', '🍷')]

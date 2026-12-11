@@ -1,6 +1,6 @@
 {
-  "version": "792cf1a6c85f529a",
-  "bytes": 53728244,
+  "version": "3225263e26fbad3f",
+  "bytes": 53691390,
   "files": [
     "./",
     "access.json",
@@ -58,7 +58,6 @@
     "event/acoustic-bluegrass-jam.html",
     "event/annual-ritz-holiday-concert.html",
     "event/author-signing-at-bluebird-bookstore.html",
-    "event/author-talk-with-evan-brooke.html",
     "event/breakfast-with-santa-fundraiser.html",
     "event/breakfast-with-santa.html",
     "event/build-a-blind-date-with-a-book-workshop.html",

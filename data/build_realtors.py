@@ -29,37 +29,41 @@ FIX = {'Jack Gomez (Go with Gomez)': {'a': '1226 Hamlin Hwy', 't': 'Lake Ariel',
  'Bridget Gelderman': {'a': '2456 Route 6', 't': 'Hawley'}, 'Iron Valley Real Estate Innovate': {'a': '2456 Route 6'},   # (address written the way the office writes it)
   # the office's own postal town, as it asked 2026-12-09
  # 2026-12-10: the brokerage (Karen Field, by email) says both now work from its Hawley office, 2456 Route 6
- 'Debbie Friese, Broker Associate': {'a': '2456 Route 6', 't': 'Hawley', 'lat': 41.44309, 'lon': -75.1775}, 'Kevin Orr': {'a': '2456 Route 6', 't': 'Hawley', 'lat': 41.44309, 'lon': -75.1775}}
+ 'Debbie Friese, Broker Associate': {'a': '2456 Route 6', 't': 'Hawley', 'lat': 41.44309, 'lon': -75.1775, 'url': 'https://debbiefriese.ironvalleyrealestate.com/'},      # web pages as the brokerage gave them 2026-12-11
+ 'Kevin Orr': {'a': '2456 Route 6', 't': 'Hawley', 'lat': 41.44309, 'lon': -75.1775, 'url': 'https://kevinorr.ironvalleyrealestate.com/'}}
 # Iron Valley Real Estate Innovate's own agent list, sent by the brokerage (Rachel Thompson, by email 2026-12-10): name, mobile and
 # the office each works from. Not in the map data, so added here as given. Debbie Friese and Kevin Orr are already listed above.
 IV = 'Iron Valley Real Estate Innovate'
 IVO = {'H': ('2456 Route 6', 'Hawley', 41.44309, -75.1775), 'N': ('501 Main St', 'Honesdale', 41.56948, -75.25406), 'L': ('110 Hemlock Farms Rd', 'Lords Valley', 41.34681, -75.04521)}
-ADD = [(n, ph, o) for n, ph, o in (l.split('|') for l in '''Alyson Burkavage|5704703469|N
-Caleb Vogler|5703522322|H
-Carly Seana|5702418314|N
-Corinna Huelbig|8458935565|H
-Cynthia Blanchard|3177276201|L
-Ethel Schmitt|5704930570|H
-Irene Englert|5704707603|H
-Jennifer Simpson|5704701077|H
-Jerry Romanik|5702414080|H
-Jill Saylor|5705044437|H
-Joe Scarpaci|5704990185|H
-Joey Ward|5706047004|H
-Kristina McMenimon|9144202968|L
-Lindsey Bamford|5703526889|N
-Maryann Collins|7186894724|L
-Michele Talbot|9147723742|L
-Megan Gustafson|5702800377|N
-Michael Wheatley|5703900370|H
-Pam Wheatley|5709724323|H
-Peter Schmitt|5703522656|H
-Richard Caridi|5704700920|L
-Scott Reinhart|2723895095|H
-Tina Haser|4843573871|H
-Tom Kelly|5704930085|H
-Trudessa Batzel|5706162090|N
-Al Ryan|5702418075|H'''.split('\n'))]
+# 2026-12-11 (Rachel Thompson, by email): each agent's own web page, Jessica Beers-Hindley added, and Corinna's surname corrected to
+# Muller-Huelbig. Corinna and Scott Reinhart stay at Hawley, as Karen Field asked on 2026-12-10 (the sheet still shows Lords Valley).
+ADD = [(n, ph, o, 'https://' + u + '/') for n, ph, o, u in (l.split('|') for l in '''Alyson Burkavage|5704703469|N|alysonburkavage.ironvalleyrealestate.com
+Caleb Vogler|5703522322|H|calebvogler.ironvalleyrealestate.com
+Carly Seana|5702418314|N|carlyseana.ironvalleyrealestate.com
+Corinna Muller-Huelbig|8458935565|H|corinnamullerhuelbig.ironvalleyrealestate.com
+Cynthia Blanchard|3177276201|L|cynthiablanchard.ironvalleyrealestate.com
+Ethel Schmitt|5704930570|H|ethelschmitt.ironvalleyrealestate.com
+Irene Englert|5704707603|H|ireneenglert.ironvalleyrealestate.com
+Jennifer Simpson|5704701077|H|jennifersimpson.ironvalleyrealestate.com
+Jerry Romanik|5702414080|H|www.geldermangroup.com
+Jessica Beers-Hindley|5705614572|N|jessicabeershindley.ironvalleyrealestate.com
+Jill Saylor|5705044437|H|jillsaylor.ironvalleyrealestate.com
+Joe Scarpaci|5704990185|H|josephscarpaci.ironvalleyrealestate.com
+Joey Ward|5706047004|H|josephward.ironvalleyrealestate.com
+Kristina McMenimon|9144202968|L|kristinamcmenimon.ironvalleyrealestate.com
+Lindsey Bamford|5703526889|N|lindseybamford.ironvalleyrealestate.com
+Maryann Collins|7186894724|L|maryanncollins.ironvalleyrealestate.com
+Michele Talbot|9147723742|L|micheletalbot.ironvalleyrealestate.com
+Megan Gustafson|5702800377|N|megangustafson.ironvalleyrealestate.com
+Michael Wheatley|5703900370|H|michaelwheatley.ironvalleyrealestate.com
+Pam Wheatley|5709724323|H|pamelawheatley.ironvalleyrealestate.com
+Peter Schmitt|5703522656|H|peterschmitt.ironvalleyrealestate.com
+Richard Caridi|5704700920|L|richcaridi.ironvalleyrealestate.com
+Scott Reinhart|2723895095|H|scottreinhart.ironvalleyrealestate.com
+Tina Haser|4843573871|H|tinahaser.ironvalleyrealestate.com
+Tom Kelly|5704930085|H|thomaskelly.ironvalleyrealestate.com
+Trudessa Batzel|5706162090|N|trudessabatzel.ironvalleyrealestate.com
+Al Ryan|5702418075|H|alfredryan.ironvalleyrealestate.com'''.split('\n'))]
 # the brokerage each agent or team is with, and where that was read (the agent's own site unless noted). An agent with no entry
 # shows no brokerage rather than a guess. Offices and brokerages themselves are not in this table.
 FIRM = json.load(open('realtor_firms.json'))['firms']
@@ -81,7 +85,7 @@ for l in open('places_overture.geojsonl'):
     fx = FIX.get(n, {}); a, t, ph, url = fx.get('a', a), fx.get('t', t), fx.get('ph', ph), fx.get('url', url)
     lat, lon = fx.get('lat', lat), fx.get('lon', lon)
     rows.append({'n': n, 'k': 'agent' if n in FIRM or n in ('Bud Smitchel',) else 'office', 'f': (FIRM.get(n) or {}).get('firm', ''), 'a': a, 't': t, 'ph': ph, 'url': url, 'lat': round(lat, 5), 'lon': round(lon, 5), 'c': p.get('confidence') or 0})
-for n, ph, o in ADD: rows.append({'n': n, 'k': 'agent', 'f': IV, 'a': IVO[o][0], 't': IVO[o][1], 'ph': '+1' + ph, 'url': '', 'lat': IVO[o][2], 'lon': IVO[o][3], 'c': 1})
+for n, ph, o, u in ADD: rows.append({'n': n, 'k': 'agent', 'f': IV, 'a': IVO[o][0], 't': IVO[o][1], 'ph': '+1' + ph, 'url': u, 'lat': IVO[o][2], 'lon': IVO[o][3], 'c': 1})
 out, seen = [], set()
 for r in sorted(rows, key=lambda r: (-bool(r['url']), -r['c'])):        # of two listings with one name and phone, keep the fuller
     k = (r['n'].lower(), r['ph'])

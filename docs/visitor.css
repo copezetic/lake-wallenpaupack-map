@@ -31,3 +31,10 @@ body.embed #nav,body.tour #nav,body.riding #nav{display:none!important}
 .search-note{margin:0;padding:8px 12px;font:12px/1.4 system-ui,sans-serif;color:var(--ink-soft);border-bottom:1px solid var(--rule)}body.is-offline #panel{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
 
 .navmenu a.chip{text-decoration:none;display:inline-flex;align-items:center}
+@media (max-width:760px){
+ .title p{display:none}
+ #nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-12px;padding-right:12px}#nav::-webkit-scrollbar{display:none}
+ #nav details,#nav>.navbtn{flex:none}#nav details>summary,#nav>.navbtn{white-space:nowrap}
+ #nav .navmenu{position:fixed;left:12px;top:auto;margin-top:6px}
+ #credit{right:104px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}#credit::-webkit-scrollbar{display:none}#credit br{display:none}
+}

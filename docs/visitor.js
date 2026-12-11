@@ -93,13 +93,13 @@ export function initVisitor(c) {
   function addStops(stops){const before=trip.stops.length;trip=cleanTrip({...trip,stops:[...trip.stops,...stops]},ids);persist();updateCount();say(`${trip.stops.length-before} places added to your weekend.${trip.stops.length===30?' Maximum 30 places.':''}`);}
   hooks.addStops=addStops;
   hooks.place = p => {
-    const acts=panel.querySelector('.acts'); const b=document.createElement('button');b.className='btn';b.id='savePlace';b.textContent=trip.stops.includes(p.id)?'Saved · remove':'Save to weekend';b.setAttribute('aria-pressed',String(trip.stops.includes(p.id)));acts.append(b);b.onclick=()=>{savePlace(p.id);b.textContent=trip.stops.includes(p.id)?'Saved · remove':'Save to weekend';b.setAttribute('aria-pressed',String(trip.stops.includes(p.id)));};
+    const actsAll=panel.querySelectorAll('.acts'), acts=actsAll[actsAll.length-1]; const b=document.createElement('button');b.className='btn';b.id='savePlace';b.textContent=trip.stops.includes(p.id)?'Saved · remove':'Save to weekend';b.setAttribute('aria-pressed',String(trip.stops.includes(p.id)));acts.append(b);b.onclick=()=>{savePlace(p.id);b.textContent=trip.stops.includes(p.id)?'Saved · remove':'Save to weekend';b.setAttribute('aria-pressed',String(trip.stops.includes(p.id)));};
     const detail=document.createElement('div');detail.className='source-note';
     detail.innerHTML = p.sources?.length ? `Details checked ${esc(p.checked || '')} against ${p.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name || 'source')}</a>`).join(', ')}. ${esc(p.checkedNote || 'Hours and seasonal access can change.')}` : 'Public map data; details have not been individually checked.';
     if(p.notice){const n=document.createElement('p');n.className='notice';n.textContent=p.notice;panel.querySelector('h2').after(n);}
     acts.before(detail);
     if(p.gallery){const a=document.createElement('a');a.className='btn';a.textContent='Official photo gallery';a.href=p.gallery;a.target='_blank';a.rel='noopener';acts.append(a);}
-    const phone=(p.facts||[]).find(f=>f[0]==='Phone')?.[1];if(phone){const a=document.createElement('a');a.className='btn';a.textContent='Call';a.href='tel:'+phone.replace(/[^+0-9]/g,'');acts.append(a);}
+    const phone=(p.facts||[]).find(f=>f[0]==='Phone')?.[1];if(phone&&!panel.querySelector('a[href^="tel:"]')){const a=document.createElement('a');a.className='btn';a.textContent='Call';a.href='tel:'+phone.replace(/[^+0-9]/g,'');acts.append(a);}
     const report=document.createElement('button');report.className='lnk';report.textContent='Report a problem';report.id='reportProblem';report.onclick=()=>reportSheet(p);panel.append(report);
     if(mapFilter){const back=document.createElement('button');back.className='btn';back.textContent=collectionBack?'Back to collection':'Back to results';back.onclick=()=>collectionBack?collectionBack():listSheet(searchText);acts.append(back);}
   };
@@ -146,3 +146,5 @@ export function initVisitor(c) {
   updateCount(); if(shared)tripSheet(true);if(Q.has('weekend'))tripSheet();if(Q.has('offline'))offlineSheet();
   return {tripSheet};
 }
+// On a phone the floating button opens the ideas sheet; the header button of the same name opens the full guide page.
+if(innerWidth<=760){const t=document.getElementById('vgTab');if(t)t.textContent='Ideas';}

@@ -1,0 +1,1513 @@
+{
+ "_note": "More pictures for a place's own page, on top of the one in food_photos.json / place_photos.json. Each is shown from the place's own website (never copied here), credited and linked to the page it is on. Chosen by eye from build_more_photos.py candidates: no logos, flyers, stock or manufacturer pictures, no third-party listing sites, no close pictures of children or guests.",
+ "checked": "2026-12-10",
+ "photos": {
+  "ov-29496025-18d": [
+   {
+    "name": "Akwaaba Bed and Breakfast",
+    "src": "https://www.akwaaba.com/wp-content/uploads/home-layout-left-booklyn.jpg",
+    "page": "https://www.akwaaba.com",
+    "credit": "akwaaba.com"
+   },
+   {
+    "src": "https://www.akwaaba.com/wp-content/uploads/home-layout-right-pa.jpg",
+    "page": "https://www.akwaaba.com",
+    "credit": "akwaaba.com"
+   },
+   {
+    "src": "https://www.akwaaba.com/wp-content/uploads/home-layout-left-poconos.jpg",
+    "page": "https://www.akwaaba.com",
+    "credit": "akwaaba.com"
+   },
+   {
+    "src": "https://www.akwaaba.com/wp-content/uploads/home-rotation-01.jpg",
+    "page": "https://www.akwaaba.com",
+    "credit": "akwaaba.com"
+   },
+   {
+    "src": "https://www.akwaaba.com/wp-content/uploads/header-brooklyn-gallery.jpg",
+    "page": "https://www.akwaaba.com/photo-gallery-ny",
+    "credit": "akwaaba.com"
+   },
+   {
+    "src": "https://www.akwaaba.com/wp-content/uploads/slider/cache/1a19b5d1ffdc97e57b99cfa35c55f463/gallery-brooklyn-01.jpg",
+    "page": "https://www.akwaaba.com/photo-gallery-ny",
+    "credit": "akwaaba.com"
+   }
+  ],
+  "ov-3619a201-087": [
+   {
+    "name": "Arro Farm",
+    "src": "https://arro.farm/cdn/shop/files/535836222_10162734832636208_9222112286805389169_n.jpg?v=1772473357",
+    "page": "https://arro.farm/",
+    "credit": "arro.farm"
+   }
+  ],
+  "ov-5214c41e-f7a": [
+   {
+    "name": "Art on the Edge",
+    "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/untitled-design---2025-05-06t163021_083-681a7258951b7.png",
+    "page": "https://www.hawleysilkmill.com/hawley-silk-mill-hawley-pa",
+    "credit": "hawleysilkmill.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-about-originsandarchitecture-67fe5d442ee47.webp",
+    "page": "https://www.hawleysilkmill.com/about",
+    "credit": "hawleysilkmill.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-about-earlyoperationsandfire-67fe5d15c1e11.webp",
+    "page": "https://www.hawleysilkmill.com/about",
+    "credit": "hawleysilkmill.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-about-newownersandindustryshifts-67fe5cb9d2032.webp",
+    "page": "https://www.hawleysilkmill.com/about",
+    "credit": "hawleysilkmill.com"
+   }
+  ],
+  "ov-55645d60-0f2": [
+   {
+    "name": "BlueThumb Blueberries",
+    "src": "https://images.squarespace-cdn.com/content/v1/6860697f8e5c17256298a12b/2b7c581b-af48-4502-8f26-8ea8247bce69/IMG_8315.jpg",
+    "page": "https://www.bluethumbblueberries.com/",
+    "credit": "bluethumbblueberries.com"
+   }
+  ],
+  "cc-at-woodloch-springs-689050736": [
+   {
+    "name": "CC at Woodloch Springs",
+    "src": "https://www.woodloch.com/wp-content/uploads/2024/11/09_2024_SPRINGS_COURSE_SUNSET_BY_ANDREA_KILLAM-8-1024x683.jpg",
+    "page": "https://www.woodloch.com/golf-spa/golf/",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2023/05/golf-springs-sunset_0000s_0001_Golf-Hole-14-edited-1.jpg",
+    "page": "https://www.woodloch.com/golf-spa/golf/",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2024/11/2024_GOLF_AND_GRILLE_ROOM_BY_ANDREA_KILLAM-71.jpg",
+    "page": "https://www.woodloch.com/golf-spa/golf/",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2021/03/golf-academy-virtual-springs_0003_TouzonGolf001.jpg",
+    "page": "https://www.woodloch.com/golf-spa/tournaments-results/",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2024/12/2024_GOLF_AND_GRILLE_ROOM_BY_ANDREA_KILLAM-53-1024x683.jpg",
+    "page": "https://www.woodloch.com/golf-spa/golf/",
+    "credit": "woodloch.com"
+   }
+  ],
+  "ov-8d882d02-98f": [
+   {
+    "name": "Calkins Creamery",
+    "src": "https://images.squarespace-cdn.com/content/v1/6387cb705120c16688e1c573/f9e4005f-3048-46e2-a1a3-102fa7fbc1e4/Highland+Farm_Home+of+Calkins+Creamery_Honesdale+PA.jpg",
+    "page": "https://calkinscreamery.com/",
+    "credit": "calkinscreamery.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/6387cb705120c16688e1c573/1677952483819-IUK6K0ZKQ5UI01NJWS5Y/Cows%2Bat%2BCalkins%2BCreamery%2BHonesdale%2BPA.jpg",
+    "page": "https://calkinscreamery.com/",
+    "credit": "calkinscreamery.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/6387cb705120c16688e1c573/72fc97a7-8e46-4904-930d-84b5ef80d2fe/Calkins+Creamery+Highland+Farm.jpg",
+    "page": "https://calkinscreamery.com/",
+    "credit": "calkinscreamery.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/6387cb705120c16688e1c573/7d9674c0-559c-454d-99f5-084aaaf8cbff/Calkins+Creamery+Vampire+Slayer+Cheese.jpg",
+    "page": "https://calkinscreamery.com/",
+    "credit": "calkinscreamery.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/6387cb705120c16688e1c573/fd70ced5-2c15-4123-ab86-6a24f2fdecef/Noble+Road_Calkins+Creamery+Cheese_Honesdale+PA.jpg",
+    "page": "https://calkinscreamery.com/",
+    "credit": "calkinscreamery.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/6387cb705120c16688e1c573/950d269c-0e19-42a2-bbe8-3988fd2a60ee/Fallsdale+Meadow_Calkins+Creamery+Cheese_Honesdale+PA.jpg",
+    "page": "https://calkinscreamery.com/",
+    "credit": "calkinscreamery.com"
+   }
+  ],
+  "ov-54a71ba3-329": [
+   {
+    "name": "Camp Havaya",
+    "src": "https://camphavaya.org/wp-content/uploads/2024/08/Copy-of-7-28-23_Photos_Z-47.jpg",
+    "page": "https://camphavaya.org/about/visiting-camp/",
+    "credit": "camphavaya.org"
+   }
+  ],
+  "ov-50fa4ef4-631": [
+   {
+    "name": "Camp Ladore",
+    "src": "https://ladore.org/wp-content/uploads/2024/08/Lodge-drone-2048x1152.jpg",
+    "page": "https://ladore.org/",
+    "credit": "ladore.org"
+   }
+  ],
+  "ov-812fe9f6-1f1": [
+   {
+    "name": "Camp Seneca Lake",
+    "src": "https://senecalake.com/wp-content/uploads/2023/12/Screenshot-2023-12-20-at-8.28.18-PM.png",
+    "page": "https://senecalake.com/",
+    "credit": "senecalake.com"
+   }
+  ],
+  "carini-brick-oven-cafe-7836352315": [
+   {
+    "name": "Carini Brick Oven Cafe",
+    "src": "https://carinibrickoven.com/wp-content/uploads/2020/01/Carini-Brick-Oven-Cafe-outside-scaled.jpg",
+    "page": "https://carinibrickoven.com/photo-gallery/",
+    "credit": "carinibrickoven.com"
+   },
+   {
+    "src": "https://carinibrickoven.com/wp-content/uploads/2020/01/Carini-Brick-Oven-Cafe-inside-3-scaled.jpg",
+    "page": "https://carinibrickoven.com/",
+    "credit": "carinibrickoven.com"
+   },
+   {
+    "src": "https://carinibrickoven.com/wp-content/uploads/2020/01/Carini-Brick-Oven-Cafe-inside-2-scaled.jpg",
+    "page": "https://carinibrickoven.com/",
+    "credit": "carinibrickoven.com"
+   },
+   {
+    "src": "https://carinibrickoven.com/wp-content/uploads/2020/01/Carini-Brick-Oven-Cafe-inside-5-scaled.jpg",
+    "page": "https://carinibrickoven.com/",
+    "credit": "carinibrickoven.com"
+   },
+   {
+    "src": "https://carinibrickoven.com/wp-content/uploads/2020/01/Carini-Brick-Oven-Cafe-inside-1-scaled.jpg",
+    "page": "https://carinibrickoven.com/photo-gallery/",
+    "credit": "carinibrickoven.com"
+   },
+   {
+    "src": "https://carinibrickoven.com/wp-content/uploads/2020/01/Carini-Brick-Oven-Cafe-inside-4-scaled.jpg",
+    "page": "https://carinibrickoven.com/",
+    "credit": "carinibrickoven.com"
+   }
+  ],
+  "ov-f69c80f1-be2": [
+   {
+    "name": "China Castle Restaurant",
+    "src": "https://images.eatermenu.com/banners/Chinese/banner3.jpg",
+    "page": "https://chinacastlehonesdale.com/",
+    "credit": "chinacastlehonesdale.com"
+   },
+   {
+    "src": "https://images.eatermenu.com/banners/Chinese/banner1.jpg",
+    "page": "https://chinacastlehonesdale.com/",
+    "credit": "chinacastlehonesdale.com"
+   }
+  ],
+  "cocoon-coffeehouse-12386300565": [
+   {
+    "name": "Cocoon Coffeehouse",
+    "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-about-originsandarchitecture-67fe5d442ee47.webp",
+    "page": "https://www.hawleysilkmill.com/about",
+    "credit": "hawleysilkmill.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-about-newownersandindustryshifts-67fe5cb9d2032.webp",
+    "page": "https://www.hawleysilkmill.com/about",
+    "credit": "hawleysilkmill.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-about-earlyoperationsandfire-67fe5d15c1e11.webp",
+    "page": "https://www.hawleysilkmill.com/about",
+    "credit": "hawleysilkmill.com"
+   }
+  ],
+  "ov-dc0124b5-d86": [
+   {
+    "name": "Elegante Restaurant & Pizzeria",
+    "src": "https://images.squarespace-cdn.com/content/v1/63c5d6dae81e4709fff3570d/faeb3203-9ff2-48cb-90db-9577ed9ed647/pizza1.jpg",
+    "page": "https://www.elegantehonesdale.com/",
+    "credit": "elegantehonesdale.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/63c5d6dae81e4709fff3570d/29e56f45-0917-4c00-90e9-01a67ef94005/pizza2.jpg",
+    "page": "https://www.elegantehonesdale.com/menu",
+    "credit": "elegantehonesdale.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/63c5d6dae81e4709fff3570d/848f239a-2c24-4fcb-aafb-0fecf2d8da7e/rolls2.jpg",
+    "page": "https://www.elegantehonesdale.com/menu",
+    "credit": "elegantehonesdale.com"
+   }
+  ],
+  "ov-9778315f-ab2": [
+   {
+    "name": "Four Seasons For Fun Bed and Breakfast",
+    "src": "https://www.fourseasonsforfun.com/sites/fourseasonsforfun.com/files/imagecache/slideshow/UserFiles/Image/Headers/01.webp",
+    "page": "https://www.fourseasonsforfun.com/",
+    "credit": "fourseasonsforfun.com"
+   },
+   {
+    "src": "https://www.fourseasonsforfun.com/sites/fourseasonsforfun.com/files/imagecache/slideshow/UserFiles/Image/Headers/02.webp",
+    "page": "https://www.fourseasonsforfun.com/",
+    "credit": "fourseasonsforfun.com"
+   },
+   {
+    "src": "https://www.fourseasonsforfun.com/sites/fourseasonsforfun.com/files/imagecache/slideshow/UserFiles/Image/Headers/03.webp",
+    "page": "https://www.fourseasonsforfun.com/",
+    "credit": "fourseasonsforfun.com"
+   },
+   {
+    "src": "https://www.fourseasonsforfun.com/sites/fourseasonsforfun.com/files/imagecache/slideshow/UserFiles/Image/Headers/06.webp",
+    "page": "https://www.fourseasonsforfun.com/",
+    "credit": "fourseasonsforfun.com"
+   },
+   {
+    "src": "https://www.fourseasonsforfun.com/sites/fourseasonsforfun.com/files/imagecache/slideshow/UserFiles/Image/Headers/04.webp",
+    "page": "https://www.fourseasonsforfun.com/",
+    "credit": "fourseasonsforfun.com"
+   },
+   {
+    "src": "https://www.fourseasonsforfun.com/sites/fourseasonsforfun.com/files/imagecache/slideshow/UserFiles/Image/Headers/Four-Seasons-For-Fun-Themed-getaway-2.jpg",
+    "page": "https://www.fourseasonsforfun.com/",
+    "credit": "fourseasonsforfun.com"
+   }
+  ],
+  "ov-ccae6b29-a37": [
+   {
+    "name": "Gertrude Hawk Chocolates",
+    "src": "https://gertrudehawkchocolates.com/media/wysiwyg/Layer_970.jpg",
+    "page": "https://gertrudehawkchocolates.com/about-us",
+    "credit": "gertrudehawkchocolates.com"
+   },
+   {
+    "src": "https://gertrudehawkchocolates.com/media/wysiwyg/Layer_968.jpg",
+    "page": "https://gertrudehawkchocolates.com/about-us",
+    "credit": "gertrudehawkchocolates.com"
+   },
+   {
+    "src": "https://gertrudehawkchocolates.com/media/wysiwyg/Eggs_Magento.jpg",
+    "page": "https://gertrudehawkchocolates.com/",
+    "credit": "gertrudehawkchocolates.com"
+   },
+   {
+    "src": "https://gertrudehawkchocolates.com/media/wysiwyg/Smidgen_BlockMagento.jpg",
+    "page": "https://gertrudehawkchocolates.com/",
+    "credit": "gertrudehawkchocolates.com"
+   }
+  ],
+  "ov-b17ca0c7-e2d": [
+   {
+    "name": "Gigi\u2019s Coffee House",
+    "src": "https://www.woodloch.com/wp-content/uploads/2021/05/gigis-coffee-house-spotlight.jpg",
+    "page": "https://www.woodloch.com/quick-bites-and-grocery/",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2026/06/food_0000_IMG_8608.jpg",
+    "page": "https://www.woodloch.com/quick-bites-and-grocery/",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2021/05/gigis-coffee-house-spotlight_0001_DSCF2261-1.jpg",
+    "page": "https://www.woodloch.com/quick-bites-and-grocery/",
+    "credit": "woodloch.com"
+   }
+  ],
+  "ov-1535a86b-d26": [
+   {
+    "name": "Greene Dreher Historical Society",
+    "src": "https://www.greenedreherhs.org/wp-content/uploads/2018/01/img713.jpg",
+    "page": "https://www.greenedreherhs.org/about/",
+    "credit": "greenedreherhs.org"
+   },
+   {
+    "src": "https://www.greenedreherhs.org/wp-content/uploads/2018/01/img-D377-1024x622.jpg",
+    "page": "https://www.greenedreherhs.org/about/our-mission-history/",
+    "credit": "greenedreherhs.org"
+   }
+  ],
+  "ov-a3de0a6c-d94": [
+   {
+    "name": "Greene-Dreher-Sterling Fair",
+    "src": "https://gdsfair.org/wp-content/uploads/2025/07/gds-fair-demo-derby.jpg",
+    "page": "https://gdsfair.org/",
+    "credit": "gdsfair.org"
+   },
+   {
+    "src": "https://gdsfair.org/wp-content/uploads/2025/08/IMG_7207-800X533.jpg",
+    "page": "https://gdsfair.org/",
+    "credit": "gdsfair.org"
+   }
+  ],
+  "ov-edd51a65-c29": [
+   {
+    "name": "Gresham's Lake View Motel",
+    "src": "https://www.greshamsmotel.com/assets/images/img-5610a-1080x810.jpg",
+    "page": "http://www.greshamsmotel.com",
+    "credit": "greshamsmotel.com"
+   },
+   {
+    "src": "https://www.greshamsmotel.com/assets/images/c799b29b.webp",
+    "page": "http://www.greshamsmotel.com",
+    "credit": "greshamsmotel.com"
+   }
+  ],
+  "ov-7667c49e-6f5": [
+   {
+    "name": "Hearty Hill Farm",
+    "src": "https://images.squarespace-cdn.com/content/v1/658c6ce84653aa6a5c29ffd1/2f400ab8-5f7a-4fd2-8500-97b2523a821b/hearty+hill+farm+at+monroe+farmers+market+2024.jpg",
+    "page": "https://www.heartyhillfarm.com/about-us",
+    "credit": "heartyhillfarm.com"
+   }
+  ],
+  "ov-cd22cda3-f2c": [
+   {
+    "name": "Here & Now Brewing Company",
+    "src": "https://images.squarespace-cdn.com/content/v1/68a5f9043403625ee8e15927/6c4f0911-2398-4c10-a473-3ed87acdd665/Dining+Room",
+    "page": "https://www.hereandnowbrewing.com/",
+    "credit": "hereandnowbrewing.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/68a5f9043403625ee8e15927/b2158276-35ee-4466-bda0-a91bc5a23700/DN-TTD-WAY-HereNowBrewing-34.jpg",
+    "page": "https://www.hereandnowbrewing.com/",
+    "credit": "hereandnowbrewing.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/68a5f9043403625ee8e15927/fd2ba58e-3c27-4e50-a306-977dd84453ec/Beer+on+Bar",
+    "page": "https://www.hereandnowbrewing.com/",
+    "credit": "hereandnowbrewing.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/68a5f9043403625ee8e15927/37117b79-16d1-4c56-990c-fa0a5ec4ad85/2e947453-9f76-4987-ae1d-52fb5d90659e.jpeg",
+    "page": "https://www.hereandnowbrewing.com/",
+    "credit": "hereandnowbrewing.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/68a5f9043403625ee8e15927/f4efdb1c-8a30-44c6-aae1-6d0f750e78d8/here-and-now-growler-bar-honesdale.jpg",
+    "page": "https://www.hereandnowbrewing.com/",
+    "credit": "hereandnowbrewing.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/68a5f9043403625ee8e15927/5a305d5b-4959-4392-97ac-56ee69dc7f2c/5U1A7211-Enhanced-NR_Eat.jpg",
+    "page": "https://www.hereandnowbrewing.com/",
+    "credit": "hereandnowbrewing.com"
+   }
+  ],
+  "honesdale-pocono-koa-1236539027": [
+   {
+    "name": "Honesdale / Pocono KOA",
+    "src": "https://koa.com/content/campgrounds/honesdale-pocono/backgrounds/38184background0ea2fc81-038b-487b-8112-bdae9a0c5905.JPG?preset=heroimage",
+    "page": "https://koa.com/campgrounds/honesdale-pocono/",
+    "credit": "koa.com"
+   },
+   {
+    "src": "https://koa.com/content/campgrounds/honesdale-pocono/activities/38184activity17c60876-c9eb-4077-9a3d-c7407a8b8283.jpg?preset=heroimagecropped",
+    "page": "https://koa.com/campgrounds/honesdale-pocono/",
+    "credit": "koa.com"
+   },
+   {
+    "src": "https://koa.com/content/campgrounds/honesdale-pocono/activities/38184activity2e1918fe-7dcf-4e2c-8e4a-5e99c7ed3561.jpg?preset=heroimagecropped",
+    "page": "https://koa.com/campgrounds/honesdale-pocono/",
+    "credit": "koa.com"
+   },
+   {
+    "src": "https://koa.com/content/campgrounds/honesdale-pocono/activities/38184activity8b480e4d-3391-40fc-bf10-5ad84a27a042.jpg?preset=heroimagecropped",
+    "page": "https://koa.com/campgrounds/honesdale-pocono/",
+    "credit": "koa.com"
+   }
+  ],
+  "honesdale-golf-club-432624706": [
+   {
+    "name": "Honesdale Golf Club",
+    "src": "https://honesdalegc.com/application/files/4815/5724/0776/05072019.jpg",
+    "page": "https://honesdalegc.com/",
+    "credit": "honesdalegc.com"
+   },
+   {
+    "src": "https://honesdalegc.com/application/files/8915/8878/8194/AR-200509915.jpg",
+    "page": "https://honesdalegc.com/",
+    "credit": "honesdalegc.com"
+   }
+  ],
+  "ov-04134d5b-ee4": [
+   {
+    "name": "Hunter Valley Restaurant",
+    "src": "https://huntervalleyrestaurant.com/assets/images/opening.webp",
+    "page": "https://huntervalleyrestaurant.com/",
+    "credit": "huntervalleyrestaurant.com"
+   }
+  ],
+  "ov-cc2c116c-bfd": [
+   {
+    "name": "Journey's End Farm Camp",
+    "src": "https://images.squarespace-cdn.com/content/v1/5521c706e4b04cf2fe2936ae/1601857557983-6HWMPVAJJ1V4TYHFVEHJ/IMG_5513.jpg",
+    "page": "https://www.journeysendfarm.org/about-maple",
+    "credit": "journeysendfarm.org"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5521c706e4b04cf2fe2936ae/1612045238070-3621T0V9XUQQGQIJC9XW/fullsizeoutput_582.jpeg",
+    "page": "https://www.journeysendfarm.org/about",
+    "credit": "journeysendfarm.org"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5521c706e4b04cf2fe2936ae/1601856470965-AU7RB25IZW1GBR5DWRJT/IMG_7210.JPG",
+    "page": "https://www.journeysendfarm.org/about-maple",
+    "credit": "journeysendfarm.org"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5521c706e4b04cf2fe2936ae/1573587552381-YL9BDW08HO9X3IGNJ6EE/JourneysEndFarmFeb18+002.JPG",
+    "page": "https://www.journeysendfarm.org/about-maple",
+    "credit": "journeysendfarm.org"
+   }
+  ],
+  "ov-72f07e37-481": [
+   {
+    "name": "Kampgrounds Of America",
+    "src": "https://koa.com/content/campgrounds/honesdale-pocono/backgrounds/38184background0ea2fc81-038b-487b-8112-bdae9a0c5905.JPG?preset=heroimage",
+    "page": "https://koa.com/campgrounds/honesdale-pocono/",
+    "credit": "koa.com"
+   },
+   {
+    "src": "https://koa.com/content/campgrounds/honesdale-pocono/activities/38184activity17c60876-c9eb-4077-9a3d-c7407a8b8283.jpg?preset=heroimagecropped",
+    "page": "https://koa.com/campgrounds/honesdale-pocono/",
+    "credit": "koa.com"
+   },
+   {
+    "src": "https://koa.com/content/campgrounds/honesdale-pocono/activities/38184activity2e1918fe-7dcf-4e2c-8e4a-5e99c7ed3561.jpg?preset=heroimagecropped",
+    "page": "https://koa.com/campgrounds/honesdale-pocono/",
+    "credit": "koa.com"
+   },
+   {
+    "src": "https://koa.com/content/campgrounds/honesdale-pocono/activities/38184activity8b480e4d-3391-40fc-bf10-5ad84a27a042.jpg?preset=heroimagecropped",
+    "page": "https://koa.com/campgrounds/honesdale-pocono/",
+    "credit": "koa.com"
+   }
+  ],
+  "lacawac-sanctuary-700750343": [
+   {
+    "name": "Lacawac Sanctuary",
+    "src": "https://lacawac.org/wp-content/uploads/2025/11/connell-park-page-05-.jpg",
+    "page": "https://lacawac.org/about/history/",
+    "credit": "lacawac.org"
+   },
+   {
+    "src": "https://lacawac.org/wp-content/uploads/2025/11/connell-park-page-08_orig.jpg",
+    "page": "https://lacawac.org/about/history/",
+    "credit": "lacawac.org"
+   },
+   {
+    "src": "https://lacawac.org/wp-content/uploads/2025/11/connell-park-page-07_orig.jpg",
+    "page": "https://lacawac.org/about/history/",
+    "credit": "lacawac.org"
+   }
+  ],
+  "ov-6b7407f1-e2c": [
+   {
+    "name": "Lakelyn Lodge",
+    "src": "https://irp.cdn-website.com/dfaf4a7e/dms3rep/multi/opt/lakelyn_lodge_room9_01-1920w.jpg",
+    "page": "https://www.lakelynlodge.com/",
+    "credit": "lakelynlodge.com"
+   },
+   {
+    "src": "https://irp.cdn-website.com/dfaf4a7e/dms3rep/multi/opt/lakelyn_lodge_room2_01-1920w.jpg",
+    "page": "https://www.lakelynlodge.com/",
+    "credit": "lakelynlodge.com"
+   },
+   {
+    "src": "https://irp.cdn-website.com/dfaf4a7e/dms3rep/multi/opt/lakelyn_lodge_room6_02-1920w.jpg",
+    "page": "https://www.lakelynlodge.com/",
+    "credit": "lakelynlodge.com"
+   },
+   {
+    "src": "https://irp.cdn-website.com/dfaf4a7e/dms3rep/multi/opt/lakelyn_lodge_room1_01-1920w.jpg",
+    "page": "https://www.lakelynlodge.com/",
+    "credit": "lakelynlodge.com"
+   },
+   {
+    "src": "https://irp.cdn-website.com/dfaf4a7e/dms3rep/multi/opt/lakelyn_lodge_room7_01-1-1920w.jpg",
+    "page": "https://www.lakelynlodge.com/",
+    "credit": "lakelynlodge.com"
+   },
+   {
+    "src": "https://irp.cdn-website.com/dfaf4a7e/dms3rep/multi/opt/lakelyn_lodge_room8_01-1920w.jpg",
+    "page": "https://www.lakelynlodge.com/",
+    "credit": "lakelynlodge.com"
+   }
+  ],
+  "ov-e92776c6-d30": [
+   {
+    "name": "Lakeside Cabins",
+    "src": "https://poconoslakesidecabins.com/wp-content/uploads/2023/05/20230525_093234-1-1-1024x577.jpg",
+    "page": "https://poconoslakesidecabins.com/cabins/",
+    "credit": "poconoslakesidecabins.com"
+   }
+  ],
+  "ledges-hotel-417768323": [
+   {
+    "name": "Ledges Hotel",
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/36-ledges-67f6d395d304a.webp",
+    "page": "https://www.ledgeshotel.com/gallery",
+    "credit": "ledgeshotel.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/6-ledges-67f6d275c58aa.webp",
+    "page": "https://www.ledgeshotel.com/gallery",
+    "credit": "ledgeshotel.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/7-ledges-67f6d277251d0.webp",
+    "page": "https://www.ledgeshotel.com/gallery",
+    "credit": "ledgeshotel.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/2-ledges-67f6d270bf647.webp",
+    "page": "https://www.ledgeshotel.com/gallery",
+    "credit": "ledgeshotel.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/4-ledges-67f6d273b0389.webp",
+    "page": "https://www.ledgeshotel.com/gallery",
+    "credit": "ledgeshotel.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/8-ledges-67f6d278854a1.webp",
+    "page": "https://www.ledgeshotel.com/gallery",
+    "credit": "ledgeshotel.com"
+   }
+  ],
+  "ov-046e4ef5-882": [
+   {
+    "name": "Lock 31 House",
+    "src": "https://www.waynehistorypa.com/application/files/4516/5110/7623/Lock_31_and_the_Daniels_Farmhouse_August_2021.jpg",
+    "page": "https://www.waynehistorypa.com/museums/canalparklock31",
+    "credit": "waynehistorypa.com"
+   },
+   {
+    "src": "https://www.waynehistorypa.com/application/files/2216/5110/6836/Cross_Field_Trail.jpg",
+    "page": "https://www.waynehistorypa.com/museums/canalparklock31",
+    "credit": "waynehistorypa.com"
+   },
+   {
+    "src": "https://www.waynehistorypa.com/application/files/3216/5110/6849/Lackawaxen_River_from_River_Trail.jpg",
+    "page": "https://www.waynehistorypa.com/museums/canalparklock31",
+    "credit": "waynehistorypa.com"
+   }
+  ],
+  "ov-9f8dc59c-978": [
+   {
+    "name": "Looking Glass Art Gallery",
+    "src": "https://images.squarespace-cdn.com/content/v1/517e837de4b08478234fba64/1367246196583-595YYFTBJ52JHW91PYRU/Juan+3+Amigos.jpg",
+    "page": "http://www.lookingglassartgallery.com/",
+    "credit": "lookingglassartgallery.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/517e837de4b08478234fba64/1367246217475-45OSRDQLGLL843508TOF/Juan+Homecomming.jpg",
+    "page": "http://www.lookingglassartgallery.com/",
+    "credit": "lookingglassartgallery.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/517e837de4b08478234fba64/1427715446160-GQ0F3UCCG65YZ2UB0TB7/JJ_121013_9852x2.jpg",
+    "page": "http://www.lookingglassartgallery.com/",
+    "credit": "lookingglassartgallery.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/517e837de4b08478234fba64/1484496351127-1NTUI7BV08Q5QVLGB3ZA/JJ_151009_A0001218.jpg",
+    "page": "http://www.lookingglassartgallery.com/",
+    "credit": "lookingglassartgallery.com"
+   }
+  ],
+  "ov-5d3e21c5-239": [
+   {
+    "name": "Lukan's Farm Resort",
+    "src": "https://lukans.com/wp-content/uploads/2026/04/Home-Page-Image-3.jpg",
+    "page": "https://lukans.com/",
+    "credit": "lukans.com"
+   },
+   {
+    "src": "https://lukans.com/wp-content/uploads/2026/04/Poolside-Room-Image-1.jpg",
+    "page": "https://lukans.com/",
+    "credit": "lukans.com"
+   },
+   {
+    "src": "https://lukans.com/wp-content/uploads/2026/04/Deluxe-Room-Image-2.jpg",
+    "page": "https://lukans.com/",
+    "credit": "lukans.com"
+   },
+   {
+    "src": "https://lukans.com/wp-content/uploads/2026/04/Poolside-Room-Image-4-scaled.jpg",
+    "page": "https://lukans.com/rooms/",
+    "credit": "lukans.com"
+   },
+   {
+    "src": "https://lukans.com/wp-content/uploads/2026/04/Home-Page-Image-1.jpg",
+    "page": "https://lukans.com/",
+    "credit": "lukans.com"
+   },
+   {
+    "src": "https://lukans.com/wp-content/uploads/2026/04/Home-Page-Image-4.jpg",
+    "page": "https://lukans.com/",
+    "credit": "lukans.com"
+   }
+  ],
+  "ov-09fd5269-167": [
+   {
+    "name": "Maple Hill Farms",
+    "src": "https://images.squarespace-cdn.com/content/v1/58cf25d417bffcb09bd0181a/1494170331673-3RF2EKCKOF26GPZRHHHX/image-asset.jpeg",
+    "page": "https://www.maplehillfarmsyrup.com/our-farm",
+    "credit": "maplehillfarmsyrup.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/58cf25d417bffcb09bd0181a/1492103031361-JMCH65TY1Y7TO0PZSVRT/DSC_0095.JPG",
+    "page": "https://www.maplehillfarmsyrup.com",
+    "credit": "maplehillfarmsyrup.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/58cf25d417bffcb09bd0181a/1494170214413-CDPZV96RYT4KQOQZ8MEM/image-asset.jpeg",
+    "page": "https://www.maplehillfarmsyrup.com/our-farm",
+    "credit": "maplehillfarmsyrup.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/58cf25d417bffcb09bd0181a/1492267759063-CDYY9Q7LB1X7C0TYDG6Q/Old+barn.jpg",
+    "page": "https://www.maplehillfarmsyrup.com/our-farm",
+    "credit": "maplehillfarmsyrup.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/58cf25d417bffcb09bd0181a/1492267964169-NNG32RQUGL7D8079MS70/image-asset.jpeg",
+    "page": "https://www.maplehillfarmsyrup.com/our-farm",
+    "credit": "maplehillfarmsyrup.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/58cf25d417bffcb09bd0181a/1490234328550-WSQR8ZQKAZYU8VH05SUY/image-asset.jpeg",
+    "page": "https://www.maplehillfarmsyrup.com",
+    "credit": "maplehillfarmsyrup.com"
+   }
+  ],
+  "ov-32d7f5b0-b20": [
+   {
+    "name": "Masthope Mountain Community",
+    "src": "https://masthope.fswp3.net/wp-content/uploads/sites/1856/2022/02/Picture1.jpg",
+    "page": "https://masthope.org/",
+    "credit": "masthope.org"
+   },
+   {
+    "src": "https://masthope.org/wp-content/uploads/sites/1856/2022/02/Picture8-1.jpg",
+    "page": "https://masthope.org/about/",
+    "credit": "masthope.org"
+   },
+   {
+    "src": "https://masthope.org/wp-content/uploads/sites/1856/2022/03/Picture4-1.png",
+    "page": "https://masthope.org/about/",
+    "credit": "masthope.org"
+   },
+   {
+    "src": "https://masthope.org/wp-content/uploads/sites/1856/2022/02/Picture5-1.jpg",
+    "page": "https://masthope.org/about/",
+    "credit": "masthope.org"
+   },
+   {
+    "src": "https://masthope.org/wp-content/uploads/sites/1856/2022/02/Picture6.jpg",
+    "page": "https://masthope.org/about/",
+    "credit": "masthope.org"
+   },
+   {
+    "src": "https://masthope.org/wp-content/uploads/sites/1856/2022/03/Picture5-1-1.png",
+    "page": "https://masthope.org/about/",
+    "credit": "masthope.org"
+   }
+  ],
+  "ov-8f32d0ca-240": [
+   {
+    "name": "Moka Origins",
+    "src": "https://mokaorigins.com/cdn/shop/files/2026.11.3_Mixed-product-on-gray-2-4.jpg?v=1795365195&width=2000",
+    "page": "https://mokaorigins.com/",
+    "credit": "mokaorigins.com"
+   }
+  ],
+  "ov-580d45ae-058": [
+   {
+    "name": "Mosey\u2019s Roadhouse",
+    "src": "https://moseysroadhouse.com/wp-content/uploads/2025/11/Screenshot-2025-10-08-at-5.04.31-PM.png",
+    "page": "https://moseysroadhouse.com/",
+    "credit": "moseysroadhouse.com"
+   },
+   {
+    "src": "https://moseysroadhouse.com/wp-content/uploads/2025/11/Screenshot-2025-10-08-at-5.04.07-PM.png",
+    "page": "https://moseysroadhouse.com/",
+    "credit": "moseysroadhouse.com"
+   },
+   {
+    "src": "https://moseysroadhouse.com/wp-content/uploads/2025/11/flatbread-1024x761.jpg",
+    "page": "https://moseysroadhouse.com/menu/",
+    "credit": "moseysroadhouse.com"
+   },
+   {
+    "src": "https://moseysroadhouse.com/wp-content/uploads/2025/11/seafood-1024x775.jpg",
+    "page": "https://moseysroadhouse.com/menu/",
+    "credit": "moseysroadhouse.com"
+   },
+   {
+    "src": "https://moseysroadhouse.com/wp-content/uploads/2025/11/parm-bake-1024x689.jpg",
+    "page": "https://moseysroadhouse.com/menu/",
+    "credit": "moseysroadhouse.com"
+   },
+   {
+    "src": "https://moseysroadhouse.com/wp-content/uploads/2025/11/Screenshot-2025-10-08-at-5.03.46-PM-1.png",
+    "page": "https://moseysroadhouse.com/",
+    "credit": "moseysroadhouse.com"
+   }
+  ],
+  "ov-2504add0-108": [
+   {
+    "name": "Native",
+    "src": "https://images.squarespace-cdn.com/content/v1/5d8614803b70111fc6b2be75/1659528678944-ZUCX75U5X7N8TLPASTC1/615A1668.jpg",
+    "page": "https://www.nativehonesdale.com/",
+    "credit": "nativehonesdale.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5d8614803b70111fc6b2be75/1659464715275-YGN2A51FKCCFWPYNP096/615A1597+copy.jpg",
+    "page": "https://www.nativehonesdale.com/",
+    "credit": "nativehonesdale.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5d8614803b70111fc6b2be75/1659463735806-ICYN3FFF3CC7J1D17AKB/615A1396+copy.jpg",
+    "page": "https://www.nativehonesdale.com/",
+    "credit": "nativehonesdale.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5d8614803b70111fc6b2be75/1591795168112-56S1SIVB76M0YTIZV0FB/Native_48.JPG",
+    "page": "https://www.nativehonesdale.com/gallery",
+    "credit": "nativehonesdale.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5d8614803b70111fc6b2be75/1591804666717-1LOEY6FX6GA9VELDOA63/trout+copy.jpg",
+    "page": "https://www.nativehonesdale.com/gallery",
+    "credit": "nativehonesdale.com"
+   }
+  ],
+  "ov-faa3c5ff-2fa": [
+   {
+    "name": "Natural Wood Frames Gallery",
+    "src": "https://images.squarespace-cdn.com/content/v1/5cd1e37a9d41490a6046e078/1561565751756-993SF9RQK07NGXBXKPPD/NATURAL_WOOD_FRAMES_EXTERIOR-3.jpg",
+    "page": "https://www.naturalwoodframes.com/",
+    "credit": "naturalwoodframes.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5cd1e37a9d41490a6046e078/1561565732365-B2CCAQRHH33YZKTWYGPT/NATURAL_WOOD_FRAMES_EXTERIOR-1.jpg",
+    "page": "https://www.naturalwoodframes.com/",
+    "credit": "naturalwoodframes.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5cd1e37a9d41490a6046e078/1561565725168-4D5R8KTBCTH1PGMVD9C2/NATURAL_WOOD_FRAMES_EXTERIOR-2.jpg",
+    "page": "https://www.naturalwoodframes.com/",
+    "credit": "naturalwoodframes.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5cd1e37a9d41490a6046e078/1557279394717-JHOPAMQU4DUJTQGCKE19/PAULINE_NATURAL_WOOD_FRAMES-2.jpg",
+    "page": "https://www.naturalwoodframes.com/",
+    "credit": "naturalwoodframes.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5cd1e37a9d41490a6046e078/1560308795509-INYX2JE8RSVG46YTN4PR/PAULINE_NATURAL_WOOD_FRAMES-12.jpg",
+    "page": "https://www.naturalwoodframes.com/about",
+    "credit": "naturalwoodframes.com"
+   }
+  ],
+  "ov-37c54f17-b49": [
+   {
+    "name": "New Wave Marina",
+    "src": "https://newwavemarina.com/wp-content/uploads/2026/03/front-wave-armor.jpg",
+    "page": "https://newwavemarina.com/",
+    "credit": "newwavemarina.com"
+   },
+   {
+    "src": "https://newwavemarina.com/wp-content/uploads/2026/03/front-boat-rentals.jpg",
+    "page": "https://newwavemarina.com/",
+    "credit": "newwavemarina.com"
+   },
+   {
+    "src": "https://newwavemarina.com/wp-content/uploads/2026/03/front-book-now-1.jpg",
+    "page": "https://newwavemarina.com/",
+    "credit": "newwavemarina.com"
+   },
+   {
+    "src": "https://newwavemarina.com/wp-content/uploads/2026/03/front-book-now-2.jpg",
+    "page": "https://newwavemarina.com/",
+    "credit": "newwavemarina.com"
+   },
+   {
+    "src": "https://newwavemarina.com/wp-content/uploads/2026/03/front-boat-services.jpg",
+    "page": "https://newwavemarina.com/",
+    "credit": "newwavemarina.com"
+   }
+  ],
+  "ov-91ef4002-a9d": [
+   {
+    "name": "New Wave Marine",
+    "src": "https://www.newwavemarinepa.com/img/slider-fall1.jpg",
+    "page": "https://www.newwavemarinepa.com/",
+    "credit": "newwavemarinepa.com"
+   },
+   {
+    "src": "https://www.newwavemarinepa.com/img/slider-repairs.jpg",
+    "page": "https://www.newwavemarinepa.com/",
+    "credit": "newwavemarinepa.com"
+   },
+   {
+    "src": "https://www.newwavemarinepa.com/img/banner-boat-sales-fall-2026.jpg",
+    "page": "https://www.newwavemarinepa.com/",
+    "credit": "newwavemarinepa.com"
+   },
+   {
+    "src": "https://www.newwavemarinepa.com/img/slider-indoor-storage.jpg",
+    "page": "https://www.newwavemarinepa.com/",
+    "credit": "newwavemarinepa.com"
+   }
+  ],
+  "ov-e2752bad-ed0": [
+   {
+    "name": "Nurnberger Bierhaus",
+    "src": "https://le-cdn.website-editor.net/s/af6139b8db0444c7b261937fb08bd545/dms3rep/multi/opt/FullSizeRender-2304w.jpg?Expires=1799501545&Signature=oVmyaBLL4mfA~Fa4PqsBWHUnje-kk0ziCtjdrZhVLks32dOcaB6zYtXycD0VOdo-VPRYYse-DT3b2c-aLLD3bQaEbLpOAcyxteghlNkcZa76zntVFGWgJacSab4C7PFFeQBeo6VkIFvdJPwwPS-2MZ6P559BHROAWyrrb2PbyC2SSuTKJV9liPHpPganIeFG7Km4P5KNrYpPUZIc4rnNRFV7lEPXKJBkODnERq7q5ViqK2H73eYEgQzPJGmUPD1ephp6Horjz4KJdmWUlBcUqaiDl7sAeZOjskDE1wEUPgZb98QHBInRPoMSEDfkRReHi6XqsmbRH7EnmEFOgCXW2Q__&Key-Pair-Id=K2NXBXLF010TJW",
+    "page": "https://www.nurnbergerbierhaus.info/",
+    "credit": "nurnbergerbierhaus.info"
+   },
+   {
+    "src": "https://le-cdn.website-editor.net/s/af6139b8db0444c7b261937fb08bd545/dms3rep/multi/opt/IMG_2318-2304w.jpg?Expires=1799501545&Signature=rnd~oompoXFJj5ovsFFa3bi5E4N3fF0DUYc56lNyZ1l24jwezzG7kjIuT15UkWodw2yJ3hoW082ov0p2IGXyZbl0wDUl3WohcMbc~6CLahhv2fnKFAT1RzeUktErdyttBIDMm7j7PowtantBi96A6gxYsbLVCh6GbF2-9YxYZu0tvdyWgNcmK96O9bksbjfg4Kl1eAKw9Tnegvh22p4eblED8ScgLQI5LSDfUPY-YVkM5jwVUZsw3Nj7SuUBYaipH-iZnGRQx4E9EWkyWJhkAd89ZLJEUYKdunJzIYM57RoS8ZDNu2PDsoX4nWGSte1KqDB0Dx30AHWAPuabSXT1wg__&Key-Pair-Id=K2NXBXLF010TJW",
+    "page": "https://www.nurnbergerbierhaus.info/",
+    "credit": "nurnbergerbierhaus.info"
+   },
+   {
+    "src": "https://le-cdn.website-editor.net/s/af6139b8db0444c7b261937fb08bd545/dms3rep/multi/opt/IMG_5257-2304w.jpg?Expires=1799501545&Signature=FloLDDJ-XmJqp3qgGG6pm8Qeec26OsdYyUMpZO3nf6BaYxIfuspB171ko6EDDq7qHnGyxjTmy8qsaqXQJokqJR-r04Zyp1n8YtNbqk~Og4G2WYK0~A2pGqJoPSmY1VYZ-Rq6C0kHUQn4hfaZ~oC1BtGaBY7EEGdO-cYutkaM9-qsnpIMy4~A5xkkh02ZdNQpVixod5f8isBfB6a~b2MUB8sUdM3JlJbW7zd7P1oO4ork8lU1ZC2QD8oeLOcrIbPmPnvcUzXlf6TRDs1yPzVF5d7ALflFYO~REXy-n6YgQJ8X19RJAO5T3Rj7wX4xtXNKtjEoIXoFn0vsjwgmAqfYdg__&Key-Pair-Id=K2NXBXLF010TJW",
+    "page": "https://www.nurnbergerbierhaus.info/",
+    "credit": "nurnbergerbierhaus.info"
+   },
+   {
+    "src": "https://le-cdn.website-editor.net/s/af6139b8db0444c7b261937fb08bd545/dms3rep/multi/opt/IMG_5202-2304w.jpg?Expires=1799501545&Signature=Dq2ooDd1sIyHYpUwbCsxC7birbmfVODmI22L-6enGsEciPwPQ4mUtJv1IzkHApR-PPX0-9W3WleDYDkRkvYNWU8UDnuQNmKOuPHa5s9NZuzqK2mGx7EKjIQPLFVl~6fqh5l~PlaIys5beyls4mKaO5vG5Ri76wl2kKQItmQPuCFomSkqqSr5m2YOUqEMsx5tpwoOZfbgILB2hjR62agXQC0qineFr4p9b6wuilGsg21W2Nnp54CAWY3cXMey8LuJSKbO~lgeaW-LYQZQo2-wk2MX6GHXu1PCbV8eF-kQiNistR~YghXHqXrKS~hEOc74S7JE92yG3FTyFG3JqXZeTQ__&Key-Pair-Id=K2NXBXLF010TJW",
+    "page": "https://www.nurnbergerbierhaus.info/",
+    "credit": "nurnbergerbierhaus.info"
+   },
+   {
+    "src": "https://le-cdn.website-editor.net/s/af6139b8db0444c7b261937fb08bd545/dms3rep/multi/opt/IMG_0648-13711d00-2304w.jpg?Expires=1799501545&Signature=d~vOlQAWNLc4obA1OaK2w8xEJzIN1j01ONnm-epIOtE4h7vs0kHXsDcqIa1ZV0TbnpI9-Z5fglrORJbjlr2wzB20p4Pk39ji0U1kuJ3vmRBC77UFUbkrA4Jcx5fWc7w4w1bLKFu09budStYCAACxG~-WiSTeTj3IZVE--EY6r-SF5ASbY5TjpH4QibKngOkxsliS2~POdNFVYEyChieACjS6gQN8nFrrFFV~C4PyfCOGqS1wmQu138vwi7ndxAiRL6HAkQfJls0cf4TjvCp9qHR1a9Ns92S38HdvZOV0jj2jHAO40PYu5cRMBpaDLoQZh742kG57ay8~HLstowRcuA__&Key-Pair-Id=K2NXBXLF010TJW",
+    "page": "https://www.nurnbergerbierhaus.info/",
+    "credit": "nurnbergerbierhaus.info"
+   }
+  ],
+  "ov-238527eb-eee": [
+   {
+    "name": "Old School Farm",
+    "src": "https://static.wixstatic.com/media/210cf9_1f57518c8b294fc4abbdc274adad6deb%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/210cf9_1f57518c8b294fc4abbdc274adad6deb%7Emv2.jpg",
+    "page": "https://www.oldschoolfarm.com/",
+    "credit": "oldschoolfarm.com"
+   },
+   {
+    "src": "https://static.wixstatic.com/media/210cf9_773df4bf477d4681859dece7ad241853~mv2.png/v1/fill/w_980,h_498,q_90,enc_avif,quality_auto/210cf9_773df4bf477d4681859dece7ad241853~mv2.png",
+    "page": "https://www.oldschoolfarm.com/about-6",
+    "credit": "oldschoolfarm.com"
+   },
+   {
+    "src": "https://static.wixstatic.com/media/210cf9_cb2428c965d04b20a5cd51953f4fe614~mv2.png/v1/fill/w_980,h_498,q_90,enc_avif,quality_auto/210cf9_cb2428c965d04b20a5cd51953f4fe614~mv2.png",
+    "page": "https://www.oldschoolfarm.com/about-6",
+    "credit": "oldschoolfarm.com"
+   }
+  ],
+  "ov-71433fd6-423": [
+   {
+    "name": "Ozone Art Gallery",
+    "src": "https://images.squarespace-cdn.com/content/v1/62fbc51396643d311c38847f/1731370481172-C31UTUNWX9F0A0TTKARQ/IMG_4147.JPG",
+    "page": "https://ozoneartgallery.com/the-archive",
+    "credit": "ozoneartgallery.com"
+   }
+  ],
+  "ov-2efafd25-fea": [
+   {
+    "name": "PL Motel",
+    "src": "https://i0.wp.com/plmotelrooms.com/wp-content/uploads/2023/05/DSC_0971-scaled.jpg?fit=2560%2C1707&ssl=1",
+    "page": "https://plmotelrooms.com/",
+    "credit": "plmotelrooms.com"
+   },
+   {
+    "src": "https://i0.wp.com/plmotelrooms.com/wp-content/uploads/2023/05/DSC_0952-scaled.jpg?fit=2560%2C1707&ssl=1",
+    "page": "https://plmotelrooms.com/",
+    "credit": "plmotelrooms.com"
+   },
+   {
+    "src": "https://i0.wp.com/plmotelrooms.com/wp-content/uploads/2023/05/DSC_0974-scaled.jpg?fit=2560%2C1707&ssl=1",
+    "page": "https://plmotelrooms.com/",
+    "credit": "plmotelrooms.com"
+   },
+   {
+    "src": "https://i0.wp.com/plmotelrooms.com/wp-content/uploads/2023/05/DSC_0972_1-scaled.jpg?fit=2560%2C1707&ssl=1",
+    "page": "https://plmotelrooms.com/",
+    "credit": "plmotelrooms.com"
+   },
+   {
+    "src": "https://i0.wp.com/plmotelrooms.com/wp-content/uploads/2023/05/DSC_0978-scaled.jpg?fit=2560%2C1707&ssl=1",
+    "page": "https://plmotelrooms.com/",
+    "credit": "plmotelrooms.com"
+   }
+  ],
+  "ov-f2252cfe-04a": [
+   {
+    "name": "Pine Grove Cottages",
+    "src": "https://pinegrovecottages.net/wp-content/uploads/2023/03/pgc20pool-2.jpg",
+    "page": "https://pinegrovecottages.net/",
+    "credit": "pinegrovecottages.net"
+   },
+   {
+    "src": "https://pinegrovecottages.net/wp-content/uploads/2023/03/pgc20pavilion-2.jpg",
+    "page": "https://pinegrovecottages.net/",
+    "credit": "pinegrovecottages.net"
+   },
+   {
+    "src": "https://pinegrovecottages.net/wp-content/uploads/2023/03/pgc20firepit-2.jpg",
+    "page": "https://pinegrovecottages.net/",
+    "credit": "pinegrovecottages.net"
+   },
+   {
+    "src": "https://pinegrovecottages.net/wp-content/uploads/2023/03/pgc20boating-2.jpg",
+    "page": "https://pinegrovecottages.net/",
+    "credit": "pinegrovecottages.net"
+   }
+  ],
+  "ov-cb132398-c9a": [
+   {
+    "name": "Ponderosa Pines Family Campground",
+    "src": "https://static.wixstatic.com/media/3c0c52_8d2100408a5d4a1aa6c839f63a9eb537~mv2.jpg/v1/fill/w_900,h_600,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/unnamed%20(3).jpg",
+    "page": "https://www.ponderosapinesfamilycampground.com/photos",
+    "credit": "ponderosapinesfamilycampground.com"
+   }
+  ],
+  "ov-1a00f57a-f69": [
+   {
+    "name": "Ravyn & Robyn Food & Wine",
+    "src": "https://ravynrobynitalian.com/wp-content/uploads/2022/03/vault-800x540.jpg",
+    "page": "https://ravynrobynitalian.com/",
+    "credit": "ravynrobynitalian.com"
+   }
+  ],
+  "ov-717f7771-3cb": [
+   {
+    "name": "Ringside Fire Grill",
+    "src": "https://www.ringsidefiregrill.com/wp-content/uploads/2021/02/cropped-cropped-RingsideFireBackgroundImage.png",
+    "page": "https://www.ringsidefiregrill.com/",
+    "credit": "ringsidefiregrill.com"
+   }
+  ],
+  "ov-01dad947-fbf": [
+   {
+    "name": "Ritter's Farm Winery & Cidery",
+    "src": "https://ritterswinery.com/wp-content/uploads/2026/05/IMG_3539.jpg",
+    "page": "https://ritterswinery.com/",
+    "credit": "ritterswinery.com"
+   }
+  ],
+  "saddleview-bed-and-breakfast-14361154051": [
+   {
+    "name": "Saddleview Bed and Breakfast",
+    "src": "https://www.saddleviewbnb.com/sites/saddleviewbnb.com/files/imagecache/slideshow/UserFiles/Image/Headers/02-exterior.webp",
+    "page": "https://www.saddleviewbnb.com/",
+    "credit": "saddleviewbnb.com"
+   },
+   {
+    "src": "https://www.saddleviewbnb.com/sites/saddleviewbnb.com/files/imagecache/slideshow/UserFiles/Image/Headers/04-bedroom.webp",
+    "page": "https://www.saddleviewbnb.com/",
+    "credit": "saddleviewbnb.com"
+   },
+   {
+    "src": "https://www.saddleviewbnb.com/sites/saddleviewbnb.com/files/imagecache/slideshow/UserFiles/Image/Headers/05-bedroom.webp",
+    "page": "https://www.saddleviewbnb.com/",
+    "credit": "saddleviewbnb.com"
+   },
+   {
+    "src": "https://www.saddleviewbnb.com/sites/saddleviewbnb.com/files/imagecache/slideshow/UserFiles/Image/Headers/08-horseback.webp",
+    "page": "https://www.saddleviewbnb.com/",
+    "credit": "saddleviewbnb.com"
+   },
+   {
+    "src": "https://www.saddleviewbnb.com/sites/saddleviewbnb.com/files/imagecache/slideshow/UserFiles/Image/Headers/06-pool.webp",
+    "page": "https://www.saddleviewbnb.com/",
+    "credit": "saddleviewbnb.com"
+   }
+  ],
+  "ov-f249b4c7-489": [
+   {
+    "name": "Samario\u2019s Pizza",
+    "src": "https://img1.wsimg.com/isteam/ip/402f2156-0e1e-46b5-bd70-1859288686a5/spaghetti.jpg/:/rs=w:900,m",
+    "page": "https://samariospizza.com/",
+    "credit": "samariospizza.com"
+   }
+  ],
+  "ov-3974bad8-82a": [
+   {
+    "name": "Silver Birches",
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-homepage-header-winter-67f676d15c153.jpg",
+    "page": "https://www.silverbirchesresortpa.com/",
+    "credit": "silverbirchesresortpa.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-j-resort-activities-11-resized-6a2c6caa2ee3f.jpg",
+    "page": "https://www.silverbirchesresortpa.com/",
+    "credit": "silverbirchesresortpa.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-gallery-1-67f7d1758004d.jpg",
+    "page": "https://www.silverbirchesresortpa.com/gallery",
+    "credit": "silverbirchesresortpa.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-gallery-3-67f7d1783016f.jpg",
+    "page": "https://www.silverbirchesresortpa.com/gallery",
+    "credit": "silverbirchesresortpa.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-gallery-4-67f7d179dadf8.jpg",
+    "page": "https://www.silverbirchesresortpa.com/gallery",
+    "credit": "silverbirchesresortpa.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-gallery-5-67f7d17b67513.jpg",
+    "page": "https://www.silverbirchesresortpa.com/gallery",
+    "credit": "silverbirchesresortpa.com"
+   }
+  ],
+  "ov-9496f356-464": [
+   {
+    "name": "Soggy Meadows Farm",
+    "src": "https://soggymeadowsfarm.com/cdn/shop/files/Untitled_design_31.png?v=1715611090&width=3200",
+    "page": "https://soggymeadowsfarm.com/pages/about-us",
+    "credit": "soggymeadowsfarm.com"
+   },
+   {
+    "src": "https://soggymeadowsfarm.com/cdn/shop/files/Chuck_Stenlake_-_rake_hay.jpg?v=1715349351&width=3200",
+    "page": "https://soggymeadowsfarm.com/pages/about-us",
+    "credit": "soggymeadowsfarm.com"
+   }
+  ],
+  "ov-b934f9b8-e41": [
+   {
+    "name": "Stonehaven Hill Stables",
+    "src": "https://images.squarespace-cdn.com/content/v1/64b485bc9791ab26a4f3d98f/ca67e4b8-463b-43d2-8a58-bad4efb6d83c/20230818_090637.jpg",
+    "page": "https://www.stonehavenhill.com/",
+    "credit": "stonehavenhill.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/64b485bc9791ab26a4f3d98f/35457195-b195-45eb-9595-8c9604704336/20230711_151849.jpg",
+    "page": "https://www.stonehavenhill.com/",
+    "credit": "stonehavenhill.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/64b485bc9791ab26a4f3d98f/a6e2f754-bd80-47ac-9ab9-aebdff826907/20230729_165753.jpg",
+    "page": "https://www.stonehavenhill.com/",
+    "credit": "stonehavenhill.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/64b485bc9791ab26a4f3d98f/0ccc36b5-5728-478c-80f4-daabd9acd536/20230909_113321.jpg",
+    "page": "https://www.stonehavenhill.com/",
+    "credit": "stonehavenhill.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/64b485bc9791ab26a4f3d98f/f7a2aa58-3664-4e4b-b0dd-424481bebaaf/20240702_174603.jpg",
+    "page": "https://www.stonehavenhill.com/",
+    "credit": "stonehavenhill.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/64b485bc9791ab26a4f3d98f/47a07c45-f7c3-48f6-9dbd-29a3dcad4bfa/20230711_151822.jpg",
+    "page": "https://www.stonehavenhill.com/",
+    "credit": "stonehavenhill.com"
+   }
+  ],
+  "sylvania-tree-farm-7884454402": [
+   {
+    "name": "Sylvania Tree Farm",
+    "src": "https://static.wixstatic.com/media/76389f_e3c572d668ab4d38926d9e4948075715~mv2.jpg/v1/fit/w_960,h_540,q_90,enc_avif,quality_auto/76389f_e3c572d668ab4d38926d9e4948075715~mv2.jpg",
+    "page": "https://www.sylvaniatreefarm.com/guest-photos",
+    "credit": "sylvaniatreefarm.com"
+   }
+  ],
+  "ov-178b8ed9-4df": [
+   {
+    "name": "The Alpine Wurst and Meat House",
+    "src": "https://thealpineonline.com/wp-content/uploads/2023/01/butcher-case.jpg",
+    "page": "https://thealpineonline.com/",
+    "credit": "thealpineonline.com"
+   },
+   {
+    "src": "https://thealpineonline.com/wp-content/uploads/2023/02/120250914_3489095024482338_5732235540672223656_n-e1676431494428.jpg",
+    "page": "https://thealpineonline.com/",
+    "credit": "thealpineonline.com"
+   },
+   {
+    "src": "https://thealpineonline.com/wp-content/uploads/2023/03/Steacon-1024x768.jpg",
+    "page": "https://thealpineonline.com/wholesale-opportunities/",
+    "credit": "thealpineonline.com"
+   }
+  ],
+  "ov-36290fa7-b5b": [
+   {
+    "name": "The Boat Shop",
+    "src": "https://images.squarespace-cdn.com/content/v1/653fcf8fc1ebc4697f1efafe/1dae1087-0498-48b7-900e-c3f314fede11/IMG_8667.webp",
+    "page": "https://www.paboatshop.com/",
+    "credit": "paboatshop.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/653fcf8fc1ebc4697f1efafe/a6d83407-307b-403b-9c70-1c7e07e62b5d/IMG_6145+%281%29.PNG",
+    "page": "https://www.paboatshop.com/",
+    "credit": "paboatshop.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/653fcf8fc1ebc4697f1efafe/9397345c-5663-45d3-87ab-c7d9dc864b6a/unnamed.webp",
+    "page": "https://www.paboatshop.com/",
+    "credit": "paboatshop.com"
+   }
+  ],
+  "ov-e237a30c-bd2": [
+   {
+    "name": "The Dock",
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-gallery-4-67f7d179dadf8.jpg",
+    "page": "https://www.silverbirchesresortpa.com/gallery",
+    "credit": "silverbirchesresortpa.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-homepage-header-winter-67f676d15c153.jpg",
+    "page": "https://www.silverbirchesresortpa.com/",
+    "credit": "silverbirchesresortpa.com"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-j-resort-activities-11-resized-6a2c6caa2ee3f.jpg",
+    "page": "https://www.silverbirchesresortpa.com/",
+    "credit": "silverbirchesresortpa.com"
+   }
+  ],
+  "ov-fadb379b-186": [
+   {
+    "name": "The Mustard Seed Cafe",
+    "src": "https://images.squarespace-cdn.com/content/v1/5d31d7822528ec000193cc1e/82d6fbc5-0990-4aa1-9c8c-8fa6f05a2c86/MS-255.jpg",
+    "page": "https://mustardseedwaymart.com/photo-gallery",
+    "credit": "mustardseedwaymart.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5d31d7822528ec000193cc1e/93d94ebb-951c-4c94-94fa-5d58b7a42f45/MS-180.jpg",
+    "page": "https://mustardseedwaymart.com/photo-gallery",
+    "credit": "mustardseedwaymart.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5d31d7822528ec000193cc1e/157ab64f-2c7b-42a5-bb86-91fee67c9ec9/MS-53+%281%29.jpg",
+    "page": "https://mustardseedwaymart.com/photo-gallery",
+    "credit": "mustardseedwaymart.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5d31d7822528ec000193cc1e/1573582149827-BWAB7QB2WJE69NA6ESAH/Bruschetta_MustardSeedCafeWaymart.jpg",
+    "page": "https://mustardseedwaymart.com/our-story",
+    "credit": "mustardseedwaymart.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5d31d7822528ec000193cc1e/c0ed3c8a-6626-4968-96fc-98540a63cd54/MS-29.jpg",
+    "page": "https://mustardseedwaymart.com/photo-gallery",
+    "credit": "mustardseedwaymart.com"
+   }
+  ],
+  "ov-3a8df47e-0cd": [
+   {
+    "name": "The Overlook",
+    "src": "https://www.woodloch.com/wp-content/uploads/2026/06/Springs-food_0004_IMG_9253.jpg",
+    "page": "https://www.woodloch.com/a-la-carte-dining-options/",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2026/06/Springs-food_0003_IMG_9285.jpg",
+    "page": "https://www.woodloch.com/a-la-carte-dining-options/",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2026/06/Springs-food_0011_IMG_9114.jpg",
+    "page": "https://www.woodloch.com/a-la-carte-dining-options/",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2026/06/Springs-food_0012_IMG_9101.jpg",
+    "page": "https://www.woodloch.com/a-la-carte-dining-options/",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2026/06/Springs-food_0005_IMG_9202.jpg",
+    "page": "https://www.woodloch.com/a-la-carte-dining-options/",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2026/06/Springs-food_0013_IMG_9075.jpg",
+    "page": "https://www.woodloch.com/a-la-carte-dining-options/",
+    "credit": "woodloch.com"
+   }
+  ],
+  "ov-b904c53e-439": [
+   {
+    "name": "The Pines at Woodloch",
+    "src": "https://www.woodloch.com/wp-content/uploads/2025/03/2024-accommodations_0020_09_2024_PINES-AND_TLAW_GUEST_SUITES_BY_ANDREA_KILLAM-2-edited.jpg",
+    "page": "https://www.woodloch.com/?y_source=1_MTMxMTQwNzgtNDQwLWxvY2F0aW9uLndlYnNpdGU%3D",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/2025/03/2019-Mike-Accommodations-Springs-Houses_0005_REDWOOD-LIVING-edited.jpg",
+    "page": "https://www.woodloch.com/?y_source=1_MTMxMTQwNzgtNDQwLWxvY2F0aW9uLndlYnNpdGU%3D",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/slider/cache/36570f5373270e9e3f97d86d74325207/seasons-of-change-poconos-woodloch-family-getaway_0002_christmas-tree-2-800x500-1.jpg",
+    "page": "https://www.woodloch.com/?y_source=1_MTMxMTQwNzgtNDQwLWxvY2F0aW9uLndlYnNpdGU%3D",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/slider/cache/6de03acd4caf122425f900b6c3a936e0/Woodloch-Festival-of-Lights-2018_0002_DSC09884.jpg",
+    "page": "https://www.woodloch.com/?y_source=1_MTMxMTQwNzgtNDQwLWxvY2F0aW9uLndlYnNpdGU%3D",
+    "credit": "woodloch.com"
+   },
+   {
+    "src": "https://www.woodloch.com/wp-content/uploads/slider/cache/026e7795126d853aa294a4e61cfc79a8/festival-of-lights-edited.jpg",
+    "page": "https://www.woodloch.com/?y_source=1_MTMxMTQwNzgtNDQwLWxvY2F0aW9uLndlYnNpdGU%3D",
+    "credit": "woodloch.com"
+   }
+  ],
+  "ov-d366d759-4b6": [
+   {
+    "name": "The Ridge",
+    "src": "https://www.theridgerestaurant.org/assets/images/bar-2-960x640.jpg",
+    "page": "http://www.theridgerestaurant.org/",
+    "credit": "theridgerestaurant.org"
+   }
+  ],
+  "the-summit-restaurant-and-bar-198639311": [
+   {
+    "name": "The Summit Restaurant and Bar",
+    "src": "https://popmenucloud.com/cdn-cgi/image/width%3D1200%2Cheight%3D1200%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D60/nusxdghi/e7898758-bd5d-4341-a96f-e54fef1d9ff0.jpg",
+    "page": "https://www.summitrestaurant.net/menu",
+    "credit": "summitrestaurant.net"
+   }
+  ],
+  "ov-631bdcc9-f3e": [
+   {
+    "name": "The Willow Pond Resort",
+    "src": "https://images.squarespace-cdn.com/content/v1/5aa975057e3c3a821400c165/1731876443250-2CCH1RNH15HVVKX1C369/RBR53473-Edit.jpg",
+    "page": "https://willowpondresort.com/",
+    "credit": "willowpondresort.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5aa975057e3c3a821400c165/1529887679036-V3N4WJ7P2NPELQFX6WYR/wp11.jpg",
+    "page": "https://willowpondresort.com/",
+    "credit": "willowpondresort.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5aa975057e3c3a821400c165/1535904799765-H6JIXJCWJUAZDDG9XATW/DSC_0484.JPG",
+    "page": "https://willowpondresort.com/",
+    "credit": "willowpondresort.com"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5aa975057e3c3a821400c165/1524625033989-3NX3VNXZ2ZREBXNCAISG/wp19.jpg",
+    "page": "https://willowpondresort.com/",
+    "credit": "willowpondresort.com"
+   }
+  ],
+  "ov-65896025-d3b": [
+   {
+    "name": "Three Pines Campground",
+    "src": "https://threepinescampground.com/__static/de19b20708e5a3289c19cc8d94e91eb6/web-pond(2).jpg",
+    "page": "https://threepinescampground.com/",
+    "credit": "threepinescampground.com"
+   },
+   {
+    "src": "https://threepinescampground.com/__static/76ce3e7d649b16b82ca3cadf88a3c47c/img_e6692.JPG",
+    "page": "https://threepinescampground.com/",
+    "credit": "threepinescampground.com"
+   },
+   {
+    "src": "https://threepinescampground.com/__static/04a007b97cb94bc17989edb318856f98/web-entrance.jpg",
+    "page": "https://threepinescampground.com/",
+    "credit": "threepinescampground.com"
+   },
+   {
+    "src": "https://threepinescampground.com/__static/5be804d7a82074e3c62f5dfabb433cd2/web-site13.jpg",
+    "page": "https://threepinescampground.com/",
+    "credit": "threepinescampground.com"
+   },
+   {
+    "src": "https://threepinescampground.com/__static/96c71b7156381015aedf164194dc91cf/web-site-24.jpg",
+    "page": "https://threepinescampground.com/",
+    "credit": "threepinescampground.com"
+   },
+   {
+    "src": "https://threepinescampground.com/__static/46fe14a3cd5b02048049794b96954365/web-cabin.jpg",
+    "page": "https://threepinescampground.com/",
+    "credit": "threepinescampground.com"
+   }
+  ],
+  "ov-8d502056-163": [
+   {
+    "name": "Totem Pole Inn",
+    "src": "https://totempoleinnpa.com/assets/images/cheese-steak-1000x755.webp",
+    "page": "http://totempoleinnpa.com/menu.html",
+    "credit": "totempoleinnpa.com"
+   },
+   {
+    "src": "https://totempoleinnpa.com/assets/images/dsc-4194a-1-845x561.webp",
+    "page": "http://totempoleinnpa.com/menu.html",
+    "credit": "totempoleinnpa.com"
+   },
+   {
+    "src": "https://totempoleinnpa.com/assets/images/dsc-4201a-845x561.webp",
+    "page": "http://totempoleinnpa.com/menu.html",
+    "credit": "totempoleinnpa.com"
+   },
+   {
+    "src": "https://totempoleinnpa.com/assets/images/dsc-4210-a-845x561.webp",
+    "page": "http://totempoleinnpa.com/menu.html",
+    "credit": "totempoleinnpa.com"
+   },
+   {
+    "src": "https://totempoleinnpa.com/assets/images/dsc-4213a-845x561.webp",
+    "page": "http://totempoleinnpa.com/menu.html",
+    "credit": "totempoleinnpa.com"
+   },
+   {
+    "src": "https://totempoleinnpa.com/assets/images/dsc-4229a-845x561.webp",
+    "page": "http://totempoleinnpa.com/menu.html",
+    "credit": "totempoleinnpa.com"
+   }
+  ],
+  "ov-de15bee7-76c": [
+   {
+    "name": "Trail's End Retreats",
+    "src": "https://trailsendretreats.com/wp-content/uploads/2026/01/Trails_End_Retreats_Exterior_1.jpg",
+    "page": "https://trailsendretreats.com/",
+    "credit": "trailsendretreats.com"
+   },
+   {
+    "src": "https://trailsendretreats.com/wp-content/uploads/2026/01/ChatGPT-Image-Jan-8-2026-03_01_13-PM-1024x683.jpg",
+    "page": "https://trailsendretreats.com/",
+    "credit": "trailsendretreats.com"
+   },
+   {
+    "src": "https://trailsendretreats.com/wp-content/uploads/2026/01/23_TER_TABLESET-UP1-1024x683.jpg",
+    "page": "https://trailsendretreats.com/",
+    "credit": "trailsendretreats.com"
+   },
+   {
+    "src": "https://trailsendretreats.com/wp-content/uploads/2026/01/23_TER_LAKE-CEREMONY-2-1024x682.jpg",
+    "page": "https://trailsendretreats.com/",
+    "credit": "trailsendretreats.com"
+   },
+   {
+    "src": "https://trailsendretreats.com/wp-content/uploads/2025/09/woods_img4.jpg",
+    "page": "https://trailsendretreats.com/accommodations/",
+    "credit": "trailsendretreats.com"
+   },
+   {
+    "src": "https://trailsendretreats.com/wp-content/uploads/2025/09/woods_img2.jpg",
+    "page": "https://trailsendretreats.com/accommodations/",
+    "credit": "trailsendretreats.com"
+   }
+  ],
+  "ov-748eedfe-47f": [
+   {
+    "name": "Tsunami Asian Restaurant",
+    "src": "https://onlinemenunow.com/tmp_name/1587396199-2020-04-19.jpg",
+    "page": "http://tsunamiasian.com",
+    "credit": "tsunamiasian.com"
+   },
+   {
+    "src": "https://onlinemenunow.com/tmp_name/1587395943-2020-04-19.jpg",
+    "page": "http://tsunamiasian.com",
+    "credit": "tsunamiasian.com"
+   }
+  ],
+  "ov-ca0e8224-bea": [
+   {
+    "name": "Van Scott Nature Reserve",
+    "src": "https://delawarehighlands.org/wp-content/uploads/menu-tab-connect-river.jpg",
+    "page": "https://delawarehighlands.org/vsnr/",
+    "credit": "delawarehighlands.org"
+   },
+   {
+    "src": "https://delawarehighlands.org/wp-content/uploads/DelawareRiver-fishing.jpg",
+    "page": "https://delawarehighlands.org/about/",
+    "credit": "delawarehighlands.org"
+   },
+   {
+    "src": "https://delawarehighlands.org/wp-content/uploads/eagle-nest-2-eaglets.jpg",
+    "page": "https://delawarehighlands.org/vsnr/",
+    "credit": "delawarehighlands.org"
+   },
+   {
+    "src": "https://delawarehighlands.org/wp-content/uploads/Barbara-Yeamans-Property.jpg",
+    "page": "https://delawarehighlands.org/about/",
+    "credit": "delawarehighlands.org"
+   },
+   {
+    "src": "https://delawarehighlands.org/wp-content/uploads/home-vsnr-hike.jpg",
+    "page": "https://delawarehighlands.org/vsnr/",
+    "credit": "delawarehighlands.org"
+   }
+  ],
+  "ov-43a4bdb6-645": [
+   {
+    "name": "Wallenpaupack Historical Society",
+    "src": "https://images.squarespace-cdn.com/content/v1/607f6d574edcc5261a4e72ca/1de45e93-c42e-45ac-af7d-d3a33ad80581/Silk+Mill+and+Glass+Factory%2C+Hawley.jpg",
+    "page": "https://wallenpaupackhistorical.org/artifacts",
+    "credit": "wallenpaupackhistorical.org"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/607f6d574edcc5261a4e72ca/1621727000692-DA8OSBN10IO2DODUZ4CP/20210515_134914.jpg",
+    "page": "https://wallenpaupackhistorical.org/what-we-do",
+    "credit": "wallenpaupackhistorical.org"
+   }
+  ],
+  "ov-6cb159c0-8c7": [
+   {
+    "name": "Wallenpaupack Scenic Boat Tour & Boat Rentals",
+    "src": "https://wbtprod.wpengine.com/wp-content/uploads/2015/03/home-2.jpg",
+    "page": "https://wallenpaupackboattour.com/",
+    "credit": "wallenpaupackboattour.com"
+   },
+   {
+    "src": "https://wbtprod.wpengine.com/wp-content/uploads/2016/02/Wallenpaupack-Boat-Tour-1-e1455540355931.jpg",
+    "page": "https://wallenpaupackboattour.com/path-to-the-lake/",
+    "credit": "wallenpaupackboattour.com"
+   },
+   {
+    "src": "https://wbtprod.wpengine.com/wp-content/uploads/2016/02/Boating-on-Lake-Wallenpaupack.jpg",
+    "page": "https://wallenpaupackboattour.com/path-to-the-lake/",
+    "credit": "wallenpaupackboattour.com"
+   },
+   {
+    "src": "https://wallenpaupackboattour.com/wp-content/uploads/2016/02/Charter-Boat-on-Lake-Wallenpaupack-.jpg",
+    "page": "https://wallenpaupackboattour.com/",
+    "credit": "wallenpaupackboattour.com"
+   },
+   {
+    "src": "https://wbtprod.wpengine.com/wp-content/uploads/2016/02/Tandem-Kayak-Lake-Wallenpaupack.jpg",
+    "page": "https://wallenpaupackboattour.com/",
+    "credit": "wallenpaupackboattour.com"
+   }
+  ],
+  "ov-5ae907bf-9fc": [
+   {
+    "name": "Wayne County Historical Society",
+    "src": "https://www.waynehistorypa.com/application/files/2315/9760/5576/StourbridgeLion.jpg",
+    "page": "https://www.waynehistorypa.com/about",
+    "credit": "waynehistorypa.com"
+   }
+  ],
+  "ov-9ddbf6ea-dec": [
+   {
+    "name": "Wayne Inn",
+    "src": "https://www.thewayneinn.com/media/cache/bd/f6/bdf6dc42a85112e023000e67f3d1f914.jpg",
+    "page": "https://www.thewayneinn.com/",
+    "credit": "thewayneinn.com"
+   },
+   {
+    "src": "https://www.thewayneinn.com/media/cache/87/f5/87f58fe4b5b36a058959b5f1f73a748b.jpg",
+    "page": "https://www.thewayneinn.com/",
+    "credit": "thewayneinn.com"
+   }
+  ]
+ }
+}

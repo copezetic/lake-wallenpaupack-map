@@ -41,6 +41,7 @@ main{max-width:1120px;margin:0 auto;padding:18px 16px 60px}a{color:var(--acc)}h1
 .btn{display:inline-block;background:var(--sun);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:99px;margin:10px 8px 4px 0;font-size:16px;white-space:nowrap}.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;padding:8px 16px}.bar .btn{margin:0;padding:7px 13px;font-size:14px}
 .hero{position:relative;min-height:340px;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(140deg,#12303f,#1f4a5f 60%,#3f6b4f);border-radius:22px;overflow:hidden;margin:0 0 22px;box-shadow:var(--shadow)}
 .hero>img,.hero>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,33,.1) 20%,rgba(10,25,33,.82))}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:0 0 8px}.gal figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--shadow);aspect-ratio:3/2}.gal img{width:100%;height:100%;object-fit:cover;display:block}.gal a.pc{position:absolute;right:6px;bottom:6px;font-size:11px;color:#fff;text-decoration:none;background:rgba(0,0,0,.45);padding:1px 7px;border-radius:8px}@media(max-width:560px){.gal{grid-template-columns:1fr 1fr;gap:6px}}
 .hero.map{--wat:#3d7896;--mut:#9fb3bd}.hero.map:after{background:linear-gradient(180deg,rgba(10,25,33,0) 30%,rgba(10,25,33,.8))}
 .hero .in{position:relative;z-index:2;padding:26px 24px 22px;max-width:46em}.hero .kick{color:#ffd9b8}.hero h1{margin:.1em 0}.hero p{margin:6px 0 4px;font-size:18px}.hero .pc{position:absolute;right:10px;top:8px;z-index:2;font-size:11px;color:#fff;opacity:.85;text-decoration:none;background:rgba(0,0,0,.35);padding:1px 7px;border-radius:8px}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
@@ -88,6 +89,7 @@ for p in PAGED: slug(p)
 plink = lambda pid, name=None: (f'<a href="/place/{slugs[pid]}.html">{e(name or BY[pid]["name"])}</a>' if pid in slugs else e(name or ''))
 # ---- restaurants guide: a card for each place, filters, and a locator map drawn from the map's own data
 _PH = {**json.load(open('food_photos.json'))['photos'], **(json.load(open('place_photos.json'))['photos'] if os.path.exists('place_photos.json') else {})}
+_GAL = json.load(open('place_gallery.json'))['photos'] if os.path.exists('place_gallery.json') else {}
 _CC = {'water': '#2f6f8f', 'food': '#8c4a3a', 'stay': '#7a5a9a', 'nature': '#3f6b4f', 'shops': '#9a7a1c'}
 _PAL = ['#c2552d', '#3f8f6b', '#5a8fd0', '#7a5a9a', '#9a7a1c', '#b0456a', '#3f6c9c', '#7a5a3a', '#6b7b84']
 _IK = [(r'Marina', '⚓'), (r'Beach', '🏖️'), (r'Boat|launch', '🚤'), (r'Camp|RV', '⛺'), (r'Golf', '⛳'), (r'[Mm]useum|Historic', '🏛️'), (r'Farm', '🚜'), (r'Art', '🎨'), (r'Music', '🎵'), (r'Amusement', '🎡'), (r'Fuel|Gas station', '⛽'), (r'Grocery', '🛒'), (r'Beer distributor', '🍺'), (r'Wine and spirits', '🍷')]
@@ -141,11 +143,15 @@ for p in PAGED:
     if p.get('sources'): rows += '<dt>Source check</dt><dd>' + e(p.get('checked','')) + ' · ' + ', '.join(f'<a href="{e(v["url"])}">{e(v["name"])}</a>' for v in p['sources']) + '</dd>'
     pk = PARKS.get(p['id'])
     ph = _PH.get(p['id'])
+    # more pictures, each shown from the place's own website with a credit that links to the page it is on; one that fails to load is dropped
+    gal = _GAL.get(p['id'], [])
+    galh = ('<h2>Photos</h2><div class="gal">' + ''.join(f'<figure><img loading="lazy" referrerpolicy="no-referrer" src="{e(g["src"])}" alt="{e(p["name"])}, photo {i + 2 if ph else i + 1}" onerror="var f=this.parentNode,d=f.parentNode;f.remove();if(!d.children.length){{d.previousElementSibling.remove();d.nextElementSibling.remove();d.remove()}}"><a class="pc" href="{e(g["page"])}" rel="nofollow noopener">Photo: {e(g["credit"])}</a></figure>' for i, g in enumerate(gal))
+            + f'</div><p class="fine">These photographs are shown from {e(gal[0]["credit"])} and belong to that business. Run the place and want one changed or removed? <a href="/?p={e(p["id"])}&amp;claim">Claim or correct this listing</a>.</p>') if gal else ''
     art = (f'<img src="{e(ph["src"])}" alt="{e(p["name"])}" referrerpolicy="no-referrer" onerror="this.remove()"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a>' if ph else
            f'<svg viewBox="{p["x"] - 6000:.0f} {p["z"] - 2200:.0f} 12000 4400" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="170" fill="#f08a5d" stroke="#fff" stroke-width="50"/></svg>')
     body = f"""<div class="hero{'' if ph else ' map'}">{art}<div class="in"><div class="kick">{e(PCAT[p['cat']])}</div><h1>{e(p['name'])}</h1><p>{e(p['kind'])}{' in ' + e(tw) if tw else ''}, on the map of Lake Wallenpaupack.</p>
 <a class="btn" href="/?p={e(p['id'])}">See it on the 3D map</a><a class="btn ghost" href="/?p={e(p['id'])}&amp;claim">Claim this listing</a>{f'<a class="btn ghost" href="/?park={e(pk["id"])}">{e(pk.get("button", "A closer look"))}</a>' if pk else ''}{f'<a class="btn ghost" href="{e(p["url"])}" rel="nofollow noopener">Website</a>' if p.get('url') else ''}</div></div>
-<p>{e(p.get('blurb',''))}</p>{('<p><strong>' + e(p['notice']) + '</strong></p>') if p.get('notice') else ''}<dl>{rows}</dl>{''.join(f'<p>{e(l)}</p>' for l in (pk or {}).get('lines', []))}
+<p>{e(p.get('blurb',''))}</p>{('<p><strong>' + e(p['notice']) + '</strong></p>') if p.get('notice') else ''}<dl>{rows}</dl>{''.join(f'<p>{e(l)}</p>' for l in (pk or {}).get('lines', []))}{galh}
 <h2>Nearby</h2><ul class="fg">{''.join(_card(q, None, f'{math.hypot(q["x"] - p["x"], q["z"] - p["z"]) / 1609.34:.1f} mi away') for q in near)}</ul>
 <p class="fine">Base map details come from OpenStreetMap and Overture Maps; reviewed additions cite their sources above. Run this place? <a href="/?p={e(p['id'])}&amp;claim">Claim or correct this listing</a>: hours, website, booking links, photos.</p>"""
     ld = {'@context': 'https://schema.org', '@type': {'food': 'FoodEstablishment', 'stay': 'LodgingBusiness'}.get(p['cat'], 'Place'), 'name': p['name'], 'url': f'{SITE}/place/{slugs[p["id"]]}.html',

@@ -130,6 +130,53 @@ answer('skiing-near-lake-wallenpaupack', 'Where can you ski near Lake Wallenpaup
      ('Can anyone ski at the Hideout?', _ho['note'])],
     [('Winter guide', '/guide/winter.html'), ('Is the ice safe?', '/guide/is-the-ice-safe-on-lake-wallenpaupack.html'), ('Places to stay', '/guide/places-to-stay.html')], 'Winter')
 
+_oi = _it(_sec(_fsh, 'On the ice'), 'Nobody checks the ice')['note']; assert 'Five lines at most while ice fishing' in _oi and 'ice awls' in _oi
+_ifp = _wit('ice-fishing', 'Ice fishing at Promised Land State Park')['note']; _ifr = _wit('ice-fishing', 'Ice fishing at Prompton State Park')['note']
+assert 'at least 4 inches for one angler and 7 for a small group' in _ifp and 'natural ice of the lake' in _ifr
+_ICEQ = ('How thick does ice need to be?', 'The Fish and Boat Commission\'s general guidance: stay off ice of 4 inches or less; 5 inches is thick enough for two anglers and 8 inches or more for group activities. It also says never to assume ice is safe.')
+answer('ice-fishing-on-lake-wallenpaupack', 'Can you ice fish on Lake Wallenpaupack?',
+    'Yes. Statewide fishing rules apply, with a licence from age 16 and five lines at most. Nobody measures the ice: the Pennsylvania Fish and Boat Commission says it is not officially monitored by any authority, and people and machines have gone through it.',
+    '<h2>Where to ice fish</h2>' + _wcards('ice-fishing') + '<h2>How thick is thick enough?</h2>' + _tiles + f'<p class="fine" style="margin-top:8px">General guidance from the <a href="{e(_wn["ice"]["source"]["url"])}" rel="nofollow noopener">{e(_wn["ice"]["source"]["n"])}</a>, which also says never to assume ice is safe.</p>'
+    + f'<p>{e(_oi)}</p><h2>What is in the lake</h2><p>{e(_sf)}</p><p class="fine">{e(_wn["fine"])}</p>',
+    [('Do you need a licence to ice fish on Lake Wallenpaupack?', 'Yes, from age 16. Statewide fishing rules apply, and there are no special rules for this lake.'),
+     ('How many lines can you use?', 'Five lines at most while ice fishing.'), _ICEQ,
+     ('Does anyone check the ice on Lake Wallenpaupack?', _oi.replace(' Five lines at most while ice fishing.', '')),
+     ('Where else can you ice fish nearby?', 'Promised Land State Park: ' + _ifp[0].lower() + _ifp[1:] + ' Prompton State Park: ' + _ifr[0].lower() + _ifr[1:]),
+     ('What fish are in the lake?', _sf)],
+    [('Is the ice safe?', '/guide/is-the-ice-safe-on-lake-wallenpaupack.html'), ('Fishing guide', '/guide/fishing.html'), ('What fish are in the lake?', '/guide/what-fish-are-in-lake-wallenpaupack.html'), ('Winter guide', '/guide/winter.html')], 'Winter')
+
+_smp = _wit('snowmobiling', 'Snowmobile trails at Promised Land')['note']; _smf = _wit('snowmobiling', 'Delaware State Forest trails')['note']; _smr = _wit('snowmobiling', 'What the state requires')['note']
+assert 'More than 23 miles of designated trails' in _smp and 'until April 1' in _smp and 'About 115 miles of public snowmobile trails' in _smf and 'about 70 of them groomed' in _smf and 'registered and titled' in _smr
+answer('snowmobiling-near-lake-wallenpaupack', 'Where can you ride a snowmobile near Lake Wallenpaupack?',
+    'Promised Land State Park has more than 23 miles of designated snowmobile trails, and Delaware State Forest, south and east of the lake, has about 115 miles, about 70 of them groomed. The park trails open the day after the last deer season in December and close April 1, weather permitting.',
+    '<h2>Trails and rules</h2>' + _wcards('snowmobiling') + f'<p class="fine">{e(_wn["fine"])}</p>',
+    [('When does the snowmobile season start?', 'At Promised Land State Park the designated trails open the day after the last deer season in December and close April 1, weather permitting.'),
+     ('Does a snowmobile have to be registered in Pennsylvania?', _smr),
+     ('Are the trails groomed?', 'In Delaware State Forest, about 70 of the roughly 115 miles of public snowmobile trails are groomed.'),
+     ('Can you ride a snowmobile on Lake Wallenpaupack?', _sn + ' The Commission says the ice on the lake is not officially monitored by any authority.')],
+    [('Winter guide', '/guide/winter.html'), ('Is the ice safe?', '/guide/is-the-ice-safe-on-lake-wallenpaupack.html'), ('Skiing nearby', '/guide/skiing-near-lake-wallenpaupack.html'), ('Places to stay', '/guide/places-to-stay.html')], 'Winter')
+
+_xpl = _wit('ski-snowshoe', 'Promised Land State Park trails')['note']; _xbl = _wit('ski-snowshoe', 'Bruce Lake Natural Area')['note']; _xva = _wit('ski-snowshoe', 'Varden Conservation Area')['note']
+assert len(_wg('ski-snowshoe')['items']) == 4 and 'lends snowshoes when there are six inches of snow or more' in _xpl and 'not groomed' in _xbl and 'Motorised equipment is not allowed' in _xva
+answer('cross-country-skiing-and-snowshoeing-near-lake-wallenpaupack', 'Where can you cross-country ski or snowshoe near Lake Wallenpaupack?',
+    'Promised Land State Park, Bruce Lake Natural Area, Prompton State Park and Varden Conservation Area open their trails to skis and snowshoes. Promised Land lends snowshoes when there are six inches of snow or more.',
+    '<h2>Trails open to skis and snowshoes</h2>' + _wcards('ski-snowshoe') + '<h2>Downhill skiing and tubing</h2>' + _wcards('downhill') + f'<p class="fine">{e(_wn["fine"])}</p>',
+    [('Can you borrow snowshoes near Lake Wallenpaupack?', 'Promised Land State Park lends snowshoes when there are six inches of snow or more.'),
+     ('Which trails are best for cross-country skiing?', 'Promised Land State Park names Bruce Lake Natural Area and Conservation Island as the best for skiing.'),
+     ('Are the trails groomed?', 'The trails at Bruce Lake Natural Area, the state forest district\'s skiing and snowshoeing area, are not groomed.'),
+     ('Are snowmobiles allowed at Varden Conservation Area?', _xva)],
+    [('Winter guide', '/guide/winter.html'), ('Skiing nearby', '/guide/skiing-near-lake-wallenpaupack.html'), ('Hiking and outdoors', '/guide/hiking-and-outdoors.html'), ('Places to stay', '/guide/places-to-stay.html')], 'Winter')
+
+_sld = _wit('skating-sledding', 'Sledding at Prompton State Park')['note']; _skt = _wit('skating-sledding', 'Ice skating at Promised Land')['note']
+assert 'Snow tubing with its own lift runs on weekends and holiday periods, weather permitting' in _bb['note'] and 'good for sledding' in _sld and 'natural ice of the park lake' in _skt
+answer('snow-tubing-and-sledding-near-lake-wallenpaupack', 'Where can you go snow tubing or sledding near Lake Wallenpaupack?',
+    f'Ski Big Bear at Masthope, about {_bbm:.0f} miles from the lake in a straight line, has snow tubing with its own lift on weekends and holiday periods, weather permitting. For sledding, Prompton State Park says its hills are good for it.',
+    '<h2>Snow tubing</h2><ul class="fg">' + _card(_wc(_bb, 'downhill', 0, _wg('downhill')['icon'])) + '</ul><h2>Sledding and skating</h2>' + _wcards('skating-sledding') + f'<p class="fine">{e(_wn["fine"])}</p>',
+    [('Is there snow tubing near Lake Wallenpaupack?', 'Ski Big Bear at Masthope has snow tubing with its own lift on weekends and holiday periods, weather permitting.'),
+     ('Where can you go sledding?', 'Prompton State Park says its hills are good for sledding.'),
+     ('Where can you ice skate?', 'At Promised Land State Park: ' + _skt[0].lower() + _skt[1:])],
+    [('Skiing nearby', '/guide/skiing-near-lake-wallenpaupack.html'), ('Winter guide', '/guide/winter.html'), ('Is the ice safe?', '/guide/is-the-ice-safe-on-lake-wallenpaupack.html'), ('Things to do', '/guide/things-to-do.html')], 'Winter')
+
 # ---------------------------------------------------------------- near the lake: lists by type, nearest the water first
 def near(sl_, q, ps, one, many, lead='', faq=(), rel=(), group='Eat and drink', extra='', fine=_FINE):
     ps = _bysh(ps)
@@ -259,6 +306,21 @@ if TODAY <= _day and (_nye or _nyd):
         [(f'What is there to do on New Year’s Eve at Lake Wallenpaupack?', 'Listed so far: ' + '; '.join(f'{g["act"]} at {g["venue"]}, {g["where"]}{", " + g["time"] if g.get("time") else ""}' for g in _nye) + '.')] * bool(_nye)
         + [(f'When is the {x["n"]}?', f'January 1, {_y + 1}{", " + x["time"] if x.get("time") else ""}, at {x["where"]}. {x.get("note", "")}'.strip()) for x in _nyd],
         [('Events', '/guide/events.html'), ('Live music', '/guide/live-music-near-lake-wallenpaupack.html'), ('Winter guide', '/guide/winter.html'), ('Places to stay', '/guide/places-to-stay.html')], 'Winter')
+
+_xy = datetime.date.today().year; _x25 = f'{_xy}-12-25'
+_xev = sorted((x for x in _evd['events'] if x.get('d0') and (x.get('d1') or x['d0']) >= TODAY and x['d0'] <= _x25 and re.search(r'Santa|Christmas|Holiday|Winterfest|Christkindl|Solstice|Festival of Lights|nativity', x['n'], re.I)), key=lambda x: (x['d0'], x['n']))
+if TODAY <= _x25 and len(_xev) >= 3:
+    def _xc(x, i):
+        a = _D(x['d0']); b = _D(x['d1']) if x.get('d1') else a
+        return _evc(x, 700 + i, f'<span class="dtb"><i>{a.strftime("%b")}</i><b>{a.day if b == a else f"{a.day}–{b.day}"}</b><u>{a.strftime("%a") if b == a else a.strftime("%a") + "–" + b.strftime("%a")}</u></span>', _when(x), ' · '.join(v for v in (x.get('time'), x.get('where')) if v))
+    _xw = lambda x: f'{_when(x)}{", " + x["time"] if x.get("time") else ""}, at {x["where"]}. {x.get("note", "")}'.strip()
+    _xq = [x for x in _xev if re.search(r'Santa Christmas Tree Express|Festival of Lights|Solstice|Lighted Parade', x['n'])]
+    answer('christmas-at-lake-wallenpaupack', f'Christmas events at Lake Wallenpaupack, {_xy}',
+        f'{len(_xev)} holiday events are listed between now and December 25 in Hawley, Honesdale and around the lake, from the organisers\' own listings. Next: {_xev[0]["n"]}, {_when(_xev[0])}.',
+        f'<h2>Holiday events · {len(_xev)}</h2><ul class="fg">' + ''.join(_card(_xc(x, i)) for i, x in enumerate(_xev)) + '</ul>'
+        + f'<p class="fine">Dates come from the organisers\' own listings, checked {e(_evd["updated"])}. Some need a booking or a reservation: confirm with the organiser before you travel.</p>',
+        [(f'When is the {x["n"]}?' if not x['n'].startswith(('A ', 'The ')) else f'When is {x["n"]}?', _xw(x)) for x in _xq[:5]],
+        [('All events', '/guide/events.html'), ('This weekend', '/guide/this-weekend.html'), ('New Year’s Eve', '/guide/new-years-eve-at-lake-wallenpaupack.html') if TODAY <= _day and (_nye or _nyd) else ('Live music', '/guide/live-music-near-lake-wallenpaupack.html'), ('Winter guide', '/guide/winter.html')], 'Winter')
 
 # ---------------------------------------------------------------- write the pages and the index of them
 _AG = ['The lake', 'Winter', 'Eat and drink', 'Things to do', 'Stay', 'Stock up']

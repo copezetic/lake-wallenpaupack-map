@@ -250,7 +250,7 @@ body.touch .pin .tag{padding:3px 8px 4px}body.touch .pin.minor .tag{padding:3px 
   .pin .tag{font-size:14px}
 }
 </style>
-<link rel="stylesheet" href="visitor.css?v=3">
+<link rel="stylesheet" href="visitor.css?v=4">
 <style>
 /* shared look with the visitor guide: warm accent, rounded shapes, soft shadows */
 :root{--accent:#b54a24;--sun:#c9562c;--soft:0 10px 30px rgba(30,47,58,.16)}
@@ -361,7 +361,7 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=11';
 import { initFishing } from './fishing.js?v=1';
 import { initExtras, openNow } from './extras.js?v=33';
-import { initVisitor } from './visitor.js?v=5';
+import { initVisitor } from './visitor.js?v=6';
 import { searchEntries, applyPlaceDetails } from './discovery.js';
 import { initImmersive } from './immersive.js?v=4';
 
@@ -728,7 +728,9 @@ function frameOn(pts){
   if (!pts || !pts.length) return flyTo(HOME.t.x, HOME.t.z, HOME.d, HOME.az);
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of pts){ x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); z0 = Math.min(z0, p.z); z1 = Math.max(z1, p.z); }
   const asp = (innerWidth / innerHeight) || 1.6, span = Math.max((x1 - x0) / Math.min(1, asp), (z1 - z0) * 1.25);
-  flyTo((x0 + x1) / 2, (z0 + z1) / 2, Math.min(controls.maxDistance, Math.max(2600, span * 1.15)));
+  const d = Math.min(controls.maxDistance, Math.max(2600, span * 1.15)); let cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  if (small && panel.classList.contains('open')){ const o = camera.position.clone().sub(controls.target), g = Math.hypot(o.x, o.z) || 1; cx += o.x / g * d * .22; cz += o.z / g * d * .22; }   // a phone's bottom sheet hides the lower half: keep the places in the part still showing
+  flyTo(cx, cz, d);
 }
 canvas.addEventListener('wheel', () => { fly = null; }, {passive: true});
 

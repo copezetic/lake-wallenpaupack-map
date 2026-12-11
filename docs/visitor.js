@@ -34,7 +34,15 @@ export function initVisitor(c) {
   }
   // Only one kind of place on the map, framed: a whole category, or a named set of places (a guide page's list).
   const BACK=' Choose All places in the Map menu to bring the rest back.';
-  function showCat(k){ if(!CATS[k])return; clearCollection(); setCats(k); c.closePanel?.(); hooks.frame?.(D.pois.filter(p=>p.cat===k)); say('Showing '+CATS[k].label+' only.'+BACK); }
+  // One category also opens its list of names, so nobody has to tap unnamed dots to find out what they are.
+  function catSheet(k){
+    const loc=c.hasLocation(), o=getOrigin(), ps=D.pois.filter(p=>p.cat===k).map(p=>({p,d:Math.hypot(p.x-o[0],p.z-o[1])}));
+    ps.sort(loc?(a,b)=>a.d-b.d:(a,b)=>a.p.name.localeCompare(b.p.name)); mapFilter=true; collectionBack=()=>catSheet(k);
+    openSheet('On the map',`${CATS[k].label} · ${ps.length}`,`<p>${loc?'Nearest to you first.':'Listed A to Z.'} Tap a name to go to it on the map.</p><input id="catFind" type="search" aria-label="Narrow this list" placeholder="Narrow the list: pizza, Hawley…" style="width:100%;box-sizing:border-box"><div class="acts"><button class="btn" id="catAll">Show all places</button></div><div class="plist cat">${ps.map(e=>`<button data-poi="${esc(e.p.id)}">${esc(e.p.name)}<small>${esc([e.p.kind,town(e.p),loc?(e.d/1609.34).toFixed(1)+' mi':''].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`);
+    panel.querySelector('#catAll').onclick=()=>{c.closePanel();showAll();};
+    panel.querySelector('#catFind').oninput=e=>{const q=e.target.value.trim().toLowerCase();panel.querySelectorAll('.plist.cat button').forEach(b=>b.hidden=!!q&&!b.textContent.toLowerCase().includes(q));};
+  }
+  function showCat(k){ if(!CATS[k])return; clearCollection(); setCats(k); c.closePanel?.(); catSheet(k); hooks.frame?.(D.pois.filter(p=>p.cat===k)); say('Showing '+CATS[k].label+' only.'+BACK); }
   function showPins(ids){ const ps=ids.map(id=>D.pois.find(p=>p.id===id)).filter(Boolean); if(!ps.length)return; setCats(null); hooks.showCollection(ps.map(p=>p.id),null); c.closePanel?.(); hooks.frame?.(ps); say('Showing '+ps.length+(ps.length===1?' place.':' places.')+BACK); }
   function showAll(){ clearCollection(); setCats(null); hooks.frame?.(null); say('Showing every kind of place.'); }
   function move(b){
@@ -101,7 +109,7 @@ export function initVisitor(c) {
     if(p.gallery){const a=document.createElement('a');a.className='btn';a.textContent='Official photo gallery';a.href=p.gallery;a.target='_blank';a.rel='noopener';acts.append(a);}
     const phone=(p.facts||[]).find(f=>f[0]==='Phone')?.[1];if(phone&&!panel.querySelector('a[href^="tel:"]')){const a=document.createElement('a');a.className='btn';a.textContent='Call';a.href='tel:'+phone.replace(/[^+0-9]/g,'');acts.append(a);}
     const report=document.createElement('button');report.className='lnk';report.textContent='Report a problem';report.id='reportProblem';report.onclick=()=>reportSheet(p);panel.append(report);
-    if(mapFilter){const back=document.createElement('button');back.className='btn';back.textContent=collectionBack?'Back to collection':'Back to results';back.onclick=()=>collectionBack?collectionBack():listSheet(searchText);acts.append(back);}
+    if(mapFilter){const back=document.createElement('button');back.className='btn';back.textContent=collectionBack?'Back to list':'Back to results';back.onclick=()=>collectionBack?collectionBack():listSheet(searchText);acts.append(back);}
   };
   function reportSheet(p){openSheet('Help improve the map',`Report: ${p.name}`,`<form id="reportForm"><label for="reportKind">What needs fixing?</label><select id="reportKind"><option>Wrong location</option><option>Closed or moved</option><option>Incorrect hours</option><option>Access or docking</option><option>Other</option></select><p><label for="reportNote">Details</label><textarea id="reportNote" rows="4" required maxlength="1800" style="width:100%"></textarea></p><button class="btn pri" type="submit">Open email to send</button><p class="fine">Opens your email app addressed to info@wallymap.com. Review and send it there. Nothing is submitted automatically.</p><a href="mailto:info@wallymap.com">info@wallymap.com</a></form>`);panel.querySelector('form').onsubmit=e=>{e.preventDefault();const note=panel.querySelector('#reportNote').value.trim();if(!note)return;location.href=`mailto:info@wallymap.com?subject=${encodeURIComponent('WallyMap correction: '+p.name)}&body=${encodeURIComponent(panel.querySelector('#reportKind').value+'\n'+note+'\n\nhttps://wallymap.com/?p='+encodeURIComponent(p.id))}`;};}
   const distance = (p,origin) => origin ? `${(Math.hypot(p.x-origin[0],p.z-origin[1])/1609.34).toFixed(1)} mi` : '';

@@ -38,3 +38,6 @@ body.embed #nav,body.tour #nav,body.riding #nav{display:none!important}
  #nav .navmenu{position:fixed;left:12px;top:auto;margin-top:6px}
  #credit{right:104px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}#credit::-webkit-scrollbar{display:none}#credit br{display:none}
 }
+#panel .plist.cat button{display:block;width:100%;box-sizing:border-box;padding:9px 0}
+#panel .plist.cat small{display:block;margin:2px 0 0}
+#panel .plist.cat button[hidden]{display:none}

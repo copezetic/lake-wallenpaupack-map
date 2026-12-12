@@ -868,13 +868,25 @@ if (TOUCHY){
   const begin = () => { const m = pair(); g = {m0: m, last: m, mode: '', twist: 0, turning: false, P: ground(m.x, m.y)}; fly = null; };
   // A finger often lands on a pin's name tag rather than the bare map, so the tags take part in two-finger gestures too.
   // While one finger is on a tag the stock one-finger drag is paused, or it would fight the pinch.
-  const down = e => { if (e.pointerType === 'mouse') return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY, off: e.currentTarget !== canvas}); g = null;
+  const free = () => { if (held){ controls.enabled = true; held = false; } };
+  const down = e => { if (e.pointerType === 'mouse') return;
+    if (e.isPrimary && pts.size){ pts.clear(); free(); }                 // a first finger means none were down: drop any finger whose lift was never reported
+    pts.set(e.pointerId, {x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, off: e.currentTarget !== canvas}); g = null;
     if (pts.size === 2){ begin(); if ([...pts.values()].some(p => p.off) && controls.enabled){ controls.enabled = false; held = true; } } };
-  const lift = e => { pts.delete(e.pointerId); g = null; if (held && !pts.size){ controls.enabled = true; held = false; } };
-  for (const el of [canvas, layer]){ el.addEventListener('pointerdown', down); el.addEventListener('pointerup', lift); el.addEventListener('pointercancel', lift); }
+  const lift = e => { if (!pts.delete(e.pointerId)) return; g = null; if (!pts.size) free(); };
+  for (const el of [canvas, layer]) el.addEventListener('pointerdown', down);
+  // lifts are heard on the window: a tag can be hidden or redrawn under the finger, and its own lift would then never arrive, leaving the map stuck
+  addEventListener('pointerup', lift, true); addEventListener('pointercancel', lift, true);
+  addEventListener('blur', () => { pts.clear(); g = null; free(); }); document.addEventListener('visibilitychange', () => { if (document.hidden){ pts.clear(); g = null; free(); } });
   layer.addEventListener('click', e => { if (performance.now() - pinched < 450){ e.preventDefault(); e.stopPropagation(); } }, true);   // lifting out of a pinch is not a tap on the pin
   for (const el of [canvas, layer]) el.addEventListener('pointermove', e => {
-    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY, off: pts.get(e.pointerId).off}); if (!g || pts.size !== 2) return;
+    if (!pts.has(e.pointerId)) return; const was = pts.get(e.pointerId), now = {...was, x: e.clientX, y: e.clientY}; pts.set(e.pointerId, now);
+    if (pts.size === 1 && now.off){                                        // one finger that started on a tag drags the map, as it would on bare map
+      if (!now.drag && Math.hypot(now.x - now.sx, now.y - now.sy) > 8) now.drag = true;
+      if (now.drag){ const a = ground(was.x, was.y), b = ground(now.x, now.y); pinched = performance.now(); fly = null;
+        if (a && b){ a.sub(b); a.y = 0; if (a.length() < camera.position.distanceTo(controls.target) * 2){ controls.target.add(a); camera.position.add(a); } } }
+      return; }
+    if (!g || pts.size !== 2) return;
     if (g.mode) pinched = performance.now();
     const m = pair(), dx = m.x - g.m0.x, dy = m.y - g.m0.y;
     if (!g.mode){                                                          // wait for the fingers to say what they are doing

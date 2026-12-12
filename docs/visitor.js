@@ -154,6 +154,72 @@ export function initVisitor(c) {
   async function downloadOffline(){if(downloading)return;if(!navigator.onLine){offlineState.text='Connect to the internet to download the map.';paintOffline();return;}downloading=true;offlineState={text:'Starting download…',done:0,total:0};paintOffline();try{const r=await workerMessage('DOWNLOAD_OFFLINE');if(r.error)throw new Error(r.error);}catch(e){downloading=false;offlineState.text=e.message;paintOffline();}}
   navigator.serviceWorker?.addEventListener('message',e=>{if(e.data.type!=='OFFLINE_PROGRESS')return;const d=e.data;offlineState={done:d.done,total:d.total,text:d.error?`Download incomplete: ${d.error}. Retry when connected.`:d.complete?`Ready offline · ${d.total} files saved. External conditions still need internet.`:`Downloading ${d.done} of ${d.total} files…`};if(d.complete||d.error)downloading=false;paintOffline();});
   updateCount(); if(shared)tripSheet(true);if(Q.has('weekend'))tripSheet();if(Q.has('offline'))offlineSheet();
+  // Phone: the place panel and the ideas guide are bottom sheets with three heights. Swipe up for a full page, down for a
+  // title strip; the small handle steps between them. Classes: none = half height, .full, .mini.
+  {const mq=matchMedia('(max-width:760px)'),st=document.createElement('style');
+   st.textContent=`#panel .grab,#vg .grab{display:none}
+@media(max-width:760px){#panel{transition:transform .35s cubic-bezier(.2,.8,.2,1),max-height .28s ease,min-height .28s ease}
+#panel .grab,#vg .grab{all:unset;display:block;box-sizing:border-box;width:120px;position:relative;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+#panel .grab{height:28px;margin:-16px auto 2px}
+#panel .grab::before,#vg .grab::before{content:"";position:absolute;left:38px;right:38px;top:10px;height:5px;border-radius:3px;background:var(--ink-soft);opacity:.45}
+#panel.route .grab{display:none}
+#panel.full{max-height:100dvh;min-height:100dvh;z-index:60;padding-top:calc(18px + env(safe-area-inset-top))}
+#panel.mini{max-height:98px;overflow:hidden}
+#vg{transition:transform .45s ease,height .28s ease}
+#vg .vh{position:relative;touch-action:none;padding-top:14px}
+#vg .vh button.grab{position:absolute;left:50%;top:0;margin-left:-60px;height:16px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#vg .grab::before{top:5px;height:4px}
+#vg.full{height:100dvh;border-radius:0;z-index:60}
+#vg.full .vh{padding-top:calc(14px + env(safe-area-inset-top))}
+#vg.full .grab{top:env(safe-area-inset-top)}
+#vg.mini{height:var(--bar,58px)}
+body.vg-mini #compass{bottom:calc(66px + var(--lift,0px))}body.vg-mini #locate{bottom:calc(120px + var(--lift,0px))}body.vg-mini #zoom{bottom:calc(176px + var(--lift,0px))}}`;
+   document.head.append(st);
+   const sheet=(el,o)=>{
+     const state=()=>el.classList.contains('full')?'full':el.classList.contains('mini')?'mini':'half';
+     const set=s=>{if(s===state())return;el.classList.toggle('full',s==='full');el.classList.toggle('mini',s==='mini');o.changed?.(s);
+       el.querySelector('.grab')?.setAttribute('aria-label',s==='full'?'Make this smaller':'Make this full page');};
+     const step=d=>{const a=['mini','half','full'],n=a[a.indexOf(state())+d];if(n)set(n);};
+     const handle=()=>{const b=document.createElement('button');b.className='grab';b.type='button';b.setAttribute('aria-label','Make this full page');b.onclick=e=>{e.stopPropagation();set(state()==='half'?'full':'half');};return b;};
+     // target: where the finger lands. always(e): a drag there always resizes; elsewhere only when it could not be a scroll.
+     const bind=(target,always,top)=>{let t0=null;
+       target.addEventListener('touchstart',e=>{t0=null;if(!mq.matches||e.touches.length!==1||!o.live())return;
+         const t=e.touches[0];t0={x:t.clientX,y:t.clientY,top:top(),always:always(e),on:false,dy:0};},{passive:true});
+       target.addEventListener('touchmove',e=>{if(!t0)return;const t=e.touches[0],dx=t.clientX-t0.x,dy=t.clientY-t0.y;
+         if(!t0.on){if(Math.abs(dy)<8&&Math.abs(dx)<8)return;const s=state(),up=dy<0;
+           if(Math.abs(dx)>Math.abs(dy)||!(t0.always||s==='mini'||(s==='half'&&up)||(!up&&t0.top<=0))){t0=null;return;}   // otherwise an ordinary scroll
+           t0.on=true;}
+         if(e.cancelable)e.preventDefault();t0.dy=dy;},{passive:false});
+       target.addEventListener('touchend',()=>{if(t0&&t0.on&&Math.abs(t0.dy)>36)step(t0.dy<0?1:-1);t0=null;});
+       target.addEventListener('touchcancel',()=>{t0=null;});};
+     return {state,set,step,handle,bind};
+   };
+   // the place panel
+   {const live=()=>mq.matches&&panel.classList.contains('open')&&!panel.classList.contains('route');
+    const sh=sheet(panel,{live,changed:s=>{if(s!=='full')panel.scrollTop=0;}});
+    const ensure=()=>{
+      if(!live()){sh.set('half');return;}
+      if(panel.querySelector(':scope>.grab'))return;
+      panel.prepend(sh.handle());
+      // fresh content: a place card is shown beside its pin, so never leave it covering the map or folded away
+      if(sh.state()==='mini'||panel.querySelector('#reportProblem'))sh.set('half');
+    };
+    new MutationObserver(ensure).observe(panel,{attributes:true,attributeFilter:['class'],childList:true});mq.addEventListener('change',ensure);ensure();
+    panel.addEventListener('click',e=>{if(sh.state()==='mini'&&!e.target.closest('.grab,.x')){e.preventDefault();e.stopPropagation();sh.set('half');}},true);
+    sh.bind(panel,e=>!!e.target.closest('.grab'),()=>panel.scrollTop);}
+   // the ideas guide: the bar always resizes; inside the guide page a swipe resizes only when it is not a scroll
+   {const vg=document.getElementById('vg'),bar=vg?.querySelector('.vh'),fr=document.getElementById('vgFrame');
+    if(vg&&bar&&fr){
+      const live=()=>mq.matches&&document.body.classList.contains('vg-open');
+      const sh=sheet(vg,{live,changed:s=>{if(s==='mini')vg.style.setProperty('--bar',bar.offsetHeight+'px');document.body.classList.toggle('vg-mini',s==='mini');}});
+      bar.prepend(sh.handle());
+      new MutationObserver(()=>{if(!live())sh.set('half');}).observe(document.body,{attributes:true,attributeFilter:['class']});mq.addEventListener('change',()=>{if(!live())sh.set('half');});
+      bar.addEventListener('click',e=>{if(sh.state()==='mini'&&!e.target.closest('button,a'))sh.set('half');});
+      sh.bind(bar,()=>true,()=>0);
+      const inside=()=>{try{const d=fr.contentDocument,w=fr.contentWindow;if(d&&w)sh.bind(d,()=>false,()=>w.scrollY||d.scrollingElement?.scrollTop||0);}catch{}};
+      fr.addEventListener('load',inside);if(fr.src)inside();
+    }}
+  }
   return {tripSheet};
 }
 // On a phone the floating button opens the ideas sheet; the header button of the same name opens the full guide page.

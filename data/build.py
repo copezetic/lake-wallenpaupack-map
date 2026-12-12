@@ -13,7 +13,8 @@ Inputs (all in this folder; see fetch_osm.py / fetch_dem.py for how they are mad
   places.json          hand-kept additions and corrections (optional)
 
 Outputs:
-  ../docs/lake-data.json        terrain, water, roads, places
+  ../docs/lake-data.json        water, roads, places
+  ../docs/dem-full.json, dem-half.json   terrain heights (dempack.py)
   ../docs/tiles/b_<i>_<j>.json  building footprints, one file per map tile (loaded as you zoom in)
 
 Run:  python build.py
@@ -75,7 +76,7 @@ if os.path.exists(p('far_dem.npy')):
     dem = dem * (1 - t) + coarse * t
     far = {'w': int(hc.shape[1]), 'h': int(hc.shape[0]), 'x0': round(float(gx[0]), 1), 'z0': round(float(gz[0]), 1), 'cx': cx, 'cz': cz, 'pad': FAR_PAD,
            'd': base64.b64encode(np.clip(np.round(hc * 10), -32768, 32767).astype('<i2').tobytes()).decode()}
-dem_b64 = base64.b64encode(np.clip(np.round(dem * 10), 0, 65535).astype('<u2').tobytes()).decode()
+dem_u16 = np.clip(np.round(dem * 10), 0, 65535).astype('<u2')   # written apart from lake-data.json, packed small: see dempack.py
 
 # ---- roads
 ROAD_KIND = {'motorway': 'hwy', 'trunk': 'hwy', 'primary': 'hwy', 'motorway_link': 'hwy', 'trunk_link': 'hwy', 'primary_link': 'hwy',
@@ -491,10 +492,11 @@ if os.path.exists('lake_shore.json'):
         big['o'] = xz_(SH['outer']); big['h'] = isl + [h for h in big['h'] if not any(Polygon(h).intersects(g) for g in got)]
 out = {'meta': {'W': W, 'S': S, 'E': E, 'N': N, 'lat0': lat0, 'lon0': lon0, 'kx': KX, 'kz': KZ, 'emin': emin,
                 'demW': int(dem.shape[1]), 'demH': int(dem.shape[0]), 'xmin': xmin, 'xmax': xmax, 'zmin': zmin, 'zmax': zmax, 'ntx': NTX, 'ntz': NTZ},
-       'dem': dem_b64, 'boundary': boundary, 'lakes': lakes, 'water': water, 'roads': roads, 'features': features,
+       'boundary': boundary, 'lakes': lakes, 'water': water, 'roads': roads, 'features': features,
        'piers': piers, 'towns': towns, 'pois': pois, 'trails': trails}
 if far: out['far'] = far
 dst = os.path.join(site, 'lake-data.json')
 json.dump(out, open(dst, 'w'), separators=(',', ':'))
+import dempack; dempack.write(dem_u16, site)
 print('wrote', os.path.getsize(dst) // 1024, 'KB | roads', len(roads), 'water', len(water), 'features', len(features), 'piers', len(piers),
       'lakes', len(lakes), 'towns', len(towns), 'pois', len(pois), 'buildings', nb)

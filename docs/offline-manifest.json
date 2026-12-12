@@ -1,6 +1,6 @@
 {
-  "version": "8f9dfc078c18778b",
-  "bytes": 53924767,
+  "version": "47173065ee8254df",
+  "bytes": 62000728,
   "files": [
     "./",
     "access.json",
@@ -48,6 +48,8 @@
     "community/whispering-pines.html",
     "community/wilson-hill.html",
     "community/woodlyn-shores.html",
+    "dem-full.json",
+    "dem-half.json",
     "dine.json",
     "discovery.js",
     "docks.json",

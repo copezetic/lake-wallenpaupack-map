@@ -216,7 +216,9 @@ body.vg-mini #compass{bottom:calc(66px + var(--lift,0px))}body.vg-mini #locate{b
       new MutationObserver(()=>{if(!live())sh.set('half');}).observe(document.body,{attributes:true,attributeFilter:['class']});mq.addEventListener('change',()=>{if(!live())sh.set('half');});
       bar.addEventListener('click',e=>{if(sh.state()==='mini'&&!e.target.closest('button,a'))sh.set('half');});
       sh.bind(bar,()=>true,()=>0);
-      const inside=()=>{try{const d=fr.contentDocument,w=fr.contentWindow;if(d&&w)sh.bind(d,()=>false,()=>w.scrollY||d.scrollingElement?.scrollTop||0);}catch{}};
+      const inside=()=>{try{const d=fr.contentDocument,w=fr.contentWindow;if(d&&w){sh.bind(d,()=>false,()=>w.scrollY||d.scrollingElement?.scrollTop||0);
+        // reading on down the guide at half height also takes it full screen, however the scroll was made
+        w.addEventListener('scroll',()=>{if(live()&&sh.state()==='half'&&(w.scrollY||0)>24)sh.set('full');},{passive:true});}}catch{}};
       fr.addEventListener('load',inside);if(fr.src)inside();
     }}
   }

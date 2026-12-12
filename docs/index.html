@@ -202,7 +202,7 @@ body.embed header .tools,body.embed #chips,body.embed #hint,body.embed #locate,b
 #zoom button:hover{background:var(--paper-2)}
 #zoom button.tl{height:32px;font:700 10px/1 var(--sc);letter-spacing:.12em}
 /* fingers are blunter than a mouse: on a touch screen the name tags, dots and small buttons get more room to hit */
-body.touch .pin .tag{padding:3px 8px 4px}body.touch .pin.minor .tag{padding:3px 7px 4px}body.touch .pin .dot{width:10px;height:10px}body.touch .pin .dot::after{inset:-17px}body.touch #zoom button.tl{height:40px;font-size:11px}body.touch .lb.pick{padding:5px 8px}#zoom button.tl.on{background:var(--ink);color:var(--card)}body.sheet #zoom .tl,body.tour #zoom .tl{display:none}
+body.touch .pin{touch-action:none}body.touch .pin .tag{padding:3px 8px 4px}body.touch .pin.minor .tag{padding:3px 7px 4px}body.touch .pin .dot{width:10px;height:10px}body.touch .pin .dot::after{inset:-17px}body.touch #zoom button.tl{height:40px;font-size:11px}body.touch .lb.pick{padding:5px 8px}#zoom button.tl.on{background:var(--ink);color:var(--card)}body.sheet #zoom .tl,body.tour #zoom .tl{display:none}
 #zoom,#locate,#compass{transition:bottom .35s cubic-bezier(.2,.8,.2,1)}
 #load{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--paper);transition:opacity .6s}
 #load span{font:italic 600 22px var(--serif);color:var(--ink-soft)}
@@ -361,7 +361,7 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=11';
 import { initFishing } from './fishing.js?v=1';
 import { initExtras, openNow } from './extras.js?v=33';
-import { initVisitor } from './visitor.js?v=6';
+import { initVisitor } from './visitor.js?v=7';
 import { searchEntries, applyPlaceDetails } from './discovery.js';
 import { initImmersive } from './immersive.js?v=4';
 
@@ -861,16 +861,21 @@ if (TOUCHY) document.body.classList.add('touch');
 if (TOUCHY){
   controls.touches.TWO = -1;                                             // the stock two-finger handling is switched off; the code below does it
   const pts = new Map(), ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), UP = new THREE.Vector3(0, 1, 0), plane = new THREE.Plane(), hit = new THREE.Vector3();
-  let g = null;
+  let g = null, held = false, pinched = 0;
   const ground = (cx, cy) => { const r = canvas.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera);
     plane.set(UP, -controls.target.y); const q = ray.ray.intersectPlane(plane, hit); return q && q.distanceTo(camera.position) < 200000 ? q.clone() : null; };
   const pair = () => { const [a, b] = [...pts.values()]; return {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(b.x - a.x, b.y - a.y) || 1, a: Math.atan2(b.y - a.y, b.x - a.x)}; };
   const begin = () => { const m = pair(); g = {m0: m, last: m, mode: '', twist: 0, turning: false, P: ground(m.x, m.y)}; fly = null; };
-  canvas.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); g = null; if (pts.size === 2) begin(); });
-  const lift = e => { pts.delete(e.pointerId); g = null; };
-  canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift);
-  canvas.addEventListener('pointermove', e => {
-    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); if (!g || pts.size !== 2) return;
+  // A finger often lands on a pin's name tag rather than the bare map, so the tags take part in two-finger gestures too.
+  // While one finger is on a tag the stock one-finger drag is paused, or it would fight the pinch.
+  const down = e => { if (e.pointerType === 'mouse') return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY, off: e.currentTarget !== canvas}); g = null;
+    if (pts.size === 2){ begin(); if ([...pts.values()].some(p => p.off) && controls.enabled){ controls.enabled = false; held = true; } } };
+  const lift = e => { pts.delete(e.pointerId); g = null; if (held && !pts.size){ controls.enabled = true; held = false; } };
+  for (const el of [canvas, layer]){ el.addEventListener('pointerdown', down); el.addEventListener('pointerup', lift); el.addEventListener('pointercancel', lift); }
+  layer.addEventListener('click', e => { if (performance.now() - pinched < 450){ e.preventDefault(); e.stopPropagation(); } }, true);   // lifting out of a pinch is not a tap on the pin
+  for (const el of [canvas, layer]) el.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, {x: e.clientX, y: e.clientY, off: pts.get(e.pointerId).off}); if (!g || pts.size !== 2) return;
+    if (g.mode) pinched = performance.now();
     const m = pair(), dx = m.x - g.m0.x, dy = m.y - g.m0.y;
     if (!g.mode){                                                          // wait for the fingers to say what they are doing
       let da = m.a - g.m0.a; da = Math.atan2(Math.sin(da), Math.cos(da));

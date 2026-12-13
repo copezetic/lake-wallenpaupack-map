@@ -1,9 +1,10 @@
 {
-  "version": "9aaac2948e58142e",
-  "bytes": 55540815,
+  "version": "e50ce002f5904bc2",
+  "bytes": 55548013,
   "files": [
     "./",
     "access.json",
+    "activity.js",
     "advertise/index.html",
     "agents.json",
     "audience.json",

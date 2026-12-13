@@ -848,7 +848,8 @@ function openSheet(kick, title, html){
 const LEGAL = `<div class="sec">Copyright</div><p>© 2026 DeWitt Hutchins. All rights reserved. The design, 3D model, artwork, animations, logo, text and software of this map are original work protected by copyright. No part of it may be copied, reproduced, republished, framed, scraped, adapted or used to build a similar product, in whole or in part, without written permission.</p>
    <p>The underlying geographic data belongs to its sources and stays under their licences: © OpenStreetMap contributors (Open Database License), Overture Maps Foundation, and USGS elevation data. Nothing here limits your rights to that data from those sources.</p>
    <div class="sec">Disclaimer</div><p>This map is provided "as is", for general information only, with no warranty of any kind. It is not a survey, a nautical chart or a navigation aid, and must not be relied on for boating, driving, property lines or emergencies. Places, names, locations and routes may be wrong, out of date or missing. Use it at your own risk; the publisher is not liable for any loss or injury arising from its use.</p>
-   <p>An independent publication. It is not affiliated with, sponsored by or endorsed by any community, association, utility, government body or business shown. All names and trademarks belong to their owners and appear only to identify places.</p>`;
+   <p>An independent publication. It is not affiliated with, sponsored by or endorsed by any community, association, utility, government body or business shown. All names and trademarks belong to their owners and appear only to identify places.</p>
+   <div class="sec">Privacy</div><p>This map uses no cookies and no advertising trackers. To make it easier to use, it keeps anonymous counts: pages viewed, whether the map was moved, which places and buttons were opened, and how long the page stayed open. No name, address, location or search text is kept, and the counts cannot be tied to a person.</p>`;
 document.getElementById('bBiz').onclick = e => { e.preventDefault(); hooks.biz && hooks.biz(); };
 document.getElementById('bLegal').onclick = e => { e.preventDefault(); openSheet('Legal', 'Copyright and disclaimer', LEGAL); };
 document.getElementById('bInfo').onclick = () => openSheet('About', 'The whole lake in 3D',
@@ -1501,6 +1502,7 @@ if (!EMBED) { const vg = document.getElementById('vg'), fr = document.getElement
   if (!location.search && !location.hash && was !== 'min') setVg(true); }
 if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('tour')) navigator.serviceWorker.register('sw.js').catch(() => {});   // keeps the last-loaded map for weak signal
 </script>
+<!-- anonymous counts of what is used on the map, no cookies (activity.js) --><script defer src="activity.js?v=1"></script>
 <!-- Cloudflare Web Analytics: page views only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "671646e84d3f4599956f46f296fa6530"}'></script>
 </body>
 </html>

@@ -155,3 +155,7 @@ After changing site files, run from `data/`:
 It takes the form on `/guide/homes-for-sale.html`, holds each home in a queue, and serves the approved ones to that page and to the map,
 where a paid home's own building is lit up (`lightHouse` in `docs/extras.js`). Nothing shows until it is approved at `/admin?k=<ADMIN_KEY>`.
 `node worker/homes-test.mjs` runs its checks; deploy with `npx wrangler deploy -c homes.toml` from `worker/`.
+
+`docs/activity.js` sends anonymous counts of what is used on the map (no cookies, nothing typed, nothing personal) to `worker/activity-worker.js`,
+a Worker with a D1 database. `node worker/activity-test.mjs` runs its checks; deploy with `npx wrangler deploy -c activity.toml` from `worker/`.
+Open the site once with `?notrack` on your own devices to be left out of the counts.

@@ -1,0 +1,5 @@
+name = "wallymap-activity"
+main = "activity-worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+d1_databases = [{ binding = "DB", database_name = "wallymap-activity", database_id = "b7f1539d-c91a-4ad7-91ac-6051a2e1aa12" }]

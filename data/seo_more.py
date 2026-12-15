@@ -258,7 +258,7 @@ for i, g in enumerate(_MU.get('gigs', [])):
     if d in _wk: _wk[d].append(_pp(f'twg-{i}', f'{g["act"]} at {g["venue"]}', 'Live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>', ph=_EPH.get(g['act']) or _vph(g['venue'])))
 for i, g in enumerate(_MU.get('weekly', [])):
     for d in _days:
-        if _jd(d) == g['dow']: _wk[d].append(_pp(f'tww-{i}', f'{g["act"]} · {g["venue"]}', 'Weekly live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>'))
+        if _jd(d) == g['dow'] and g.get('d0', '') <= d.isoformat() <= g.get('d1', '9') and d.isoformat() not in g.get('skip', []): _wk[d].append(_pp(f'tww-{i}', f'{g["act"]} · {g["venue"]}', 'Weekly live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>'))
 _rng = _fri.strftime('%B %-d') + '–' + (_sun.strftime('%-d') if _sun.month == _fri.month else _sun.strftime('%B %-d'))
 _n = len(_all) + sum(len(v) for v in _wk.values())
 _twd = f'What is on around Lake Wallenpaupack this weekend, {_rng}: events, markets and live music in Hawley, Honesdale and around the lake, each linked to the organiser.'
@@ -272,6 +272,28 @@ _twb = (f'<div class="cx" id="twold" style="display:none"><b>This page is for th
         + f'<p class="fine">Events and music come from the organisers’ and venues’ own pages, checked {e(_EV["updated"])}. Weekly music is listed when the venue says it plays every week; confirm before you go. Page refreshed {TODAY}.</p>')
 guide('this-weekend', f'This weekend at Lake Wallenpaupack ({_rng})', _twd, _twb, mapq='?open=events', mapw='See events on the map', ptitle=f'This weekend at Lake Wallenpaupack, {_rng} | WallyMap')
 if ('this-weekend', 'This weekend') not in NAV: NAV.insert(next((i for i, (s, t) in enumerate(NAV) if s == 'events'), len(NAV)), ('this-weekend', 'This weekend'))
+# an event that has passed keeps its page for 13 months: Google goes on listing it, and a dead link there loses the visitor.
+# past_events.json holds every dated event ever listed; this adds today's, so one dropped from events.json later is already here.
+_past = {(x['n'], x['d0']): x for x in json.load(open('past_events.json'))}
+_past.update({(x['n'], x['d0']): x for x in _EV['events'] if x.get('d0') and not x.get('usual')})
+json.dump(sorted(_past.values(), key=lambda x: (x['d0'], x['n'])), open('past_events.json', 'w'), ensure_ascii=False, indent=1)
+_oldest = (_td - datetime.timedelta(days=395)).isoformat(); _np = 0
+for x in sorted(_past.values(), key=lambda x: x['d0'], reverse=True):
+    _pu = f"event/{sl(x['n'])}.html"
+    if _pu in URLS or not _oldest <= (x.get('d1') or x['d0']) < TODAY: continue
+    _held = _ewhen(x); _pl = f'{x["n"]} was held {_held}{" at " + x["where"] if x.get("where") else ""}. No new date is listed yet.'
+    page(_pu, f'{x["n"]}: held {_held.split(" · ")[0]} | WallyMap', _pl,
+         f'<h1>{e(x["n"])}</h1><p class="cx"><b>This event has passed.</b> {e(_pl)}</p>' + (f'<p>{e(x["note"])}</p>' if x.get('note') else '')
+         + (f'<p><a href="{e(x["url"])}" rel="nofollow noopener">Organiser’s page →</a></p>' if x.get('url') else '')
+         + '<h2>Coming up around the lake</h2><ul class="l">' + ''.join(f'<li><a href="/{_EVP[k2]}">{e(n2)}</a><small>{_Dt(d0).strftime("%a, %b %-d")}</small></li>' for d0, k2, n2 in _nxt[:12]) + '</ul>'
+         + '<p><a href="/guide/this-weekend.html">This weekend at the lake →</a> · <a href="/guide/events.html">All events →</a> · <a href="/">Open the map →</a></p>', kick='')
+    _np += 1
+# the page GitHub shows for an address that does not exist; kept out of the sitemap
+page('404.html', 'Page not found | WallyMap', 'That page is not here any more.',
+     '<h1>That page is not here any more</h1><p>It may have moved, or the place may have closed. These should get you where you were going:</p><ul class="l">'
+     + ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in (('/', 'The map of Lake Wallenpaupack'), ('/guide/this-weekend.html', 'This weekend at the lake'), ('/guide/events.html', 'Events'), ('/guide/restaurants.html', 'Restaurants'), ('/guide/things-to-do.html', 'Things to do'), ('/guide/', 'Every guide'))) + '</ul>', kick='')
+URLS.remove('404.html')
+print(_np, 'past event pages kept')
 for f in glob.glob('../docs/event/*.html'):
     if f[len('../docs/'):] not in URLS: os.remove(f)
 print(len(_EVP), 'event pages;', _n, 'things this weekend', _rng)

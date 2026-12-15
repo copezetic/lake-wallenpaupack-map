@@ -366,7 +366,13 @@ page('guide/index.html', 'Guides to Lake Wallenpaupack | WallyMap', _idesc,
 live = set(URLS)
 for f in glob.glob('../docs/place/*.html') + glob.glob('../docs/guide/*.html') + glob.glob('../docs/community/*.html') + glob.glob('../docs/town/*.html'):
     if f[len('../docs/'):] not in live: os.remove(f)
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod></url>\n' + f'<url><loc>{SITE}/visit/</loc><lastmod>{TODAY}</lastmod></url>\n' + ''.join(f'<url><loc>{SITE}/{u.replace("guide/index.html", "guide/")}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in URLS) + '</urlset>\n'
+# lastmod only moves when a page's own content does: a site that claims every page changed every day is not believed
+_lmf = 'lastmod.json'; _lm = json.load(open(_lmf)) if os.path.exists(_lmf) else {}; _new = {}
+for u in URLS:
+    _h = format(zlib.crc32(re.sub(r'(Page (?:built|refreshed)|checked) \d{4}-\d\d-\d\d|\?v=\d+', '', open('../docs/' + u).read()).encode()), '08x')
+    _new[u] = _lm[u] if u in _lm and _lm[u][0] == _h else [_h, TODAY]
+json.dump(_new, open(_lmf, 'w'), indent=0, sort_keys=True)
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod></url>\n' + f'<url><loc>{SITE}/visit/</loc><lastmod>{TODAY}</lastmod></url>\n' + ''.join(f'<url><loc>{SITE}/{u.replace("guide/index.html", "guide/")}</loc><lastmod>{_new[u][1]}</lastmod></url>\n' for u in URLS) + '</urlset>\n'
 open('../docs/sitemap.xml', 'w').write(sm); open('../docs/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 json.dump(slugs, open('../docs/place/index.json', 'w'), separators=(',', ':'))
 sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups'], [(q_, 'Quick answer', f'/guide/{s_}.html', 1) for s_, q_, g_ in ANSWERS] + [(r['n'], 'Real estate' + (' · ' + r['t'] if r.get('t') else ''), '/guide/real-estate.html#agents', 2, 'realtor real estate agent') for r in (J('realtors')['items'] if os.path.exists('../docs/realtors.json') else [])]); sitenav.check()

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lake Wallenpaupack Map — The Whole Lake in 3D | WallyMap</title>
-<meta name="description" content="An interactive 3D map of Lake Wallenpaupack, Pennsylvania: every cove, marina, dock, boat launch, restaurant, road and lake community, with fishing, boating and visitor guides.">
+<title>Lake Wallenpaupack Map and Guide: Events, Dining, Marinas | WallyMap</title>
+<meta name="description" content="Lake Wallenpaupack in the Poconos, PA, on one 3D map: marinas, boat launches, restaurants, places to stay and lake communities, plus this weekend’s events.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"WallyMap","alternateName":"Lake Wallenpaupack 3D map","url":"https://wallymap.com/","description":"A 3D map of Lake Wallenpaupack, Pennsylvania: every cove, marina, boat launch, road and community around the lake.","about":{"@type":"LakeBodyOfWater","name":"Lake Wallenpaupack","geo":{"@type":"GeoCoordinates","latitude":41.43,"longitude":-75.22}}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"WallyMap","url":"https://wallymap.com/","logo":"https://wallymap.com/icon-512.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"WallyMap","url":"https://wallymap.com/","logo":"https://wallymap.com/icon-512.png","sameAs":["https://www.facebook.com/wallymap","https://www.instagram.com/wallymapcom/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+SC:wght@500;600;700&display=swap" rel="stylesheet">
@@ -346,6 +346,13 @@ body.vg-open #vgTab{display:none}
   <span class="long">An independent map — not an official publication of any community or business shown. Early draft: places come from public data and may be wrong or missing.</span>
   Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, Overture Maps, USGS.</div>
 <div id="hint">Drag to move · right-drag or two fingers to turn · scroll or pinch to zoom · tap a pin · zoom in for houses, trees, boats and wildlife</div>
+<section id="lakeText" hidden>
+<h2 class="sec">About Lake Wallenpaupack</h2>
+<p>Lake Wallenpaupack is a lake in the Pocono Mountains of northeastern Pennsylvania, on the line between Pike and Wayne counties. It covers 5,700 acres, runs 13 miles from the Ledgedale bridge to the dam at Wilsonville, has 52 miles of shoreline and is about 60 feet at its deepest (<a href="/guide/how-big-and-how-deep-is-lake-wallenpaupack.html">how big and how deep</a>).</p>
+<p>It is man-made. Pennsylvania Power &amp; Light began building the dam in 1924, and the lake opened to the public on July 31, 1926 (<a href="/guide/history.html">the history of the lake</a>). Hawley is the nearest town to the dam, and Honesdale, Greentown, Tafton and Lakeville are close by.</p>
+<h2 class="sec">Plan a visit</h2>
+<p><a href="/guide/this-weekend.html">This weekend at the lake</a> · <a href="/guide/events.html">Events</a> · <a href="/guide/things-to-do.html">Things to do</a> · <a href="/guide/restaurants.html">Restaurants</a> · <a href="/guide/places-to-stay.html">Places to stay</a> · <a href="/guide/public-access.html">Public beach and boat launches</a> · <a href="/guide/marinas.html">Marinas</a> · <a href="/guide/fishing.html">Fishing</a> · <a href="/guide/winter.html">Winter at the lake</a> · <a href="/guide/communities.html">Lake communities</a> · <a href="/guide/homes-for-sale.html">Homes for sale</a> · <a href="/visit/">Visitor guide</a></p>
+</section>
 <div id="toast"></div>
 <div id="connection" hidden role="status"></div>
 <div id="load"><div><span>Drawing the map…</span><div class="recovery" hidden>Taking longer than expected? <a href="?lite=1">Try lightweight mode</a> or <a href="/guide/">browse the place guides</a>. <button onclick="location.reload()">Retry</button></div></div></div>
@@ -853,7 +860,7 @@ const LEGAL = `<div class="sec">Copyright</div><p>© 2026 DeWitt Hutchins. All r
 document.getElementById('bBiz').onclick = e => { e.preventDefault(); hooks.biz && hooks.biz(); };
 document.getElementById('bLegal').onclick = e => { e.preventDefault(); openSheet('Legal', 'Copyright and disclaimer', LEGAL); };
 document.getElementById('bInfo').onclick = () => openSheet('About', 'The whole lake in 3D',
-  `<p>Lake Wallenpaupack and the country around it on one model, from Greentown and the interstate up through Hawley to Honesdale: ${D.roads.length.toLocaleString()} roads, ${D.water.length} lakes and ponds, ${D.towns.length} towns, communities and islands, and ${D.pois.length} places to launch, eat, stay and explore. Come in close and the houses, trees, boats and wildlife appear.</p>
+  `<p>Lake Wallenpaupack and the country around it on one model, from Greentown and the interstate up through Hawley to Honesdale: ${D.roads.length.toLocaleString()} roads, ${D.water.length} lakes and ponds, ${D.towns.length} towns, communities and islands, and ${D.pois.length} places to launch, eat, stay and explore. Come in close and the houses, trees, boats and wildlife appear.</p>${document.getElementById('lakeText').innerHTML}
    <div class="sec">An early draft</div><p>The places on this map come from public map data. Doubles and obvious mistakes have been cleared out, but nobody has visited or called each one yet. If something is wrong, missing or in the wrong spot, that is expected at this stage.</p>
    <div class="sec">Where the data comes from</div><p>Roads, water and places: OpenStreetMap contributors. Buildings and business listings: Overture Maps. Terrain: USGS elevation data. Community names: the Pike County Office of Community Planning's 2012 map of lake developments, which marks where each one meets the shore.</p>
    <p class="fine">An independent map. Not an official publication of any community, association or business shown.</p>` + LEGAL);

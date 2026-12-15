@@ -1,18 +1,18 @@
 {
  "api": "https://api.wallymap.com/",
- "updated": "2026-12-08",
+ "updated": "2026-12-15",
  "avg": {
   "regular": {
-   "price": 3.814,
-   "week": "2026-11-30",
-   "lastWeek": 3.95,
-   "yearAgo": 3.086
+   "price": 3.704,
+   "week": "2026-12-07",
+   "lastWeek": 3.814,
+   "yearAgo": 3.035
   },
   "diesel": {
-   "price": 5.945,
-   "week": "2026-11-30",
-   "lastWeek": 6.146,
-   "yearAgo": 3.982
+   "price": 5.831,
+   "week": "2026-12-07",
+   "lastWeek": 5.945,
+   "yearAgo": 3.948
   }
  },
  "area": "Central Atlantic states",
@@ -30,6 +30,11 @@
    "poi": "ov-2a4a4cdb-61c",
    "n": "Exxon",
    "a": "1389 Lake Ariel Highway, Lake Ariel"
+  },
+  {
+   "poi": "ov-314ed8fb-6e2",
+   "n": "Exxon",
+   "a": "1425 Route 6, Greeley"
   },
   {
    "poi": "ov-4ea2acac-7e7",
@@ -50,6 +55,11 @@
    "poi": "ov-d2e4640a-bc7",
    "n": "Exxon",
    "a": "151 Twin Rocks Rd, Lake Ariel"
+  },
+  {
+   "poi": "ov-d699ce72-061",
+   "n": "Exxon",
+   "a": "950 Line Rd, Jefferson Twp"
   },
   {
    "poi": "shell-1372183387",
@@ -92,6 +102,11 @@
    "a": "1623 State Rt 590, Hawley"
   },
   {
+   "poi": "ov-8dc9f930-1e8",
+   "n": "Onvo Express -Lake Ariel",
+   "a": "1201 MOUNT COBB ROAD, LAKE ARIEL"
+  },
+  {
    "poi": "pickerel-inn-835187172",
    "n": "Pickerel Inn",
    "a": "1524 Route 402 Road, Dingmans Ferry"
@@ -127,6 +142,11 @@
    "a": "1166 Texas Palmyra Hwy, Texas Twp"
   },
   {
+   "poi": "ov-5cbe9edf-02b",
+   "n": "Sunoco",
+   "a": "1174 Mt Cobb Rd, Lake Ariel"
+  },
+  {
    "poi": "ov-c31df7e9-c81",
    "n": "Sunoco",
    "a": "931 S Main St, Fell Twp"
@@ -145,6 +165,11 @@
    "poi": "sunoco-7837509258",
    "n": "Sunoco",
    "a": ""
+  },
+  {
+   "poi": "ov-0c817f27-0bc",
+   "n": "Sunoco Gas Station",
+   "a": "1174 Mount Cobb Rd, Lake Ariel"
   },
   {
    "poi": "ov-88de99ad-960",

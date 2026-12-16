@@ -250,7 +250,7 @@ body.touch .pin{touch-action:none}body.touch .pin .tag{padding:3px 8px 4px}body.
   .pin .tag{font-size:14px}
 }
 </style>
-<link rel="stylesheet" href="visitor.css?v=5">
+<link rel="stylesheet" href="visitor.css?v=6">
 <style>
 /* shared look with the visitor guide: warm accent, rounded shapes, soft shadows */
 :root{--accent:#b54a24;--sun:#c9562c;--soft:0 10px 30px rgba(30,47,58,.16)}
@@ -368,8 +368,8 @@ import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=11';
 import { initFishing } from './fishing.js?v=1';
-import { initExtras, openNow } from './extras.js?v=33';
-import { initVisitor } from './visitor.js?v=8';
+import { initExtras, openNow } from './extras.js?v=34';
+import { initVisitor } from './visitor.js?v=9';
 import { searchEntries, applyPlaceDetails } from './discovery.js';
 import { initImmersive } from './immersive.js?v=4';
 
@@ -398,9 +398,15 @@ if (EMBED){ document.body.classList.add('embed'); const a = document.createEleme
 
 // the terrain heights travel apart from the rest, packed small, and phones take the half-detail copy: together that cuts a phone's first download by more than half
 const demFile = n => fetch(n, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-const [D, DEMF, PATCH, DOCKS] = await Promise.all([fetch('lake-data.json', { cache: 'no-cache' }).then(r => r.json()), demFile(small ? 'dem-half.json' : 'dem-full.json'), fetch('patches.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null), fetch('docks.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)]);
+const [D, DEMF, PATCH, DOCKS, profiles] = await Promise.all([fetch('lake-data.json', { cache: 'no-cache' }).then(r => r.json()), demFile(small ? 'dem-half.json' : 'dem-full.json'), fetch('patches.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null), fetch('docks.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null), demFile('profiles.json')]);
+if (profiles) {
+  const pins = new Map(D.pois.map(p=>[p.id,p]));
+  for (const p of profiles.places) pins.set(p.id,p);
+  D.pois = [...pins.values()];
+  for (const p of D.pois) if(profiles.slugs[p.id]) p.profile = '/place/'+profiles.slugs[p.id]+'.html';
+}
 // shopping is the browsing kind of shop; the errand stops (fuel, groceries, pharmacy, post office and the like) get their own category
-{ const EVERYDAY = /^(Gas station|Fuel|Convenience store|Grocery store|Pharmacy|Drugstore|Post office|Library|Beer distributor|Wine and spirits store|Liquor store|Auto parts store|Hardware( store)?|Building supply store|Lumber store|Discount store|Superstore|Warehouse club store|Mobile phone store|Real estate office|Junkyard|Battery store|Safety equipment store|Paint store|Appliance store|Commercial vehicle dealer|Trailer dealer|Lawn mower store|Butcher shop|Produce store|Smoke and vape store|Tobacco shop)$/;
+{ const EVERYDAY = /^(Septic service|Cleaning and restoration|Veterinary clinic|Self storage|Gas station|Fuel|Convenience store|Grocery store|Pharmacy|Drugstore|Post office|Library|Beer distributor|Wine and spirits store|Liquor store|Auto parts store|Hardware( store)?|Building supply store|Lumber store|Discount store|Superstore|Warehouse club store|Mobile phone store|Real estate office|Junkyard|Battery store|Safety equipment store|Paint store|Appliance store|Commercial vehicle dealer|Trailer dealer|Lawn mower store|Butcher shop|Produce store|Smoke and vape store|Tobacco shop)$/;
   for (const p of D.pois) if (p.cat === 'shops' && EVERYDAY.test(p.kind || '')) p.cat = 'everyday'; }
 const DETAILS = await fetch('place-details.json', {cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
 const REDIRECTS = applyPlaceDetails(D, DETAILS);
@@ -952,7 +958,7 @@ if (TOUCHY){
       if (q){ flyTo((q.x + v.x) / 2, (q.z + v.z) / 2, Math.max(controls.minDistance, v.d * .5)); fly.ms = 380; fly.p1 = fly.p0; } }
     else tap = [e.clientX, e.clientY, now]; });
   let told = false; try { told = localStorage.getItem('wally-touch-told') === '2'; } catch (e) {}
-  if (!told && !new URLSearchParams(location.search).has('outing')) setTimeout(() => { say('Pinch to zoom, twist two fingers to turn, slide two fingers up or down to tilt.'); try { localStorage.setItem('wally-touch-told', '2'); } catch (e) {} }, 4500);
+  if (!told && !new URLSearchParams(location.search).has('outing')) setTimeout(() => { if(panel.classList.contains('open') || document.body.classList.contains('vg-open'))return; say('Pinch to zoom, twist two fingers to turn, slide two fingers up or down to tilt.'); try { localStorage.setItem('wally-touch-told', '2'); } catch (e) {} }, 4500);
 }
 /* tilt: three plain buttons, because the two-finger tilt gesture is hard on a phone */
 function tiltTo(pol){ const v = view(); flyTo(v.x, v.z, v.d); fly.p1 = pol; fly.ms = 520; }
@@ -1524,7 +1530,7 @@ if (!EMBED) { const vg = document.getElementById('vg'), fr = document.getElement
     if (ev.data.wm === 'min') setVg(false, true);
     if (ev.data.wm === 'place') { const p = D.pois.find(p => p.id === String(ev.data.id)); if (p) { if (narrow()) setVg(false); openPlace(p); } } });
   let was = ''; try { was = sessionStorage.getItem('wm-vg') || ''; } catch {}
-  document.getElementById('browseMap').onclick = () => hooks.searchList('');
+  document.getElementById('browseMap').onclick = () => hooks.searchList();
   const outing = new URLSearchParams(location.search).get('outing');
   if (outing) import('./outings.js').then(m => m.showOutings(outing, {panel, esc, openSheet, items, addLabel, frameOn, frameEvents, controls, D}))
     .catch(() => say('Could not open this weekend. Please reload.'));

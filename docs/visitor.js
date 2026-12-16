@@ -1,3 +1,4 @@
+import {openNow} from './hours.js';
 import {cleanTrip, parseTrip, searchEntries} from './discovery.js';
 export function initVisitor(c) {
   const {D,CATS,hooks,panel,esc,openSheet,openPlace,flyTo,say,share,pinEls,getOrigin,hidden,setSearchIds,LITE} = c;
@@ -26,7 +27,7 @@ export function initVisitor(c) {
   menu.addEventListener('click',e=>{if(innerWidth<=760&&document.body.classList.contains('vg-open')&&e.target.closest('button.chip'))document.getElementById('vgMin')?.click();},true);
   function button(text,group,fn){const b=document.createElement('button');b.className='chip';b.textContent=text;b.onclick=()=>{closeMenus();fn();};groups[group].append(b);return b;}
   const catChips=new Map();
-  const clearCollection=()=>{mapFilter=false;collectionBack=null;setSearchIds(null);pinEls.forEach(el=>el.classList.remove('collection-pin'));};
+  const clearCollection=()=>{resetList();mapFilter=false;collectionBack=null;setSearchIds(null);pinEls.forEach(el=>el.classList.remove('collection-pin'));};
   function setCats(only){
     for(const k of Object.keys(CATS)) only&&k!==only ? hidden.add(k) : hidden.delete(k);
     catChips.forEach((b,k)=>b.setAttribute('aria-pressed',String(!hidden.has(k))));
@@ -92,9 +93,9 @@ export function initVisitor(c) {
     else if(P.get('pins')) setTimeout(()=>showPins(P.get('pins').split(',')),900);
     if(P.get('open')){ const w=P.get('open').toLowerCase(); let n=0; const t=setInterval(()=>{ const m=[...menu.querySelectorAll('button.chip')].filter(b=>!b.hidden&&b.textContent.trim().toLowerCase().startsWith(w)), b=m.find(b=>!b.id)||(n>12?m[0]:null); if(b||++n>40)clearInterval(t); if(b)b.click(); },300); }      // chips arrive as their data loads; one without an id is the working view, so wait a little for it
   }
-  button('Browse places','explore',()=>listSheet(''));
+  button('Browse places','explore',()=>listSheet());
   button('Show all map pins','explore',showAll);
-  hooks.showCollection=(placeIds,back)=>{mapFilter=true;collectionBack=back;setSearchIds(new Set(placeIds));pinEls.forEach((el,id)=>el.classList.toggle('collection-pin',placeIds.includes(id)));};
+  hooks.showCollection=(placeIds,back)=>{resetList();mapFilter=true;collectionBack=back;setSearchIds(new Set(placeIds));pinEls.forEach((el,id)=>el.classList.toggle('collection-pin',placeIds.includes(id)));};
   button('Save for offline','experience',offlineSheet);
   button(LITE?'Use full detail':'Use lightweight mode','experience',()=>{const q=new URLSearchParams(location.search);q.set('lite',LITE?'0':'1');try{localStorage.setItem('wally-lite',LITE?'0':'1');}catch{}location.search=q.toString();});
   const weekend=document.getElementById('myWeekend');weekend.onclick=()=>{closeMenus();tripSheet();};
@@ -108,6 +109,7 @@ export function initVisitor(c) {
     detail.innerHTML = p.sources?.length ? `${p.checked ? 'Details checked '+esc(p.checked)+' against ' : 'Source: '}${p.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name || 'source')}</a>`).join(', ')}. ${esc(p.checkedNote || 'Hours and seasonal access can change.')}` : 'Public map data; details have not been individually checked.';
     if(p.notice){const n=document.createElement('p');n.className='notice';n.textContent=p.notice;panel.querySelector('h2').after(n);}
     acts.before(detail);
+    if(p.profile){const profile=document.createElement('a');profile.className='btn';profile.href=p.profile;profile.textContent='Full listing';acts.prepend(profile);}
     if(p.gallery){const a=document.createElement('a');a.className='btn';a.textContent='Official photo gallery';a.href=p.gallery;a.target='_blank';a.rel='noopener';acts.append(a);}
     const phone=(p.facts||[]).find(f=>f[0]==='Phone')?.[1];if(phone&&!panel.querySelector('a[href^="tel:"]')){const a=document.createElement('a');a.className='btn';a.textContent='Call';a.href='tel:'+phone.replace(/[^+0-9]/g,'');acts.append(a);}
     const report=document.createElement('button');report.className='lnk';report.textContent='Report a problem';report.id='reportProblem';report.onclick=()=>reportSheet(p);panel.append(report);
@@ -115,20 +117,110 @@ export function initVisitor(c) {
   };
   function reportSheet(p){openSheet('Help improve the map',`Report: ${p.name}`,`<form id="reportForm"><label for="reportKind">What needs fixing?</label><select id="reportKind"><option>Wrong location</option><option>Closed or moved</option><option>Incorrect hours</option><option>Access or docking</option><option>Other</option></select><p><label for="reportNote">Details</label><textarea id="reportNote" rows="4" required maxlength="1800" style="width:100%"></textarea></p><button class="btn pri" type="submit">Open email to send</button><p class="fine">Opens your email app addressed to info@wallymap.com. Review and send it there. Nothing is submitted automatically.</p><a href="mailto:info@wallymap.com">info@wallymap.com</a></form>`);panel.querySelector('form').onsubmit=e=>{e.preventDefault();const note=panel.querySelector('#reportNote').value.trim();if(!note)return;location.href=`mailto:info@wallymap.com?subject=${encodeURIComponent('WallyMap correction: '+p.name)}&body=${encodeURIComponent(panel.querySelector('#reportKind').value+'\n'+note+'\n\nhttps://wallymap.com/?p='+encodeURIComponent(p.id))}`;};}
   const distance = (p,origin) => origin ? `${(Math.hypot(p.x-origin[0],p.z-origin[1])/1609.34).toFixed(1)} mi` : '';
-  const town = p => (p.facts || []).find(f=>f[0]==='Address')?.[1]?.split(',').slice(1).join(',').trim() || '';
+  const town = p => (p.facts || []).find(f=>f[0]==='Address')?.[1]?.split(',').slice(1).at(-1)?.trim() || '';
   hooks.searchDetail = p => [p.kind,town(p),distance(p,getOrigin())].filter(Boolean).join(' · ');
-  hooks.searchList = query => listSheet(query);
-  function listSheet(query=searchText){
-    searchText=query; mapFilter=true;collectionBack=null;pinEls.forEach(el=>el.classList.remove('collection-pin'));const origin=getOrigin();
-    let entries=searchEntries(D.pois.map(p=>({n:p.name,kind:'Place',p})),query,{cats:CATS,origin,hidden}).filter(e=>!category||e.p.cat===category);
-    if(sort==='name')entries.sort((a,b)=>a.n.localeCompare(b.n));if(sort==='distance')entries.sort((a,b)=>a.distance-b.distance);
-    setSearchIds(new Set(entries.map(e=>e.p.id)));
-    openSheet('Explore', query?`Results for “${query}”`:'Browse places',`<form id="listSearch"><label for="listQuery">Name, food, activity or town</label><input id="listQuery" type="search" value="${esc(query)}" style="width:100%"><button class="btn" type="submit">Search</button></form><div class="filter-row"><label>Category <select id="listCategory"><option value="">All visible categories</option>${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${k===category?'selected':''}>${esc(v.label)}</option>`).join('')}</select></label><label>Sort <select id="listSort"><option value="relevance" ${sort==='relevance'?'selected':''}>Best match</option><option value="distance" ${sort==='distance'?'selected':''}>Distance</option><option value="name" ${sort==='name'?'selected':''}>Name</option></select></label></div><p class="source-note">${entries.length} places · distances are straight-line from ${c.hasLocation()?'your location':'the map centre'}, not travel distances. Map pins match this list.</p><button class="btn" id="clearMapFilter">Show all pins</button><div>${entries.length?entries.map(e=>`<div class="visitor-row"><h3><button data-poi="${esc(e.p.id)}">${esc(e.n)}</button></h3><small>${esc(hooks.searchDetail(e.p))}</small>${e.p.notice?`<small>${esc(e.p.notice)}</small>`:''}</div>`).join(''):'<p>No matches. Try another word or enable more categories in Explore.</p>'}</div>`);
-    panel.querySelector('#listSearch').onsubmit=e=>{e.preventDefault();listSheet(panel.querySelector('#listQuery').value.trim());};
-    panel.querySelector('#listCategory').onchange=e=>{category=e.target.value;listSheet();};panel.querySelector('#listSort').onchange=e=>{sort=e.target.value;listSheet();};
-    panel.querySelector('#clearMapFilter').onclick=()=>{mapFilter=false;setSearchIds(null);pinEls.forEach(el=>el.classList.remove('collection-pin'));c.closePanel();say('All enabled categories are back on the map.');};
+  const listButton=document.createElement('button');
+  listButton.className='navbtn';listButton.id='placesList';listButton.textContent='List';
+  listButton.onclick=()=>{closeMenus();listSheet();};
+  menu.prepend(listButton);
+  let onlyOpen=false, near=null, listOrigin=null, browsing=false;
+  function listLabel(count){
+    listButton.textContent=count==null?'List':'List · '+count;
+    G('browseMap').textContent=count==null?'Browse places':'List · '+count;
   }
-  hooks.categoryChanged=()=>{if(mapFilter && panel.querySelector('#listSearch'))listSheet();};
+  function resetList(){
+    browsing=false; onlyOpen=false; near=null; listOrigin=null; searchText=''; category=''; sort='relevance';
+    listLabel(null);
+  }
+  hooks.searchList=query=>listSheet(query);
+  function listSheet(query=searchText){
+    if(document.body.classList.contains('vg-open'))G('vgMin')?.click();
+    if(!browsing){
+      listOrigin=getOrigin();
+      if(hidden.size){category=Object.keys(CATS).find(k=>!hidden.has(k))||'';setCats(null);}
+    }
+    browsing=true;mapFilter=true;collectionBack=()=>listSheet();
+    searchText=query;
+    openSheet('Explore','Places', '<form id="listSearch"><input id="listQuery" type="search" aria-label="Name, food, activity or town" placeholder="Pizza, trails, Hawley…" value="'+esc(query)+'"><button class="btn" type="submit">Search</button></form>'+
+      '<div class="browse-controls"><button id="nearMe">Near me</button><button id="onlyOpen">Open now</button><button id="showMap">Map ↗</button></div>'+
+      '<div class="browse-order"><select id="listCategory" aria-label="Category"><option value="">All categories</option>'+
+      Object.entries(CATS).filter(([k])=>!hidden.has(k)).map(([k,v])=>'<option value="'+k+'">'+esc(v.label)+'</option>').join('')+
+      '</select><select id="listSort" aria-label="Sort results"><option value="relevance">Best match</option><option value="distance">Distance</option><option value="name">Name</option></select>'+
+      '<button id="clearMapFilter">Reset</button></div><small id="listInfo" role="status"></small><div id="placeResults"></div>');
+    const input=G('listQuery'),results=G('placeResults'),info=G('listInfo'),locate=G('nearMe');
+    G('listCategory').value=category;G('listSort').value=sort;
+    let entries=[],origin,shown,timer;
+    function appendRows(){
+      const chunk=entries.slice(shown,shown+50);
+      shown+=chunk.length;
+      for(const {p,status} of chunk){
+        const row=document.createElement('div');
+        row.className='visitor-row';
+        const sub=[p.kind,town(p),distance(p,origin),status?.open?status.text:''].filter(Boolean).join(' · ');
+        row.innerHTML='<h3><button data-poi="'+esc(p.id)+'">'+esc(p.name)+'</button></h3><small>'+esc(sub)+'</small>'+(p.notice?'<small>'+esc(p.notice)+'</small>':'');
+        row.querySelector('button').onclick=()=>openPlace(p);
+        results.append(row);
+      }
+      if(shown<entries.length){
+        const more=document.createElement('button');more.className='btn';more.textContent='Show more places';
+        more.onclick=()=>{more.remove();appendRows();};results.append(more);
+      }
+    }
+    function update(){
+      clearTimeout(timer);
+      searchText=input.value.trim();origin=near||listOrigin;
+      entries=searchEntries(D.pois.map(p=>({n:p.name,p})),searchText,{cats:CATS,origin,hidden})
+        .filter(e=>!category||e.p.cat===category).map(e=>({...e,status:openNow(e.p)}))
+        .filter(e=>!onlyOpen||e.status?.open);
+      if(sort==='name')entries.sort((a,b)=>a.n.localeCompare(b.n));
+      if(sort==='distance')entries.sort((a,b)=>a.distance-b.distance);
+      const matches=new Set(entries.map(e=>e.p.id));
+      const filtered=!!(searchText||category||onlyOpen);
+      setSearchIds(filtered?matches:null);
+      pinEls.forEach((el,id)=>el.classList.toggle('collection-pin',filtered&&matches.has(id)));
+      listLabel(filtered?matches.size:null);
+      locate.setAttribute('aria-pressed',String(!!near));
+      G('onlyOpen').setAttribute('aria-pressed',String(onlyOpen));
+      G('showMap').disabled=!entries.length;
+      info.textContent=entries.length+' places · straight-line miles from '+(near||c.hasLocation()?'your location':'map center')+'.'+(onlyOpen?' Only places with known hours. Check holiday hours.':'');
+      results.replaceChildren();shown=0;appendRows();
+      if(!entries.length)results.textContent='No matches. Try a different search or reset filters.';
+    }
+    G('listSearch').onsubmit=e=>{e.preventDefault();input.blur();update();};
+    input.onsearch=update;
+    input.oninput=()=>{
+      clearTimeout(timer);
+      timer=setTimeout(()=>{if(input.isConnected&&browsing)update();},220);
+    };
+    G('listCategory').onchange=e=>{category=e.target.value;update();};
+    G('listSort').onchange=e=>{sort=e.target.value;update();};
+    G('onlyOpen').onclick=()=>{onlyOpen=!onlyOpen;update();};
+    G('showMap').onclick=()=>{
+      update();if(!entries.length)return;
+      c.closePanel();
+      if(near)hooks.frame(entries.slice(0,8).map(e=>e.p));
+      else if(searchText||category||onlyOpen)hooks.frame(entries.map(e=>e.p));
+    };
+    G('clearMapFilter').onclick=()=>{clearCollection();setCats(null);listSheet('');};
+    locate.onclick=()=>{
+      const use=point=>{near=point;sort=near?'distance':'relevance';G('listSort').value=sort;update();};
+      if(near)return use(null);
+      if(c.hasLocation())return use(getOrigin());
+      const fail=msg=>{locate.disabled=false;info.textContent=msg+' Search by town instead.';};
+      if(!navigator.geolocation)return fail('Location unavailable.');
+      locate.disabled=true;info.textContent='Finding your location on this device…';
+      navigator.geolocation.getCurrentPosition(({coords})=>{
+        if(!locate.isConnected||!panel.classList.contains('open')||!browsing)return;
+        locate.disabled=false;
+        const {latitude:lat,longitude:lon}=coords,m=D.meta;
+        if(lat<m.S||lat>m.N||lon<m.W||lon>m.E)return fail('Outside the lake map.');
+        use([(lon-m.lon0)*m.kx,-(lat-m.lat0)*m.kz]);
+      },err=>fail(err.code===1?'Location access denied.':'Location unavailable.'),{timeout:8500,maximumAge:0});
+    };
+    update();
+  }
+  hooks.categoryChanged=()=>{if(browsing&&panel.classList.contains('open')&&G('listSearch'))listSheet();};
+
   function tripSheet(useShared=false){
     const t=useShared&&shared?shared:trip;
     openSheet(useShared?'Shared collection':'Saved on this device',t.title,`${useShared?'<p>Preview this shared weekend. Your saved places have not changed.</p><button class="btn pri" id="importTrip">Add these places to my weekend</button>':`<label for="tripTitle">Weekend name</label><input class="trip-title" id="tripTitle" maxlength="80" value="${esc(t.title)}">`}<p class="source-note">${t.stops.length}/30 places. No account needed. A shared link contains the title and places in this collection.</p>${t.stops.map((id,i)=>{const p=byId.get(id);return `<div class="visitor-row"><h3><button data-poi="${esc(id)}">${i+1}. ${esc(p.name)}</button></h3><small>${esc(town(p))}</small>${useShared?'':`<div class="acts"><button class="btn" data-up="${i}" ${i===0?'disabled':''} aria-label="Move ${esc(p.name)} up">↑</button><button class="btn" data-down="${i}" ${i===t.stops.length-1?'disabled':''} aria-label="Move ${esc(p.name)} down">↓</button><button class="btn" data-remove="${esc(id)}">Remove</button></div>`}</div>`;}).join('')||'<p>Open a place and choose “Save to weekend”, or start with a day plan or the beer & wine trail.</p>'}<div class="acts"><button class="btn" id="tripShare" ${t.stops.length?'':'disabled'}>Share weekend</button><button class="btn" id="tripMap" ${t.stops.length?'':'disabled'}>Show these places</button><button class="btn" id="tripBrowse">Browse places</button></div>`);

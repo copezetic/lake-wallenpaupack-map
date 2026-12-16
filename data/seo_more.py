@@ -137,7 +137,9 @@ if os.path.exists('../docs/services.json'):
     _SV = J('services'); _PW = J('outages')
     _fph = lambda v: (lambda d: f'({d[-10:-7]}) {d[-7:-4]}-{d[-4:]}' if len(d) >= 10 else v)(re.sub(r'\D', '', v))
     _SI = {'Emergency': '🚒', 'Plumbing': '🚿', 'Electric': '⚡', 'Septic': '💧', 'Trash': '♻️', 'Propane': '🔥', 'Property': '🧹', 'Builders': '🔨', 'Excavation': '🚜', 'Yard': '🌳', 'Pests': '🔐', 'Towing': '🛻', 'Veterinar': '🐾', 'Banks': '🏦', 'Attorneys': '⚖️'}
-    def _svc(it, gi, ii, ic, kd): return _pp(f'sv-{gi}-{ii}', it['n'], kd, it.get('lat'), it.get('lon'), facts=[v for v in (('Address', it['a']) if it.get('a') else None, ('Phone', it['ph']) if it.get('ph') else None) if v],
+    def _svc(it, gi, ii, ic, kd):
+        if it['n'] in service_pages: return service_pages[it['n']]
+        return _pp(f'sv-{gi}-{ii}', it['n'], kd, it.get('lat'), it.get('lon'), facts=[v for v in (('Address', it['a']) if it.get('a') else None, ('Phone', it['ph']) if it.get('ph') else None) if v],
                                          sub=_fph(it['ph']) if it.get('ph') else '', url=it.get('url'), href=it.get('url', ''), maph='/?services', badge=f'<span class="ico">{ic}</span>')
     _sg = [(sl(g['t']), g['t'], [_svc(it, gi, ii, next((v for k, v in _SI.items() if g['t'].startswith(k)), '🔧'), g['t']) for ii, it in enumerate(g['items'])]) for gi, g in enumerate(_SV['groups'])]
     cardguide('utilities-and-services', 'Utilities and local services around Lake Wallenpaupack', 'Who to call around Lake Wallenpaupack: power outages, plumbers, electricians, septic and trash services, property managers, builders, banks, attorneys and emergency services. Search by name, filter by trade or town.',
@@ -221,12 +223,17 @@ for k, xs in _evg.items():
                'eventStatus': 'https://schema.org/EventScheduled', 'description': x.get('note', ''), 'url': x.get('url', f'{SITE}/{_EVP[k]}'),
                'location': {'@type': 'Place', 'name': x.get('where', 'Lake Wallenpaupack'), 'address': {'@type': 'PostalAddress', 'streetAddress': x.get('where', ''), 'addressRegion': 'PA', 'addressCountry': 'US'},
                             **({'geo': {'@type': 'GeoCoordinates', 'latitude': x['lat'], 'longitude': x['lon']}} if x.get('lat') else {})}} for x in up]
+    for event, info in zip(up, ld or []):
+        venue = venue_slug(event)
+        if venue:
+            info['location']['@id'] = f'{SITE}/place/{venue}.html#place'
+            info['location']['url'] = f'{SITE}/place/{venue}.html'
     more = [(d0, k2, n2) for d0, k2, n2 in _nxt if k2 != k][:8]
     _eb = (f'<a class="btn" href="{e(org)}" rel="nofollow noopener">Organiser’s page</a>' if org else '') + '<a class="btn ghost" href="/guide/events.html">All events</a>'
     body = ((_phero(_EPH[x0['n']], x0['n'], 'Event near Lake Wallenpaupack', x0['n'] + yr, lead, _eb) if x0['n'] in _EPH
              else maphero(pt['x'], pt['z'], 'Event near Lake Wallenpaupack', x0['n'] + yr, lead, _eb) if pt['x'] is not None
              else f'<h1>{e(x0["n"] + yr)}</h1><p>{e(lead)}</p>')
-            + ('<h2>When</h2>' if up else '<h2>Usual timing</h2>') + dates
+            + ('<h2>When</h2>' if up else '<h2>Usual timing</h2>') + dates + ''.join(dict.fromkeys(host_link(x) for x in (up or xs)))
             + (f'<p><a href="{e(org)}" rel="nofollow noopener">Tickets, times and details from the organiser →</a></p>' if org else '')
             + (f'<h2>Places to eat nearby</h2>{nl(pt, FOOD, 6)}<h2>Places to stay nearby</h2>{nl(pt, STAY, 3)}' if pt['x'] is not None else '')
             + ('<h2>Also coming up</h2><ul class="l">' + ''.join(f'<li><a href="/{_EVP[k2]}">{e(n2)}</a><small>{_Dt(d0).strftime("%a, %b %-d")}</small></li>' for d0, k2, n2 in more) + '</ul>' if more else '')
@@ -286,12 +293,12 @@ for x in sorted(_past.values(), key=lambda x: x['d0'], reverse=True):
     page(_pu, f'{x["n"]}: held {_held.split(" · ")[0]} | WallyMap', _pl,
          f'<h1>{e(x["n"])}</h1><p class="cx"><b>This event has passed.</b> {e(_pl)}</p>' + (f'<p>{e(x["note"])}</p>' if x.get('note') else '')
          + (f'<p><a href="{e(x["url"])}" rel="nofollow noopener">Organiser’s page →</a></p>' if x.get('url') else '')
-         + '<h2>Coming up around the lake</h2><ul class="l">' + ''.join(f'<li><a href="/{_EVP[k2]}">{e(n2)}</a><small>{_Dt(d0).strftime("%a, %b %-d")}</small></li>' for d0, k2, n2 in _nxt[:12]) + '</ul>'
+         + host_link(x) + '<h2>Coming up around the lake</h2><ul class="l">' + ''.join(f'<li><a href="/{_EVP[k2]}">{e(n2)}</a><small>{_Dt(d0).strftime("%a, %b %-d")}</small></li>' for d0, k2, n2 in _nxt[:12]) + '</ul>'
          + '<p><a href="/guide/this-weekend.html">This weekend at the lake →</a> · <a href="/guide/events.html">All events →</a> · <a href="/">Open the map →</a></p>', kick='')
     _np += 1
 # the page GitHub shows for an address that does not exist; kept out of the sitemap
 page('404.html', 'Page not found | WallyMap', 'That page is not here any more.',
-     '<h1>That page is not here any more</h1><p>It may have moved, or the place may have closed. These should get you where you were going:</p><ul class="l">'
+     '<h1>We couldn’t find that page</h1><div id="matches"></div><p>It may have moved, or the place may have closed. These should get you where you were going:</p><ul class="l">'
      + ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t in (('/', 'The map of Lake Wallenpaupack'), ('/guide/this-weekend.html', 'This weekend at the lake'), ('/guide/events.html', 'Events'), ('/guide/restaurants.html', 'Restaurants'), ('/guide/things-to-do.html', 'Things to do'), ('/guide/', 'Every guide'))) + '</ul>', kick='')
 URLS.remove('404.html')
 print(_np, 'past event pages kept')

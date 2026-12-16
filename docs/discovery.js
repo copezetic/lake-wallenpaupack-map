@@ -26,6 +26,7 @@ export function applyPlaceDetails(D, details) {
   const replacements = details.redirects || {};
   D.pois = D.pois.filter(p => !Object.hasOwn(replacements,p.id));
   for (const p of D.pois) {
+    if(p.url && /^[\w.-]+\.[a-z]+(?:\/|$)/i.test(p.url)) p.url='https://'+p.url;
     const d = details.places?.[p.id]; if (!d) continue;
     const facts = new Map(p.facts || []);
     for (const [k,v] of Object.entries(d.facts || {})) { if(v === null) facts.delete(k); else facts.set(k,v); }

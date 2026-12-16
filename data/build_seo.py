@@ -7,6 +7,8 @@ D = json.load(open('../docs/lake-data.json')); M = D['meta']; POIS = D['pois']
 DETAILS = json.load(open('../docs/place-details.json')) if os.path.exists('../docs/place-details.json') else {}
 POIS = [p for p in POIS if p['id'] not in DETAILS.get('redirects', {})]
 for p in POIS:
+    if p.get('url') and re.match(r'^[\w.-]+\.[a-z]+(?:/|$)',p['url'],re.I):
+        p['url']='https://'+p['url']
     detail = DETAILS.get('places', {}).get(p['id'], {})
     facts = dict(p.get('facts', []))
     for k, v in detail.get('facts', {}).items():
@@ -60,11 +62,16 @@ import sitenav; CSS += sitenav.CSS      # the header menus, search box and foote
 def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None):
     signup = path.startswith('event/') or path in ('guide/events.html','guide/this-weekend.html','guide/live-music-near-lake-wallenpaupack.html','guide/index.html')
     styles = weekly.STYLES if signup else ''
+    alias = DETAILS.get('pageAliases',{}).get(path[6:-5]) if path.startswith('place/') else None
+    canonical = f'place/{slugs[alias]}.html' if alias in slugs else path
+    if path != canonical: styles += f'<meta http-equiv="refresh" content="0; url=/{canonical}">'
+    elif path.startswith('place/'): styles += '<link rel="stylesheet" href="/profile.css"><script type="module" src="/profile.js"></script>'
+    if path == '404.html': styles += '<meta name="robots" content="noindex"><script src="/recover.js"></script>'
     if path == 'guide/this-weekend.html': styles += '<link rel="stylesheet" href="/weekend.css">'
     nav = ''.join(f'<a href="/guide/{s}.html">{e(t)}</a>' for s, t in NAV)
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc[:158])}"><link rel="canonical" href="{SITE}/{path}">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:158])}"><meta property="og:image" content="{SITE}/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="WallyMap"><meta name="twitter:image" content="{SITE}/og.jpg?v=2"><meta property="og:url" content="{SITE}/{path}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<title>{e(title)}</title><meta name="description" content="{e(desc[:158])}"><link rel="canonical" href="{SITE}/{canonical}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:158])}"><meta property="og:image" content="{SITE}/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="WallyMap"><meta name="twitter:image" content="{SITE}/og.jpg?v=2"><meta property="og:url" content="{SITE}/{canonical}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>{styles}{weekly.SCRIPT}{'<script type="application/ld+json">' + json.dumps(ld).replace('</', '<\\/') + '</script>' if ld else ''}</head>
 <body>{sitenav.header(maph='/' + mapb[0], mapw=mapb[1]) if mapb else sitenav.header()}<script>{sitenav.JS}</script><main>
@@ -91,6 +98,8 @@ def slug(p):
     slugs[p['id']] = k; return k
 PAGED = [p for p in sorted(POIS, key=lambda p: p['name']) if p['cat'] in PCAT and p.get('facts') and p['name'] not in ('Marina', 'Boat launch', 'Beach')]
 for p in PAGED: slug(p)
+exec(open('listings.py').read())
+PCAT['shops'] = 'Shops and services'
 plink = lambda pid, name=None: (f'<a href="/place/{slugs[pid]}.html">{e(name or BY[pid]["name"])}</a>' if pid in slugs else e(name or ''))
 # ---- restaurants guide: a card for each place, filters, and a locator map drawn from the map's own data
 _PH = {**json.load(open('food_photos.json'))['photos'], **(json.load(open('place_photos.json'))['photos'] if os.path.exists('place_photos.json') else {})}
@@ -140,12 +149,12 @@ NAV = [('marinas', 'Marinas'), ('public-access', 'Public beaches and boat launch
        ('places-to-stay', 'Places to stay'), ('things-to-do', 'Things to do'), ('hiking-and-outdoors', 'Hiking and outdoors'), ('winter', 'Winter: ice fishing, snowmobiling, skiing'), ('fishing', 'Fishing'), ('boating-rules', 'Boating rules'),
        ('history', 'History'), ('events', 'Events'), ('beer-wine-trail', 'Beer and wine trail')]
 if os.path.exists('../docs/market.json'): NAV += [('real-estate', 'Real estate market'), ('homes-for-sale', 'Homes for sale')]
-NAV += [('groceries-beer-and-liquor', 'Groceries, beer and liquor'), ('gas-prices', 'Gas prices and stations'), ('utilities-and-services', 'Utilities and services'), ('boat-rentals', 'Boat rentals and tours'), ('waterfront-dining', 'By the water'), ('communities', 'Lake communities'), ('towns', 'Towns')]
+NAV += [('local-businesses', 'Local shops and services'), ('groceries-beer-and-liquor', 'Groceries, beer and liquor'), ('gas-prices', 'Gas prices and stations'), ('utilities-and-services', 'Utilities and services'), ('boat-rentals', 'Boat rentals and tours'), ('waterfront-dining', 'By the water'), ('communities', 'Lake communities'), ('towns', 'Towns')]
 PARKS = {p['poi']: p for p in J('parks')['parks']}
+exec(open('profiles.py').read())
 for p in PAGED:
-    f = dict(p.get('facts', [])); tw = town(p); near = sorted((q for q in PAGED if q is not p), key=lambda q: math.hypot(q['x'] - p['x'], q['z'] - p['z']))[:6]
-    desc = f"{p['name']}: {p['kind'].lower()}{' in ' + tw if tw else ''} near Lake Wallenpaupack. " + ' '.join(f'{k}: {v}.' for k, v in p['facts'][:3]) + ' See it on the 3D lake map.'
-    rows = ''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k, v in p['facts'])
+    f = dict(p['facts'])
+    rows = ''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k,v in p['facts'] if k not in ('Hours','Address'))
     if p.get('url'): rows += f'<dt>Website</dt><dd><a href="{e(p["url"])}" rel="nofollow noopener">{e(re.sub(r"^https?://(www\.)?", "", p["url"]).rstrip("/"))}</a></dd>'
     if p.get('sources'): rows += ('<dt>Source check</dt><dd>' + e(p['checked']) + ' · ' if p.get('checked') else '<dt>Source</dt><dd>') + ', '.join(f'<a href="{e(v["url"])}">{e(v["name"])}</a>' for v in p['sources']) + '</dd>'
     pk = PARKS.get(p['id'])
@@ -157,19 +166,7 @@ for p in PAGED:
     galh = ('<h2>Photos</h2><div class="gal">' + ''.join(f'<figure><img loading="lazy" referrerpolicy="no-referrer" src="{e(g["src"])}" alt="{e(p["name"])}, photo {i + 2 if ph else i + 1}" onerror="var f=this.parentNode,d=f.parentNode;f.remove();if(!d.children.length){{d.previousElementSibling.remove();d.nextElementSibling.remove();d.remove()}}"><a class="pc{' cc' if g.get("cc") else ''}" href="{e(g["page"])}" rel="nofollow noopener">Photo: {e(g["credit"])}</a></figure>' for i, g in enumerate(gal))
             + '</div><p class="fine">' + (f'Photographs credited to {e(" and ".join(own))} are shown from that website and belong to that business. ' if own else '') + ('Photographs credited with a Creative Commons or public-domain licence (from Wikimedia Commons or Flickr) are used under the licence named in the credit, which links to the source. ' if cc else '')
             + f'Run the place and want one changed or removed? <a href="/?p={e(p["id"])}&amp;claim">Claim or correct this listing</a>.</p>') if gal else ''
-    art = (f'<img src="{e(ph["src"])}" alt="{e(p["name"])}" referrerpolicy="no-referrer" onerror="this.remove()"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a>' if ph else
-           f'<svg viewBox="{p["x"] - 6000:.0f} {p["z"] - 2200:.0f} 12000 4400" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="170" fill="#f08a5d" stroke="#fff" stroke-width="50"/></svg>')
-    body = f"""<div class="hero{'' if ph else ' map'}">{art}<div class="in"><div class="kick">{e(PCAT[p['cat']])}</div><h1>{e(p['name'])}</h1><p>{e(p['kind'])}{' in ' + e(tw) if tw else ''}, on the map of Lake Wallenpaupack.</p>
-<a class="btn" href="/?p={e(p['id'])}">See it on the 3D map</a><a class="btn ghost" href="/?p={e(p['id'])}&amp;claim">Claim this listing</a>{f'<a class="btn ghost" href="/?park={e(pk["id"])}">{e(pk.get("button", "A closer look"))}</a>' if pk else ''}{f'<a class="btn ghost" href="{e(p["url"])}" rel="nofollow noopener">Website</a>' if p.get('url') else ''}</div></div>
-<p>{e(p.get('blurb',''))}</p>{('<p><strong>' + e(p['notice']) + '</strong></p>') if p.get('notice') else ''}<dl>{rows}</dl>{''.join(f'<p>{e(l)}</p>' for l in (pk or {}).get('lines', []))}{galh}
-<h2>Nearby</h2><ul class="fg">{''.join(_card(q, None, f'{math.hypot(q["x"] - p["x"], q["z"] - p["z"]) / 1609.34:.1f} mi away') for q in near)}</ul>
-<p class="fine">Base map details come from OpenStreetMap and Overture Maps; reviewed additions cite their sources above. Run this place? <a href="/?p={e(p['id'])}&amp;claim">Claim or correct this listing</a>: hours, website, booking links, photos.</p>"""
-    ld = {'@context': 'https://schema.org', '@type': {'food': 'FoodEstablishment', 'stay': 'LodgingBusiness'}.get(p['cat'], 'Place'), 'name': p['name'], 'url': f'{SITE}/place/{slugs[p["id"]]}.html',
-          'geo': {'@type': 'GeoCoordinates', 'latitude': p['dlat'], 'longitude': p['dlon']}}
-    if f.get('Address'): ld['address'] = f['Address'] + ', PA'
-    if f.get('Phone'): ld['telephone'] = f['Phone']
-    if p.get('url'): ld['sameAs'] = p['url']
-    page(f'place/{slugs[p["id"]]}.html', f"{p['name']}{' · ' + tw if tw else ''} | Lake Wallenpaupack map", desc, body, ld, '')
+    render_profile(p,rows,pk,ph,galh)
 # ---- guides
 def listing(ps, note=None): return '<ul class="fg">' + ''.join(_card(p, None, note(p) if note else '') for p in ps) + '</ul>'
 def srcs(d): return ('<p class="fine">Sources: ' + ', '.join(f'<a href="{e(s["url"])}" rel="nofollow noopener">{e(s["n"])}</a>' for s in d.get('sources', [])) + f'. Checked {e(d.get("updated", ""))}.</p>') if d.get('sources') else ''
@@ -352,10 +349,15 @@ guide('beer-wine-trail', d['title'], d['intro'], body, '?trail=beer-wine')
 for old_slug, target in DETAILS.get('pageAliases', {}).items():
     if target in slugs and old_slug != slugs[target]:
         page('place/'+old_slug+'.html', 'Updated place listing | WallyMap', 'This place listing has moved or changed.', '<h1>Updated place listing</h1><p>This old listing has been replaced by '+plink(target)+'.</p><a class="btn" href="/?p='+e(target)+'">Open the current map pin</a>')
+        URLS.remove('place/'+old_slug+'.html')
 exec(open('seo_agents.py').read())
 if os.path.exists('../docs/market.json'):
     exec(open('seo_market.py').read())
     exec(open('seo_homes.py').read())       # homes for sale: search links per ZIP code and homes agents send in
+guide('local-businesses', 'Local shops and services near Lake Wallenpaupack',
+      'Find hardware, groceries, pharmacies, pet care and home services by town. Open the map for directions or call a business directly.',
+      ''.join(f'<h2>{e(city)}</h2>' + listing(sorted([p for p in additions if _tw(p) == city], key=lambda p:p['name']))
+              for city in sorted({_tw(p) for p in additions})) + '<p><a href="/guide/utilities-and-services.html">More utilities and trades</a></p>')
 exec(open('seo_more.py').read())
 exec(open('seo_answers.py').read())      # one page per search question; after seo_more because it uses the lake outline
 json.dump({'guides': NAV}, open('../docs/guides.json', 'w'), indent=0)      # the Guides menu on the map reads this
@@ -368,7 +370,7 @@ page('guide/index.html', 'Guides to Lake Wallenpaupack | WallyMap', _idesc,
      + '<ul class="fg">' + ''.join(f'<li class="fc"><a class="pic" href="/guide/{s}.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/{_HIMG[i % len(_HIMG)]}.jpg" alt=""><span class="ico">{_GE.get(s, "🗺️")}</span></a><div class="bd"><h3><a href="/guide/{s}.html">{e(t)}</a></h3><p class="k">{e(GDESC.get(s, ""))}</p></div></li>' for i, (s, t) in enumerate(NAV)) + '</ul>'
      + '<p class="fine">Lake photographs: ' + '; '.join(f'<a href="{e(c["source"])}" rel="noopener">{e(c["title"])}</a> by {e(c["artist"].split(" from ")[0])}, {e(c["licence"])}' for k, c in _CRD.items() if k in _HIMG) + '.</p>', kick='')
 # drop pages for places that no longer exist
-live = set(URLS)
+live = set(URLS) | {'place/'+name+'.html' for name,target in DETAILS.get('pageAliases',{}).items() if target in slugs}
 for f in glob.glob('../docs/place/*.html') + glob.glob('../docs/guide/*.html') + glob.glob('../docs/community/*.html') + glob.glob('../docs/town/*.html'):
     if f[len('../docs/'):] not in live: os.remove(f)
 # lastmod only moves when a page's own content does: a site that claims every page changed every day is not believed

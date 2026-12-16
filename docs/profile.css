@@ -1,0 +1,46 @@
+main{max-width:1020px;padding:26px 22px 50px}
+.profile{font:15px/1.48 system-ui;overflow-wrap:anywhere}
+.profile .eyebrow{font:700 11px/1.5 system-ui;letter-spacing:1.65px;text-transform:uppercase;color:var(--acc)}
+.profile .eyebrow a,.profile .line,.profile .actions a,.locator{color:inherit;text-decoration:none}
+.profile h1,.profile h2{font:700 clamp(31px,8.3vw,46px)/1.06 Georgia,serif;letter-spacing:-1px;margin:7px 0 9px}
+.profile h2{font-size:24px;letter-spacing:-.5px;margin:0 0 6px}
+.profile p,.profile small{color:var(--mut);font-size:14px;margin:0}
+.profile .notice{padding:10px 0;color:var(--acc)}
+.profile-grid,.related{display:grid;gap:40px;grid-template-columns:1.15fr 1fr;margin:20px 0 24px}
+.profile-grid>*{min-width:0}
+.profile section{margin:0 0 26px}
+.profile .locator{position:relative;display:block;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 11px}
+.locator svg{display:block;width:100%}
+.locator strong{position:absolute;bottom:10px;right:10px;color:#fff;background:#183b47;border-radius:28px;font:650 13px system-ui;padding:11px 14px;box-shadow:0 2px 6px #2344}
+.profile .actions,.profile .line,.hours summary,.savebar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:7px}
+.profile .actions a,.profile button{font:650 14px system-ui;border-radius:25px;cursor:pointer;background:var(--card);border:1px solid var(--line);text-align:center;padding:11px 8px;flex:1;color:var(--ink);min-height:44px}
+.profile .actions a:first-child,.profile button[aria-pressed=true]{background:#af411b;border-color:#af411b;color:white;flex:1.35}
+.profile summary{cursor:pointer;font-weight:650;min-height:44px;padding-block:12px}
+.profile .hours{margin-top:4px;border-bottom:1px solid var(--line)}
+.hours b{font-size:14px}.hours .open{color:#267250}.hours span,.profile small{font-size:13px}
+.hours p{white-space:pre-line;line-height:1.8}.hours small{display:block;margin:6px 0 12px}
+.profile .savebar{justify-content:start;gap:16px;flex-wrap:wrap}
+.profile .savebar>*{flex:none;font:650 13px system-ui;color:var(--acc);padding:0;background:none;border:0}
+.profile .savebar button[aria-pressed=true]{color:var(--ink)}
+.profile #feedback:empty{display:none}
+.profile .line{gap:13px;justify-content:start;padding:13px 0;border-bottom:1px solid var(--line);font-weight:650;line-height:1.3}
+.profile .line:after{content:'›';margin-left:auto;font:24px Georgia;color:var(--acc)}
+.profile .line small{display:block;margin-top:4px;font-weight:400}
+.profile time{background:var(--card);padding:5px;border:1px solid var(--line);border-radius:9px;text-align:center;font:700 10px system-ui;color:var(--acc);text-transform:uppercase;letter-spacing:.6px;min-width:47px}
+.profile time b{display:block;font:700 22px Georgia;color:var(--ink)}
+.profile .related{margin-top:0;gap:0 34px;grid-template-columns:repeat(2,1fr)}
+.profile .portrait{margin:14px 0;position:relative;border-radius:16px;overflow:hidden}
+.portrait img{display:block;width:100%;max-height:300px;object-fit:cover}
+.profile dl{display:grid;grid-template-columns:fit-content(32%) 1fr;gap:9px 16px;font-size:14px;margin:14px 0}
+.profile dl:empty{display:none}.profile dt,.profile dd{margin:0;padding:0;border:0}
+.profile .owner{margin:16px 0;border-block:1px solid var(--line);padding:4px 0}
+.owner img{display:block;max-width:100%;height:auto;margin:8px 0}
+.owner label{display:block;margin-top:14px;font-weight:650}
+.owner textarea{display:block;margin:6px 0;width:100%;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px monospace;border-radius:9px}
+.profile .owner button{padding:9px 14px;margin-bottom:10px}
+.profile a:hover,.profile button:hover{text-decoration:underline}
+@media(max-width:760px){main{max-width:620px;padding:17px 18px 42px}.profile-grid,.profile .related{display:block;margin-top:15px}.profile-grid>div+div{margin-top:14px}.profile .related{margin-top:0}}
+@media(max-width:360px){main{padding-inline:12px}.profile .actions a{font-size:13px;padding-inline:6px}}
+@media(prefers-color-scheme:dark){.hours .open{color:#8fdba3}}
+.profile [hidden]{display:none!important}
+.profile #moreDates{margin-top:12px;padding-inline:18px}

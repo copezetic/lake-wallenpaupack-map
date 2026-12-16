@@ -1,12 +1,15 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-16",
   "_note": "Only stated fields were checked. Source links do not imply a site visit, complete verification, or permission to reproduce photography. Redirects preserve old shared place links.",
   "redirects": {
+    "ov-6c5646b6-638": "ov-e63a2448-6c9",
     "ov-ec9ff207-f5b": "ov-9ff88f25-004",
     "ov-b36a8277-556": "ov-f69f9f1e-01e",
     "ov-e72cc924-453": "ov-f249b4c7-489"
   },
   "places": {
+    "ov-471d5411-9bd": {"url": null},
+    "ov-40c45b23-5cf": {"facts": {"Address": null, "Elevation": "2,142 ft"}},
     "wallenpaupack-brewing-company-979366351": {
       "checked": "2026-11-27",
       "checkedNote": "Description and the details listed here checked online; not a site visit. Confirm seasonal and holiday changes.",

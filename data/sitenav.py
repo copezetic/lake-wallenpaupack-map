@@ -52,6 +52,7 @@ MENU = [
   ('Liquor stores', G + 'groceries-beer-and-liquor.html#wine-and-spirits-stores', 'liquor store wine and spirits alcohol state store booze'),
   ('Beer distributors', G + 'groceries-beer-and-liquor.html#beer-distributors', 'beer store case six pack alcohol'),
   ('Gas stations and prices', G + 'gas-prices.html', 'gas fuel diesel cheapest'),
+  ('Local shops and services', G + 'local-businesses.html', 'directory shopping hardware pharmacy'),
   ('Banks and ATMs', G + 'utilities-and-services.html#banks-and-credit-unions', 'bank atm cash'),
   ('Hospitals, police and fire', G + 'utilities-and-services.html#emergency-services', 'emergency urgent care hospital doctor police'),
   ('Vets', G + 'utilities-and-services.html#veterinarians', 'veterinarian animal hospital dog'),

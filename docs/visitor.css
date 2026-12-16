@@ -71,3 +71,17 @@ body.embed #nav,body.tour #nav,body.riding #nav{display:none!important}
 .wk-sheet>a{color:var(--accent);font:600 15px system-ui}
 .wk-sheet .btn{font:600 14px system-ui!important;letter-spacing:0!important;text-transform:none!important}
 @media(max-width:760px){body #panel .btn{font:600 14px system-ui;letter-spacing:0;text-transform:none}body #panel .kick{font:600 13px system-ui;letter-spacing:.02em;text-transform:none}}
+body #nav>#placesList{font:650 14px system-ui;letter-spacing:0;background:#ad411b;color:white;min-height:42px;padding:0 16px;text-transform:none}
+body #panel:has(#listSearch) .kick,body #panel:has(#listSearch)>h2{display:none}
+#panel #listSearch{display:flex;gap:6px;margin:0 28px 10px 0}
+#panel #listQuery{border-radius:14px;flex:1;min-width:0;color:#173843}
+#panel .browse-controls,#panel .browse-order{display:flex;gap:6px;margin-bottom:8px}
+#panel .browse-controls button,#panel #listSearch button,#panel #clearMapFilter{border:1px solid var(--rule);border-radius:24px;background:var(--card);color:var(--ink);cursor:pointer;font:650 14px system-ui;letter-spacing:0;text-transform:none;padding:0 11px;min-height:44px}
+#panel .browse-controls button{flex:1;white-space:nowrap;padding:0 5px}
+#panel .browse-controls button[aria-pressed=true]{background:#b1441e;color:white}
+#panel .browse-controls #showMap{color:white;background:#173843}
+#panel #showMap:disabled{opacity:.5}
+#panel .browse-order select{flex:1;min-width:0;color:#173843;border-radius:12px;padding:6px;font-size:14px}
+#panel #listInfo{font:13px/1.4 system-ui;color:var(--ink-soft);display:block}
+#panel #placeResults h3 button{text-align:left}
+@media(max-width:760px){body #panel:has(#listSearch):not(.mini){max-height:63dvh}}

@@ -1,6 +1,6 @@
 {
  "_note": "Pictures on event cards, keyed by event name. Each is shown from the organiser's or venue's own website, credited, never copied. Reviewed one by one (no adverts, flyers, logos alone, identifiable people ). poconomountains.com is not used. Since 2026-12-08, an event with no picture from its organiser may show an openly licensed Wikimedia Commons photograph of the venue, street or lake, credited with author and licence and linked to its Commons page.",
- "checked": "2026-12-08",
+ "checked": "2026-12-16",
  "photos": {
   "Santa Christmas Tree Express": {
    "src": "https://img1.wsimg.com/isteam/ip/b62fb450-2aba-4138-8b70-48c94085a058/Website%20cover%20christmas-d348bc9.jpg",
@@ -316,6 +316,81 @@
    "src": "https://waynecountyfair.com/site/wp-content/uploads/2026/05/slidelights.jpg",
    "page": "https://waynecountyfair.com/site/",
    "credit": "waynecountyfair.com"
+  },
+  "Wine & Cheese Experience": {
+   "src": "https://img1.wsimg.com/isteam/ip/b62fb450-2aba-4138-8b70-48c94085a058/Website%20cover%20christmas-d348bc9.jpg",
+   "page": "https://thestourbridgeline.net/",
+   "credit": "thestourbridgeline.net"
+  },
+  "New Year's Eve Bash": {
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-homepage-topreasonstostay-seethesunset-68068a4e19a5c.jpg",
+   "page": "https://www.silverbirchesresortpa.com/",
+   "credit": "silverbirchesresortpa.com"
+  },
+  "Christmas Eve at the Brewery": {
+   "src": "https://wallenpaupackbrewingco.com/wp-content/uploads/2026/05/IMG_4636-copy-1.webp",
+   "page": "https://wallenpaupackbrewingco.com/",
+   "credit": "wallenpaupackbrewingco.com"
+  },
+  "Next Stop Comedy Night": {
+   "src": "https://wallenpaupackbrewingco.com/wp-content/uploads/2026/05/IMG_4636-copy-1.webp",
+   "page": "https://wallenpaupackbrewingco.com/",
+   "credit": "wallenpaupackbrewingco.com"
+  },
+  "Eric Mintel Investigates: Paranormal Talk": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Honesdale%2C_Pennsylvania_%284094610237%29.jpg/960px-Honesdale%2C_Pennsylvania_%284094610237%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Honesdale,_Pennsylvania_(4094610237).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "ABBA Candlelight Concert": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Grace_Episcopal_Church_%28Honesdale%2C_Pennsylvania%29_%2812%29.jpg/960px-Grace_Episcopal_Church_%28Honesdale%2C_Pennsylvania%29_%2812%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Grace_Episcopal_Church_(Honesdale,_Pennsylvania)_(12).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Run to Read 5K": {
+   "src": "https://img1.wsimg.com/isteam/ip/46229aa1-7582-4bc2-9ca2-a5cd2123d0c6/spring%20bandstand.jpg/:/rs=w:1000",
+   "page": "https://hawley-borough.org/parks",
+   "credit": "hawley-borough.org"
+  },
+  "Drive-Through Live Nativity": {
+   "src": "https://static.showit.co/1200/N1tdvPZKSl2gNtlyNE8ofA/262924/screen_shot_2024-05-29_at_8_45_03_pm.png",
+   "page": "https://crosspointbiblechurch.org/",
+   "credit": "crosspointbiblechurch.org"
+  },
+  "Main Street Farmers Market (indoors)": {
+   "src": "https://thecooperageproject.org/wp-content/uploads/2023/10/DSCF5140-min-1024x683.png",
+   "page": "https://thecooperageproject.org/programs/markets/main-street-farmers-market/",
+   "credit": "thecooperageproject.org"
+  },
+  "Hawley Farmers Market (indoors)": {
+   "src": "https://images.squarespace-cdn.com/content/v1/6849f218d2d48d4f17e9e89e/23e3ab84-223b-448b-97f6-a20c7c8f9d9c/Hawley-PA-West-Side-of-Main-Ave-c1910.jpg?format=2500w",
+   "page": "https://www.thehawleyhub.com/",
+   "credit": "thehawleyhub.com"
+  },
+  "Winter Wonderland Open House": {
+   "src": "https://www.waynehistorypa.com/application/files/thumbnails/small/4115/9760/5545/WCHS-Building.jpg",
+   "page": "https://www.waynehistorypa.com/",
+   "credit": "waynehistorypa.com"
+  },
+  "Shop Small Saturday in Honesdale": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg/960px-Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Honesdale,_Pennsylvania_(4094617131)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Great Honesdale Cookie Stroll": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg/960px-Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Honesdale,_Pennsylvania_(4094617131)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Winter Wonderland Parade and Tree & Star Lighting": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg/960px-Honesdale%2C_Pennsylvania_%284094617131%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Honesdale,_Pennsylvania_(4094617131)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Small Business Saturday and Tree Lighting": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg/960px-Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hawley,_Pennsylvania_(4094600627)_(2).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
   }
  }
 }

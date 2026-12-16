@@ -97,6 +97,12 @@ def slug(p):
     while k in slugs.values(): k = f'{s}-{n}'; n += 1
     slugs[p['id']] = k; return k
 PAGED = [p for p in sorted(POIS, key=lambda p: p['name']) if p['cat'] in PCAT and p.get('facts') and p['name'] not in ('Marina', 'Boat launch', 'Beach')]
+# a place with a picture on file also gets a page, even with no address or phone yet, unless a page already carries its name
+_pics = set().union(*(json.load(open(f))['photos'] for f in ('food_photos.json', 'place_photos.json', 'place_gallery.json')))
+_names = {p['name'].lower() for p in PAGED}
+for p in POIS:
+    if p['cat'] in PCAT and not p.get('facts') and p['id'] in _pics and p['name'].lower() not in _names: p['facts'] = []; PAGED.append(p); _names.add(p['name'].lower())
+PAGED.sort(key=lambda p: p['name'])
 for p in PAGED: slug(p)
 exec(open('listings.py').read())
 PCAT['shops'] = 'Shops and services'

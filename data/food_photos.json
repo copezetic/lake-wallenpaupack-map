@@ -1,6 +1,6 @@
 {
  "_note": "Pictures on the restaurants guide. Each is shown from the restaurant's own website address (never copied here), credited and linked to that site, after a look by eye on the date below. Logos, chain artwork, stock-looking pictures and pictures of staff are left out. Rebuild the candidates with build_food_photos.py fetch, then review before adding.",
- "checked": "2026-12-08",
+ "checked": "2026-12-16",
  "photos": {
   "carini-brick-oven-cafe-7836352315": {
    "name": "Carini Brick Oven Cafe",
@@ -175,6 +175,42 @@
    "src": "https://thewakezone-pa.com/wp-content/uploads/2024/09/slider4.webp",
    "page": "https://thewakezone-pa.com/",
    "credit": "thewakezone-pa.com"
+  },
+  "ov-cba2900c-e4b": {
+   "name": "Camp Umpy's Bagels & Stuff",
+   "src": "https://campumpys.com/wp-content/uploads/bagel-sandwhich.jpg",
+   "page": "https://campumpys.com/",
+   "credit": "campumpys.com"
+  },
+  "ov-529e06f0-743": {
+   "name": "Jam Room Brewing Company",
+   "src": "https://static.wixstatic.com/media/d48a14_3e3e3e3dd43b454dad88632646c5c091~mv2.jpg/v1/fill/w_523,h_507,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/sound-bites-section-img.jpg",
+   "page": "https://www.jamroombrewing.com/sounds-bites",
+   "credit": "jamroombrewing.com"
+  },
+  "ov-b4415244-5f4": {
+   "name": "Palermo's Pizza Restaurant & Bar",
+   "src": "https://img1.wsimg.com/isteam/ip/e29238b8-8f14-45e1-8c92-970e523feac1/image000004.jpeg/:/cr=t:16.69%25,l:0%25,w:100%25,h:66.63%25/rs=w:600,h:300,cg:true",
+   "page": "https://palermos-pizzacom.godaddysites.com/",
+   "credit": "palermos-pizzacom.godaddysites.com"
+  },
+  "ov-a091143b-376": {
+   "name": "Piero's Pizza & Hoagies",
+   "src": "https://static.wixstatic.com/media/96b07a_447f89d00a5a4349be8ca06b208e6715~mv2.jpg/v1/crop/x_0,y_0,w_831,h_610/fill/w_800,h_580,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/PierosDiningRoom.jpg",
+   "page": "https://www.pieroshamlin.com/menu",
+   "credit": "pieroshamlin.com"
+  },
+  "wallenpaupack-brewing-company-979366351": {
+   "name": "Wallenpaupack Brewing Company",
+   "src": "https://wallenpaupackbrewingco.com/wp-content/uploads/2026/05/IMG_4636-copy-1.webp",
+   "page": "https://wallenpaupackbrewingco.com/",
+   "credit": "wallenpaupackbrewingco.com"
+  },
+  "ov-c41fe5c1-8dd": {
+   "name": "Frank's Place",
+   "src": "https://static.wixstatic.com/media/0fa3fa_97de57b6e954474ba3aa91a67829b151~mv2.jpg/v1/fill/w_1000,h_700,al_c,q_85/x.jpg",
+   "page": "https://www.franksplacesimpson.com/",
+   "credit": "franksplacesimpson.com"
   }
  },
  "rejected": {
@@ -184,10 +220,6 @@
   },
   "ov-718e628b-61e": {
    "name": "Baskin-Robbins",
-   "why": "logo or chain artwork"
-  },
-  "ov-cba2900c-e4b": {
-   "name": "Camp Umpy's Bagels & Stuff",
    "why": "logo or chain artwork"
   },
   "ov-ac9cdbc3-84f": {

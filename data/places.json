@@ -1979,5 +1979,81 @@
    "name": "Mangan Cove Access Area (PA Fish & Boat Commission)"
   },
   "why": "Community check 2026-12-06: Mangan Cove is the PFBC public access, not a community (pa.gov newsroom, Sep 2026)"
+ },
+ {
+  "id": "the-lodge-at-keen-lake-7859565809",
+  "patch": {
+   "url": "https://lodgeatkeenlake.com/"
+  },
+  "why": "Picture round 2026-12-16: own or managing agency site found"
+ },
+ {
+  "id": "panther-lodging-7808747786",
+  "patch": {
+   "url": "https://poconospantherlodging.com/"
+  },
+  "why": "Picture round 2026-12-16: own or managing agency site found"
+ },
+ {
+  "id": "brick-house-garden-center-7872950011",
+  "patch": {
+   "url": "https://www.brickhousegarden.com/"
+  },
+  "why": "Picture round 2026-12-16: own or managing agency site found"
+ },
+ {
+  "id": "prompton-state-park-892117423",
+  "patch": {
+   "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/prompton-state-park"
+  },
+  "why": "Picture round 2026-12-16: own or managing agency site found"
+ },
+ {
+  "id": "bruce-lake-natural-area-6368931",
+  "patch": {
+   "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-forests/find-a-forest/delaware/wild-and-natural-areas"
+  },
+  "why": "Picture round 2026-12-16: own or managing agency site found"
+ },
+ {
+  "id": "honesdale-central-park-460589017",
+  "patch": {
+   "url": "https://honesdaleborough.com/departments-and-services/park-rules/"
+  },
+  "why": "Picture round 2026-12-16: own or managing agency site found"
+ },
+ {
+  "id": "bingham-park-261978404",
+  "patch": {
+   "url": "https://hawley-borough.org/parks"
+  },
+  "why": "Picture round 2026-12-16: own or managing agency site found"
+ },
+ {
+  "id": "ov-ea67e786-823",
+  "patch": {
+   "url": ""
+  },
+  "why": "2026-12-16: old web address is now a gambling site"
+ },
+ {
+  "id": "ov-471d5411-9bd",
+  "patch": {
+   "url": ""
+  },
+  "why": "2026-12-16: link went to Lake Murray State Park in Oklahoma"
+ },
+ {
+  "id": "ov-c38fad35-704",
+  "drop": true,
+  "was": "Loaf N Jug",
+  "why": "2026-12-16: the address and phone are a Pueblo, Colorado store; not in Honesdale"
+ },
+ {
+  "id": "ov-51c5c731-5b9",
+  "patch": {
+   "url": ""
+  },
+  "why": "2026-12-16: link went to a single property listing, not the lake"
  }
 ]

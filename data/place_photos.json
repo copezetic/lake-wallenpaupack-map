@@ -1,6 +1,6 @@
 {
  "_note": "Pictures shown from each place's own website, credited and linked, never copied. Reviewed one by one; see build_place_photos.py.",
- "checked": "2026-12-08",
+ "checked": "2026-12-16",
  "photos": {
   "ov-5214c41e-f7a": {
    "name": "Art on the Edge",
@@ -685,6 +685,240 @@
    "src": "https://i0.wp.com/tommygunwarehouse.com/wp-content/uploads/2020/09/TGW092917-IMG_1364.jpg?resize=1024%2C683&ssl=1",
    "page": "https://tommygunwarehouse.com/elementor-2175/",
    "credit": "tommygunwarehouse.com"
+  },
+  "ov-d7961956-ac4": {
+   "name": "Dyberry Creek Farm",
+   "src": "https://dyberrycreek.farm/wp-content/uploads/2017/05/cropped-2017-05-07_16-07-52_3761.jpeg",
+   "page": "https://dyberrycreek.farm/",
+   "credit": "dyberrycreek.farm"
+  },
+  "shuman-point-natural-area-700951121": {
+   "name": "Shuman Point Natural Area",
+   "src": "https://brodheadwatershed.org/wp-content/uploads/2019/12/Shuman11_web.jpg",
+   "page": "https://brodheadwatershed.org/shuman-point-natural-area/",
+   "credit": "brodheadwatershed.org"
+  },
+  "ov-bb5522f0-abc": {
+   "name": "Studio in the Sky",
+   "src": "https://images.squarespace-cdn.com/content/v1/611d8a90c3ba931fef39ac1f/9ed711ae-df75-4cbc-9d46-f643be5bb07f/barn.jpg?format=1000w",
+   "page": "https://www.studiointhesky.net/",
+   "credit": "studiointhesky.net"
+  },
+  "ov-aa712726-2c8": {
+   "name": "The Farm at Mill Run",
+   "src": "https://static.wixstatic.com/media/a6d60b_772539778e214f44a33b753d889ff651~mv2.jpg/v1/crop/x_215,y_0,w_2751,h_1960/fill/w_820,h_584,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/mill%20foundation.jpg",
+   "page": "https://farmatmillrun.wixsite.com/main/about",
+   "credit": "farmatmillrun.wixsite.com"
+  },
+  "ov-5a705edd-49a": {
+   "name": "Twin Brook Farms",
+   "src": "https://static.wixstatic.com/media/dba1e6_65214d44399f404493b71125e251767e~mv2.jpg/v1/crop/x_62,y_0,w_1877,h_1837/fill/w_920,h_840,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/2Q5A8655_edited.jpg",
+   "page": "https://www.twinbrookfarmsandlivestock.com/",
+   "credit": "twinbrookfarmsandlivestock.com"
+  },
+  "upper-delaware-scenic-and-recreational-river-11132518": {
+   "name": "Upper Delaware Scenic and Recreational River",
+   "src": "https://www.nps.gov/common/uploads/structured_data/CD6C7346-1DD8-B71B-0BC90615DE962D11.jpg?width=990&height=742&mode=crop&quality=90",
+   "page": "https://www.nps.gov/upde/index.htm",
+   "credit": "nps.gov"
+  },
+  "ov-af65af5b-4ce": {
+   "name": "Art's For Him and Her Too",
+   "src": "https://static.wixstatic.com/media/168495_2831e95e73ae4e7298ed92f14760539d~mv2.png/v1/fill/w_619,h_348,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_8554_HEIC.png",
+   "page": "https://www.artsforhimandhertoo.com/",
+   "credit": "artsforhimandhertoo.com"
+  },
+  "ov-2a9a0979-1f2": {
+   "name": "Aura Tie-Dye",
+   "src": "https://aura-tie-dye.myshopify.com/cdn/shop/products/youth_hoodies.jpg?v=1534527623",
+   "page": "https://aura-tie-dye.myshopify.com/collections/newest-products",
+   "credit": "aura-tie-dye.myshopify.com"
+  },
+  "ov-c4be09ec-7f9": {
+   "name": "B. Madigan Jewelry and Gifts",
+   "src": "https://irp.cdn-website.com/6b275051/dms3rep/multi/opt/imgi_70_489821424_1157429436396387_4655355932368607550_n-2880w.webp",
+   "page": "https://www.bmadigan.com/soy-candles",
+   "credit": "bmadigan.com"
+  },
+  "ov-986520d8-2f9": {
+   "name": "B. Madigan Jewelry and Gifts",
+   "src": "https://irp.cdn-website.com/6b275051/dms3rep/multi/opt/imgi_70_489821424_1157429436396387_4655355932368607550_n-2880w.webp",
+   "page": "https://www.bmadigan.com/soy-candles",
+   "credit": "bmadigan.com"
+  },
+  "ov-0d940652-82b": {
+   "name": "Bas Brothers Services & Auctions",
+   "src": "https://images.squarespace-cdn.com/content/v1/63fa55ab43e859507fd29cb6/e54e7fed-0938-4938-86ee-07836098b9d6/barn+finds.jpg?format=1000w",
+   "page": "https://www.basbrothersservices.com/our-story",
+   "credit": "basbrothersservices.com"
+  },
+  "bold-s-florist-gift-shop-1427895683": {
+   "name": "Bold's Florist & Gift Shop",
+   "src": "https://cdn.myfsn.com/images/myfsn_users/5702531630/Flowers_and_KelseyBithday_009.JPG",
+   "page": "https://www.boldsflorist.com/about_us.php",
+   "credit": "boldsflorist.com"
+  },
+  "ov-a7847c2e-786": {
+   "name": "Bridger's Fitness and Physique",
+   "src": "https://www.bridgersfitness.com/wp-content/uploads/2024/09/8.jpg",
+   "page": "https://www.bridgersfitness.com/",
+   "credit": "bridgersfitness.com"
+  },
+  "ov-fe648d55-768": {
+   "name": "Doug Schmitt Antiques",
+   "src": "https://dougschmittantiques.com/wp-content/uploads/2022/19/dining-rm__53rdtable2021__finished__IMG_4668-2048x1535.jpg",
+   "page": "https://dougschmittantiques.com/product-category/photo-archive/",
+   "credit": "dougschmittantiques.com"
+  },
+  "guenther-s-ski-haus-9154667342": {
+   "name": "Guenther's Ski Haus",
+   "src": "https://static.wixstatic.com/media/c4241e_72dcab2eda9744b9a0e1999170f5dcb1~mv2.jpg/v1/fill/w_569,h_431,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_7076_JPG.jpg",
+   "page": "https://www.guenthersskihaus.com/services-5",
+   "credit": "guenthersskihaus.com"
+  },
+  "ov-357f4dc7-421": {
+   "name": "Hillstead Farm",
+   "src": "https://www.hillsteadfarm.net/uploads/1/5/1/8/151890413/published/20240811-073824.jpg?1737237120",
+   "page": "https://www.hillsteadfarm.net/",
+   "credit": "hillsteadfarm.net"
+  },
+  "ov-4fd00805-7ae": {
+   "name": "Hot Rod Sled Shop",
+   "src": "https://s.turbifycdn.com/aah/yhst-135411802049946/hot-rod-sled-shop-polaris-boost-launch-control-package-6.png",
+   "page": "https://www.hotrodsledshop.com/hotrodslshpo5.html",
+   "credit": "hotrodsledshop.com"
+  },
+  "ov-ddbb378e-2f3": {
+   "name": "J and J Trailer and Auto",
+   "src": "https://cdn.trailerfunnel.com/items/752677/images/img_5158_lk5n065wj.jpeg",
+   "page": "https://www.jjtrailerandauto.com/",
+   "credit": "jjtrailerandauto.com"
+  },
+  "ov-d403445b-2bb": {
+   "name": "Jennings Jewelers",
+   "src": "https://jenningsjewelers.com/images/engage/custom15.jpg",
+   "page": "https://jenningsjewelers.com/engage_custom.html",
+   "credit": "jenningsjewelers.com"
+  },
+  "ov-955c502c-bd2": {
+   "name": "Rent-E-Vent",
+   "src": "https://www.rent-e-vent.com/itemimages/CAT163.jpg",
+   "page": "https://www.rent-e-vent.com/cat-pics.asp",
+   "credit": "rent-e-vent.com"
+  },
+  "ritter-s-cider-mill-244777417": {
+   "name": "Ritter's Cider Mill",
+   "src": "https://ritterscidermill.com/site/wp-content/uploads/2020/08/IMG_3973-1.jpg",
+   "page": "https://ritterscidermill.com/site/",
+   "credit": "ritterscidermill.com"
+  },
+  "ov-e05877f9-066": {
+   "name": "Roadhouse Camper & RV",
+   "src": "https://automanager.blob.core.windows.net/wmphotos/044901/84bb278485154694af93808e444ef6d3/2bb398ff6e_800.jpg",
+   "page": "https://www.roadhousecamper.com/view-inventory",
+   "credit": "roadhousecamper.com"
+  },
+  "sawmill-cycles-1681587896": {
+   "name": "Sawmill Cycles",
+   "src": "https://www.sawmillcycles.com/wp-content/uploads/2022/05/kayaksnbikes-e1675196601210.jpg",
+   "page": "https://www.sawmillcycles.com/rentals/",
+   "credit": "sawmillcycles.com"
+  },
+  "ov-b1baa4c8-66f": {
+   "name": "Stephens Pharmacy",
+   "src": "https://stephenspharmacy.net/wp-content/uploads/2017/11/DSCN0794.jpg",
+   "page": "https://stephenspharmacy.net/staff-store/",
+   "credit": "stephenspharmacy.net"
+  },
+  "ov-cb657ddb-5f5": {
+   "name": "The Sea Shack",
+   "src": "https://static.wixstatic.com/media/38366b_ffac2ac4e31748a2b3792faa21f9a051~mv2.jpg/v1/fill/w_600,h_450,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/20200501_125916.jpg",
+   "page": "https://markcerm.wixsite.com/tseashack",
+   "credit": "markcerm.wixsite.com"
+  },
+  "ov-48a3d546-0f2": {
+   "name": "Thomas Spinning Lures",
+   "src": "https://thomaslures.com/site/wp-content/uploads/2015/11/33pic.jpg",
+   "page": "https://thomaslures.com/site/",
+   "credit": "thomaslures.com"
+  },
+  "wood-winery-244777418": {
+   "name": "Wood Winery",
+   "src": "https://static.wixstatic.com/media/9d69a9_782655fbce884bcdadcf4015dc70629e~mv2.jpg/v1/crop/x_4,y_0,w_471,h_359/fill/w_565,h_430,al_c,lg_1,q_80,enc_avif,quality_auto/IMG_9180.jpg",
+   "page": "https://www.woodwines.com/about",
+   "credit": "woodwines.com"
+  },
+  "ov-4d8041bc-4c8": {
+   "name": "Lake Bryn Mawr Camp",
+   "src": "https://www.campbrynmawr.com/wp-content/uploads/2019/12/footer-bg-3.jpg",
+   "page": "https://www.campbrynmawr.com/enroll/",
+   "credit": "campbrynmawr.com"
+  },
+  "the-settlers-inn-417762893": {
+   "name": "The Settlers Inn",
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/settlersinn-gallery-01-67ec4ab79610a.jpg",
+   "page": "https://www.thesettlersinn.com/",
+   "credit": "thesettlersinn.com"
+  },
+  "ladore-lodge-7859476596": {
+   "name": "Ladore Lodge",
+   "src": "https://ladore.org/wp-content/uploads/2018/12/Ladore-Lodge-1024x681.jpg",
+   "page": "https://ladore.org/activities/",
+   "credit": "ladore.org"
+  },
+  "ov-a50adb1b-979": {
+   "name": "Promised Land State Park Cabins",
+   "src": "https://www.pa.gov/content/dam/copapwp-pagov/en/dcnr/images/recreation/wheretogo/parks/prla/prla-cc1.jpg",
+   "page": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/stay",
+   "credit": "pa.gov"
+  },
+  "ov-36eda76f-20e": {
+   "name": "Blue Ridge Lumber Company",
+   "src": "https://static.wixstatic.com/media/aba64d_9e15db89cac24356b62971cbc55e23cf~mv2_d_3264_2448_s_4_2.jpg/v1/fill/w_1000,h_700,al_c,q_85/x.jpg",
+   "page": "https://www.blueridgelumber.com/",
+   "credit": "blueridgelumber.com"
+  },
+  "ov-30a0ba84-318": {
+   "name": "Central House Resort",
+   "src": "https://centralhouseresort.com/wp-content/uploads/2017/07/the-Pool-1024x765.jpg",
+   "page": "https://centralhouseresort.com/",
+   "credit": "centralhouseresort.com"
+  },
+  "ov-7e93babb-cf7": {
+   "name": "Martin's Lakefront Cottages",
+   "src": "https://static.wixstatic.com/media/6df9c3_9e2c1a4d41fe489db2ed8a04bf3a4e8d.jpg/v1/fill/w_1000,h_700,al_c,q_85/x.jpg",
+   "page": "https://www.lakefrontcottage.com/",
+   "credit": "lakefrontcottage.com"
+  },
+  "sylvania-tree-farm-7884454402": {
+   "name": "Sylvania Tree Farm",
+   "src": "https://static.wixstatic.com/media/76389f_c6bf9da3783949368e4e263cf32b6e44~mv2.png/v1/fill/w_1000,h_700,al_c,q_85/x.jpg",
+   "page": "https://www.sylvaniatreefarm.com/",
+   "credit": "sylvaniatreefarm.com"
+  },
+  "the-lodge-at-keen-lake-7859565809": {
+   "name": "The Lodge at Keen Lake",
+   "src": "https://lodgeatkeenlake.com/wp-content/uploads/2021/02/stay-2.jpg",
+   "page": "https://lodgeatkeenlake.com/",
+   "credit": "lodgeatkeenlake.com"
+  },
+  "bingham-park-261978404": {
+   "name": "Bingham Park",
+   "src": "https://img1.wsimg.com/isteam/ip/46229aa1-7582-4bc2-9ca2-a5cd2123d0c6/spring%20bandstand.jpg/:/rs=w:1000",
+   "page": "https://hawley-borough.org/parks",
+   "credit": "hawley-borough.org"
+  },
+  "brick-house-garden-center-7872950011": {
+   "name": "Brick House Garden Center",
+   "src": "https://static.wixstatic.com/media/e32d64_85a2c86da8e84c37a215727228de93cd~mv2.jpg/v1/fill/w_1000,h_700,al_c,q_85/x.jpg",
+   "page": "https://www.brickhousegarden.com/",
+   "credit": "brickhousegarden.com"
+  },
+  "ov-8baf5cca-3bc": {
+   "name": "Ferncrest Promised Land",
+   "src": "https://xfu1eum98gxewpth.public.blob.vercel-storage.com/ferncrest/promised-land/pa-pl-dome-6/10-16-edgar-lane10.jpeg",
+   "page": "https://campferncrest.com/locations/promised-land",
+   "credit": "campferncrest.com"
   }
  },
  "rejected": {
@@ -698,10 +932,6 @@
   },
   "cc-at-woodloch-springs-689050736": {
    "name": "CC at Woodloch Springs",
-   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
-  },
-  "ov-d0b554bb-531": {
-   "name": "Carousel Water & Fun Park",
    "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
   },
   "ov-239ab530-f70": {
@@ -856,28 +1086,12 @@
    "name": "Advance Auto Parts",
    "why": "logo, chain artwork, stock-looking, people shown or site default picture"
   },
-  "ov-2a9a0979-1f2": {
-   "name": "Aura Tie-Dye",
-   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
-  },
   "ov-35a3edd3-a98": {
    "name": "Aurel's Tv & Appliances",
    "why": "logo, chain artwork, stock-looking, people shown or text on picture"
   },
-  "ov-c4be09ec-7f9": {
-   "name": "B. Madigan Jewelry and Gifts",
-   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
-  },
-  "ov-986520d8-2f9": {
-   "name": "B. Madigan Jewelry and Gifts",
-   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
-  },
   "wle-ballfield": {
    "name": "Ballfield",
-   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
-  },
-  "ov-0d940652-82b": {
-   "name": "Bas Brothers Services & Auctions",
    "why": "logo, chain artwork, stock-looking, people shown or site default picture"
   },
   "wle-beaverbeach": {
@@ -895,10 +1109,6 @@
   "wle-boats-beaver": {
    "name": "Beaver Lake Small Boats",
    "why": "logo, chain artwork, stock-looking, people shown or site default picture"
-  },
-  "ov-a7847c2e-786": {
-   "name": "Bridger's Fitness and Physique",
-   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
   },
   "wle-camp": {
    "name": "Campgrounds",
@@ -1020,10 +1230,6 @@
    "name": "Ridge Outdoors",
    "why": "logo, chain artwork, stock-looking, people shown or text on picture"
   },
-  "ov-e05877f9-066": {
-   "name": "Roadhouse Camper & RV",
-   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
-  },
   "ov-afc4cc75-ddd": {
    "name": "Salvation Army Family Store",
    "why": "logo, chain artwork, stock-looking, people shown or site default picture"
@@ -1047,10 +1253,6 @@
   "ov-4f68f3cf-b51": {
    "name": "Smart Start Ignition Interlock",
    "why": "logo, chain artwork, stock-looking, people shown or site default picture"
-  },
-  "ov-b1baa4c8-66f": {
-   "name": "Stephens Pharmacy",
-   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
   },
   "ov-8d834f22-358": {
    "name": "Stephens Pharmacy",
@@ -1168,10 +1370,6 @@
    "name": "Hrabstwo Pike (Pensylwania)",
    "why": "logo, chain artwork, stock-looking, people shown or text on picture"
   },
-  "ov-ddbb378e-2f3": {
-   "name": "J and J Trailer and Auto",
-   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
-  },
   "ov-6372ffe7-7c9": {
    "name": "Lake Moc-A-Tek Inn",
    "why": "logo, chain artwork, stock-looking, people shown or text on picture"
@@ -1184,20 +1382,12 @@
    "name": "Loaf N Jug",
    "why": "logo, chain artwork, stock-looking, people shown or text on picture"
   },
-  "sawmill-cycles-1681587896": {
-   "name": "Sawmill Cycles",
-   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
-  },
   "ov-85308e72-52a": {
    "name": "Teeters' Furniture",
    "why": "logo, chain artwork, stock-looking, people shown or text on picture"
   },
   "ov-16939773-bb1": {
    "name": "The Nelstra Gallery",
-   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
-  },
-  "ov-48a3d546-0f2": {
-   "name": "Thomas Spinning Lures",
    "why": "logo, chain artwork, stock-looking, people shown or text on picture"
   },
   "ov-9f6f89c7-849": {
@@ -1222,10 +1412,6 @@
   },
   "jerry-land-jewelers-14029026007": {
    "name": "Jerry Land Jewelers",
-   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
-  },
-  "ov-955c502c-bd2": {
-   "name": "Rent-E-Vent",
    "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
   },
   "ov-98cb0ae0-360": {

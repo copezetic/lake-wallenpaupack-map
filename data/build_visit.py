@@ -26,7 +26,7 @@ def _sz(p):
     return ''
 POOL = {'eat': [], 'do': [], 'water': [], 'stay': []}
 for pid in PH:
-    if pid in BY and pid in SL: POOL['do' if _sz(BY[pid]) == 'w' else {'food': 'eat', 'nature': 'do', 'water': 'water', 'stay': 'stay'}[BY[pid]['cat']]].append(item(pid))
+    if pid in BY and pid in SL and BY[pid]['cat'] != 'shops': POOL['do' if _sz(BY[pid]) == 'w' else {'food': 'eat', 'nature': 'do', 'water': 'water', 'stay': 'stay'}[BY[pid]['cat']]].append(item(pid))
 plans = []
 for pl in PLANS['plans'] if PLANS.get('approved') else []:
     st = [{'n': BY[s['poi']]['name'], 'h': f'/place/{SL[s["poi"]]}.html', 'note': s.get('note', '')} for s in pl['stops'] if s['poi'] in BY and s['poi'] in SL]

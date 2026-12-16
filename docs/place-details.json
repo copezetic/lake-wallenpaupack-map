@@ -33,7 +33,8 @@
     "ov-f37aaed1-24f": "weis-444464839",
     "ov-20ff96fe-0f5": "ov-b1baa4c8-66f",
     "joe-s-quickmart-440644220": "ov-fe08e0f3-6e5",
-    "ov-adef63fe-00d": "ov-73ac73b2-978"
+    "ov-adef63fe-00d": "ov-73ac73b2-978",
+    "ov-f20104a7-0cd": "ov-37c54f17-b49"
   },
   "places": {
     "ov-471d5411-9bd": {
@@ -886,11 +887,18 @@
     "ov-f6ec1159-0d1": {
       "sources": [
         {
-          "name": "Three Hammers Winery",
-          "url": "https://threehammerswinery.com/winery-hawley"
+          "name": "Three Hammers locations",
+          "url": "https://threehammerswinery.com/contact-us"
         }
       ],
-      "checkedNote": "Source from the lake beer and wine trail. Confirm hours with the winery."
+      "checkedNote": "Source from the lake beer and wine trail. Confirm hours with the winery.",
+      "facts": {
+        "Location": "Hawley winery. The wine lounge is in Honesdale.",
+        "Address": "877 Welcome Lake Road, Hawley"
+      },
+      "zip": "18428",
+      "url": "https://threehammerswinery.com/winery-hawley",
+      "checked": "2026-12-16"
     },
     "ov-01dad947-fbf": {
       "sources": [
@@ -899,7 +907,12 @@
           "url": "https://ritterswinery.com/"
         }
       ],
-      "checkedNote": "Source from the lake beer and wine trail. Confirm hours with the winery."
+      "checkedNote": "Source from the lake beer and wine trail. Confirm hours with the winery.",
+      "facts": {
+        "Address": "1459 Mount Cobb Road, Jefferson Township"
+      },
+      "zip": "18436",
+      "checked": "2026-12-16"
     },
     "ov-97cd6a86-7ef": {
       "facts": {
@@ -2306,6 +2319,825 @@
           "url": "https://www.sunoco.com/locations/store/2541-rte-6-hawley-pa-0393011200"
         }
       ]
+    },
+    "ov-37c54f17-b49": {
+      "facts": {
+        "Winter hours": "Thursday through Saturday, 9 am to 2 pm. Closed December 24–26, 2026 and December 31, 2026 through January 2, 2027.",
+        "Address": "839 Route 507, Greentown",
+        "Former name": "Pine Crest Marina",
+        "Rentals": "Boat rentals have ended for the 2026 season."
+      },
+      "zip": "18426",
+      "url": "https://newwavemarina.com/contact/",
+      "sources": [
+        {
+          "name": "New Wave Marina",
+          "url": "https://newwavemarina.com/contact/"
+        },
+        {
+          "name": "Rental season",
+          "url": "https://newwavemarina.com/"
+        },
+        {
+          "name": "Marina name change",
+          "url": "https://pcmarinapa.com/"
+        }
+      ],
+      "checked": "2026-12-16",
+      "closures": [
+        {
+          "from": "2026-12-24T00:00:00-05:00",
+          "until": "2026-12-27T00:00:00-05:00",
+          "text": "Closed for Christmas"
+        },
+        {
+          "from": "2026-12-31T00:00:00-05:00",
+          "until": "2027-01-03T00:00:00-05:00",
+          "text": "Closed for New Year’s"
+        }
+      ],
+      "keywords": [
+        "Pine Crest Marina",
+        "Pinecrest Marina",
+        "boat rentals"
+      ]
+    },
+    "ov-5e7a6b9e-48e": {
+      "facts": {
+        "Winter hours": "Tuesday through Saturday, 9 am to 4 pm. Check the marina schedule for seasonal changes.",
+        "Address": "136 Route 507, Hawley"
+      },
+      "zip": "18428",
+      "url": "https://www.pcmpa.com/locations",
+      "name": "Pirates Cove Marina",
+      "sources": [
+        {
+          "name": "Pirates Cove Marina",
+          "url": "https://www.pcmpa.com/locations"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-79f4ac97-e71": {
+      "facts": {
+        "Location": "Inside Lighthouse Harbor Marina.",
+        "Address": "969 Route 507, Greentown"
+      },
+      "zip": "18426",
+      "url": "https://www.poconoactionsports.com/boats",
+      "sources": [
+        {
+          "name": "Pocono Action Sports",
+          "url": "https://www.poconoactionsports.com/boats"
+        }
+      ],
+      "checked": "2026-12-16",
+      "keywords": [
+        "boat rentals",
+        "Lighthouse Harbor"
+      ]
+    },
+    "ov-e41cf3a2-a2a": {
+      "facts": {
+        "Rentals": "First come, first served. Follow the boat rental signs from Route 390.",
+        "Address": "108 Boat Rental Road, Greentown"
+      },
+      "zip": "18426",
+      "sources": [
+        {
+          "name": "Promised Land Boat Rental",
+          "url": "https://promisedlandboat.com/"
+        }
+      ],
+      "checked": "2026-12-16",
+      "notice": "Closed for the season as of December 16, 2026. Check the rental office website for reopening dates."
+    },
+    "ov-1919a08a-f7e": {
+      "facts": {
+        "March to November": "Tuesday through Saturday, 9 am to 3 pm. Call for winter availability.",
+        "Address": "2017 Roosevelt Highway, Honesdale"
+      },
+      "zip": "18431",
+      "url": "https://www.seamansmarine.com/locations/30016",
+      "sources": [
+        {
+          "name": "Seaman's Marine",
+          "url": "https://www.seamansmarine.com/locations/30016"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-3a5da991-716": {
+      "facts": {
+        "Address": "220 Route 507, Hawley",
+        "Hours": "Mo-Sa 08:00-16:00; Su 09:00-15:00"
+      },
+      "zip": "18428",
+      "url": "https://www.seeleysmarina.com/locations",
+      "sources": [
+        {
+          "name": "Seeley's Marina",
+          "url": "https://www.seeleysmarina.com/locations"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-36290fa7-b5b": {
+      "facts": {
+        "Hours shown": "Shop hours. Confirm rental availability separately.",
+        "Address": "125 Boat Shop Road, Tafton",
+        "Hours": "Mo-Tu 09:00-17:00; We-Th off; Fr-Sa 09:00-17:00; Su off"
+      },
+      "zip": "18464",
+      "url": "https://www.paboatshop.com/",
+      "sources": [
+        {
+          "name": "The Boat Shop",
+          "url": "https://www.paboatshop.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-4865edc7-64f": {
+      "facts": {
+        "Address": "32 Paupack Point Road, Hawley"
+      },
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "Marinas.com directory",
+          "url": "https://marinas.com/view/marina/g9c8e9z_Walts_Landing_Hawley_PA_United_States"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-b6fa1624-ed6": {
+      "facts": {
+        "Phone": "570-698-4100",
+        "Extension": "155",
+        "Location": "Main Lodge deck above the beach at The Hideout."
+      },
+      "zip": "18436",
+      "url": "https://hideoutassoc.com/Amenities/Food_Beverage/Tiki_Bar",
+      "name": "The Hideout Tiki Bar",
+      "sources": [
+        {
+          "name": "The Hideout Tiki Bar",
+          "url": "https://hideoutassoc.com/Amenities/Food_Beverage/Tiki_Bar"
+        }
+      ],
+      "checked": "2026-12-16",
+      "notice": "Closed for the season as of December 16, 2026. Confirm guest access with The Hideout before visiting."
+    },
+    "ov-72693bb5-e77": {
+      "facts": {
+        "Address": "274 Route 507, Tafton"
+      },
+      "zip": "18464",
+      "kind": "Indoor golf and taproom",
+      "sources": [
+        {
+          "name": "The Wake Zone - Indoor Golf + Taproom",
+          "url": "https://thewakezone-pa.com/"
+        }
+      ],
+      "checked": "2026-12-16",
+      "dlat": 41.423438,
+      "dlon": -75.186893,
+      "keywords": [
+        "The WakeZone",
+        "golf simulators",
+        "Wallenpaupack Brewing Company"
+      ]
+    },
+    "wallymap-all-churnd-up": {
+      "facts": {
+        "Phone": "570-766-0706",
+        "Contact": "Wake in the Woods main office",
+        "Location": "Public ice cream stand at the front of Wake in the Woods. Call the park for seasonal hours.",
+        "Address": "1284 Hamlin Highway, Lake Ariel"
+      },
+      "zip": "18436",
+      "url": "https://wakeinthewoods.com/on-site-eats",
+      "sources": [
+        {
+          "name": "Wake in the Woods dining",
+          "url": "https://wakeinthewoods.com/on-site-eats"
+        },
+        {
+          "name": "Park contact",
+          "url": "https://wakeinthewoods.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-68ce6cd1-5dc": {
+      "facts": {
+        "Phone": "570-766-0706",
+        "Contact": "Wake in the Woods main office",
+        "Location": "Food truck at the front of Wake in the Woods. Call the park for seasonal hours.",
+        "Address": "1284 Hamlin Highway, Lake Ariel"
+      },
+      "zip": "18436",
+      "url": "https://wakeinthewoods.com/on-site-eats",
+      "kind": "Food truck",
+      "name": "Fork + Forest",
+      "sources": [
+        {
+          "name": "Wake in the Woods dining",
+          "url": "https://wakeinthewoods.com/on-site-eats"
+        },
+        {
+          "name": "Park contact",
+          "url": "https://wakeinthewoods.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "greshams-chop-house-5625538227": {
+      "facts": {
+        "Address": "2495 Route 6, Hawley",
+        "Hours": "Mo off; Tu-Th 16:00-20:30; Fr-Sa 16:00-21:30; Su 16:00-20:30"
+      },
+      "zip": "18428",
+      "url": "https://greshamschophouse.com/",
+      "sources": [
+        {
+          "name": "Gresham's Chop House",
+          "url": "https://greshamschophouse.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-a89d0e04-ea4": {
+      "facts": {
+        "Address": "401 Main Avenue, Hawley",
+        "Hours": "Mo 07:00-14:00; Tu-We 07:00-17:00; Th-Sa 07:00-20:00; Su 07:00-16:00"
+      },
+      "zip": "18428",
+      "url": "https://lakewallycafe.com/",
+      "sources": [
+        {
+          "name": "Lake Wally Cafe",
+          "url": "https://lakewallycafe.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-614c8a64-acd": {
+      "facts": {
+        "Location": "Inside The Hawley Hub.",
+        "Address": "318 Main Avenue, Hawley",
+        "Hours": "Mo-Fr 07:00-16:00; Sa-Su 09:00-16:00"
+      },
+      "zip": "18428",
+      "url": "https://www.queenofcupshawley.com/",
+      "sources": [
+        {
+          "name": "Queen of Cups Coffee & Vintage",
+          "url": "https://www.queenofcupshawley.com/"
+        },
+        {
+          "name": "The Hawley Hub",
+          "url": "https://www.thehawleyhub.com/coffee-shop"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-917d4d63-ce2": {
+      "facts": {
+        "Phone": null
+      },
+      "sources": [
+        {
+          "name": "Black and Brass Coffee co.",
+          "url": "https://blackandbrasscoffee.com/"
+        },
+        {
+          "name": "The Hawley Hub",
+          "url": "https://www.thehawleyhub.com/coffee-shop"
+        }
+      ],
+      "checked": "2026-12-16",
+      "notice": "The Hawley Hub lists Queen of Cups Coffee & Vintage at this address. Check Black & Brass locations before visiting."
+    },
+    "ov-e749a3be-767": {
+      "facts": {
+        "Address": "569 Hamlin Highway, Lake Ariel",
+        "Hours": "Mo-Sa 11:00-20:00; Su off"
+      },
+      "zip": "18436",
+      "url": "https://calitacopa.com/",
+      "sources": [
+        {
+          "name": "California Taco Company",
+          "url": "https://calitacopa.com/"
+        }
+      ],
+      "checked": "2026-12-16",
+      "keywords": [
+        "Hamlin",
+        "California Taco"
+      ]
+    },
+    "ov-cba2900c-e4b": {
+      "facts": {
+        "Winter hours": "Wednesday through Saturday, 7 am to 2 pm. Sunday, 7 am to noon. Closed Monday and Tuesday.",
+        "Address": "622 Main Street, Honesdale"
+      },
+      "zip": "18431",
+      "url": "https://campumpys.com/contact/",
+      "sources": [
+        {
+          "name": "Camp Umpy's Bagels & Stuff",
+          "url": "https://campumpys.com/contact/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "john-s-italian-restaurant-837382087": {
+      "facts": {
+        "Address": "1406 Route 507, Greentown"
+      },
+      "zip": "18426",
+      "url": "https://johnsitalianrestaurant.e-tab.com/johns",
+      "kind": "Italian restaurant",
+      "sources": [
+        {
+          "name": "Greentown ordering page",
+          "url": "https://johnsitalianrestaurant.e-tab.com/johns"
+        }
+      ],
+      "checked": "2026-12-16",
+      "urlLabel": "Order online"
+    },
+    "ov-a97580d6-89e": {
+      "facts": {
+        "Visiting": "Confirm pickup or dining hours with Main Street Meats before traveling.",
+        "Address": "1311 Route 507, Greentown"
+      },
+      "zip": "18426",
+      "sources": [
+        {
+          "name": "Main Street Meats",
+          "url": "https://mainstreetmeatsllc.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-f2de7553-7c4": {
+      "sources": [
+        {
+          "name": "Main Street Meats location",
+          "url": "https://mainstreetmeatsllc.com/"
+        }
+      ],
+      "checked": "2026-12-16",
+      "notice": "Main Street Meats lists this address. Confirm the current location of Pork Authority BBQ before visiting."
+    },
+    "ov-8f32d0ca-240": {
+      "facts": {
+        "Address": "952 Bethany Turnpike, Honesdale",
+        "Hours": "Mo-Su 09:00-16:00"
+      },
+      "zip": "18431",
+      "url": "https://mokaorigins.com/pages/contact",
+      "kind": "Chocolate factory and cafe",
+      "sources": [
+        {
+          "name": "Moka Origins",
+          "url": "https://mokaorigins.com/pages/contact"
+        }
+      ],
+      "checked": "2026-12-16",
+      "keywords": [
+        "chocolate",
+        "coffee",
+        "factory tours"
+      ]
+    },
+    "ov-e2752bad-ed0": {
+      "facts": {
+        "Hours shown": "Indoor dining. Call for summer beer garden hours.",
+        "Address": "2136 Lake Ariel Highway, Lake Ariel",
+        "Hours": "Mo 12:00-20:00; Tu-We off; Th 12:00-21:00; Fr-Sa 12:00-22:00; Su 12:00-20:00"
+      },
+      "zip": "18436",
+      "url": "https://www.nurnbergerbierhaus.info/contact",
+      "sources": [
+        {
+          "name": "Nurnberger Bierhaus",
+          "url": "https://www.nurnbergerbierhaus.info/contact"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-72a4db33-e14": {
+      "facts": {
+        "Address": "1215 Route 507, Greentown"
+      },
+      "zip": "18426",
+      "kind": "Seafood restaurant",
+      "sources": [
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/overboards/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-d4b96986-da2": {
+      "facts": {
+        "Address": "153 Welwood Avenue, Hawley"
+      },
+      "zip": "18428",
+      "kind": "Bar and grill",
+      "sources": [
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/paupack-watering-hole/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-b39d08b0-3ff": {
+      "facts": {
+        "Address": "154 Route 507, Hawley"
+      },
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/renos-pizzeria/"
+        }
+      ],
+      "checked": "2026-12-16",
+      "keywords": [
+        "Reno’s Pizzeria"
+      ]
+    },
+    "spanky-s-country-restaurant-6139566578": {
+      "facts": {
+        "Phone": "570-676-0399",
+        "Address": "960 Main Street, Newfoundland"
+      },
+      "zip": "18445",
+      "name": "Spanky's Breakfast & Lunch",
+      "sources": [
+        {
+          "name": "Wayne County directory",
+          "url": "https://waynecountypa.net/directory/spankys-breakfast-lunch"
+        }
+      ],
+      "checked": "2026-12-16",
+      "keywords": [
+        "Spanky's Country Restaurant"
+      ]
+    },
+    "ov-c93c1173-724": {
+      "facts": {
+        "Address": "823 Main Street, Honesdale",
+        "Hours": "Mo-Tu off; We-Su 07:00-14:00"
+      },
+      "zip": "18431",
+      "url": "https://stourbridgebistro.com/contact-us",
+      "sources": [
+        {
+          "name": "Stourbridge Bistro",
+          "url": "https://stourbridgebistro.com/contact-us"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-178b8ed9-4df": {
+      "facts": {
+        "Address": "1106 Texas Palmyra Highway, Honesdale"
+      },
+      "zip": "18431",
+      "url": "https://thealpineonline.com/",
+      "sources": [
+        {
+          "name": "The Alpine Wurst and Meat House",
+          "url": "https://thealpineonline.com/"
+        }
+      ],
+      "checked": "2026-12-16",
+      "keywords": [
+        "The Alpine",
+        "butcher",
+        "deli"
+      ]
+    },
+    "ov-66c9da7a-185": {
+      "facts": {
+        "Address": "618 Roosevelt Highway, Waymart",
+        "Hours": "Mo-Sa 08:00-16:00; Su off"
+      },
+      "zip": "18472",
+      "sources": [
+        {
+          "name": "The Waymart Deli",
+          "url": "https://sites.google.com/view/thewaymartdeli/contact-us"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-cd5d37c4-9bc": {
+      "facts": {
+        "Address": "760 Terrace Street, Honesdale",
+        "Hours": "Mo-Tu off; We-Sa 11:30-21:00; Su 12:00-20:00"
+      },
+      "zip": "18431",
+      "url": "https://ticktocksonterrace.com/",
+      "name": "Tick Tock's on Terrace",
+      "sources": [
+        {
+          "name": "Tick Tock's on Terrace",
+          "url": "https://ticktocksonterrace.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-8d502056-163": {
+      "facts": {
+        "Bar": "Opens daily at 10 am.",
+        "Kitchen": "Noon to 9 pm Sunday through Thursday. Noon to 10 pm Friday and Saturday.",
+        "Address": "685 Goose Pond Road, Lake Ariel"
+      },
+      "zip": "18436",
+      "url": "https://totempoleinnpa.com/",
+      "sources": [
+        {
+          "name": "Totem Pole Inn",
+          "url": "https://totempoleinnpa.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-23002623-d95": {
+      "facts": {
+        "Main office": "Monday through Friday, 10 am to 3:30 pm. Weekend visits by appointment.",
+        "Address": "1663 Hamlin Highway, Lake Ariel"
+      },
+      "zip": "18436",
+      "url": "https://www.aashoppe.com/",
+      "sources": [
+        {
+          "name": "Allen's Amish Shoppe",
+          "url": "https://www.aashoppe.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-3c1d33a5-b67": {
+      "facts": {
+        "Address": "45 Brown Street, Honesdale",
+        "Hours": "Mo-Sa 09:00-18:00; Su 09:00-16:00"
+      },
+      "zip": "18431",
+      "url": "https://ambeeztoybox.com/",
+      "sources": [
+        {
+          "name": "Ambeez Toy Box",
+          "url": "https://ambeeztoybox.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-eff6b6f8-169": {
+      "facts": {
+        "Location": "Inside East Shore Lodging. Summer hours may extend past 5 pm.",
+        "Address": "2487 Route 6, Hawley",
+        "Hours": "Mo-Su 09:00-17:00"
+      },
+      "zip": "18428",
+      "url": "https://eastshorelodging.com/gift-shop/",
+      "kind": "Gift shop",
+      "sources": [
+        {
+          "name": "East Shore Gift Shop on Lake Wallenpaupack",
+          "url": "https://eastshorelodging.com/gift-shop/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-a42c4998-c35": {
+      "facts": {
+        "Address": "1019 Main Street, Honesdale",
+        "Hours": "Mo-Th 10:00-17:00; Fr-Sa 10:00-18:00; Su 11:00-16:00"
+      },
+      "zip": "18431",
+      "url": "https://www.visitgather.com/",
+      "kind": "Gift shop",
+      "sources": [
+        {
+          "name": "Gather",
+          "url": "https://www.visitgather.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-95338bfe-2a6": {
+      "facts": {
+        "Phone": null
+      },
+      "sources": [
+        {
+          "name": "Gather location",
+          "url": "https://www.visitgather.com/"
+        }
+      ],
+      "checked": "2026-12-16",
+      "notice": "Gather lists this address. Confirm Milkweed’s current location before visiting."
+    },
+    "ov-f4d7c836-9d6": {
+      "facts": {
+        "Address": "8 Silk Mill Drive, Hawley"
+      },
+      "zip": "18428",
+      "url": "https://www.hawleysilkmill.com/contact-us",
+      "kind": "Shopping center",
+      "sources": [
+        {
+          "name": "Hawley Silk Mill",
+          "url": "https://www.hawleysilkmill.com/contact-us"
+        }
+      ],
+      "checked": "2026-12-16",
+      "keywords": [
+        "Hawley Silk Mill shops",
+        "Lake Lights Candles",
+        "Yarn Over the Falls"
+      ]
+    },
+    "ov-182d40bc-436": {
+      "facts": {
+        "Address": "217 Main Avenue, Hawley",
+        "Hours": "Mo 10:00-18:00; Tu-We off; Th-Su 10:00-18:00"
+      },
+      "zip": "18428",
+      "url": "https://houseflyfishing.com/pages/visit",
+      "kind": "Fly fishing shop",
+      "sources": [
+        {
+          "name": "Housefly Fishing",
+          "url": "https://houseflyfishing.com/pages/visit"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-8f646d5a-600": {
+      "facts": {
+        "Schedule": "Hours change seasonally.",
+        "Address": "849 Main Street, Honesdale",
+        "Hours": "Mo-Tu off; We-Fr 11:30-18:30; Sa 10:30-19:30; Su 11:30-17:30"
+      },
+      "zip": "18431",
+      "url": "https://knowngrove.com/?page_id=16",
+      "sources": [
+        {
+          "name": "Known Grove Books & More",
+          "url": "https://knowngrove.com/?page_id=16"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-f11a3ab5-d48": {
+      "facts": {
+        "Address": "222 Route 507, Suite 1, Hawley"
+      },
+      "zip": "18428",
+      "url": "https://www.lakeartpa.com/",
+      "kind": "Art and gift shop",
+      "sources": [
+        {
+          "name": "Lake Art",
+          "url": "https://www.lakeartpa.com/"
+        },
+        {
+          "name": "Pocono Mountains Visitors Bureau",
+          "url": "https://www.poconomountains.com/listing/lake-art/6930/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-012130fc-822": {
+      "facts": {
+        "Location": "Hawley Silk Mill",
+        "Address": "8 Silk Mill Drive, Hawley",
+        "Hours": "Mo-Tu off; We-Sa 10:00-17:00; Su 10:00-16:00"
+      },
+      "zip": "18428",
+      "url": "https://www.lakelightscandles.com/",
+      "kind": "Candle shop",
+      "sources": [
+        {
+          "name": "Lake Lights Candles",
+          "url": "https://www.lakelightscandles.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-7a6e48c9-7ab": {
+      "facts": {
+        "Address": "602 Church Street, Hawley"
+      },
+      "zip": "18428",
+      "url": "https://pennylanecandies.com/contact-us/",
+      "sources": [
+        {
+          "name": "Penny Lane Candies & Candles",
+          "url": "https://pennylanecandies.com/contact-us/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ritter-s-farm-market-443374626": {
+      "facts": {
+        "Phone": "570-689-4105",
+        "Location": "Hamlin store",
+        "Address": "991 Hamlin Highway, Lake Ariel",
+        "Hours": "Mo-Sa 09:00-18:00; Su off"
+      },
+      "zip": "18436",
+      "url": "https://rittersfarmmarket.com/contact-directions/",
+      "kind": "Farm market",
+      "sources": [
+        {
+          "name": "Ritter's Farm Market",
+          "url": "https://rittersfarmmarket.com/contact-directions/"
+        },
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/ritters-farm-market/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-ffe7a14d-54d": {
+      "url": "https://www.thevelvetmaple.com/contact",
+      "sources": [
+        {
+          "name": "The Velvet Maple",
+          "url": "https://www.thevelvetmaple.com/contact"
+        }
+      ],
+      "checked": "2026-12-16",
+      "notice": "The Velvet Maple currently lists New York locations. Check with the shop before visiting this Honesdale address."
+    },
+    "ov-703f5884-d28": {
+      "facts": {
+        "Location": "Honesdale showroom",
+        "Address": "110 6th Street, Honesdale"
+      },
+      "zip": "18431",
+      "url": "https://www.vangorders.com/",
+      "sources": [
+        {
+          "name": "Van Gorders' Furniture",
+          "url": "https://www.vangorders.com/"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-7e292c12-ccf": {
+      "facts": {
+        "Address": "1401 Route 507, Suite 4, Greentown",
+        "Hours": "Mo-Tu 09:00-18:00; We-Th 09:00-17:00; Fr 09:00-16:00; Sa 09:00-14:00; Su off"
+      },
+      "zip": "18426",
+      "url": "https://www.wallenpaupackfloralandgifts.com/about-us",
+      "kind": "Florist",
+      "sources": [
+        {
+          "name": "Wallenpaupack Floral and Gifts",
+          "url": "https://www.wallenpaupackfloralandgifts.com/about-us"
+        }
+      ],
+      "checked": "2026-12-16"
+    },
+    "ov-7546686a-fe9": {
+      "facts": {
+        "Location": "Inside Art on the Edge, first floor of the Hawley Silk Mill.",
+        "Contact": "Art on the Edge",
+        "Visits": "Also available by appointment.",
+        "Address": "8 Silk Mill Drive, Hawley",
+        "Hours": "Mo-Tu off; We 10:00-17:00,18:00-20:00; Th-Su 10:00-17:00"
+      },
+      "zip": "18428",
+      "url": "https://yarnoverthefalls.com/pages/location",
+      "kind": "Yarn shop",
+      "sources": [
+        {
+          "name": "Yarn Over the Falls",
+          "url": "https://yarnoverthefalls.com/pages/location"
+        },
+        {
+          "name": "Hawley Silk Mill directory",
+          "url": "https://www.hawleysilkmill.com/hawley-silk-mill-hawley-pa"
+        }
+      ],
+      "checked": "2026-12-16"
     }
   },
   "pageAliases": {
@@ -2322,7 +3154,8 @@
     "summit-restaurant-and-grill-room": "the-summit-restaurant-and-bar-198639311",
     "harvest-inn-bed-and-breakfast": "ov-e94dce04-00e",
     "1st-klas-marina-tafton": "ov-d0966c87-9bc",
-    "wayne-county-fair-grounds": "wayne-county-fairgrounds-1301636507"
+    "wayne-county-fair-grounds": "wayne-county-fairgrounds-1301636507",
+    "pine-crest-marina": "ov-37c54f17-b49"
   },
   "retired": {
     "ov-af4fbac9-1c5": {

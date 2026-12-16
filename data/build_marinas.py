@@ -3,7 +3,9 @@ each marina's dock zone, adds the hand-drawn boat yards from MARINAS below (pixe
 writes hand-kept entries into ../docs/parks.json. Run trace_docks.py first."""
 import json, math, datetime
 from shapely.geometry import Polygon, LineString, MultiPoint, Point
-D = json.load(open('../docs/lake-data.json')); POI = {p['id']: p for p in D['pois']}
+from curation import curated
+D = json.load(open('../docs/lake-data.json'))
+POI = {p['id']: p for p in curated(D, json.load(open('../docs/place-details.json')))}
 SITES = {s['id']: s for s in json.load(open('marina_sites.json'))}
 def sc(k, pts): return [(x * k, y * k) for x, y in pts]
 A, B, C, E_ = 2000 / 1300, 2000 / 1200, 2000 / 1000, 2000 / 1932
@@ -11,7 +13,7 @@ MARINAS = {
  'lighthouse-harbor-marina': dict(zone=sc(A, [(320, 420), (890, 910)]), yards=[sc(A, [(650, 560), (865, 560), (870, 690), (960, 740), (950, 800), (830, 815), (700, 890), (640, 860), (650, 700)])]),
  'pine-crest-marina': dict(zone=[(0, 0), (2000, 2000)], yards=[sc(A, [(690, 600), (900, 640), (910, 830), (700, 830)])],
     spines=[[(70, 715), (125, 915)], [(183, 700), (245, 870)], [(318, 668), (358, 870)], [(455, 655), (462, 845)], [(570, 652), (580, 840)], [(690, 652), (693, 842)],
-            [(832, 678), (805, 862)], [(965, 728), (918, 885)], [(1160, 722), (1145, 920)], [(1205, 915), (1360, 997)]], note='Pine Crest and New Wave Marina share this address.'),
+            [(832, 678), (805, 862)], [(965, 728), (918, 885)], [(1160, 722), (1145, 920)], [(1205, 915), (1360, 997)]], note='Pine Crest Marina is now New Wave Marina.'),
  'pirates-cove-marina': dict(zone=sc(E_, [(200, 480), (680, 1000)]), yards=[sc(E_, [(930, 880), (1180, 850), (1400, 900), (1380, 1010), (1300, 1100), (960, 1030)])]),
  'seeleys-marina': dict(zone=sc(B, [(280, 60), (680, 270)]), yards=[sc(B, [(590, 470), (700, 430), (860, 500), (850, 590), (600, 600)])]),
  'the-boat-shop': dict(zone=sc(B, [(360, 380), (740, 560)]), yards=[sc(B, [(520, 530), (700, 500), (800, 600), (800, 700), (600, 680), (520, 600)])]),

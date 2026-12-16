@@ -71,6 +71,13 @@ test('all shared and saved pin links resolve to a single active location',async(
   const redirects=applyPlaceDetails(data,details);
   const current=new Map(data.pois.map(p=>[p.id,p]));
   const ids=new Set(current.keys());
+  // A saved dock view must open the active marina and use its reviewed website.
+  const {parks}=JSON.parse(await read('parks.json'));
+  for(const view of parks.filter(v=>v.water && v.aerial)){
+    const marina=current.get(view.poi);
+    assert.ok(marina,view.id);
+    assert.equal(view.url,marina.url||'',view.id);
+  }
   for(const [old,target] of Object.entries(redirects)){
     assert.ok(!ids.has(old)&&ids.has(target),old);
     const trip={title:'Lake weekend',stops:[old,target]};

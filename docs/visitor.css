@@ -41,3 +41,33 @@ body.embed #nav,body.tour #nav,body.riding #nav{display:none!important}
 #panel .plist.cat button{display:block;width:100%;box-sizing:border-box;padding:9px 0}
 #panel .plist.cat small{display:block;margin:2px 0 0}
 #panel .plist.cat button[hidden]{display:none}
+
+#mapShortcuts{display:none}
+.wk-pin,.wk-row b{display:grid;place-items:center;min-width:32px;height:32px;background:#ad401b;color:white;border-radius:50%;border:2px solid #fffdf7;font:700 15px system-ui;box-shadow:0 2px 6px #20364045}
+.wk-pin{pointer-events:auto;cursor:pointer;z-index:3;touch-action:none}
+.wk-overview .pin{display:none}
+.wk-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;text-align:left;color:var(--ink);font:700 18px var(--serif);background:none;border:none;border-bottom:1px solid var(--rule);cursor:pointer}
+.wk-row small{display:block;font:14px system-ui;margin-top:4px}
+.wk-sheet .plist button{display:block;text-align:left;min-height:42px}
+@media(max-width:760px){
+ body:not(.embed):not(.sheet):not(.vg-open):not(.tour):not(.riding):not(.aerial) #mapShortcuts{display:flex;position:fixed;bottom:calc(32px + env(safe-area-inset-bottom));right:12px;z-index:5;gap:6px}
+ #mapShortcuts>*{display:flex;align-items:center;font:650 14px system-ui;min-height:46px;padding:0 15px;background:var(--card);color:var(--ink);text-decoration:none;border-radius:28px;border:1px solid var(--rule);box-shadow:0 3px 12px #1d2f3a33}
+ #mapShortcuts a{background:#b1441e;color:white;border:0}
+ body #vgTab,body header #soon{display:none!important}
+ body #nav details>summary,body #bVisit{font:600 13px system-ui;letter-spacing:0;text-transform:none;display:flex;align-items:center;min-height:42px}
+ body #bVisit{padding:0 12px}
+ body #credit{right:12px;bottom:calc(5px + env(safe-area-inset-bottom));background:var(--paper);padding:2px 5px;border-radius:6px}
+ body.touch .pin .dot{width:13px;height:13px;border:2px solid var(--card)}
+ body.touch .pin .tag{font:600 13px system-ui;padding:4px 8px}
+ body.touch .pin.tuck,body.touch.far .pin.minor{pointer-events:none}
+ body.touch .pin .dot{pointer-events:auto}
+ body.touch .pin:not(.tuck):not(.minor){z-index:1}
+ body .pin.sel .tag{visibility:visible;background:var(--ink);color:var(--card)}
+ body.touch .pin.sel{z-index:2}
+ body #panel:has(.wk-sheet):not(.full):not(.mini){max-height:40dvh}
+}
+@media(max-height:540px) and (max-width:760px){body:not(.sheet) #mapShortcuts{display:none!important}}
+.wk-sheet [hidden]{display:none!important}
+.wk-sheet>a{color:var(--accent);font:600 15px system-ui}
+.wk-sheet .btn{font:600 14px system-ui!important;letter-spacing:0!important;text-transform:none!important}
+@media(max-width:760px){body #panel .btn{font:600 14px system-ui;letter-spacing:0;text-transform:none}body #panel .kick{font:600 13px system-ui;letter-spacing:.02em;text-transform:none}}

@@ -55,16 +55,21 @@ table{border-collapse:collapse;background:var(--card);border-radius:12px;overflo
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:10px 0 4px}.st div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.st b{display:block;font:700 34px/1 'Cormorant Garamond',Georgia,serif;color:var(--sun)}.st span{display:block;font-size:14px;color:var(--mut);margin-top:4px}.st em{display:block;font-style:normal;font-size:13px;margin-top:2px}
 """ + _FCSS
 GUIDES = []   # (slug, title) filled as pages are written
+import weekly
 import sitenav; CSS += sitenav.CSS      # the header menus, search box and footer shared with the visitor page
 def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None):
+    signup = path.startswith('event/') or path in ('guide/events.html','guide/this-weekend.html','guide/live-music-near-lake-wallenpaupack.html','guide/index.html')
+    styles = weekly.STYLES if signup else ''
+    if path == 'guide/this-weekend.html': styles += '<link rel="stylesheet" href="/weekend.css">'
     nav = ''.join(f'<a href="/guide/{s}.html">{e(t)}</a>' for s, t in NAV)
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc[:158])}"><link rel="canonical" href="{SITE}/{path}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:158])}"><meta property="og:image" content="{SITE}/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="WallyMap"><meta name="twitter:image" content="{SITE}/og.jpg?v=2"><meta property="og:url" content="{SITE}/{path}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
-<style>{CSS}</style>{'<script type="application/ld+json">' + json.dumps(ld).replace('</', '<\\/') + '</script>' if ld else ''}</head>
+<style>{CSS}</style>{styles}{weekly.SCRIPT}{'<script type="application/ld+json">' + json.dumps(ld).replace('</', '<\\/') + '</script>' if ld else ''}</head>
 <body>{sitenav.header(maph='/' + mapb[0], mapw=mapb[1]) if mapb else sitenav.header()}<script>{sitenav.JS}</script><main>
 {f'<div class="kick">{e(kick)}</div>' if kick else ''}{body}
+{weekly.FORM if signup else ''}
 {sitenav.footer()}
 <p><a href="/advertise/">Advertise on WallyMap: visitor figures and options</a> · <a href="https://www.facebook.com/wallymap" rel="noopener">WallyMap on Facebook</a> · <a href="https://www.instagram.com/wallymapcom/" rel="noopener">Instagram</a></p>
 <p class="fine">An independent map of Lake Wallenpaupack, not affiliated with the places shown. Details come from the sources named and can be out of date: check with the place before you go. Page built {TODAY}.</p></main><!-- Cloudflare Web Analytics: page views only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "671646e84d3f4599956f46f296fa6530"}}'></script></body></html>"""
@@ -142,7 +147,7 @@ for p in PAGED:
     desc = f"{p['name']}: {p['kind'].lower()}{' in ' + tw if tw else ''} near Lake Wallenpaupack. " + ' '.join(f'{k}: {v}.' for k, v in p['facts'][:3]) + ' See it on the 3D lake map.'
     rows = ''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k, v in p['facts'])
     if p.get('url'): rows += f'<dt>Website</dt><dd><a href="{e(p["url"])}" rel="nofollow noopener">{e(re.sub(r"^https?://(www\.)?", "", p["url"]).rstrip("/"))}</a></dd>'
-    if p.get('sources'): rows += '<dt>Source check</dt><dd>' + e(p.get('checked','')) + ' · ' + ', '.join(f'<a href="{e(v["url"])}">{e(v["name"])}</a>' for v in p['sources']) + '</dd>'
+    if p.get('sources'): rows += ('<dt>Source check</dt><dd>' + e(p['checked']) + ' · ' if p.get('checked') else '<dt>Source</dt><dd>') + ', '.join(f'<a href="{e(v["url"])}">{e(v["name"])}</a>' for v in p['sources']) + '</dd>'
     pk = PARKS.get(p['id'])
     ph = _PH.get(p['id'])
     # more pictures, each shown from the place's own website with a credit that links to the page it is on; one that fails to load is dropped

@@ -1,8 +1,9 @@
+import {readFileSync} from 'node:fs';
 // node worker/activity-test.mjs — the activity worker against an in-memory SQLite standing in for D1
 import { handle, SCHEMA } from './activity-worker.js';
 import { DatabaseSync } from 'node:sqlite';
 import assert from 'node:assert';
-const db = new DatabaseSync(':memory:'); for (const s of SCHEMA) db.exec(s);
+const db = new DatabaseSync(':memory:'); for (const s of SCHEMA) db.exec(s); db.exec(readFileSync(new URL('./growth.sql',import.meta.url),'utf8'));
 const stmt = (sql, args = []) => ({ bind: (...a) => stmt(sql, a), first: async () => db.prepare(sql).get(...args) ?? null,
   all: async () => ({results: db.prepare(sql).all(...args)}), run: async () => { db.prepare(sql).run(...args); return {}; },
   _go: () => /^\s*SELECT/i.test(sql) ? {results: db.prepare(sql).all(...args)} : (db.prepare(sql).run(...args), {results: []}) });
@@ -29,3 +30,25 @@ assert.equal(s.timings.find(t => t.dev === 'phone').secs, 95); assert.equal(s.ti
 assert.deepEqual(s.events.map(e => [e.kind, e.label, e.n]), [['place', 'The Dock on Wallenpaupack', 2], ['act', 'Website · The Dock on Wallenpaupack', 1], ['chip', 'b Food /b', 1]]);
 assert.equal((await handle(new Request('https://x/'), env, T)).status, 404);
 console.log('activity worker: all checks pass');
+const submit=(path,body,origin='https://wallymap.com')=>handle(new Request('https://x/'+path,{method:'POST',body,headers:{Origin:origin}}),env,T);
+const join=body=>submit('subscribe',body+'&source=rental');
+assert.equal((await submit('growth',JSON.stringify({source:'qr',action:'place'}))).status,204);
+assert.equal((await submit('growth','{"source":"person@example.com","action":"map"}')).status,400);
+assert.equal((await submit('subscribe','email=a@b.com','https://bad.example')).status,403);
+assert.equal((await join('email=broken')).status,400);
+assert.equal((await join('email=test@example.org&website=bot')).status,204);
+assert.equal((await stats()).subscribers,0);
+for(const email of ['test@example.org','Test@example.org'])assert.equal((await join('email='+email)).status,204);
+const totals=await stats();
+assert.equal(totals.subscribers,1);
+assert.equal(totals.growth.find(g=>g.action==='signup').n,1);
+assert(!JSON.stringify(totals).includes('test@example.org'));
+const {token}=db.prepare('SELECT token FROM weekly_list').get();
+const url='https://x/unsubscribe?t='+token;
+await handle(new Request(url),env,T);
+assert.equal((await stats()).subscribers,1);
+await handle(new Request(url,{method:'POST'}),env,T);
+assert.equal((await stats()).subscribers,0);
+for(let i=0;i<10;i++)await join('email=test@example.org');
+assert.equal((await join('email=spam@example.org')).status,429);
+console.log('channel totals, signup, consent, deduplication, abuse cap and unsubscribe pass');

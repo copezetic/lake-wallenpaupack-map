@@ -5,6 +5,7 @@
 // Nothing personal is kept: no address, no cookie, nothing typed into the search box. The id is a random number made for one
 // page load and forgotten when the page closes; it only lets a later summary replace the earlier one for the same load.
 // Guards: only the site may post, every number is clamped, every label is short plain text, and a day takes only so many rows.
+import {receive, remove} from './growth.js';
 const SITE = 'https://wallymap.com', MAX_VISITS = 5000, MAX_LABELS = 3000;
 const ORIGINS = new Set([SITE, 'https://www.wallymap.com']);
 const NUM = ['secs', 'first_s', 'pans', 'zooms', 'pins', 'places', 'cards', 'typed', 'picks', 'chips', 'navs', 'acts', 'guide', 'errs'];
@@ -27,13 +28,20 @@ export async function handle(request, env, now = Date.now()){
     if (!env.STATS_KEY || key.length < 20 || key !== env.STATS_KEY) return new Response('Not found', {status: 404});
     const days = int(url.searchParams.get('days') || 14, 90) || 14, from = day(now - (days - 1) * 864e5);
     const sums = NUM.filter(n => n !== 'secs' && n !== 'first_s').map(n => `SUM(${n} > 0) AS ${n}`).join(', ');
-    const [v, e, t] = await env.DB.batch([
+    const [v, e, t, growth, subscribers] = await env.DB.batch([
       env.DB.prepare(`SELECT day, dev, COUNT(*) AS visits, SUM(drew_ms IS NOT NULL) AS drew, SUM(slow) AS slow, ${sums},
         SUM(pans + zooms + pins + places + cards + typed + chips + navs + acts + guide > 0) AS did_anything, SUM(secs >= 30) AS stayed_30s, SUM(secs >= 120) AS stayed_2m
         FROM visits WHERE day >= ? GROUP BY day, dev ORDER BY day DESC, dev`).bind(from),
       env.DB.prepare('SELECT day, kind, label, n FROM events WHERE day >= ? ORDER BY day DESC, n DESC, kind, label LIMIT 2000').bind(from),
-      env.DB.prepare('SELECT day, dev, ref, drew_ms, secs, first_s FROM visits WHERE day >= ? ORDER BY day DESC LIMIT 20000').bind(from)]);
-    return json({from, days: v.results, events: e.results, timings: t.results});
+      env.DB.prepare('SELECT day, dev, ref, drew_ms, secs, first_s FROM visits WHERE day >= ? ORDER BY day DESC LIMIT 20000').bind(from),
+      env.DB.prepare('SELECT day,source,action,n FROM growth WHERE day>=? ORDER BY day DESC').bind(from),
+      env.DB.prepare('SELECT COUNT(*) AS n FROM weekly_list')]);
+    return json({from, days: v.results, events: e.results, timings: t.results, growth:growth.results, subscribers:subscribers.results[0].n});
+  }
+  if (path === '/unsubscribe') return remove(request, env.DB, url.searchParams.get('t') || '');
+  if (request.method === 'POST' && ['/growth','/subscribe'].includes(path)){
+    if (!ORIGINS.has(o)) return new Response('Not allowed', {status:403});
+    return receive(request,env,path,new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date(now)),now);
   }
   if (request.method === 'OPTIONS') return done(o);
   if (request.method !== 'POST' || path !== '/a') return new Response('Not found', {status: 404});

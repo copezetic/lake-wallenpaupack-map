@@ -250,7 +250,7 @@ body.touch .pin{touch-action:none}body.touch .pin .tag{padding:3px 8px 4px}body.
   .pin .tag{font-size:14px}
 }
 </style>
-<link rel="stylesheet" href="visitor.css?v=4">
+<link rel="stylesheet" href="visitor.css?v=5">
 <style>
 /* shared look with the visitor guide: warm accent, rounded shapes, soft shadows */
 :root{--accent:#b54a24;--sun:#c9562c;--soft:0 10px 30px rgba(30,47,58,.16)}
@@ -331,6 +331,7 @@ body.vg-open #vgTab{display:none}
 <aside id="panel" aria-live="polite"></aside>
 
 <aside id="vg" aria-label="Visitor guide"><div class="vh"><b>Ideas for your visit</b><a class="full" href="/visit/">Full page</a><button id="vgMin" type="button" title="Put the guide away and show the whole map">Show the map</button></div><iframe id="vgFrame" title="Visitor guide: where to eat, events and things to do" loading="lazy"></iframe></aside>
+<div id="mapShortcuts"><a href="/guide/this-weekend.html">This weekend</a><button id="browseMap">Browse places</button></div>
 <button id="vgTab" type="button" hidden>Visitor guide</button>
 <div id="zoom"><button id="zIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zOut" title="Zoom out" aria-label="Zoom out">−</button><button class="tl" data-tilt="0.08" title="Look straight down">Top</button><button class="tl" data-tilt="0.85" title="Angled view">3D</button><button class="tl" data-tilt="1.32" title="Look across the land, toward the horizon">Low</button><button id="zAll" title="Show the whole lake">Whole map</button></div>
 <button id="locate" title="Show where I am" aria-label="Show where I am">
@@ -368,14 +369,14 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=11';
 import { initFishing } from './fishing.js?v=1';
 import { initExtras, openNow } from './extras.js?v=33';
-import { initVisitor } from './visitor.js?v=7';
+import { initVisitor } from './visitor.js?v=8';
 import { searchEntries, applyPlaceDetails } from './discovery.js';
 import { initImmersive } from './immersive.js?v=4';
 
 const EX = 2.0;            // vertical exaggeration
 const WASH = '241,234,219', WASH_A = .56, FADE = 1300;   // the ground pales toward the edge of the detailed map and runs on, faded, past it
-const SEASONS = {summer: {leaf: ['#6f8a4a', '#5c7a4f', '#7d9456', '#688548', '#8a9a50'], pine: ['#3f5a4a', '#46634d', '#375244', '#4c6a50'], wash: null, water: '#9db4b1'},
-  fall: {leaf: ['#c8642c', '#d99a2b', '#b5452a', '#e0b23c', '#9c5a2a', '#c98a2e'], pine: ['#3f5a4a', '#46634d', '#375244', '#4c6a50'], wash: 'rgba(196,142,58,.2)', water: '#93aaad'},
+const SEASONS = {summer: {leaf: ['#6f8a4a', '#5c7a4f', '#7d9456', '#688548', '#8a9a50'], pine: ['#3f5a4a', '#46634d', '#375244', '#4c6a50'], wash: null, water: '#6a9eaf'},
+  fall: {leaf: ['#c8642c', '#d99a2b', '#b5452a', '#e0b23c', '#9c5a2a', '#c98a2e'], pine: ['#3f5a4a', '#46634d', '#375244', '#4c6a50'], wash: 'rgba(196,142,58,.2)', water: '#6493a7'},
   winter: {leaf: ['#8f8778', '#9a9284', '#857d70'], pine: ['#5d7568', '#6a8274', '#55705f'], wash: 'rgba(250,251,252,.74)', water: '#dfe8ea'}};
 let SEASON = 'summer';                               // changed from the Time and season sheet; the ground, water and trees are repainted
 const LEAF_NOW = [...SEASONS.summer.leaf], PINE_NOW = [...SEASONS.summer.pine];
@@ -739,6 +740,16 @@ function flyTo(x, z, d, az){
 }
 canvas.addEventListener('pointerdown', () => { fly = null; });
 // frame a set of points (or, with none, the opening view of the lake); used by the Explore menu
+// Fit weekend locations in the part of the map above the phone sheet.
+function frameEvents(pts){
+  const mobile=innerWidth<=760, xs=pts.map(e=>e.x), zs=pts.map(e=>e.z);
+  const mid=a=>(Math.min(...a)+Math.max(...a))/2, span=a=>Math.max(...a)-Math.min(...a);
+  const aspect=innerWidth/innerHeight;
+  const distance=Math.min(99000,Math.max(6000,span(xs)*2.25/aspect,span(zs)*(mobile?3.8:2.2)));
+  controls.maxDistance=Math.max(64000,distance);
+  flyTo(mid(xs)+(mobile?0:distance*.13),mid(zs)+(mobile?distance*.16:0),distance,0);
+  fly.p1=mobile?1.08:.8;
+}
 function frameOn(pts){
   if (!pts || !pts.length) return flyTo(HOME.t.x, HOME.t.z, HOME.d, HOME.az);
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of pts){ x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); z0 = Math.min(z0, p.z); z1 = Math.max(z1, p.z); }
@@ -766,6 +777,7 @@ const pinEls = new Map();
 for (const p of D.pois){
   const el = document.createElement('button'); el.className = 'lb pin' + (p.major ? '' : ' minor'); el.style.setProperty('--c', CATS[p.cat].c);
   el.innerHTML = `<span class="tag"></span><span class="stem"></span><span class="dot"></span>`; el.firstChild.textContent = p.name;
+  el.setAttribute('aria-label', p.name+' · '+CATS[p.cat].label);
   el.addEventListener('click', e => { e.stopPropagation(); openPlace(p); });
   pinEls.set(p.id, el); const it = addLabel(el, p.x, p.z, 6); it.poi = p; it.maxD = p.major ? 0 : 9000;
 }
@@ -779,8 +791,10 @@ function markFound(name, x, z){
 const v = new THREE.Vector3();
 function layout(){
   const w = canvas.clientWidth, h = canvas.clientHeight, one = document.body.classList.contains('onecat');   // one category chosen: every pin of it shows at any zoom
+  const overview=document.body.classList.contains('wk-overview');
   for (const it of items){
     it.shown = false;
+    if (overview && it.poi) continue;
     if(it.el.classList.contains('search-off')){it.el.style.visibility='hidden';continue;}
     if (iso && it.isoOut){ it.el.style.visibility = 'hidden'; continue; }
     if (it.maxD && camD > it.maxD && !(one && it.poi) && !it.el.classList.contains('sel') && !it.el.classList.contains('collection-pin')){ it.el.style.visibility = 'hidden'; continue; }
@@ -801,7 +815,10 @@ function layout(){
   for (const it of live){
     if (it.poi && !it.poi.major && far){ it.el.classList.remove('tuck'); continue; }
     if (it.dot) continue;                                     // a bare dot (a home for sale) never steps aside for a name tag
-    const hit = kept.some(k => it.r[0] < k[2] && it.r[2] > k[0] && it.r[1] < k[3] && it.r[3] > k[1]);
+    const dotX = (it.r[0]+it.r[2])/2, dotY = it.r[3]+16;
+    const obscured = small && it.poi && kept.some(k => dotX > k[0]-7 && dotX < k[2]+7 && dotY > k[1]-7 && dotY < k[3]+7);
+    if (obscured && !it.el.classList.contains('sel')) { it.el.style.visibility='hidden'; continue; }
+    const hit = (small && it.poi && (it.r[0]<0 || it.r[2]>w)) || kept.some(k => it.r[0] < k[2] && it.r[2] > k[0] && it.r[1] < k[3] && it.r[3] > k[1]);
     if (it.poi) it.el.classList.toggle('tuck', hit); else if (!it.ring) it.el.style.visibility = hit ? 'hidden' : '';
     if (!hit || it.ring) kept.push(it.r);
   }
@@ -812,6 +829,7 @@ const panel = document.getElementById('panel');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hooks = {flying: () => !!fly, frame: pts => frameOn(pts)};                                    // filled in by extras.js: the claim form and the business page
 function openPlace(p){
+  document.dispatchEvent(new Event('wm-place'));
   for (const el of pinEls.values()) el.classList.remove('sel');
   pinEls.get(p.id)?.classList.add('sel');
   const ll = [p.dlat ?? (M.lat0 - p.z / M.kz), p.dlon ?? (M.lon0 + p.x / M.kx)];
@@ -934,7 +952,7 @@ if (TOUCHY){
       if (q){ flyTo((q.x + v.x) / 2, (q.z + v.z) / 2, Math.max(controls.minDistance, v.d * .5)); fly.ms = 380; fly.p1 = fly.p0; } }
     else tap = [e.clientX, e.clientY, now]; });
   let told = false; try { told = localStorage.getItem('wally-touch-told') === '2'; } catch (e) {}
-  if (!told) setTimeout(() => { say('Pinch to zoom, twist two fingers to turn, slide two fingers up or down to tilt.'); try { localStorage.setItem('wally-touch-told', '2'); } catch (e) {} }, 4500);
+  if (!told && !new URLSearchParams(location.search).has('outing')) setTimeout(() => { say('Pinch to zoom, twist two fingers to turn, slide two fingers up or down to tilt.'); try { localStorage.setItem('wally-touch-told', '2'); } catch (e) {} }, 4500);
 }
 /* tilt: three plain buttons, because the two-finger tilt gesture is hard on a phone */
 function tiltTo(pol){ const v = view(); flyTo(v.x, v.z, v.d); fly.p1 = pol; fly.ms = 520; }
@@ -1506,10 +1524,15 @@ if (!EMBED) { const vg = document.getElementById('vg'), fr = document.getElement
     if (ev.data.wm === 'min') setVg(false, true);
     if (ev.data.wm === 'place') { const p = D.pois.find(p => p.id === String(ev.data.id)); if (p) { if (narrow()) setVg(false); openPlace(p); } } });
   let was = ''; try { was = sessionStorage.getItem('wm-vg') || ''; } catch {}
-  if (!location.search && !location.hash && was !== 'min') setVg(true); }
+  document.getElementById('browseMap').onclick = () => hooks.searchList('');
+  const outing = new URLSearchParams(location.search).get('outing');
+  if (outing) import('./outings.js').then(m => m.showOutings(outing, {panel, esc, openSheet, items, addLabel, frameOn, frameEvents, controls, D}))
+    .catch(() => say('Could not open this weekend. Please reload.'));
+  const deepLink = [...new URLSearchParams(location.search).keys()].some(k=>!/^utm_|^(src|fbclid|gclid)$/.test(k));
+  if (!narrow() && !deepLink && !location.hash && was !== 'min') setVg(true); }
 if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('tour')) navigator.serviceWorker.register('sw.js').catch(() => {});   // keeps the last-loaded map for weak signal
 </script>
-<!-- anonymous counts of what is used on the map, no cookies (activity.js) --><script defer src="activity.js?v=1"></script>
+<!-- anonymous counts of what is used on the map, no cookies (activity.js) --><script defer src="/growth.js"></script><script defer src="activity.js?v=1"></script>
 <!-- Cloudflare Web Analytics: page views only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "671646e84d3f4599956f46f296fa6530"}'></script>
 </body>
 </html>

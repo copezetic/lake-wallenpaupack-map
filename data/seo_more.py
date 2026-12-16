@@ -247,7 +247,7 @@ for x in _EV['events']:
     if (b - a).days >= 1 and a <= _fri and b >= _sun: _all.append(c)
     else:
         for d in _days:
-            if a <= d <= b: _wk[d].append(c); break
+            if a <= d <= b: _wk[d].append(c)
 for i, m in enumerate(_EV.get('markets', [])):
     for d in _days:
         if _jd(d) != m['dow'] or (m.get('d1') and not (m.get('d0', '') <= d.isoformat() <= m['d1'])): continue
@@ -260,17 +260,18 @@ for i, g in enumerate(_MU.get('weekly', [])):
     for d in _days:
         if _jd(d) == g['dow'] and g.get('d0', '') <= d.isoformat() <= g.get('d1', '9') and d.isoformat() not in g.get('skip', []): _wk[d].append(_pp(f'tww-{i}', f'{g["act"]} · {g["venue"]}', 'Weekly live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>'))
 _rng = _fri.strftime('%B %-d') + '–' + (_sun.strftime('%-d') if _sun.month == _fri.month else _sun.strftime('%B %-d'))
-_n = len(_all) + sum(len(v) for v in _wk.values())
+_n = len({c['id'] for c in _all + [c for rows in _wk.values() for c in rows]})
 _twd = f'What is on around Lake Wallenpaupack this weekend, {_rng}: events, markets and live music in Hawley, Honesdale and around the lake, each linked to the organiser.'
 _twb = (f'<div class="cx" id="twold" style="display:none"><b>This page is for the weekend of {_rng}.</b> It is refreshed every Thursday; see <a href="/guide/events.html">all upcoming events</a>.</div>'
         + f'<script>(()=>{{const n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");if(t>"{_sun.isoformat()}")document.getElementById("twold").style.display="block"}})()</script>'
-        + f'<p><b>{_n} things on</b> for the weekend of {_rng}.</p>'
-        + (f'<h2>All weekend</h2><ul class="fg">{"".join(_card(c) for c in _all)}</ul>' if _all else '')
-        + ''.join(f'<h2>{d.strftime("%A, %B %-d")}</h2><ul class="fg">{"".join(_card(c) for c in v)}</ul>' for d, v in _wk.items() if v)
         + ('' if _n else '<p>Nothing dated is listed yet for this weekend. See <a href="/guide/events.html">all upcoming events</a>.</p>')
         + '<p><a href="/guide/events.html">All upcoming events →</a> · <a href="/guide/restaurants.html">Where to eat →</a> · <a href="/guide/winter.html">Winter at the lake →</a></p>'
         + f'<p class="fine">Events and music come from the organisers’ and venues’ own pages, checked {e(_EV["updated"])}. Weekly music is listed when the venue says it plays every week; confirm before you go. Page refreshed {TODAY}.</p>')
-guide('this-weekend', f'This weekend at Lake Wallenpaupack ({_rng})', _twd, _twb, mapq='?open=events', mapw='See events on the map', ptitle=f'This weekend at Lake Wallenpaupack, {_rng} | WallyMap')
+import weekend
+_wkhtml = weekend.build(_days, _wk, _all, _rng, _card, hero)
+_warn, _tail = _twb.split('</script>', 1)
+_twb = _warn + '</script>' + _wkhtml + _tail
+guide('this-weekend', f'This weekend at Lake Wallenpaupack ({_rng})', _twd, _twb, top=lambda _: '', mapq='?outing=all', mapw='Map this weekend', ptitle=f'This weekend at Lake Wallenpaupack, {_rng} | WallyMap')
 if ('this-weekend', 'This weekend') not in NAV: NAV.insert(next((i for i, (s, t) in enumerate(NAV) if s == 'events'), len(NAV)), ('this-weekend', 'This weekend'))
 # an event that has passed keeps its page for 13 months: Google goes on listing it, and a dead link there loses the visitor.
 # past_events.json holds every dated event ever listed; this adds today's, so one dropped from events.json later is already here.

@@ -47,7 +47,7 @@ const link = base + (id ? '?p=' + encodeURIComponent(id) : '');
 document.getElementById('name').textContent = Q.get('n') || 'Lake Wallenpaupack';
 document.getElementById('url').textContent = link.replace(/^https?:\/\//, '');
 document.getElementById('back').href = link;
-const q = qrcode(0, 'M'); q.addData(link); q.make();
+const q = qrcode(0, 'M'); q.addData(link + (id ? '&' : '?') + 'utm_source=qr'); q.make();
 document.getElementById('qr').innerHTML = q.createSvgTag({cellSize: 8, margin: 0, scalable: true});
 document.querySelectorAll('#qr rect').forEach(r => r.setAttribute('fill', 'none'));
 document.querySelectorAll('#qr path').forEach(p => p.setAttribute('fill', '#22303a'));

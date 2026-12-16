@@ -159,3 +159,11 @@ where a paid home's own building is lit up (`lightHouse` in `docs/extras.js`). N
 `docs/activity.js` sends anonymous counts of what is used on the map (no cookies, nothing typed, nothing personal) to `worker/activity-worker.js`,
 a Worker with a D1 database. `node worker/activity-test.mjs` runs its checks; deploy with `npx wrangler deploy -c activity.toml` from `worker/`.
 Open the site once with `?notrack` on your own devices to be left out of the counts.
+
+## Weekend guide, signup and traffic sources
+
+The regular SEO build generates the weekend guide and outings.json together. Links use a hash of the date, event, time and address. An expired or unknown event link returns to the current guide. An event without coordinates gets an address search. The saved itinerary still uses ?weekend. After rebuilding, run node --test tests/*.mjs and node worker/activity-test.mjs.
+
+Run worker/growth.sql once on the existing activity D1 before deploying activity.toml. The new /growth endpoint accepts fixed source and action names only. /stats includes aggregate signup counts, current list size and channel totals. The weekly_list table is accessible only through the operator's Cloudflare account. Never publish it, email addresses, unsubscribe tokens, revenue records or private report links. Each mailing needs a separate https://wallymap-activity.dewitt-bf3.workers.dev/unsubscribe?t=TOKEN link for that recipient. GET displays the opt-out page, POST deletes the address.
+
+Use ?utm_source=facebook, instagram, email, rental, agent, business or qr on shared links. The same tab keeps a channel for 30 minutes of inactivity. Direct includes unidentified visits. Entry counts are approximate and use a different definition from Cloudflare visits. Place opens, event views, outbound clicks and contact taps are actions, not sales. Reconcile confirmed payments privately by source. No emails are sent during builds or on signup.

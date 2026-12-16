@@ -860,6 +860,24 @@
         }
       ],
       "url": "https://thepromisedlandinn.com"
+    },
+    "ov-f6ec1159-0d1": {
+      "sources": [
+        {
+          "name": "Three Hammers Winery",
+          "url": "https://threehammerswinery.com/winery-hawley"
+        }
+      ],
+      "checkedNote": "Source from the lake beer and wine trail. Confirm hours with the winery."
+    },
+    "ov-01dad947-fbf": {
+      "sources": [
+        {
+          "name": "Ritter's Farm Winery & Cidery",
+          "url": "https://ritterswinery.com/"
+        }
+      ],
+      "checkedNote": "Source from the lake beer and wine trail. Confirm hours with the winery."
     }
   },
   "pageAliases": {

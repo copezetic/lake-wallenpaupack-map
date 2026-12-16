@@ -1,0 +1,36 @@
+#wk .hero{min-height:190px;margin:0}
+#wk .hero .in{padding:22px}
+#wk .hero h1{font-size:clamp(38px,6vw,56px);line-height:1.04;margin:6px 0}
+#wk .hero p{margin:0;font-size:17px;font-weight:600}
+#wk nav{display:flex;gap:7px;margin:14px 0 6px}
+#wk nav a{font-size:15px;font-weight:650;border:1px solid var(--line);background:var(--card);border-radius:30px;text-decoration:none;text-align:center;padding:10px 19px;color:var(--ink)}
+#wk nav a[aria-current],#wk nav a:hover{background:var(--ink);color:var(--card)}
+#wk nav .wk-map{color:var(--acc)}
+#wk .wk-sub{display:inline-block;padding:6px 0;font-size:14px;font-weight:600}
+.wk-day,#weekly{scroll-margin-top:8px}
+.wk-day h2{font-size:27px;margin:14px 0 8px}
+#wk .fg{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:11px;margin-top:6px}
+#wk .fc{display:grid;grid-template-columns:29% minmax(0,1fr);align-items:stretch}
+#wk .pic{height:100%;width:100%;aspect-ratio:auto;min-height:144px;border:0}
+#wk .pic img,#wk .pic svg{position:absolute;inset:0;object-fit:cover}
+#wk .pic .cr{font-size:10px;line-height:1.25;overflow-wrap:anywhere;left:4px;right:auto;max-width:calc(100% - 8px)}
+#wk .bd{padding:12px;gap:4px;overflow-wrap:anywhere}
+#wk .k{order:-1;font-size:14px;font-weight:700;color:var(--acc)}
+#wk .bd h3{line-height:1.1;font-size:23px}
+#wk .bd p{margin:0;font-size:14px}
+#wk .bd .ad{color:var(--mut);font-size:13px}
+#wk details{font-size:13px}#wk summary{cursor:pointer;font-weight:600}
+#wk .ac{padding-top:3px;align-items:center}
+#wk .ac a{padding:9px 12px;font-size:13px;line-height:1.4}
+#wk .ac a:first-child{background:#b0441c;border:0;color:white}
+#wk .ac a+a{border:0;padding-inline:6px;background:none;color:var(--ink)}
+@media(max-width:600px){
+ #wk .hero{min-height:158px}#wk .hero .in{padding:16px}
+ #wk nav a{flex:1;white-space:nowrap;padding:10px 2px;font-size:14px}
+ #wk .bd h3{font-size:21px}#wk .bd{padding:10px 11px}#wk .ac a{padding:9px}
+}
+
+#wk .pic:not(.ph) .cr{display:none}
+#wk .pic.np .ico{inset:0;display:grid;place-items:center;font-size:34px}
+#wk .pic .cr{padding:3px;font-size:9px}
+#wk .pic.ph img{background:var(--card)}

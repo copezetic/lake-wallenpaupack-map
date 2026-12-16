@@ -33,7 +33,7 @@ for pl in PLANS['plans'] if PLANS.get('approved') else []:
     if st: plans.append({'id': pl['id'], 'short': pl['short'], 'title': pl['title'], 'intro': pl['intro'], 'stops': st, **({'z': 's'} if pl.get('season') == 'warm' else {'z': 'w'} if pl.get('season') == 'cold' else {})})
 DATA = json.dumps({'pool': POOL, 'plans': plans, 'fine': PLANS.get('fine', '')}, separators=(',', ':')).replace('</', '<\\/')
 credit = lambda k: f'{e(CR[k]["artist"].split(" from ")[0])}, {e(CR[k]["licence"])}'
-import sitenav
+import sitenav, weekly
 HERO = ['lake-dawn', 'lake-shore', 'lake-mist', 'lake-dusk']
 CSS = """
 :root{--paper:#f6f0e2;--card:#fffdf7;--ink:#1e2f3a;--mut:#5d6b73;--lake:#1f4a5f;--deep:#12303f;--sun:#c9562c;--pine:#3f6b4f;--line:#e0d6c0;--shadow:0 10px 30px rgba(30,47,58,.14)}
@@ -153,7 +153,7 @@ def build():
 <title>Visit Lake Wallenpaupack: Where to Eat, Events and Things to Do | WallyMap</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="https://wallymap.com/visit/">
 <meta property="og:title" content="Visit Lake Wallenpaupack"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://wallymap.com/img/lake-dawn.jpg"><meta property="og:url" content="https://wallymap.com/visit/"><meta property="og:site_name" content="WallyMap"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
-<style>{CSS}{sitenav.CSS}</style></head><body>
+<style>{CSS}{sitenav.CSS}</style>{weekly.STYLES}{weekly.SCRIPT}</head><body>
 {sitenav.header('/visit/', ' sm')}<script>{sitenav.JS}</script>
 <div class="hero">{hero}<div class="in"><div class="kick">Pocono lake country · Pennsylvania</div><h1>Lake Wallenpaupack</h1><p>Where to eat, what's on and what to do around the lake, with new ideas every time you look.</p><div class="cta"><a class="btn" href="#picks">Give me ideas</a><a class="btn ghost" href="/">Open the 3D map</a></div></div><span class="pc" id="hcr">Photo: {credit(HERO[0])}</span></div>
 <main>
@@ -161,6 +161,7 @@ def build():
 <div class="picks" id="picks"><div class="hd"><h2>Three ideas for today</h2><button class="btn sm" id="more" type="button">Show me three more</button></div><div class="grid" id="pk" aria-live="polite"></div></div>
 {sec('eat', 'Eat &amp; drink', 'Tables worth the drive', 'A different handful each visit. The full guide lists every restaurant, bar, cafe and brewery around the lake, sorted by type and town.', 'sEat', '/guide/restaurants.html', 'All restaurants', [('/guide/restaurants.html', 'Restaurants and bars'), ('/guide/dock-and-dine.html', 'Arrive by boat'), ('/guide/waterfront-dining.html', 'By the water'), ('/guide/beer-wine-trail.html', 'Beer and wine trail')])}
 <section id="events"><div class="kick">What's on</div><div class="sh"><h2>Coming up at the lake</h2><a class="btn sm ghost" href="/guide/events.html">All events</a></div><p class="lead">The next dated events on the map's list, soonest first.</p><div class="strip" id="sEv"></div></section>
+{weekly.FORM}
 {sec('do', 'Things to do', 'Fill a day', 'Museums, farms, nature reserves, music and more. Reshuffled every visit.', 'sDo', '/guide/things-to-do.html', 'All things to do', [('/guide/winter.html', 'Winter: ice fishing, snowmobiling, skiing'), ('/guide/things-to-do.html', 'Things to do'), ('/guide/hiking-and-outdoors.html', 'Hiking and outdoors'), ('/guide/fishing.html', 'Fishing'), ('/guide/history.html', 'History'), ('/guide/towns.html', 'Towns')])}
 {'<section id="ideas"><div class="kick">Not sure where to start?</div><h2>An outing, already put together</h2><p class="lead">Pick the kind of day and get a short plan.</p><div class="plan">' + ''.join(f'<button type="button">{e(p["short"])}</button>' for p in plans) + '</div><div class="planbox" id="planbox"></div></section>' if plans else ''}
 {sec('water', 'On the water', 'Get out on the lake', 'Boat tours, rentals, marinas and public launches.', 'sWater', '/guide/boat-rentals.html', 'Boat rentals and tours', [('/guide/boat-rentals.html', 'Boat rentals and tours'), ('/guide/marinas.html', 'Marinas'), ('/guide/public-access.html', 'Public beaches and launches'), ('/guide/boating-rules.html', 'Boating rules')])}

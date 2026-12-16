@@ -105,7 +105,7 @@ export function initVisitor(c) {
   hooks.place = p => {
     const actsAll=panel.querySelectorAll('.acts'), acts=actsAll[actsAll.length-1]; const b=document.createElement('button');b.className='btn';b.id='savePlace';b.textContent=trip.stops.includes(p.id)?'Saved · remove':'Save to weekend';b.setAttribute('aria-pressed',String(trip.stops.includes(p.id)));acts.append(b);b.onclick=()=>{savePlace(p.id);b.textContent=trip.stops.includes(p.id)?'Saved · remove':'Save to weekend';b.setAttribute('aria-pressed',String(trip.stops.includes(p.id)));};
     const detail=document.createElement('div');detail.className='source-note';
-    detail.innerHTML = p.sources?.length ? `Details checked ${esc(p.checked || '')} against ${p.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name || 'source')}</a>`).join(', ')}. ${esc(p.checkedNote || 'Hours and seasonal access can change.')}` : 'Public map data; details have not been individually checked.';
+    detail.innerHTML = p.sources?.length ? `${p.checked ? 'Details checked '+esc(p.checked)+' against ' : 'Source: '}${p.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name || 'source')}</a>`).join(', ')}. ${esc(p.checkedNote || 'Hours and seasonal access can change.')}` : 'Public map data; details have not been individually checked.';
     if(p.notice){const n=document.createElement('p');n.className='notice';n.textContent=p.notice;panel.querySelector('h2').after(n);}
     acts.before(detail);
     if(p.gallery){const a=document.createElement('a');a.className='btn';a.textContent='Official photo gallery';a.href=p.gallery;a.target='_blank';a.rel='noopener';acts.append(a);}

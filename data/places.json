@@ -2055,5 +2055,22 @@
    "url": ""
   },
   "why": "2026-12-16: link went to a single property listing, not the lake"
+ },
+ {
+  "id": "ov-3bab3e22-d09",
+  "patch": {
+   "facts": [
+    [
+     "Address",
+     "250 PA-390, Tafton"
+    ],
+    [
+     "Phone",
+     "570-390-3188"
+    ]
+   ],
+   "url": "https://www.fairviewcafe.net/"
+  },
+  "why": "2026-12-16: restaurant phone confirmed on the Fairview Cafe homepage and dinner menu"
  }
 ]

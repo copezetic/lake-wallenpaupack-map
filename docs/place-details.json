@@ -1847,6 +1847,17 @@
     },
     "ov-b38f29e2-603": {
       "notice": "This map location is approximate. Check the resort address before traveling."
+    },
+    "ov-3bab3e22-d09": {
+      "checked": "2026-12-16",
+      "checkedNote": "Restaurant phone confirmed. Call ahead for reservations.",
+      "sources": [
+        {
+          "name": "Fairview Cafe",
+          "url": "https://www.fairviewcafe.net/"
+        }
+      ],
+      "zip": "18464"
     }
   },
   "pageAliases": {

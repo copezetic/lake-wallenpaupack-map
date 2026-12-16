@@ -21,10 +21,15 @@ test('each profile has a unique canonical URL, map, breadcrumb, badge, embed and
   const sitemap=await read('sitemap.xml');
   assert.deepEqual(slugs,JSON.parse(await read('place/index.json')));
   assert.equal(new Set(Object.values(slugs)).size,Object.keys(slugs).length);
+  const titles=new Set();
   for(const [id,key] of Object.entries(slugs)){
     const url='https://wallymap.com/place/'+key+'.html';
     const page=await read('place/'+key+'.html');
     const [entry,trail]=JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    const title=page.match(/<title>([^<]+)<\/title>/)[1];
+    assert.doesNotMatch(title,/\d+\.\d{4}, -\d+\.\d{4}/,key);
+    assert.ok(!titles.has(title),title);
+    titles.add(title);
     assert.equal(entry.url,url);
     assert.equal(trail.itemListElement.at(-1).item,url);
     assert.ok(Number.isFinite(entry.geo.latitude)&&Number.isFinite(entry.geo.longitude),key);

@@ -209,9 +209,9 @@ def render_profile(p, rows, pk, ph, galh):
     features = 'Map' if len(extra)==1 else ', '.join(extra[:-1])+' & '+extra[-1]
     title = f'{name} – {branch_location} | {features} | WallyMap'
     desc = f'{name} · {kind} at {line}.' if line else f'{name} · {kind} near {anchor["n"]}, PA.'
-    if name_counts[name.casefold()]>1 and not street:
-        title = f'{name} – {location} ({p["dlat"]:.4f}, {p["dlon"]:.4f}) | WallyMap'
-        desc += f' Map pin at {p["dlat"]:.4f}, {p["dlon"]:.4f}.'
+    # Without a street, identify the location by the nearest town. Keep GPS data in the map and schema.
+    if not street and p.get('notice'):
+        desc = f'{name} near {anchor["n"]}, PA. {p["notice"]}'
     has_directions = street and kind not in ('Online retailer','Distribution center') and not p.get('notice')
     desc += (' Get directions, ' if has_directions else ' View the map, ')+('see hours, ' if f.get('Hours') else '')+('find events and ' if events else '')+'explore nearby stops on WallyMap.'
     desc = desc.replace('directions, explore','directions and explore').replace('hours, explore','hours and explore').replace('map, explore','map and explore')

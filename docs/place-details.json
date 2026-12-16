@@ -281,12 +281,12 @@
       ]
     },
     "lacawac-sanctuary-700750343": {
-      "checked": "2026-11-27",
-      "checkedNote": "Description and the details listed here checked online; not a site visit. Confirm seasonal and holiday changes.",
+      "checked": "2026-12-16",
+      "checkedNote": "Trail hours and contact details checked against the visitor page.",
       "sources": [
         {
-          "name": "Official source",
-          "url": "https://lacawac.org/"
+          "name": "Lacawac visitor information",
+          "url": "https://lacawac.org/visit-us/"
         }
       ],
       "blurb": "Sanctuary, research and education centre with hiking trails. Check closures before visiting.",
@@ -296,19 +296,12 @@
         "Phone": "570-689-9494",
         "Trail hours": "Sunrise to sunset when open"
       },
-      "notice": "2026 hunting closure: no public hiking November 28 through December 12 at noon.",
-      "closures": [
-        {
-          "from": "2026-11-28T00:00:00-05:00",
-          "until": "2026-12-12T12:00:00-05:00",
-          "text": "Closed for hunting season · reopens December 12 at noon"
-        }
-      ],
       "keywords": [
         "hike",
         "hiking",
         "trails"
-      ]
+      ],
+      "zip": "18436"
     },
     "the-boathouse-729764255": {
       "checked": "2026-11-27",
@@ -1845,9 +1838,6 @@
     "pines-camground-199581223": {
       "name": "Pines Campground"
     },
-    "ov-b38f29e2-603": {
-      "notice": "This map location is approximate. Check the resort address before traveling."
-    },
     "ov-3bab3e22-d09": {
       "checked": "2026-12-16",
       "checkedNote": "Restaurant phone confirmed. Call ahead for reservations.",
@@ -1858,6 +1848,464 @@
         }
       ],
       "zip": "18464"
+    },
+    "ov-b38f29e2-603": {
+      "facts": {
+        "Phone": "570-226-6161",
+        "Address": "9 Crest Drive, Hawley",
+        "Check-in": "Follow the registration signs from Route 507 near Route 6."
+      },
+      "zip": "18428",
+      "kind": "Resort",
+      "url": "https://tanglwoodresorts.com/contact-us/directions/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Registration and directions",
+          "url": "https://tanglwoodresorts.com/contact-us/directions/"
+        }
+      ],
+      "name": "Tanglwood Resorts",
+      "dlat": 41.441972,
+      "dlon": -75.176194,
+      "keywords": [
+        "Tanglwood Resort",
+        "Tanglewood",
+        "check-in",
+        "registration"
+      ]
+    },
+    "ov-8fc0d704-214": {
+      "facts": {
+        "Phone": "570-689-8000",
+        "Address": "192 Karl Hope Boulevard, Lackawaxen"
+      },
+      "zip": "18435",
+      "kind": "Ski area",
+      "url": "https://www.ski-bigbear.com/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Ski Big Bear",
+          "url": "https://ski-bigbear.com/contact"
+        }
+      ],
+      "name": "Ski Big Bear at Masthope Mountain",
+      "dlat": 41.523223,
+      "dlon": -75.024799,
+      "keywords": [
+        "snow tubing",
+        "snowboarding",
+        "downhill skiing",
+        "ski resort"
+      ]
+    },
+    "the-marketplace-at-masthope-198639315": {
+      "facts": {
+        "Phone": "570-685-9412",
+        "Hours": null
+      },
+      "zip": "18435",
+      "url": "https://masthope.org/marketplace/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "The Marketplace at Masthope",
+          "url": "https://masthope.org/marketplace/"
+        }
+      ]
+    },
+    "ov-8baf5cca-3bc": {
+      "facts": {
+        "Phone": "610-472-9467"
+      },
+      "zip": "18426",
+      "url": "https://campferncrest.com/locations/promised-land",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Ferncrest Promised Land",
+          "url": "https://campferncrest.com/locations/promised-land"
+        }
+      ]
+    },
+    "panther-lodging-7808747786": {
+      "facts": {
+        "Phone": "570-676-3575"
+      },
+      "zip": "18445",
+      "kind": "Vacation rental",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Panther Lodging",
+          "url": "https://poconospantherlodging.com/"
+        }
+      ]
+    },
+    "sylvania-tree-farm-7884454402": {
+      "facts": {
+        "Phone": "570-685-7001",
+        "Address": "112 Mast Hope Avenue, Lackawaxen"
+      },
+      "zip": "18435",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Sylvania Tree Farm",
+          "url": "https://www.sylvaniatreefarm.com/"
+        }
+      ]
+    },
+    "saddleview-bed-and-breakfast-14361154051": {
+      "facts": {
+        "Phone": "570-676-6870"
+      },
+      "zip": "18460",
+      "kind": "Bed and breakfast",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Saddleview Bed and Breakfast",
+          "url": "https://www.saddleviewbnb.com/"
+        }
+      ]
+    },
+    "wood-winery-244777418": {
+      "facts": {
+        "Phone": "570-842-6720",
+        "Address": "3491 Hornbaker Cemetery Road, Madison Township"
+      },
+      "zip": "18444",
+      "kind": "Winery",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Wood Winery",
+          "url": "https://www.woodwines.com/"
+        }
+      ]
+    },
+    "costa-s-family-fun-park-7863514314": {
+      "facts": {
+        "Phone": "570-226-8585"
+      },
+      "zip": "18428",
+      "kind": "Family amusement park",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Costa's Family Fun Park",
+          "url": "https://costasfamilyfunpark.com/"
+        }
+      ]
+    },
+    "alice-s-wonderland-7873609155": {
+      "facts": {
+        "Phone": "570-226-4251",
+        "Hours": "Mo-Fr 10:00-18:00; Sa 09:00-17:00; Su 11:00-15:00"
+      },
+      "zip": "18425",
+      "kind": "Outdoor clothing and gear",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Alice's Wonderland",
+          "url": "https://aliceswonderland.com/pages/customer-service"
+        }
+      ]
+    },
+    "fdr-towing-441162385": {
+      "facts": {
+        "Phone": "570-877-1850"
+      },
+      "zip": "18445",
+      "kind": "Towing service",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "FDR Towing",
+          "url": "https://fdrtowing.com/"
+        }
+      ]
+    },
+    "keystone-propane-service-7813389784": {
+      "facts": {
+        "Phone": "570-489-4548",
+        "Hours": "Mo-Fr 07:30-16:00; Sa-Su off"
+      },
+      "zip": "18426",
+      "kind": "Propane supplier",
+      "url": "https://keystonepropane.com/propane-our-locations/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Keystone Propane Service",
+          "url": "https://keystonepropane.com/propane-our-locations/"
+        }
+      ]
+    },
+    "sterling-marina-4559255840": {
+      "facts": {
+        "Phone": "570-689-4205"
+      },
+      "zip": "18436",
+      "url": "https://www.sterlingmarina.com/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Sterling Marina",
+          "url": "https://www.sterlingmarina.com/"
+        }
+      ]
+    },
+    "ov-5fa5ffab-507": {
+      "facts": {
+        "Phone": "570-226-4445",
+        "Address": "1394 Purdytown Turnpike, Hawley"
+      },
+      "zip": "18428",
+      "kind": "Boat dealer",
+      "url": "https://www.bakkermarine.com/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Bakker Marine",
+          "url": "https://www.bakkermarine.com/"
+        }
+      ]
+    },
+    "ov-e00ee9af-3e0": {
+      "facts": {
+        "Phone": "570-226-4366"
+      },
+      "zip": "18428",
+      "url": "https://www.crickethillgc.com/contact/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Cricket Hill Golf Club",
+          "url": "https://www.crickethillgc.com/contact/"
+        }
+      ]
+    },
+    "ov-c3f860dd-e52": {
+      "facts": {
+        "Phone": "570-226-6432",
+        "Hours": "Mo-Tu off; We-Sa 11:00-21:00; Su 12:00-21:00"
+      },
+      "zip": "18428",
+      "url": "https://www.orderjoeandlorenzo.com/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Joe & Lorenzo's Restaurant",
+          "url": "https://www.orderjoeandlorenzo.com/"
+        }
+      ]
+    },
+    "drafts-bar-grill-1188016375": {
+      "facts": {
+        "Phone": "570-698-6200",
+        "Kitchen": "Closed Tuesdays. Open 11:30 am to 9 pm, until 9:30 pm Friday and Saturday."
+      },
+      "zip": "18436",
+      "url": "https://draftsbar.com/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Drafts Bar & Grill",
+          "url": "https://draftsbar.com/"
+        }
+      ]
+    },
+    "mountainhouse-tavern-7802210422": {
+      "facts": {
+        "Phone": "570-252-4275"
+      },
+      "zip": "18426",
+      "url": "https://www.mountainhousetavern.com/contact/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Mountainhouse Tavern",
+          "url": "https://www.mountainhousetavern.com/contact/"
+        }
+      ]
+    },
+    "ov-9e2e424a-3d3": {
+      "facts": {
+        "Phone": "570-253-2613",
+        "Address": "1199 Texas Palmyra Highway, Suite D, Honesdale",
+        "Hours": "Mo-Su 11:00-20:00"
+      },
+      "zip": "18431",
+      "url": "https://twoguyshonesdale.com/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Two Guys From Italy",
+          "url": "https://twoguyshonesdale.com/"
+        }
+      ]
+    },
+    "ov-8b3a2c41-66d": {
+      "facts": {
+        "Phone": "570-390-8616",
+        "Address": "2489 Route 6, Hawley",
+        "Hours": "Mo-Tu 11:00-20:00; We off; Th-Su 11:00-20:00"
+      },
+      "zip": "18428",
+      "url": "https://twoguyshonesdale.com/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Two Guys From Italy",
+          "url": "https://twoguyshonesdale.com/"
+        }
+      ],
+      "name": "Two Guys From Italy",
+      "keywords": [
+        "Two Guys from Italy Express",
+        "Lake Wallenpaupack"
+      ]
+    },
+    "ov-164e5f05-b8e": {
+      "notice": "The restaurant no longer lists Waymart among its locations. Confirm before traveling.",
+      "facts": {
+        "Address": null
+      },
+      "sources": [
+        {
+          "name": "Current restaurant locations",
+          "url": "https://twoguyshonesdale.com/"
+        }
+      ]
+    },
+    "ov-4fcc68a0-ece": {
+      "notice": "We could not confirm that Alley Whey still operates at this address. Please check before visiting."
+    },
+    "ov-ee334860-b60": {
+      "notice": "We could not confirm that this inn is still taking reservations. Check with the property before traveling."
+    },
+    "the-golf-course-at-paupack-hills-1570479105": {
+      "facts": {
+        "Phone": "570-776-8016",
+        "Address": "125 Country Club Road, Greentown"
+      },
+      "zip": "18426",
+      "url": "https://golfpaupack.com/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Paupack Hills Golf Course",
+          "url": "https://golfpaupack.com/"
+        }
+      ],
+      "name": "Paupack Hills Golf Course"
+    },
+    "ov-0fd236bf-dfc": {
+      "facts": {
+        "Phone": "570-776-8016",
+        "Address": "125 Country Club Road, Greentown",
+        "Phone contact": "Paupack Hills pro shop"
+      },
+      "zip": "18426",
+      "url": "https://golfpaupack.com/grill",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Paupack Hills grill updates",
+          "url": "https://golfpaupack.com/grill"
+        },
+        {
+          "name": "Pro shop",
+          "url": "https://golfpaupack.com/contact"
+        }
+      ],
+      "notice": "The grill page says “opening soon.” Call the Paupack Hills pro shop to confirm dining hours before visiting."
+    },
+    "dunkin-1536639914": {
+      "facts": {
+        "Phone": "570-253-8480",
+        "Address": "1181 Texas Palmyra Highway, Honesdale",
+        "Hours": "Mo-Su 05:00-21:00"
+      },
+      "zip": "18431",
+      "kind": "Coffee shop",
+      "url": "https://www.dunkindonuts.com/locations/us/pa/honesdale/1181-texas-palmyra-highway/store-337322/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Dunkin'",
+          "url": "https://www.dunkindonuts.com/locations/us/pa/honesdale/1181-texas-palmyra-highway/store-337322/"
+        }
+      ]
+    },
+    "mcdonald-s-9308377961": {
+      "facts": {
+        "Phone": "570-689-2042",
+        "Address": "452 PA-590, Hamlin",
+        "Hours": "Mo-Su 05:00-23:00",
+        "Hours shown": "Restaurant and lobby. Drive-through hours may differ."
+      },
+      "zip": "18427",
+      "kind": "Fast food restaurant",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "McDonald's",
+          "url": "https://www.mcdonalds.com/us/en-us/location/pa/hamlin/452-pa-590/11448.html"
+        }
+      ]
+    },
+    "mcdonald-s-650404719": {
+      "facts": {
+        "Phone": "570-775-0540",
+        "Hours": "Mo-Th 06:00-23:00; Fr-Sa 06:00-24:00; Su 06:00-23:00",
+        "Hours shown": "Restaurant and lobby. Drive-through hours may differ."
+      },
+      "zip": "18428",
+      "kind": "Fast food restaurant",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "McDonald's",
+          "url": "https://www.mcdonalds.com/us/en-us/location/pa/hawley/603-rt-739/12116.html"
+        }
+      ]
+    },
+    "mcdonald-s-1327967244": {
+      "facts": {
+        "Phone": "570-253-5512",
+        "Address": "1187 Texas Palmyra Highway, Honesdale",
+        "Hours shown": "Restaurant and lobby. Drive-through hours may differ."
+      },
+      "zip": "18431",
+      "kind": "Fast food restaurant",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "McDonald's",
+          "url": "https://www.mcdonalds.com/us/en-us/location/pa/honesdale/1187-texas-palmyra-highway/4258.html"
+        }
+      ]
+    },
+    "sunoco-12386275841": {
+      "facts": {
+        "Phone": "570-226-3333",
+        "Address": "2541 Route 6, Hawley"
+      },
+      "zip": "18428",
+      "kind": "Gas station",
+      "url": "https://www.sunoco.com/locations/store/2541-rte-6-hawley-pa-0393011200",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Sunoco",
+          "url": "https://www.sunoco.com/locations/store/2541-rte-6-hawley-pa-0393011200"
+        }
+      ]
     }
   },
   "pageAliases": {

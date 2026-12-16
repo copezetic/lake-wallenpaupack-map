@@ -102,6 +102,9 @@ test('retired businesses do not appear in search, map, or sitemap',async()=>{
   const data=JSON.parse(await read('lake-data.json')), details=JSON.parse(await read('place-details.json'));
   applyPlaceDetails(data,details);
   const search=await read('search.json'),sitemap=await read('sitemap.xml');
+  const tracked=await read('sitemap-businesses-2026-12-16.xml');
+  const slugs=JSON.parse(await read('place/index.json'));
+  for(const [loc] of tracked.matchAll(/<loc>[^<]+<\/loc>/g)) assert.ok(sitemap.includes(loc),loc);
   for(const [id,old] of Object.entries(details.retired)){
     if(!old.keepPin){
       assert.ok(!data.pois.some(p=>p.id===id));
@@ -110,7 +113,12 @@ test('retired businesses do not appear in search, map, or sitemap',async()=>{
     if(old.slug){
       const path='place/'+old.slug+'.html';
       assert.ok(!sitemap.includes('/'+path)&&!search.includes('/'+path),path);
-      assert.ok((await read(path)).includes('content="noindex"'),path);
+      const page=await read(path);
+      assert.ok(page.includes('content="noindex"'),path);
+      if(old.currentAtAddress){
+        const current=slugs[old.currentAtAddress];
+        assert.ok(current && page.includes('href="/place/'+current+'.html"'),path);
+      }
     }
   }
 });

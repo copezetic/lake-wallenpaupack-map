@@ -375,7 +375,11 @@ for old_slug, target in DETAILS.get('pageAliases', {}).items():
         URLS.remove('place/'+old_slug+'.html')
 for path, row in retired.items():
     if path in URLS: raise ValueError('Retired page conflict: '+path)
-    source = f'<p><a href="{e(row["source"])}">Announcement</a></p>' if row.get('source') else ''
+    current = row.get('currentAtAddress')
+    label = 'Source' if current else 'Announcement'
+    source = f'<p><a href="{e(row["source"])}">{label}</a></p>' if row.get('source') else ''
+    if current in slugs:
+        source = '<p>At this address · ' + plink(current) + '</p>' + source
     page(path, row['name']+' | WallyMap', row['reason'],
          f'<h1>{e(row["name"])}</h1><p>{e(row["reason"])}</p>'+source+
          '<p><a class="btn" href="/guide/local-businesses.html">Browse local businesses</a> <a href="/">Open the map</a></p>', kick='Past listing')

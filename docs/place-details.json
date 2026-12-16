@@ -976,7 +976,25 @@
       "url": null
     },
     "ov-3df7f938-84c": {
-      "url": null
+      "url": "https://www.woodloch.com/quick-bites-and-grocery/",
+      "kind": "Grocery store and deli",
+      "facts": {
+        "Address": "1623 Route 590, Hawley",
+        "Regular hours": "Sunday through Thursday 6:30 am to 7 pm. Friday and Saturday 6:30 am to 8 pm.",
+        "Holiday hours": "Closed December 24–25, 2026. Open 6:30 am to 8 pm December 26 through January 2, then 6:30 am to 7 pm on January 3, 2027."
+      },
+      "checked": "2026-12-16",
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "The Market at Woodloch",
+          "url": "https://www.woodloch.com/quick-bites-and-grocery/"
+        },
+        {
+          "name": "Woodloch market hours",
+          "url": "https://app.woodloch.com/folder_1558788547888_71/textpage_1590273337032_23"
+        }
+      ]
     },
     "ov-8efd2e94-565": {
       "url": null
@@ -2604,23 +2622,6 @@
       ],
       "checked": "2026-12-16"
     },
-    "ov-917d4d63-ce2": {
-      "facts": {
-        "Phone": null
-      },
-      "sources": [
-        {
-          "name": "Black and Brass Coffee co.",
-          "url": "https://blackandbrasscoffee.com/"
-        },
-        {
-          "name": "The Hawley Hub",
-          "url": "https://www.thehawleyhub.com/coffee-shop"
-        }
-      ],
-      "checked": "2026-12-16",
-      "notice": "The Hawley Hub lists Queen of Cups Coffee & Vintage at this address. Check Black & Brass locations before visiting."
-    },
     "ov-e749a3be-767": {
       "facts": {
         "Address": "569 Hamlin Highway, Lake Ariel",
@@ -2673,7 +2674,6 @@
     },
     "ov-a97580d6-89e": {
       "facts": {
-        "Visiting": "Confirm pickup or dining hours with Main Street Meats before traveling.",
         "Address": "1311 Route 507, Greentown"
       },
       "zip": "18426",
@@ -2683,17 +2683,8 @@
           "url": "https://mainstreetmeatsllc.com/"
         }
       ],
-      "checked": "2026-12-16"
-    },
-    "ov-f2de7553-7c4": {
-      "sources": [
-        {
-          "name": "Main Street Meats location",
-          "url": "https://mainstreetmeatsllc.com/"
-        }
-      ],
       "checked": "2026-12-16",
-      "notice": "Main Street Meats lists this address. Confirm the current location of Pork Authority BBQ before visiting."
+      "notice": "Main Street Meats reports a winter closure. Check its website for reopening and special orders."
     },
     "ov-8f32d0ca-240": {
       "facts": {
@@ -2937,19 +2928,6 @@
       ],
       "checked": "2026-12-16"
     },
-    "ov-95338bfe-2a6": {
-      "facts": {
-        "Phone": null
-      },
-      "sources": [
-        {
-          "name": "Gather location",
-          "url": "https://www.visitgather.com/"
-        }
-      ],
-      "checked": "2026-12-16",
-      "notice": "Gather lists this address. Confirm Milkweed’s current location before visiting."
-    },
     "ov-f4d7c836-9d6": {
       "facts": {
         "Address": "8 Silk Mill Drive, Hawley"
@@ -3074,17 +3052,6 @@
       ],
       "checked": "2026-12-16"
     },
-    "ov-ffe7a14d-54d": {
-      "url": "https://www.thevelvetmaple.com/contact",
-      "sources": [
-        {
-          "name": "The Velvet Maple",
-          "url": "https://www.thevelvetmaple.com/contact"
-        }
-      ],
-      "checked": "2026-12-16",
-      "notice": "The Velvet Maple currently lists New York locations. Check with the shop before visiting this Honesdale address."
-    },
     "ov-703f5884-d28": {
       "facts": {
         "Location": "Honesdale showroom",
@@ -3138,6 +3105,395 @@
         }
       ],
       "checked": "2026-12-16"
+    },
+    "ov-94a1a412-1dc": {
+      "url": "https://www.theoldewunderkammer.com/",
+      "facts": {
+        "Address": "968 Main Street, Honesdale"
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "The Wunderkammer contact information",
+          "url": "https://www.theoldewunderkammer.com/policies/contact-information"
+        }
+      ]
+    },
+    "ov-58d25744-0dd": {
+      "url": "https://bekindbakehouse.square.site/",
+      "facts": {
+        "Address": "560 Main Street, Suite C, Honesdale",
+        "Hours": "Mo-Tu off; We-Sa 09:00-16:00; Su off"
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "Be Kind Bake House",
+          "url": "https://bekindbakehouse.square.site/"
+        }
+      ]
+    },
+    "ov-f16041e2-60a": {
+      "facts": {
+        "Address": "216 Welwood Avenue, Hawley"
+      },
+      "checked": "2026-12-16",
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "Pocono Mountains Visitors Bureau",
+          "url": "https://www.poconomountains.com/hawley/events/hawley-winterfest/"
+        }
+      ]
+    },
+    "cakes-scones-bakery-7814420135": {
+      "facts": {
+        "Address": "1543 Route 507, Greentown",
+        "Phone": "570-676-4155"
+      },
+      "checked": "2026-12-16",
+      "zip": "18426",
+      "sources": [
+        {
+          "name": "Tripadvisor bakery listing",
+          "url": "https://www.tripadvisor.com/Restaurant_Review-g52764-d2061192-Reviews-Cakes_and_Scones_Bakery-Greentown_Pocono_Mountains_Region_Pennsylvania.html"
+        },
+        {
+          "name": "Yellow Pages",
+          "url": "https://www.yellowpages.com/greentown-pa/mip/cakes-scones-bakery-459304056"
+        }
+      ]
+    },
+    "ov-1d72ed1b-39d": {
+      "url": "https://www.dyberrymercantile.com/contact-us",
+      "kind": "Vintage shop",
+      "facts": {
+        "Address": "815 Main Street, Honesdale",
+        "Winter hours": "Friday 10 am to 2 pm and Saturday 11 am to 4 pm.",
+        "Summer hours": "Thursday and Friday 10 am to 2 pm and Saturday 11 am to 5 pm, or by appointment."
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "Dyberry Mercantile",
+          "url": "https://www.dyberrymercantile.com/contact-us"
+        }
+      ]
+    },
+    "greentown-grille-7814408059": {
+      "name": "Tony’s Restaurant & Pizzeria",
+      "kind": "Pizza restaurant",
+      "facts": {
+        "Address": "1549 Route 507, Greentown",
+        "Location": "At the former Greentown Grille address."
+      },
+      "checked": "2026-12-16",
+      "zip": "18426",
+      "sources": [
+        {
+          "name": "Roadtrippers listing",
+          "url": "https://maps.roadtrippers.com/us/greentown-pa/food-drink/tonys-restaurant-pizzeria-greentown"
+        },
+        {
+          "name": "Zmenu listing",
+          "url": "https://www.zmenu.com/greentown-grill-greentown-online-menu/"
+        }
+      ]
+    },
+    "ov-04b164bb-c4e": {
+      "url": "https://lakemocatekcampground.com/",
+      "name": "Lake Mocatek Campground",
+      "facts": {
+        "Address": "57 Peifer Road, Lake Ariel",
+        "RV sites": "Seasonal rentals only. No nightly or weekend RV sites.",
+        "Season": "May 1 through Columbus Day."
+      },
+      "checked": "2026-12-16",
+      "zip": "18436",
+      "sources": [
+        {
+          "name": "Lake Mocatek Campground",
+          "url": "https://lakemocatekcampground.com/"
+        },
+        {
+          "name": "Campground directions and season",
+          "url": "https://lakemocatekcampground.com/faq"
+        }
+      ],
+      "notice": "Closed for winter. The campground lists May 1 as the start of its season."
+    },
+    "ov-6372ffe7-7c9": {
+      "url": "https://www.mocatek.com/",
+      "name": "Lake Moc A Tek Inn",
+      "facts": {
+        "Address": "159 Purdytown Turnpike, Lakeville"
+      },
+      "checked": "2026-12-16",
+      "zip": "18438",
+      "sources": [
+        {
+          "name": "Inn contact information",
+          "url": "https://www.mocatek.com/contact"
+        }
+      ]
+    },
+    "ov-e92776c6-d30": {
+      "facts": {
+        "Address": "Routes 507 and 390, Tafton",
+        "Alternate reservations number": "570-226-4510",
+        "Boat slips": "Ask about dock slips or dry docking when booking."
+      },
+      "checked": "2026-12-16",
+      "zip": "18464",
+      "sources": [
+        {
+          "name": "Cabin location and booking",
+          "url": "https://lakesidecabins.lodgify.com/en/carins-8---lakeside-cabins"
+        },
+        {
+          "name": "Pocono Mountains Visitors Bureau",
+          "url": "https://www.poconomountains.com/listing/lakeside-cabins/9552/"
+        }
+      ],
+      "dlat": 41.425588,
+      "dlon": -75.185702,
+      "notice": "This pin marks the junction described by the host. Confirm the check-in address with Lakeside Cabins before driving."
+    },
+    "ov-7d1fb97f-8e3": {
+      "facts": {
+        "Address": "270 Route 507, Tafton"
+      },
+      "checked": "2026-12-16",
+      "zip": "18464",
+      "sources": [
+        {
+          "name": "Pocono Mountains Visitors Bureau",
+          "url": "https://www.poconomountains.com/listing/lakeside-cabins/9552/"
+        }
+      ],
+      "notice": "The visitors bureau lists Lakeside Cabins here. We could not confirm a separate operation under the Lakeside Country Cottages name. Check your reservation before traveling."
+    },
+    "ov-7e93babb-cf7": {
+      "url": "https://www.lakefrontcottage.com/",
+      "facts": {
+        "Address": "270 Route 390, Tafton",
+        "Location": "On Fairview Lake."
+      },
+      "checked": "2026-12-16",
+      "zip": "18464",
+      "sources": [
+        {
+          "name": "Cottage location and reservations",
+          "url": "https://www.lakefrontcottage.com/contact"
+        }
+      ]
+    },
+    "ov-8dc7d49f-e4f": {
+      "url": "https://www.jamroombrewing.com/sounds-bites",
+      "facts": {
+        "Address": "101 Creamery Road, Greentown",
+        "Location": "Inside Jam Room Brewing Company. Use the Sound Bites order link for takeout.",
+        "Brewery phone": "570-676-6070"
+      },
+      "checked": "2026-12-16",
+      "zip": "18426",
+      "sources": [
+        {
+          "name": "Sound Bites at the Jam Room",
+          "url": "https://www.jamroombrewing.com/sounds-bites"
+        }
+      ]
+    },
+    "ov-b2c84e0b-8b3": {
+      "url": "https://www.silverbirchesresortpa.com/restaurants-in-hawley-pa",
+      "kind": "Seasonal lakeside bar and grill",
+      "dlat": 41.43196,
+      "dlon": -75.180243,
+      "facts": {
+        "Address": "205 Route 507, Hawley",
+        "Location": "At Silver Birches Resort. The pin marks the resort.",
+        "Season": "May through September."
+      },
+      "checked": "2026-12-16",
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "TJ's Lakeside Bar & Grill",
+          "url": "https://www.silverbirchesresortpa.com/restaurants-in-hawley-pa"
+        }
+      ],
+      "notice": "Closed for the season. Silver Birches lists May through September for TJ’s."
+    },
+    "ov-db89b627-114": {
+      "url": "https://thefrenchmanor.com/dining",
+      "name": "The French Manor Restaurant",
+      "dlat": 41.28329,
+      "dlon": -75.340311,
+      "facts": {
+        "Address": "50 Huntingdon Drive, Newfoundland",
+        "Hours": "Mo-Sa 17:00-21:00; Su 17:00-20:00",
+        "Dinner": "Reservations required. The restaurant is inside the inn.",
+        "Driving": "The inn recommends 560 Huckleberry Road for GPS, then following signs to the entrance."
+      },
+      "checked": "2026-12-16",
+      "zip": "18445",
+      "sources": [
+        {
+          "name": "The French Manor Restaurant",
+          "url": "https://thefrenchmanor.com/dining"
+        },
+        {
+          "name": "Inn directions",
+          "url": "https://thefrenchmanor.com/directions-to-the-french-manor"
+        }
+      ]
+    },
+    "ov-551d7243-fd9": {
+      "facts": {
+        "Address": "50 Huntingdon Drive, Newfoundland",
+        "Driving": "The inn recommends 560 Huckleberry Road for GPS, then following signs to the entrance."
+      },
+      "checked": "2026-12-16",
+      "zip": "18445",
+      "sources": [
+        {
+          "name": "Inn directions",
+          "url": "https://thefrenchmanor.com/directions-to-the-french-manor"
+        }
+      ]
+    },
+    "ov-b892634a-b5d": {
+      "url": "https://www.thelodgeatwoodloch.com/",
+      "facts": {
+        "Address": "109 River Birch Lane, Hawley"
+      },
+      "checked": "2026-12-16",
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "The Lodge at Woodloch directions",
+          "url": "https://www.thelodgeatwoodloch.com/maps-directions"
+        }
+      ]
+    },
+    "ov-b904c53e-439": {
+      "url": "https://www.woodloch.com/",
+      "facts": {
+        "Address": "731 Welcome Lake Road, Hawley",
+        "Reservations": "Choose option 1 when calling."
+      },
+      "checked": "2026-12-16",
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "The Pines at Woodloch",
+          "url": "https://www.woodloch.com/"
+        }
+      ]
+    },
+    "ov-35b0a99f-52a": {
+      "url": "https://www.thelodgeatwoodloch.com/culinary/tree-restaurant-bar",
+      "name": "TREE Restaurant & Bar",
+      "facts": {
+        "Address": "109 River Birch Lane, Hawley",
+        "Dinner": "Reservations required. The Lodge at Woodloch welcomes guests aged 16 and older.",
+        "Location": "Inside The Lodge at Woodloch."
+      },
+      "checked": "2026-12-16",
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "TREE Restaurant & Bar",
+          "url": "https://www.thelodgeatwoodloch.com/culinary/tree-restaurant-bar"
+        },
+        {
+          "name": "Lodge directions",
+          "url": "https://www.thelodgeatwoodloch.com/maps-directions"
+        }
+      ]
+    },
+    "tablespoons-kitchen-1541027866": {
+      "url": "https://www.tablespoons.kitchen/",
+      "facts": {
+        "Address": "861 Maple Avenue, Honesdale",
+        "Hours": "Mo off; Tu 15:00-18:00; We-Th off; Fr 15:00-18:00; Sa-Su off",
+        "Phone": "570-253-0790"
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "Tablespoons Kitchen",
+          "url": "https://www.tablespoons.kitchen/"
+        }
+      ]
+    },
+    "waymart-hotel-7717482309": {
+      "url": "https://www.waymarthotel.com/homeCustom",
+      "facts": {
+        "Address": "205 Carbondale Road, Waymart",
+        "Hours": "Mo-Th 10:30-21:00; Fr-Sa 10:30-22:00; Su 10:30-21:00",
+        "Phone": "570-488-6585"
+      },
+      "checked": "2026-12-16",
+      "zip": "18472",
+      "sources": [
+        {
+          "name": "Waymart Hotel Restaurant & Saloon",
+          "url": "https://www.waymarthotel.com/homeCustom"
+        }
+      ]
+    },
+    "ov-e910bcbd-f35": {
+      "url": "https://www.waymarthotel.com/homeCustom",
+      "facts": {
+        "Address": "205 Carbondale Road, Waymart",
+        "Location": "Part of the Waymart Hotel. Check with the hotel for barbecue availability.",
+        "Hotel phone": "570-488-6585"
+      },
+      "checked": "2026-12-16",
+      "zip": "18472",
+      "sources": [
+        {
+          "name": "Waymart Hotel",
+          "url": "https://www.waymarthotel.com/homeCustom"
+        }
+      ]
+    },
+    "ov-bf677977-314": {
+      "url": "https://wayneonhill.com/contact-us",
+      "facts": {
+        "Address": "5 Oregon Turnpike, Honesdale",
+        "Hours": "Mo-Tu off; We-Su 16:00-24:00"
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "Wayne on the Hill",
+          "url": "https://wayneonhill.com/contact-us"
+        }
+      ]
+    },
+    "ov-909530ea-f4a": {
+      "url": "https://www.wejoarts.com/",
+      "name": "WeJo Arts at The Grains",
+      "kind": "Bookstore and gift shop",
+      "facts": {
+        "Address": "305 Penn Avenue, Hawley",
+        "Location": "Inside The Grains at Vogler’s Feed Store."
+      },
+      "checked": "2026-12-16",
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "WeJo Arts at The Grains",
+          "url": "https://www.wejoarts.com/"
+        }
+      ]
     }
   },
   "pageAliases": {
@@ -3193,6 +3549,38 @@
     "ov-f79f562a-b51": {
       "name": "Lords Valley Exit On I84 Pennsylvania",
       "reason": "Highway exit. No separate business identified."
+    },
+    "ov-917d4d63-ce2": {
+      "name": "Black & Brass Coffee — Hawley",
+      "slug": "black-and-brass-coffee-co",
+      "reason": "The former Black & Brass café at 318 Main Avenue in Hawley has closed. The Hawley Hub now lists Queen of Cups Coffee & Vintage here.",
+      "source": "https://www.thehawleyhub.com/coffee-shop",
+      "currentAtAddress": "ov-614c8a64-acd",
+      "checked": "2026-12-16"
+    },
+    "ov-f2de7553-7c4": {
+      "name": "Pork Authority BBQ",
+      "slug": "pork-authority-bbq",
+      "reason": "The Pork Authority BBQ location at 1311 Route 507 in Greentown is listed as closed. Main Street Meats now lists this address. Check its seasonal schedule before visiting.",
+      "source": "https://www.restaurantji.com/pa/greentown/pork-authority-bbq-/",
+      "currentAtAddress": "ov-a97580d6-89e",
+      "checked": "2026-12-16"
+    },
+    "ov-95338bfe-2a6": {
+      "name": "Milkweed",
+      "slug": "milkweed",
+      "reason": "Milkweed at 1019 Main Street in Honesdale is reported closed. Gather lists a shop at this address.",
+      "source": "https://www.tripadvisor.com/Attraction_Review-g52842-d4757199-Reviews-Milkweed-Honesdale_Pocono_Mountains_Region_Pennsylvania.html",
+      "currentAtAddress": "ov-a42c4998-c35",
+      "checked": "2026-12-16"
+    },
+    "ov-ffe7a14d-54d": {
+      "name": "The Velvet Maple — Honesdale",
+      "slug": "the-velvet-maple",
+      "reason": "The Velvet Maple lists New York locations. We could not confirm a current shop at 968 Main Street in Honesdale, so we have removed this pin. The Wunderkammer lists a shop at this address.",
+      "source": "https://www.thevelvetmaple.com/contact",
+      "currentAtAddress": "ov-94a1a412-1dc",
+      "checked": "2026-12-16"
     }
   },
   "additional": [

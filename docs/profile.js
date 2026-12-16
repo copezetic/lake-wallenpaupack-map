@@ -1,5 +1,5 @@
 import {openNow,parseHours,clock} from './hours.js';
-import {cleanTrip} from './discovery.js';
+import {cleanTrip} from './discovery.js?v=2';
 
 const root=document.querySelector('.profile'), id=root.dataset.id;
 const find=selector=>root.querySelector(selector);
@@ -35,7 +35,9 @@ if(hours||agenda) setInterval(refresh,60000);
 const key='wallymap-weekend-v1',save=find('#save');
 function readTrip(){
   const raw=JSON.parse(localStorage.getItem(key));
-  return cleanTrip(raw,new Set(Array.isArray(raw?.stops)?raw.stops:[]));
+  const redirects=JSON.parse(root.dataset.previousIds||'[]');
+  const stops=Array.isArray(raw?.stops)?raw.stops.map(k=>redirects.includes(k)?id:k):[];
+  return cleanTrip({...raw,stops},new Set(stops));
 }
 function paint(){
   try{

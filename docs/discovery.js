@@ -14,23 +14,29 @@ export function searchEntries(entries, query, {cats = {}, origin, hidden = new S
       matches: terms.every(t => words.includes(t))};
   }).filter(e => e.matches).sort((a,b) => b.score-a.score || (origin ? a.distance-b.distance : 0) || a.n.localeCompare(b.n));
 }
-export function cleanTrip(raw, ids) {
+export function cleanTrip(raw, ids, redirects={}) {
   if (!raw || typeof raw !== 'object') return {title:'My lake weekend', stops:[]};
-  return {title: String(raw.title || 'My lake weekend').slice(0,80), stops: [...new Set((Array.isArray(raw.stops) ? raw.stops : []).filter(id => typeof id === 'string' && ids.has(id)))].slice(0,30)};
+  return {title: String(raw.title || 'My lake weekend').slice(0,80), stops: [...new Set((Array.isArray(raw.stops) ? raw.stops : []).map(id=>Object.hasOwn(redirects,id)?redirects[id]:id).filter(id => typeof id === 'string' && ids.has(id)))].slice(0,30)};
 }
-export function parseTrip(value, ids) {
+export function parseTrip(value, ids, redirects={}) {
   if (!value || value.length > 12000) return null;
-  try { const raw = JSON.parse(value); if (!Array.isArray(raw.stops)) return null; return cleanTrip(raw, ids); } catch { return null; }
+  try { const raw = JSON.parse(value); if (!Array.isArray(raw.stops)) return null; return cleanTrip(raw, ids, redirects); } catch { return null; }
 }
 export function applyPlaceDetails(D, details) {
   const replacements = details.redirects || {};
-  D.pois = D.pois.filter(p => !Object.hasOwn(replacements,p.id));
+  D.redirects = replacements;
+  D.pois = D.pois.filter(p => !Object.hasOwn(replacements,p.id) && (!details.retired?.[p.id] || details.retired[p.id].keepPin));
   for (const p of D.pois) {
     if(p.url && /^[\w.-]+\.[a-z]+(?:\/|$)/i.test(p.url)) p.url='https://'+p.url;
     const d = details.places?.[p.id]; if (!d) continue;
     const facts = new Map(p.facts || []);
     for (const [k,v] of Object.entries(d.facts || {})) { if(v === null) facts.delete(k); else facts.set(k,v); }
     Object.assign(p, d, {facts:[...facts]});
+    if(Number.isFinite(d.dlat) && Number.isFinite(d.dlon)){
+      const m=D.meta;
+      p.x=Math.round((d.dlon-m.lon0)*m.kx*10)/10;
+      p.z=Math.round(-(d.dlat-m.lat0)*m.kz*10)/10;
+    }
   }
   return replacements;
 }

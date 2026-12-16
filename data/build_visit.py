@@ -5,7 +5,9 @@ place_photos.json, reviewed one by one) with credit; the wide lake photographs i
 Run after build_seo.py (it reads docs/place/index.json for page addresses)."""
 import re, json, html, re, datetime
 e = lambda s: html.escape(str(s), quote=True)
-D = json.load(open('../docs/lake-data.json')); BY = {p['id']: p for p in D['pois']}
+D = json.load(open('../docs/lake-data.json'))
+from curation import curated
+BY = {p['id']:p for p in curated(D,json.load(open('../docs/place-details.json')))}
 SL = json.load(open('../docs/place/index.json'))
 PH = {**json.load(open('food_photos.json'))['photos'], **json.load(open('place_photos.json'))['photos']}
 CR = json.load(open('../docs/img/credits.json'))['photos']

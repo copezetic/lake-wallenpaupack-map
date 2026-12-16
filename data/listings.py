@@ -22,11 +22,11 @@ for item in directory:
     facts = dict(p['facts'])
     for field in ('address','phone','hours'):
         if field in item: facts[field.title()] = item[field]
-    p.update({k:item[k] for k in ('name','kind','url','checked','closures','zip') if k in item})
+    p.update({k:item[k] for k in ('name','kind','url','checked','closures','zip','notice') if k in item})
     p.update(facts=list(facts.items()), sources=[{'name':item.get('source','Official website'),'url':item['url']}])
     assert facts.get('Address') and p['url'].startswith('https://') and p['cat']=='shops'
     additions.append(p)
     PAGED.append(p)
     slug(p)
 with open('../docs/profiles.json','w') as out:
-    json.dump({'slugs':slugs,'places':additions},out,ensure_ascii=False,separators=(',',':'))
+    json.dump({'slugs':slugs,'places':additions+[pins[p['id']] for p in DETAILS.get('additional',[])]},out,ensure_ascii=False,separators=(',',':'))

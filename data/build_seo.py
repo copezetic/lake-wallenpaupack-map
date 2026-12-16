@@ -5,23 +5,16 @@ import zlib, json, re, os, html, math, datetime, glob, urllib.parse
 SITE = 'https://wallymap.com'; TODAY = str(datetime.date.today())
 D = json.load(open('../docs/lake-data.json')); M = D['meta']; POIS = D['pois']
 DETAILS = json.load(open('../docs/place-details.json')) if os.path.exists('../docs/place-details.json') else {}
-POIS = [p for p in POIS if p['id'] not in DETAILS.get('redirects', {})]
-for p in POIS:
-    if p.get('url') and re.match(r'^[\w.-]+\.[a-z]+(?:/|$)',p['url'],re.I):
-        p['url']='https://'+p['url']
-    detail = DETAILS.get('places', {}).get(p['id'], {})
-    facts = dict(p.get('facts', []))
-    for k, v in detail.get('facts', {}).items():
-        if v is None: facts.pop(k, None)
-        else: facts[k] = v
-    p.update(detail); p['facts'] = list(facts.items())
+from curation import curated
+POIS = curated(D, DETAILS)
+retired = {f'place/{row["slug"]}.html':row for row in DETAILS.get('retired',{}).values() if row.get('slug')}
 J = lambda f: json.load(open(f'../docs/{f}.json'))
 e = lambda s: html.escape(str(s), quote=True)
 _FCSS = """.ff{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}.ff input,.ff select,.ff button,.fch button{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:8px 12px;border-radius:0}
 .ff input{flex:1 1 220px;min-width:0}.ff button,.fch button{cursor:pointer}.fch{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.fch button{padding:5px 11px;font-size:15px}.fch button[aria-pressed=true],.ff button[aria-pressed=true]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
 .fch i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.fl{display:grid;gap:8px 26px}.fmw{position:relative}#fmap{display:block;width:100%;aspect-ratio:1;background:var(--card);border:1px solid var(--line);touch-action:pan-y}
 .lk{fill:var(--wat)}.rd{fill:none;stroke:var(--mut);stroke-opacity:.55}#fmap text{font-size:var(--fs);fill:var(--mut);text-anchor:middle;font-variant:small-caps;letter-spacing:.06em;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:calc(var(--fs)/4)}
-#fd circle{cursor:pointer;stroke:var(--card);stroke-width:1;vector-effect:non-scaling-stroke;transition:r .15s}#fd circle.on{stroke:var(--ink);stroke-width:2.5}#fcount{color:var(--mut);margin:6px 0 0}.fmw small{color:var(--mut);font-size:14px}
+#fd circle{cursor:pointer;stroke:var(--card);stroke-width:1;vector-effect:non-scaling-stroke}#fd circle.on{stroke:var(--ink);stroke-width:2.5}#fcount{color:var(--mut);margin:6px 0 0}.fmw small{color:var(--mut);font-size:14px}
 
 .fs h2{scroll-margin-top:10px}ul.fg{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}.fc{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;scroll-margin-top:14px;transition:box-shadow .2s,transform .2s}.fc[hidden],.fs[hidden]{display:none}
 .fc:hover,.fc.hot{box-shadow:0 0 0 2px var(--acc);transform:translateY(-2px)}.pic{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line)}.pic svg,.pic img{width:100%;height:100%;display:block;object-fit:cover}.pic img{position:absolute;inset:0}.pic.ph .ico{display:none}.pic:not(.ph) .cr{display:none}
@@ -64,7 +57,8 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
     styles = weekly.STYLES if signup else ''
     alias = DETAILS.get('pageAliases',{}).get(path[6:-5]) if path.startswith('place/') else None
     canonical = f'place/{slugs[alias]}.html' if alias in slugs else path
-    if path != canonical: styles += f'<meta http-equiv="refresh" content="0; url=/{canonical}">'
+    if path in retired: styles += '<meta name="robots" content="noindex">'
+    elif path != canonical: styles += f'<meta http-equiv="refresh" content="0; url=/{canonical}">'
     elif path.startswith('place/'): styles += '<link rel="stylesheet" href="/profile.css"><script type="module" src="/profile.js"></script>'
     if path == '404.html': styles += '<meta name="robots" content="noindex"><script src="/recover.js"></script>'
     if path == 'guide/this-weekend.html': styles += '<link rel="stylesheet" href="/weekend.css">'
@@ -240,7 +234,8 @@ _TL = [t for t in D['towns'] if t['k'] == 'town' and t['n'] in ('Hawley', 'Hones
 _VB = f'{M["xmin"]:.0f} {M["zmin"]:.0f} {M["xmax"] - M["xmin"]:.0f} {M["zmax"] - M["zmin"]:.0f}'; _VW = M['xmax'] - M['xmin']
 _FJS = r"""(()=>{const $=s=>document.querySelector(s),C=[...document.querySelectorAll('.fc')],S=[...document.querySelectorAll('.fs')],D=new Map([...document.querySelectorAll('#fd circle')].map(c=>[c.dataset.id,c]));
 const map=$('#fmap'),FULL=map.getAttribute('viewBox').split(' ').map(Number),AR=FULL[2]/FULL[3];let g='',boat=false,vb=FULL.slice(),raf=0;const W=($('#fcount').dataset.w||'place|places').split('|');
-function paint(){map.setAttribute('viewBox',vb.join(' '));const r=vb[2]/130;D.forEach(c=>c.setAttribute('r',r));map.style.setProperty('--fs',vb[2]/30+'px')}
+function paint(){map.setAttribute('viewBox',vb.join(' '));const unit=Math.max(vb[2]/(map.clientWidth||360),vb[3]/(map.clientHeight||300));D.forEach(c=>c.setAttribute('r',unit*4.8));map.style.setProperty('--fs',unit*11+'px')}
+addEventListener('resize',paint);
 function view(t){cancelAnimationFrame(raf);const a=vb.slice(),t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches){vb=t.slice();return paint()}
  (function st(n){const k=Math.max(0,Math.min(1,(n-t0)/450)),q=k*(2-k);vb=a.map((v,i)=>v+(t[i]-v)*q);paint();if(k<1)raf=requestAnimationFrame(st)})(t0)}
 function run(){const q=$('#fq').value.trim().toLowerCase(),t=$('#ft').value;let n=0,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
@@ -353,17 +348,32 @@ body += '<p>' + e(d['transport']) + '</p><p class="fine">Sources checked ' + e(d
 guide('beer-wine-trail', d['title'], d['intro'], body, '?trail=beer-wine')
 # Keep historical shared page URLs useful after confirmed moves or renamed listings.
 for old_slug, target in DETAILS.get('pageAliases', {}).items():
+    if old_slug in slugs.values(): raise ValueError('A replacement URL is still active: '+old_slug)
     if target in slugs and old_slug != slugs[target]:
         page('place/'+old_slug+'.html', 'Updated place listing | WallyMap', 'This place listing has moved or changed.', '<h1>Updated place listing</h1><p>This old listing has been replaced by '+plink(target)+'.</p><a class="btn" href="/?p='+e(target)+'">Open the current map pin</a>')
         URLS.remove('place/'+old_slug+'.html')
+for path, row in retired.items():
+    if path in URLS: raise ValueError('Retired page conflict: '+path)
+    source = f'<p><a href="{e(row["source"])}">Announcement</a></p>' if row.get('source') else ''
+    page(path, row['name']+' | WallyMap', row['reason'],
+         f'<h1>{e(row["name"])}</h1><p>{e(row["reason"])}</p>'+source+
+         '<p><a class="btn" href="/guide/local-businesses.html">Browse local businesses</a> <a href="/">Open the map</a></p>', kick='Past listing')
+    URLS.remove(path)
 exec(open('seo_agents.py').read())
 if os.path.exists('../docs/market.json'):
     exec(open('seo_market.py').read())
     exec(open('seo_homes.py').read())       # homes for sale: search links per ZIP code and homes agents send in
-guide('local-businesses', 'Local shops and services near Lake Wallenpaupack',
-      'Find hardware, groceries, pharmacies, pet care and home services by town. Open the map for directions or call a business directly.',
-      ''.join(f'<h2>{e(city)}</h2>' + listing(sorted([p for p in additions if _tw(p) == city], key=lambda p:p['name']))
-              for city in sorted({_tw(p) for p in additions})) + '<p><a href="/guide/utilities-and-services.html">More utilities and trades</a></p>')
+shop_groups = _bykind(additions, [
+    ('food-shops', 'Food and groceries', r'(?i)grocer|market|food|cider|butcher|produce|maple'),
+    ('health-care','Pharmacies and pet care',r'(?i)pharmacy|veterinary|pet '),
+    ('home-garden','Home and garden',r'(?i)furniture|lumber|hardware|garden|nursery|paint|appliance|home goods'),
+    ('auto-travel','Auto and travel',r'(?i)auto|gas station|vehicle|trailer|travel|motor'),
+    ('gifts','Gifts, flowers and antiques',r'(?i)gift|flower|antique|florist|jewelry'),
+    ('services','Local services',r'(?i)service|storage|cleaning|restoration|auction')])
+cardguide('local-businesses','Local shops and services near Lake Wallenpaupack',
+          'Search local businesses by name, town or type. Get directions, check listed hours or call ahead.',
+          shop_groups,'Search shops and services',
+          '<p><a href="/guide/utilities-and-services.html">More utilities and trades</a></p>')
 exec(open('seo_more.py').read())
 exec(open('seo_answers.py').read())      # one page per search question; after seo_more because it uses the lake outline
 json.dump({'guides': NAV}, open('../docs/guides.json', 'w'), indent=0)      # the Guides menu on the map reads this
@@ -376,7 +386,7 @@ page('guide/index.html', 'Guides to Lake Wallenpaupack | WallyMap', _idesc,
      + '<ul class="fg">' + ''.join(f'<li class="fc"><a class="pic" href="/guide/{s}.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/{_HIMG[i % len(_HIMG)]}.jpg" alt=""><span class="ico">{_GE.get(s, "🗺️")}</span></a><div class="bd"><h3><a href="/guide/{s}.html">{e(t)}</a></h3><p class="k">{e(GDESC.get(s, ""))}</p></div></li>' for i, (s, t) in enumerate(NAV)) + '</ul>'
      + '<p class="fine">Lake photographs: ' + '; '.join(f'<a href="{e(c["source"])}" rel="noopener">{e(c["title"])}</a> by {e(c["artist"].split(" from ")[0])}, {e(c["licence"])}' for k, c in _CRD.items() if k in _HIMG) + '.</p>', kick='')
 # drop pages for places that no longer exist
-live = set(URLS) | {'place/'+name+'.html' for name,target in DETAILS.get('pageAliases',{}).items() if target in slugs}
+live = set(URLS) | set(retired) | {'place/'+name+'.html' for name,target in DETAILS.get('pageAliases',{}).items() if target in slugs}
 for f in glob.glob('../docs/place/*.html') + glob.glob('../docs/guide/*.html') + glob.glob('../docs/community/*.html') + glob.glob('../docs/town/*.html'):
     if f[len('../docs/'):] not in live: os.remove(f)
 # lastmod only moves when a page's own content does: a site that claims every page changed every day is not believed

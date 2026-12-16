@@ -54,3 +54,51 @@ test('venue links resolve and replaced pages point to canonical listings',async(
     }
   }
 });
+
+test('all shared and saved pin links resolve to a single active location',async()=>{
+  const {applyPlaceDetails,cleanTrip,parseTrip}=await import('../docs/discovery.js');
+  const data=JSON.parse(await read('lake-data.json'));
+  const details=JSON.parse(await read('place-details.json'));
+  const {slugs,places}=JSON.parse(await read('profiles.json'));
+  const pins=new Map(data.pois.map(p=>[p.id,p]));
+  for(const p of places)pins.set(p.id,p);
+  data.pois=[...pins.values()];
+  const redirects=applyPlaceDetails(data,details);
+  const current=new Map(data.pois.map(p=>[p.id,p]));
+  const ids=new Set(current.keys());
+  for(const [old,target] of Object.entries(redirects)){
+    assert.ok(!ids.has(old)&&ids.has(target),old);
+    const trip={title:'Lake weekend',stops:[old,target]};
+    assert.deepEqual(cleanTrip(trip,ids,redirects).stops,[target]);
+    assert.deepEqual(parseTrip(JSON.stringify(trip),ids,redirects).stops,[target]);
+  }
+  for(const [id,slug] of Object.entries(slugs)){
+    const p=current.get(id);
+    assert.ok(p,slug);
+    const page=await read('place/'+slug+'.html');
+    const [entity]=JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    assert.equal(entity.name,p.name);
+    assert.equal(entity.geo.latitude,p.dlat);
+    assert.equal(entity.geo.longitude,p.dlon);
+    assert.ok(Math.abs(p.x-(p.dlon-data.meta.lon0)*data.meta.kx)<1,slug);
+    assert.ok(Math.abs(p.z+(p.dlat-data.meta.lat0)*data.meta.kz)<1,slug);
+  }
+});
+
+test('retired businesses do not appear in search, map, or sitemap',async()=>{
+  const {applyPlaceDetails}=await import('../docs/discovery.js');
+  const data=JSON.parse(await read('lake-data.json')), details=JSON.parse(await read('place-details.json'));
+  applyPlaceDetails(data,details);
+  const search=await read('search.json'),sitemap=await read('sitemap.xml');
+  for(const [id,old] of Object.entries(details.retired)){
+    if(!old.keepPin){
+      assert.ok(!data.pois.some(p=>p.id===id));
+      assert.ok(!search.includes(id));
+    }
+    if(old.slug){
+      const path='place/'+old.slug+'.html';
+      assert.ok(!sitemap.includes('/'+path)&&!search.includes('/'+path),path);
+      assert.ok((await read(path)).includes('content="noindex"'),path);
+    }
+  }
+});

@@ -369,8 +369,8 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=11';
 import { initFishing } from './fishing.js?v=1';
 import { initExtras, openNow } from './extras.js?v=34';
-import { initVisitor } from './visitor.js?v=9';
-import { searchEntries, applyPlaceDetails } from './discovery.js';
+import { initVisitor } from './visitor.js?v=10';
+import { searchEntries, applyPlaceDetails } from './discovery.js?v=2';
 import { initImmersive } from './immersive.js?v=4';
 
 const EX = 2.0;            // vertical exaggeration
@@ -1099,6 +1099,10 @@ document.getElementById('bComs').onclick = () => {
   panel.querySelectorAll('button[data-com]').forEach(b => b.onclick = () => isolate(COMS[+b.dataset.com]));
 };
 { const id = new URLSearchParams(location.search).get('p'), p = id && D.pois.find(p => p.id === (REDIRECTS[id] || id));
+  if (!p && id && DETAILS.retired?.[id] && !EMBED) {
+    const old=DETAILS.retired[id];
+    setTimeout(()=>openSheet('Past listing',old.name,'<p>'+esc(old.reason)+'</p><a class="btn" href="/guide/local-businesses.html">Browse local businesses</a>'),600);
+  }
   if (p && EMBED) setTimeout(() => { pinEls.get(p.id)?.classList.add('sel'); flyTo(p.x, p.z, 1500); }, 600); else if (p) setTimeout(() => { openPlace(p); if (new URLSearchParams(location.search).has('claim')) setTimeout(() => hooks.claim && hooks.claim(p), 500); }, 600); }   // ?p=<id> opens on that place; &claim goes on to its claim form
 { const c = new URLSearchParams(location.search).get('c'), t = c && COMS.find(t => slugOf(t.n) === c); if (t) setTimeout(() => isolate(t), 600); }   // ?c=indian-rocks opens on that community
 

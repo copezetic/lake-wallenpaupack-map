@@ -1,11 +1,11 @@
 import {openNow} from './hours.js';
-import {cleanTrip, parseTrip, searchEntries} from './discovery.js';
+import {cleanTrip, parseTrip, searchEntries} from './discovery.js?v=2';
 export function initVisitor(c) {
   const {D,CATS,hooks,panel,esc,openSheet,openPlace,flyTo,say,share,pinEls,getOrigin,hidden,setSearchIds,LITE} = c;
   const ids = new Set(D.pois.map(p=>p.id)), byId = new Map(D.pois.map(p=>[p.id,p]));
   const Q = new URLSearchParams(location.search), key = 'wallymap-weekend-v1';
-  let trip = {title:'My lake weekend',stops:[]}, shared = parseTrip(Q.get('trip'), ids), searchText='', category='', sort='relevance', mapFilter=false, collectionBack=null;
-  try { trip = cleanTrip(JSON.parse(localStorage.getItem(key)),ids); } catch {}
+  let trip = {title:'My lake weekend',stops:[]}, shared = parseTrip(Q.get('trip'), ids,D.redirects), searchText='', category='', sort='relevance', mapFilter=false, collectionBack=null;
+  try { trip = cleanTrip(JSON.parse(localStorage.getItem(key)),ids,D.redirects); } catch {}
   function persist() { try { localStorage.setItem(key,JSON.stringify(trip)); return true; } catch { say('Browser storage is unavailable. Use Share to keep your trip link.'); return false; } }
   function marks(){ for(const [id,el] of pinEls) el.classList.toggle('trip-pin',trip.stops.includes(id)); }
   const menu = document.getElementById('nav');
@@ -90,7 +90,7 @@ export function initVisitor(c) {
   { // links from the guide pages: ?show=food (one category), ?pins=id,id (that page's places), ?open=fishing (one of the map's own views)
     const P=new URLSearchParams(location.search);
     if(P.get('show')) setTimeout(()=>showCat(P.get('show')),900);
-    else if(P.get('pins')) setTimeout(()=>showPins(P.get('pins').split(',')),900);
+    else if(P.get('pins')) setTimeout(()=>showPins(P.get('pins').split(',').map(id=>D.redirects[id]||id)),900);
     if(P.get('open')){ const w=P.get('open').toLowerCase(); let n=0; const t=setInterval(()=>{ const m=[...menu.querySelectorAll('button.chip')].filter(b=>!b.hidden&&b.textContent.trim().toLowerCase().startsWith(w)), b=m.find(b=>!b.id)||(n>12?m[0]:null); if(b||++n>40)clearInterval(t); if(b)b.click(); },300); }      // chips arrive as their data loads; one without an id is the working view, so wait a little for it
   }
   button('Browse places','explore',()=>listSheet());

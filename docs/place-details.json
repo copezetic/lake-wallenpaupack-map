@@ -5,11 +5,42 @@
     "ov-6c5646b6-638": "ov-e63a2448-6c9",
     "ov-ec9ff207-f5b": "ov-9ff88f25-004",
     "ov-b36a8277-556": "ov-f69f9f1e-01e",
-    "ov-e72cc924-453": "ov-f249b4c7-489"
+    "ov-e72cc924-453": "ov-f249b4c7-489",
+    "ov-5b9fd06d-896": "ov-d0966c87-9bc",
+    "ov-515be4e9-bb2": "ov-1dca417a-538",
+    "ov-87ef6d30-9c6": "ov-5027fa5f-7b5",
+    "ov-72f07e37-481": "honesdale-pocono-koa-1236539027",
+    "ov-8a336fb8-704": "ov-580d45ae-058",
+    "ov-fdac4ced-8f7": "ov-b4415244-5f4",
+    "ov-cb7a68ec-b9e": "ov-50058e16-ffe",
+    "ov-487ff377-6a3": "ov-af72a819-456",
+    "ov-3a060a2a-844": "the-summit-restaurant-and-bar-198639311",
+    "ov-d3f9f8eb-63f": "ov-e6ee0aaa-04f",
+    "ov-46ac43e8-fc8": "ov-23363e9d-083",
+    "ov-8d0d6b7c-205": "ov-d4d66f38-7c2",
+    "ov-c69929de-5da": "ov-abea0913-20d",
+    "ov-7efc8a93-3aa": "ov-1ff5df6a-f4d",
+    "ov-69dced72-6d6": "ov-fac641f3-379",
+    "ov-6adb58b9-ca6": "ov-a6b9e406-bbf",
+    "ov-0c817f27-0bc": "ov-5cbe9edf-02b",
+    "ov-98cb0ae0-360": "ov-66dae442-824",
+    "ov-c635d6e1-a85": "ov-f37aaed1-24f",
+    "ryan-s-deli-7831170498": "ov-97cd6a86-7ef",
+    "ov-bf7aad88-cd8": "family-dollar-7835181355",
+    "the-lake-store-7802372954": "ov-17905178-70b",
+    "ov-6128533d-557": "wayne-county-fairgrounds-1301636507",
+    "ov-986520d8-2f9": "ov-c4be09ec-7f9"
   },
   "places": {
-    "ov-471d5411-9bd": {"url": null},
-    "ov-40c45b23-5cf": {"facts": {"Address": null, "Elevation": "2,142 ft"}},
+    "ov-471d5411-9bd": {
+      "url": null
+    },
+    "ov-40c45b23-5cf": {
+      "facts": {
+        "Address": null,
+        "Elevation": "2,142 ft"
+      }
+    },
     "wallenpaupack-brewing-company-979366351": {
       "checked": "2026-11-27",
       "checkedNote": "Description and the details listed here checked online; not a site visit. Confirm seasonal and holiday changes.",
@@ -431,24 +462,26 @@
       ]
     },
     "ov-d0966c87-9bc": {
-      "checked": "2026-11-27",
-      "checkedNote": "Description and the details listed here checked online; not a site visit. Confirm seasonal and holiday changes.",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
       "sources": [
         {
-          "name": "Official source",
-          "url": "https://www.1stklas.com/"
+          "url": "https://www.1stklas.com/--hours",
+          "name": "Business website"
         }
       ],
       "blurb": "Marina and boat dealer in Tafton.",
-      "url": "https://www.1stklas.com/",
+      "url": "https://www.1stklas.com/--hours",
       "facts": {
         "Address": "387 Route 507, Tafton",
-        "Phone": "570-226-6276"
+        "Phone": "570-226-6276",
+        "Hours": "Mo-Tu 08:30-17:00; We off; Th-Sa 08:30-17:00; Su 09:00-16:00"
       },
       "keywords": [
         "marina",
         "boat"
-      ]
+      ],
+      "zip": "18464"
     },
     "ov-9bec8a65-864": {
       "checked": "2026-11-27",
@@ -831,17 +864,6 @@
       ],
       "url": "https://honesdaleborough.com/departments-and-services/park-rules/the-tony-and-marie-berris-memorial-park/"
     },
-    "ov-6128533d-557": {
-      "checked": "2026-12-10",
-      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
-      "sources": [
-        {
-          "name": "Official website",
-          "url": "https://waynecountyfair.com/"
-        }
-      ],
-      "url": "https://waynecountyfair.com/"
-    },
     "woodloch-pines-resort-5739918293": {
       "checked": "2026-12-10",
       "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
@@ -881,12 +903,994 @@
         }
       ],
       "checkedNote": "Source from the lake beer and wine trail. Confirm hours with the winery."
+    },
+    "ov-97cd6a86-7ef": {
+      "facts": {
+        "Address": "707 PA-739, Lords Valley"
+      },
+      "dlat": 41.344859,
+      "dlon": -75.042369,
+      "url": null
+    },
+    "ov-5027fa5f-7b5": {
+      "facts": {
+        "Address": "2531 US-6, Hawley"
+      },
+      "keywords": [
+        "Deli Central"
+      ]
+    },
+    "ov-af72a819-456": {
+      "url": null,
+      "zip": "18453",
+      "keywords": [
+        "Red School House"
+      ]
+    },
+    "ov-a6b9e406-bbf": {
+      "facts": {
+        "Address": "229 Mt Cobb Hwy, Hamlin"
+      },
+      "url": null
+    },
+    "ov-66dae442-824": {
+      "facts": {
+        "Phone": null,
+        "Address": "1114 Texas Palmyra Hwy Ste 153, Honesdale"
+      },
+      "url": "https://trashcansunlimited.com/",
+      "kind": "Online retailer",
+      "notice": "Online retailer. Confirm pickup availability before making a trip."
+    },
+    "ov-f37aaed1-24f": {
+      "facts": {
+        "Address": "454 Hamlin Highway, Hamlin"
+      },
+      "name": "Weis Markets",
+      "kind": "Grocery store",
+      "url": "https://www.weismarkets.com/stores",
+      "notice": "Confirm this location before visiting. There is also a Weis Markets at 589 Hamlin Highway."
+    },
+    "ov-f72662e3-032": {
+      "name": "Hawley Market IGA",
+      "url": null
+    },
+    "507-country-store-13315298458": {
+      "name": "507 Country Store"
+    },
+    "ov-a9d0806e-e87": {
+      "name": "James Manning House",
+      "url": null
+    },
+    "dick-nancy-eales-preserve-at-moosic-mountain-21607290": {
+      "url": "https://www.nature.org/en-us/get-involved/how-to-help/places-we-protect/dick-and-nancy-eales-preserve-at-moosic-mount/"
+    },
+    "ov-f283e4b6-1e5": {
+      "url": null
+    },
+    "ov-38a85aeb-e81": {
+      "url": null
+    },
+    "ov-d29f4d65-7e0": {
+      "url": null
+    },
+    "ov-3df7f938-84c": {
+      "url": null
+    },
+    "ov-8efd2e94-565": {
+      "url": null
+    },
+    "ov-e94dce04-00e": {
+      "facts": {
+        "Address": "1415 North Main Street, Honesdale",
+        "Phone": "570-253-4533"
+      },
+      "url": "https://wayneonmain.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://wayneonmain.com/",
+          "name": "Business website"
+        }
+      ],
+      "name": "Wayne on Main",
+      "kind": "Bed and breakfast",
+      "zip": "18431",
+      "keywords": [
+        "Harvest Inn Bed & Breakfast"
+      ]
+    },
+    "ov-50058e16-ffe": {
+      "facts": {
+        "Address": "103 Tauschman Rd, Greentown",
+        "Phone": "610-472-9455"
+      },
+      "url": "https://staytherex.com/contact/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://staytherex.com/contact/",
+          "name": "Business website"
+        }
+      ],
+      "zip": "18426",
+      "keywords": [
+        "Tauschmans Motel"
+      ]
+    },
+    "ov-580d45ae-058": {
+      "url": "https://moseysroadhouse.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://moseysroadhouse.com/",
+          "name": "Business website"
+        }
+      ],
+      "keywords": [
+        "Ranch House"
+      ]
+    },
+    "ov-b4415244-5f4": {
+      "url": "https://palermos-pizzacom.godaddysites.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://palermos-pizzacom.godaddysites.com/",
+          "name": "Business website"
+        }
+      ],
+      "zip": "18436",
+      "keywords": [
+        "Trios Restaurant"
+      ]
+    },
+    "honesdale-pocono-koa-1236539027": {
+      "facts": {
+        "Address": "50 Countryside Lane, Honesdale",
+        "Phone": "570-253-0424"
+      },
+      "url": "https://koa.com/campgrounds/honesdale-pocono/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://koa.com/campgrounds/honesdale-pocono/",
+          "name": "Business website"
+        }
+      ],
+      "zip": "18431",
+      "notice": "For RV arrivals, follow the campground’s published driving directions."
+    },
+    "the-summit-restaurant-and-bar-198639311": {
+      "facts": {
+        "Address": "196 Karl Hope Boulevard, Lackawaxen",
+        "Phone": "570-685-1173"
+      },
+      "url": "https://www.summitrestaurant.net/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.summitrestaurant.net/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-718e628b-61e": {
+      "url": "https://locations.baskinrobbins.com/pa/honesdale/1181-texas-palmyra-highway-337322-br",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://locations.baskinrobbins.com/pa/honesdale/1181-texas-palmyra-highway-337322-br",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-245abd95-1fe": {
+      "url": "https://blackandbrasscoffee.com",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://blackandbrasscoffee.com",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-55645d60-0f2": {
+      "url": "https://www.bluethumbblueberries.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.bluethumbblueberries.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-fec16c9c-837": {
+      "url": "https://brookvalleyfarmpa.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://brookvalleyfarmpa.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-8d882d02-98f": {
+      "url": "https://calkinscreamery.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://calkinscreamery.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-f87ae7cf-c14": {
+      "url": "https://www.camptowanda.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.camptowanda.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-f922f4fe-c0c": {
+      "url": "https://caprimarine.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://caprimarine.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "carini-brick-oven-cafe-7836352315": {
+      "url": "https://carinibrickoven.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://carinibrickoven.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-0b32946f-624": {
+      "url": "https://cherryridgecampsites.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://cherryridgecampsites.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-f69c80f1-be2": {
+      "url": "https://chinacastlehonesdale.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://chinacastlehonesdale.com/",
+          "name": "Business website"
+        }
+      ],
+      "facts": {
+        "Hours": "We-Mo 11:00-21:30; Tu off"
+      }
+    },
+    "ov-a2540fe8-4ed": {
+      "url": "https://www.derjaegeruniquedining.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.derjaegeruniquedining.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-f8a6f73c-19d": {
+      "url": "https://driftwoodcovemarina.com/site/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://driftwoodcovemarina.com/site/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-cd72d0d6-561": {
+      "url": "https://www.ekelloggbandb.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.ekelloggbandb.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-dc0124b5-d86": {
+      "url": "https://www.elegantehonesdale.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.elegantehonesdale.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-761e3405-3a0": {
+      "url": "https://elementscafepa.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://elementscafepa.com/",
+          "name": "Business website"
+        }
+      ],
+      "facts": {
+        "Hours": "Th-Mo 08:00-15:00; Tu-We off"
+      }
+    },
+    "ov-9778315f-ab2": {
+      "url": "https://www.fourseasonsforfun.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.fourseasonsforfun.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-c41fe5c1-8dd": {
+      "url": "https://www.franksplacesimpson.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.franksplacesimpson.com/",
+          "name": "Business website"
+        }
+      ],
+      "facts": {
+        "Hours": "Mo 11:00-21:00; Tu off; We-Sa 11:00-21:00; Su 12:00-21:00"
+      }
+    },
+    "ov-d9e01c51-d9b": {
+      "url": "https://poconoboatclub.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://poconoboatclub.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-a3de0a6c-d94": {
+      "url": "https://gdsfair.org/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://gdsfair.org/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-371b63c6-169": {
+      "url": "https://harmonyinthewoods.org/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://harmonyinthewoods.org/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-7667c49e-6f5": {
+      "url": "https://www.heartyhillfarm.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.heartyhillfarm.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-e4fb8cc5-aca": {
+      "url": "https://www.hideoutassoc.com/Amenities/Golf/Golf_Course",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.hideoutassoc.com/Amenities/Golf/Golf_Course",
+          "name": "Business website"
+        }
+      ]
+    },
+    "honesdale-golf-club-432624706": {
+      "url": "https://honesdalegc.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://honesdalegc.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-e934607e-759": {
+      "url": "https://jagsonmain.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://jagsonmain.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-cc2c116c-bfd": {
+      "url": "https://www.journeysendfarm.org/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.journeysendfarm.org/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "keen-lake-camping-and-cottage-resort-7916522871": {
+      "url": "https://keenlake.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://keenlake.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-2f8e82df-4e5": {
+      "url": "https://labyrinthgardenpa.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://labyrinthgardenpa.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-4d8041bc-4c8": {
+      "url": "https://www.campbrynmawr.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.campbrynmawr.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-6b7407f1-e2c": {
+      "url": "https://www.lakelynlodge.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.lakelynlodge.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-5d3e21c5-239": {
+      "url": "https://lukans.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://lukans.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-09fd5269-167": {
+      "url": "https://www.maplehillfarmsyrup.com",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.maplehillfarmsyrup.com",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-32d7f5b0-b20": {
+      "url": "https://masthope.org/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://masthope.org/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-e3b1e91d-537": {
+      "url": "https://moshava.org/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://moshava.org/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-2504add0-108": {
+      "url": "https://www.nativehonesdale.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.nativehonesdale.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-faa3c5ff-2fa": {
+      "url": "https://www.naturalwoodframes.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.naturalwoodframes.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-91ef4002-a9d": {
+      "url": "https://www.newwavemarinepa.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.newwavemarinepa.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-2efafd25-fea": {
+      "url": "https://plmotelrooms.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://plmotelrooms.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-3549c7a4-e87": {
+      "url": "https://www.parailbike.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.parailbike.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-a091143b-376": {
+      "url": "https://www.pieroshamlin.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.pieroshamlin.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-cb132398-c9a": {
+      "url": "https://www.ponderosapinesfamilycampground.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.ponderosapinesfamilycampground.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-c50a1a7e-7b4": {
+      "url": "https://rplace590.com/nsite/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://rplace590.com/nsite/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-1a00f57a-f69": {
+      "url": "https://ravynrobynitalian.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://ravynrobynitalian.com/",
+          "name": "Business website"
+        }
+      ],
+      "facts": {
+        "Hours": "Mo-Su 11:30-15:00; Th-Mo 11:30-15:00,16:00-22:00"
+      }
+    },
+    "ov-dedfa8a0-a0d": {
+      "url": "https://www.ritasice.com/location/ritas-of-hawley-pa/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.ritasice.com/location/ritas-of-hawley-pa/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-854f97f3-c65": {
+      "url": "https://www.rubberduckieboatrentals.com",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.rubberduckieboatrentals.com",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-24ef908c-994": {
+      "url": "https://safarifarmpettingzoo.com/web/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://safarifarmpettingzoo.com/web/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-d2a473e8-f96": {
+      "url": "https://scarfallotos.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://scarfallotos.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-b934f9b8-e41": {
+      "url": "https://www.stonehavenhill.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.stonehavenhill.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-338be193-e24": {
+      "url": "https://summitcamp.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://summitcamp.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-fadb379b-186": {
+      "url": "https://mustardseedwaymart.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://mustardseedwaymart.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-16939773-bb1": {
+      "url": "https://thenelstragallery.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://thenelstragallery.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "the-newfoundland-hotel-6139566574": {
+      "url": "https://www.thenewfoundlandhotel.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.thenewfoundlandhotel.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-ffb25bff-9fe": {
+      "url": "https://paupackblueberryfarm.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://paupackblueberryfarm.com/",
+          "name": "Business website"
+        }
+      ],
+      "facts": {
+        "Address": "184 Gumbletown Rd, Paupack"
+      },
+      "zip": "18451"
+    },
+    "ov-65896025-d3b": {
+      "url": "https://threepinescampground.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://threepinescampground.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-54745272-3f9": {
+      "url": "https://trailsendcamp.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://trailsendcamp.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-ca0e8224-bea": {
+      "url": "https://delawarehighlands.org/vsnr/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://delawarehighlands.org/vsnr/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-0f0b5bab-48e": {
+      "url": "https://wakeinthewoods.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://wakeinthewoods.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-43a4bdb6-645": {
+      "url": "https://wallenpaupackhistorical.org/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://wallenpaupackhistorical.org/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-6cb159c0-8c7": {
+      "url": "https://wallenpaupackboattour.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://wallenpaupackboattour.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-9ddbf6ea-dec": {
+      "url": "https://www.thewayneinn.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "https://www.thewayneinn.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-01741141-287": {
+      "facts": {
+        "Hours": "Tu-Sa 09:00-17:00; Su-Mo off"
+      },
+      "url": "http://www.sweetsensationcakes.com/",
+      "checked": "2026-12-16",
+      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "sources": [
+        {
+          "url": "http://www.sweetsensationcakes.com/",
+          "name": "Business website"
+        }
+      ]
+    },
+    "ov-94ac10d1-f47": {
+      "kind": "Title services",
+      "cat": "shops"
+    },
+    "wayne-county-fairgrounds-1301636507": {
+      "kind": "Fairgrounds",
+      "facts": {
+        "Address": "270 Miller Drive, Honesdale",
+        "Phone": "570-253-2942"
+      },
+      "url": "https://waynecountyfair.com/",
+      "zip": "18431",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Fairground directions",
+          "url": "https://waynecountyfair.com/site/hours/"
+        }
+      ]
+    },
+    "ov-abc591a2-0f7": {
+      "facts": {
+        "Address": "403 Belmont Street, Waymart"
+      }
+    },
+    "ov-fe08e0f3-6e5": {
+      "facts": {
+        "Address": "1042 Main Street, Newfoundland"
+      }
+    },
+    "ov-8dc9f930-1e8": {
+      "facts": {
+        "Address": "1201 Mount Cobb Road, Lake Ariel"
+      }
+    },
+    "ov-6f6ae642-ed4": {
+      "facts": {
+        "Address": "Exit 26 I-84, Tafton"
+      }
+    },
+    "ov-c818a082-fb7": {
+      "facts": {
+        "Address": "637 Roosevelt Highway, Waymart"
+      }
+    },
+    "ov-77b59afc-570": {
+      "facts": {
+        "Address": "1223 Main Street, Honesdale"
+      }
+    },
+    "ov-590e3f92-d5f": {
+      "facts": {
+        "Address": "1446 Lake Ariel Hwy, Lake Ariel"
+      }
     }
   },
   "pageAliases": {
     "hopping-eagle-brewing-company-hawley": "ov-9ff88f25-004",
     "irving-cliff-brewery": "ov-f69f9f1e-01e",
     "three-hammers-winery-wine-lounge-on-main": "ov-4a380575-0e3",
-    "papas-primo-pizza": "ov-f249b4c7-489"
-  }
+    "papas-primo-pizza": "ov-f249b4c7-489",
+    "deli-central": "ov-5027fa5f-7b5",
+    "kampgrounds-of-america": "honesdale-pocono-koa-1236539027",
+    "ranch-house": "ov-580d45ae-058",
+    "trios-restaurant": "ov-b4415244-5f4",
+    "tauschmans-motel": "ov-50058e16-ffe",
+    "red-school-house": "ov-af72a819-456",
+    "summit-restaurant-and-grill-room": "the-summit-restaurant-and-bar-198639311",
+    "harvest-inn-bed-and-breakfast": "ov-e94dce04-00e",
+    "1st-klas-marina-tafton": "ov-d0966c87-9bc",
+    "wayne-county-fair-grounds": "wayne-county-fairgrounds-1301636507"
+  },
+  "retired": {
+    "ov-af4fbac9-1c5": {
+      "name": "The Art Factory of White Mills",
+      "reason": "The gallery has closed, according to its website.",
+      "slug": "the-art-factory-of-white-mills",
+      "source": "https://theartfactoryofwhitemills.com/"
+    },
+    "ov-93b9b2a9-5a6": {
+      "name": "Holley Ross Pottery",
+      "reason": "This pottery shop closed in October 2022.",
+      "source": "https://wnep.com/article/news/local/pike-county/holley-ross-pottery-close-end-october-business-pike-county-greene-township-christine-piazzi-janet-gilpin-cresco/523-8077af71-d669-4e19-ad1b-4eeacc41b3af"
+    },
+    "map-5742391279": {
+      "name": "map",
+      "reason": "Map information point, not a shop."
+    },
+    "map-box-5742365614": {
+      "name": "map box",
+      "reason": "Map information point, not a shop."
+    },
+    "ov-39d6909a-278": {
+      "name": "3 Loads of Stone",
+      "reason": "We could not verify a public movie theater at this location.",
+      "slug": "3-loads-of-stone"
+    },
+    "ov-94ac10d1-f47": {
+      "name": "Arbor Abstracting Corp",
+      "reason": "This listing was incorrectly categorized as lodging. It provides title services.",
+      "slug": "arbor-abstracting-corp",
+      "keepPin": true
+    }
+  },
+  "additional": [
+    {
+      "id": "the-cooperage-project",
+      "name": "The Cooperage Project",
+      "cat": "nature",
+      "kind": "Music venue",
+      "dlat": 41.57515,
+      "dlon": -75.25726,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "1030 Main Street, Honesdale"
+        ],
+        [
+          "Phone",
+          "570-253-2020"
+        ]
+      ],
+      "url": "https://thecooperageproject.org/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Venue information",
+          "url": "https://thecooperageproject.org/connect/rent-the-cooperage/"
+        }
+      ]
+    }
+  ]
 }

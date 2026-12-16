@@ -19,6 +19,10 @@ venues = {
     'Silver Birches':'silver-birches',
     'The Waterfront at Silver Birches':'silver-birches',
     '1st Klas Marina':'1st-klas-marina',
+    'The Cooperage':'the-cooperage-project',
+    'The Cooperage Project':'the-cooperage-project',
+    'Wayne County Fairgrounds':'wayne-county-fairgrounds',
+    'GDS Fairgrounds':'greene-dreher-sterling-fair',
     'Lacawac Sanctuary':'lacawac-sanctuary',
     'Lacawac Sanctuary Visitor Center':'lacawac-sanctuary',
     'Chatlos Environmental Education Center, Lacawac Sanctuary':'lacawac-sanctuary',
@@ -108,6 +112,8 @@ types = {'Pub':'BarOrPub','Bar':'BarOrPub','Brewpub':'Brewery','Cafe':'CafeOrCof
          'Ice cream shop':'IceCreamShop','Fast food restaurant':'FastFoodRestaurant','Quick bite':'FastFoodRestaurant',
          'Bed and breakfast':'BedAndBreakfast','Golf course':'GolfCourse','Marina':'LocalBusiness','Art gallery':'ArtGallery',
          'Amusement park':'AmusementPark','Music venue':'MusicVenue','Grocery store':'GroceryStore','Pharmacy':'Pharmacy',
+         'Florist':'Florist','Jewelry store':'JewelryStore','Bicycle shop':'BikeStore','Auto parts store':'AutoPartsStore',
+         'Gas station':'GasStation','Travel agency':'TravelAgency','Furniture store':'FurnitureStore',
          'Hardware store':'HardwareStore','Self storage':'SelfStorage','Veterinary clinic':'VeterinaryCare',
          'Septic service':'HomeAndConstructionBusiness','Cleaning and restoration':'HomeAndConstructionBusiness',
          'History museum':'Museum','Nature reserve':'Park','Recreational vehicle dealer':'AutoDealer'}
@@ -194,7 +200,7 @@ def render_profile(p, rows, pk, ph, galh):
     art = f'''<figure class="portrait"><img src="{e(ph["src"])}" alt="{e(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a></figure>''' if ph else ''
     park = ''.join(f'<p>{e(l)}</p>' for l in (pk or {}).get('lines', []))
     if pk: park += f'<a href="/?park={e(pk["id"])}">{e(pk.get("button","A closer look"))}</a>'
-    body = f'''<article class="profile" data-id="{e(p['id'])}">
+    body = f'''<article class="profile" data-id="{e(p['id'])}" data-previous-ids="{e(json.dumps([k for k,v in DETAILS['redirects'].items() if v==p['id']]))}">
 <div class="eyebrow">{city_link} &nbsp; / &nbsp; <a href="{category_url}">{e(kind)}</a></div>
 <h1>{e(name)}</h1>{f'<p>{e(line)}</p>' if line else ''}
 {f'<p class="notice"><strong>{e(p["notice"])}</strong></p>' if p.get("notice") else ''}

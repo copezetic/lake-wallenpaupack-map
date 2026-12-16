@@ -1,5 +1,5 @@
 import {openNow} from './hours.js';
-import {cleanTrip, parseTrip, searchEntries} from './discovery.js?v=2';
+import {cleanTrip, parseTrip, searchEntries} from './discovery.js?v=3';
 export function initVisitor(c) {
   const {D,CATS,hooks,panel,esc,openSheet,openPlace,flyTo,say,share,pinEls,getOrigin,hidden,setSearchIds,LITE} = c;
   const ids = new Set(D.pois.map(p=>p.id)), byId = new Map(D.pois.map(p=>[p.id,p]));
@@ -24,10 +24,10 @@ export function initVisitor(c) {
   document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))closeMenus();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus();});
   // On a phone the ideas sheet covers the lower screen, where a menu choice shows its list: put the sheet away first.
-  menu.addEventListener('click',e=>{if(innerWidth<=760&&document.body.classList.contains('vg-open')&&e.target.closest('button.chip'))document.getElementById('vgMin')?.click();},true);
+  menu.addEventListener('click',e=>{if(document.body.classList.contains('vg-open')&&e.target.closest('button.chip'))document.getElementById('vgMin')?.click();},true);
   function button(text,group,fn){const b=document.createElement('button');b.className='chip';b.textContent=text;b.onclick=()=>{closeMenus();fn();};groups[group].append(b);return b;}
   const catChips=new Map();
-  const clearCollection=()=>{resetList();mapFilter=false;collectionBack=null;setSearchIds(null);pinEls.forEach(el=>el.classList.remove('collection-pin'));};
+  const clearCollection=()=>{hooks.endLayer?.();resetList();mapFilter=false;collectionBack=null;setSearchIds(null);pinEls.forEach(el=>el.classList.remove('collection-pin'));};
   function setCats(only){
     for(const k of Object.keys(CATS)) only&&k!==only ? hidden.add(k) : hidden.delete(k);
     catChips.forEach((b,k)=>b.setAttribute('aria-pressed',String(!hidden.has(k))));
@@ -39,15 +39,18 @@ export function initVisitor(c) {
   const BACK=' Choose All places in the Map menu to bring the rest back.';
   // One category also opens its list of names, so nobody has to tap unnamed dots to find out what they are.
   function catSheet(k){
+    setSearchIds(null);
     const loc=c.hasLocation(), o=getOrigin(), ps=D.pois.filter(p=>p.cat===k).map(p=>({p,d:Math.hypot(p.x-o[0],p.z-o[1])}));
     ps.sort(loc?(a,b)=>a.d-b.d:(a,b)=>a.p.name.localeCompare(b.p.name)); mapFilter=true; collectionBack=()=>catSheet(k);
     openSheet('On the map',`${CATS[k].label} · ${ps.length}`,`<p>${loc?'Nearest to you first.':'Listed A to Z.'} Tap a name to go to it on the map.</p><input id="catFind" type="search" aria-label="Narrow this list" placeholder="Narrow the list: pizza, Hawley…" style="width:100%;box-sizing:border-box"><div class="acts"><button class="btn" id="catAll">Show all places</button></div><div class="plist cat">${ps.map(e=>`<button data-poi="${esc(e.p.id)}">${esc(e.p.name)}<small>${esc([e.p.kind,town(e.p),loc?(e.d/1609.34).toFixed(1)+' mi':''].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`);
     panel.querySelector('#catAll').onclick=()=>{c.closePanel();showAll();};
-    panel.querySelector('#catFind').oninput=e=>{const q=e.target.value.trim().toLowerCase();panel.querySelectorAll('.plist.cat button').forEach(b=>b.hidden=!!q&&!b.textContent.toLowerCase().includes(q));};
+    panel.querySelector('#catFind').oninput=e=>{const q=e.target.value.trim().toLowerCase();const shown=new Set();
+      panel.querySelectorAll('.plist.cat button').forEach(b=>{b.hidden=!!q&&!b.textContent.toLowerCase().includes(q);if(!b.hidden)shown.add(b.dataset.poi);});
+      setSearchIds(q?shown:null);if(shown.size)hooks.frame([...shown].map(id=>byId.get(id)));};
   }
-  function showCat(k){ if(!CATS[k])return; clearCollection(); setCats(k); c.closePanel?.(); catSheet(k); hooks.frame?.(D.pois.filter(p=>p.cat===k)); say('Showing '+CATS[k].label+' only.'+BACK); }
+  function showCat(k){ if(!CATS[k])return; hooks.leaveCommunity(); clearCollection(); setCats(k); c.closePanel?.(); catSheet(k); hooks.frame?.(D.pois.filter(p=>p.cat===k)); say('Showing '+CATS[k].label+' only.'+BACK); }
   function showPins(ids){ const ps=ids.map(id=>D.pois.find(p=>p.id===id)).filter(Boolean); if(!ps.length)return; setCats(null); hooks.showCollection(ps.map(p=>p.id),null); c.closePanel?.(); hooks.frame?.(ps); say('Showing '+ps.length+(ps.length===1?' place.':' places.')+BACK); }
-  function showAll(){ clearCollection(); setCats(null); hooks.frame?.(null); say('Showing every kind of place.'); }
+  function showAll(){ hooks.leaveCommunity(); c.closePanel(); clearCollection(); setCats(null); hooks.frame?.(null); say('Showing every kind of place.'); }
   function move(b){
     if(b.dataset.grouped) return; b.dataset.grouped='true';
     const label=b.textContent.trim(); const group = b.dataset.menu || (/^(Traffic|Weather|\d+°|Conditions|Forecast)/.test(label)|| b.title==='Weather at the lake' ? 'conditions' : /^(Ride|Sound|Time & season|About)$/.test(label) ? 'experience'
@@ -57,25 +60,23 @@ export function initVisitor(c) {
     b.classList.replace('hbtn','chip'); if(label==='Market') b.textContent='Real estate market'; if(b.id==='bEvents') b.textContent='Events calendar';
     if(b.id==='bInfo') groups.experience.append(b); else groups[group].append(b);
     if(group==='cats'){ const k=Object.keys(CATS).find(k=>CATS[k].label===label); if(k){ catChips.set(k,b);      // one category at a time: choosing one shows only its pins; choosing it again brings them all back
-      b.onclick=()=>{ clearCollection(); setCats(hidden.size===Object.keys(CATS).length-1&&!hidden.has(k)?null:k); }; } }
+      b.onclick=()=>{ closeMenus(); hidden.size===Object.keys(CATS).length-1&&!hidden.has(k)?showAll():showCat(k); }; } }
     b.addEventListener('click',()=>{if(!b.hasAttribute('aria-pressed'))closeMenus();});
-    b.addEventListener('click',()=>setTimeout(()=>overview(b),90));
   }
-  // Choosing something in Explore also moves the map: to the places it is about, or back to the whole lake.
-  const STILL=/^(Live music|Real estate market|Market|Utilities|Find by|Day plans|Take the tour|About|Homes for sale|Open houses|Essentials|Getting here)/, STOCK=new Set(['Grocery store']), DRINK=new Set(['Beer distributor','Wine and spirits store']);
-  function overview(b){
-    if(!hooks.frame||hooks.flying?.()||b.id==='bInfo')return; const label=b.textContent.trim();
-    if(!b.classList.contains('sky')&&b.hasAttribute('aria-pressed')){ if(b.getAttribute('aria-pressed')!=='true')return; if(!hidden.size)return hooks.frame(null); const k=Object.keys(CATS).find(k=>CATS[k].label===label); if(k)hooks.frame(D.pois.filter(p=>p.cat===k)); return; }
-    if(STILL.test(label))return;
-    if(/^Gas/.test(label))return hooks.frame(D.pois.filter(p=>p.kind==='Gas station'||p.kind==='Fuel'));
-    if(/^Groceries/.test(label))return hooks.frame(D.pois.filter(p=>STOCK.has(p.kind)));
-    if(/^Beer, wine/.test(label))return hooks.frame(D.pois.filter(p=>DRINK.has(p.kind)));
-    if(/^Towns/.test(label))return;
-    hooks.frame(null);
-  }
+  // The sheet that owns the data also owns its markers and camera.
+  // Never reframe a delayed click based on the English button text.
+  hooks.resetView=()=>{clearCollection();setCats(null);};
+  menu.addEventListener('click',e=>{
+    const b=e.target.closest('button.chip');
+    if(!b || groups.cats.contains(b) || groups.experience.contains(b) || groups.conditions.contains(b))return;
+    hooks.navigation=(hooks.navigation||0)+1;
+    hooks.leaveCommunity();
+    if(b.dataset.homesToggle && !hooks.market && !document.body.classList.contains('map-layer'))return;
+    hooks.resetView();
+  },true);
   fetch('nav.json').then(r=>r.ok?r.json():null).then(g=>{ if(!g)return;
     for(const m of g.menu){const box=document.getElementById(m.k+'Links'); if(!box)continue;
-      for(const [title,href] of m.items){const a=document.createElement('a');a.className='chip';a.href=href;a.textContent=title;box.append(a);}}
+      for(const [title,href] of m.items){const a=document.createElement('a');a.className='chip';a.href=href;a.textContent=title==='Real estate market'?'Market history and trends':title;box.append(a);}}
   }).catch(()=>{});
   ['bFish','bEvents','bComs','bInfo'].forEach(id=>move(document.getElementById(id)));
   const chips=document.getElementById('chips');
@@ -95,7 +96,13 @@ export function initVisitor(c) {
   }
   button('Browse places','explore',()=>listSheet());
   button('Show all map pins','explore',showAll);
-  hooks.showCollection=(placeIds,back)=>{resetList();mapFilter=true;collectionBack=back;setSearchIds(new Set(placeIds));pinEls.forEach((el,id)=>el.classList.toggle('collection-pin',placeIds.includes(id)));};
+  hooks.showCollection=(placeIds,back)=>{
+    hooks.resetView();
+    const selected=new Set(placeIds.map(id=>D.redirects[id]||id).filter(id=>ids.has(id)));
+    mapFilter=true;collectionBack=back;setSearchIds(selected);
+    pinEls.forEach((el,id)=>el.classList.toggle('collection-pin',selected.has(id)));
+    if(selected.size)hooks.frame([...selected].map(id=>byId.get(id)));
+  };
   button('Save for offline','experience',offlineSheet);
   button(LITE?'Use full detail':'Use lightweight mode','experience',()=>{const q=new URLSearchParams(location.search);q.set('lite',LITE?'0':'1');try{localStorage.setItem('wally-lite',LITE?'0':'1');}catch{}location.search=q.toString();});
   const weekend=document.getElementById('myWeekend');weekend.onclick=()=>{closeMenus();tripSheet();};
@@ -134,6 +141,7 @@ export function initVisitor(c) {
   }
   hooks.searchList=query=>listSheet(query);
   function listSheet(query=searchText){
+    if(!browsing && !hidden.size) clearCollection();
     if(document.body.classList.contains('vg-open'))G('vgMin')?.click();
     if(!browsing){
       listOrigin=getOrigin();

@@ -241,7 +241,11 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
       `<p class="fine">Collected from the organisers' own pages${EV.updated ? ', last checked ' + fmt(EV.updated, {month: 'long', day: 'numeric', year: 'numeric'}) : ''}. Dates and times change: check with the organiser before you go.</p>`);
     panel.querySelectorAll('button[data-ev]').forEach(b => b.onclick = () => { const e = list[+b.dataset.ev], [x, z] = toXZ(e.lat, e.lon); flyTo(x, z, 2600); });
     panel.querySelectorAll('button[data-mk]').forEach(b => b.onclick = () => { const m = mk[+b.dataset.mk], s = m.nx || m.k.seasons[0], [x, z] = toXZ(s.lat, s.lon); flyTo(x, z, 2600); });
-    const sb = panel.querySelector('button[data-stands]'); if (sb) sb.onclick = () => c.frame && c.frame(stands);
+    c.hooks.mapRows?.('[data-mk],[data-ev]',b=>{
+      const m=mk[+b.dataset.mk],e=m?(m.nx||m.k.seasons[0]):list[+b.dataset.ev];
+      const [x,z]=toXZ(e.lat,e.lon);return {x,z};
+    });
+    const sb = panel.querySelector('button[data-stands]'); if (sb) sb.onclick = () => { openSheet('On the map','Farm stands and markets','<div class="plist">'+stands.map(p=>`<button data-poi="${esc(p.id)}">${esc(p.name)}</button>`).join('')+'</div>'); c.hooks.showCollection(stands.map(p=>p.id),eventsSheet); };
   }
   const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const stands = (D.pois || []).filter(p => p.kind === 'Farmers market');
@@ -291,6 +295,9 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
       `<p class="fine">Collected by hand from the venues' own pages${MU.updated ? ', last checked ' + fmt(MU.updated, {month: 'long', day: 'numeric', year: 'numeric'}) : ''}. Many bars only post on social media, so this is not every gig. Line-ups change: check with the venue before you go.</p>
        <p class="fine">Run a venue? <a href="mailto:info@wallymap.com?subject=Live%20music%20at%20our%20venue">Send your schedule</a> and it goes on the map.</p>`);
     panel.querySelectorAll('button[data-gig]').forEach(b => b.onclick = () => { const g = list[+b.dataset.gig], [x, z] = toXZ(g.lat, g.lon); flyTo(x, z, 2600); });
+    c.hooks.mapRows?.('[data-gig]',b=>{
+      const g=list[+b.dataset.gig],[x,z]=toXZ(g.lat,g.lon);return {x,z};
+    });
   }
   fetch('music.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : MU).then(j => { MU = j; if (!gigs().length) return;
     const b = document.createElement('button'); b.className = 'chip'; b.textContent = 'Live music'; b.onclick = musicSheet; chips.append(b);

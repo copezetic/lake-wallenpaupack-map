@@ -40,3 +40,17 @@ export function applyPlaceDetails(D, details) {
   }
   return replacements;
 }
+
+// Keep tap targets separate. Relocated labels get a leader back to the actual point.
+export function markerPosition(x,y,used,bounds){
+  const [left,top,right,bottom]=bounds;
+  const fits=(a,b)=>a>=left&&b>=top&&a<=right&&b<=bottom&&!used.some(([u,v])=>(a-u)**2+(b-v)**2<32**2);
+  if(fits(x,y))return [x,y];
+  const cx=Math.max(left,Math.min(right,x)),cy=Math.max(top,Math.min(bottom,y));
+  if(fits(cx,cy))return [cx,cy];
+  for(let ring=1;ring<=6;ring++)for(let n=0;n<ring*8;n++){
+    const angle=n*Math.PI/(ring*4),a=cx+ring*34*Math.cos(angle),b=cy+ring*34*Math.sin(angle);
+    if(fits(a,b))return [a,b];
+  }
+  return [x,y];
+}

@@ -36,7 +36,8 @@ def agents_section():
     # the free list: every agent and office in the public map data, in alphabetical order, under the paid spots
     R = (J('realtors') if os.path.exists('../docs/realtors.json') else {}).get('items', [])
     tel = lambda p: (lambda g: f'({g[-10:-7]}) {g[-7:-4]}-{g[-4:]}')(re.sub(r'\D', '', p))
-    _li = lambda r: ('<li><b>' + e(r['n']) + '</b>' + (f'<span class="fm">{e(r["f"])}</span>' if r.get('f') else ('<span>Brokerage not confirmed</span>' if r.get('k') == 'agent' else ''))
+    _office_link = lambda r: (f'<a href="{service_paths[service_key(r)]}">{e(r["n"])}</a>' if r.get('k')=='office' else e(r['n']))
+    _li = lambda r: ('<li><b>' + _office_link(r) + '</b>' + (f'<span class="fm">{e(r["f"])}</span>' if r.get('f') else ('<span>Brokerage not confirmed</span>' if r.get('k') == 'agent' else ''))
                      + '<span>' + e(', '.join(x for x in (r.get('a'), r.get('t')) if x)) + '</span><span>'
                      + ' · '.join(x for x in ((f'<a href="tel:{e(r["ph"])}">{tel(r["ph"])}</a>' if r.get('ph') else ''), (f'<a href="{e(r["url"])}" rel="nofollow noopener">Website</a>' if r.get('url') else '')) if x) + '</span></li>')
     _ag = [r for r in R if r.get('k') == 'agent']; _of = [r for r in R if r.get('k') != 'agent']; _h3 = '<h3 style="margin:1.2em 0 .3em;font-size:26px">'

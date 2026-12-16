@@ -24,12 +24,16 @@
     "ov-6adb58b9-ca6": "ov-a6b9e406-bbf",
     "ov-0c817f27-0bc": "ov-5cbe9edf-02b",
     "ov-98cb0ae0-360": "ov-66dae442-824",
-    "ov-c635d6e1-a85": "ov-f37aaed1-24f",
+    "ov-c635d6e1-a85": "weis-444464839",
     "ryan-s-deli-7831170498": "ov-97cd6a86-7ef",
     "ov-bf7aad88-cd8": "family-dollar-7835181355",
     "the-lake-store-7802372954": "ov-17905178-70b",
     "ov-6128533d-557": "wayne-county-fairgrounds-1301636507",
-    "ov-986520d8-2f9": "ov-c4be09ec-7f9"
+    "ov-986520d8-2f9": "ov-c4be09ec-7f9",
+    "ov-f37aaed1-24f": "weis-444464839",
+    "ov-20ff96fe-0f5": "ov-b1baa4c8-66f",
+    "joe-s-quickmart-440644220": "ov-fe08e0f3-6e5",
+    "ov-adef63fe-00d": "ov-73ac73b2-978"
   },
   "places": {
     "ov-471d5411-9bd": {
@@ -942,15 +946,6 @@
       "kind": "Online retailer",
       "notice": "Online retailer. Confirm pickup availability before making a trip."
     },
-    "ov-f37aaed1-24f": {
-      "facts": {
-        "Address": "454 Hamlin Highway, Hamlin"
-      },
-      "name": "Weis Markets",
-      "kind": "Grocery store",
-      "url": "https://www.weismarkets.com/stores",
-      "notice": "Confirm this location before visiting. There is also a Weis Markets at 589 Hamlin Highway."
-    },
     "ov-f72662e3-032": {
       "name": "Hawley Market IGA",
       "url": null
@@ -1788,7 +1783,8 @@
     "ov-fe08e0f3-6e5": {
       "facts": {
         "Address": "1042 Main Street, Newfoundland"
-      }
+      },
+      "name": "Joe’s Kwik Mart Newfoundland"
     },
     "ov-8dc9f930-1e8": {
       "facts": {
@@ -1814,6 +1810,43 @@
       "facts": {
         "Address": "1446 Lake Ariel Hwy, Lake Ariel"
       }
+    },
+    "ov-5a93625c-c26": {
+      "facts": {
+        "Address": "1023 Main Street, Honesdale"
+      },
+      "url": "https://www.mountpleasantherbary.com/",
+      "checked": "2026-12-16",
+      "sources": [
+        {
+          "name": "Mount Pleasant Herbary",
+          "url": "https://www.mountpleasantherbary.com/"
+        }
+      ],
+      "dlat": 41.575127,
+      "dlon": -75.256729,
+      "kind": "Gift shop"
+    },
+    "ov-b33775bc-9aa": {
+      "facts": {
+        "Address": "564 Bethany Turnpike, Honesdale"
+      },
+      "kind": "Plumbing and heating"
+    },
+    "ov-73ac73b2-978": {
+      "facts": {
+        "Address": "377 PA-590, Lake Ariel"
+      }
+    },
+    "ov-d00311b8-b39": {
+      "kind": "Distribution center",
+      "notice": "Confirm access before visiting. This is a distribution site."
+    },
+    "pines-camground-199581223": {
+      "name": "Pines Campground"
+    },
+    "ov-b38f29e2-603": {
+      "notice": "This map location is approximate. Check the resort address before traveling."
     }
   },
   "pageAliases": {
@@ -1857,11 +1890,17 @@
       "reason": "We could not verify a public movie theater at this location.",
       "slug": "3-loads-of-stone"
     },
-    "ov-94ac10d1-f47": {
-      "name": "Arbor Abstracting Corp",
-      "reason": "This listing was incorrectly categorized as lodging. It provides title services.",
-      "slug": "arbor-abstracting-corp",
-      "keepPin": true
+    "ov-ce57d7ae-00d": {
+      "name": "Kmart",
+      "reason": "Former store at the Route 6 Mall."
+    },
+    "ov-817152d8-238": {
+      "name": "Peebles",
+      "reason": "Former department store name. No current branch confirmed."
+    },
+    "ov-f79f562a-b51": {
+      "name": "Lords Valley Exit On I84 Pennsylvania",
+      "reason": "Highway exit. No separate business identified."
     }
   },
   "additional": [

@@ -57,6 +57,7 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
     styles = weekly.STYLES if signup else ''
     alias = DETAILS.get('pageAliases',{}).get(path[6:-5]) if path.startswith('place/') else None
     canonical = f'place/{slugs[alias]}.html' if alias in slugs else path
+    if path.startswith('service/'): styles += '<link rel="stylesheet" href="/profile.css">'
     if path in retired: styles += '<meta name="robots" content="noindex">'
     elif path != canonical: styles += f'<meta http-equiv="refresh" content="0; url=/{canonical}">'
     elif path.startswith('place/'): styles += '<link rel="stylesheet" href="/profile.css"><script type="module" src="/profile.js"></script>'
@@ -82,22 +83,41 @@ def town(p):
     for k, v in p.get('facts', []):
         if k == 'Address' and ',' in v: return v.rsplit(',', 1)[1].strip()
     return ''
+# Preserve existing page addresses when another branch opens or a pin is renamed.
 slugs = {}
+published = json.load(open('place_urls.json'))
+reserved = set(published.values()) | set(DETAILS.get('pageAliases', {})) | {path[6:-5] for path in retired}
 def slug(p):
-    s = re.sub(r'[^a-z0-9]+', '-', p['name'].lower().replace('&', 'and').replace("'", '')).strip('-')[:60] or 'place'
-    t = re.sub(r'[^a-z0-9]+', '-', town(p).lower()).strip('-')
-    if s in slugs.values() and t: s = f'{s}-{t}'
-    k = s; n = 2
-    while k in slugs.values(): k = f'{s}-{n}'; n += 1
-    slugs[p['id']] = k; return k
-PAGED = [p for p in sorted(POIS, key=lambda p: p['name']) if p['cat'] in PCAT and p.get('facts') and p['name'] not in ('Marina', 'Boat launch', 'Beach')]
-# a place with a picture on file also gets a page, even with no address or phone yet, unless a page already carries its name
-_pics = set().union(*(json.load(open(f))['photos'] for f in ('food_photos.json', 'place_photos.json', 'place_gallery.json')))
-_names = {p['name'].lower() for p in PAGED}
-for p in POIS:
-    if p['cat'] in PCAT and not p.get('facts') and p['id'] in _pics and p['name'].lower() not in _names: p['facts'] = []; PAGED.append(p); _names.add(p['name'].lower())
-PAGED.sort(key=lambda p: p['name'])
-for p in PAGED: slug(p)
+    pid = p['id']
+    if pid in published:
+        slugs[pid] = published[pid]
+        return slugs[pid]
+    def clean(text): return re.sub(r'[^a-z0-9]+', '-',text.lower().replace('&','and').replace("'",'')).strip('-')[:60].strip('-')
+    base = clean(p['name']) or 'place'
+    locality = clean(town(p))
+    if locality and (base in reserved or name_counts[p['name'].casefold()] > 1): base += '-'+locality
+    key = base
+    n = 2
+    while key in reserved:
+        key = f'{base}-{n}'
+        n += 1
+    reserved.add(key)
+    slugs[pid] = key
+    return key
+
+from collections import Counter
+name_counts = Counter(p['name'].casefold() for p in POIS)
+def has_profile(p):
+    # Shops and services follow directory overrides in listings.py. Keep nonbusiness
+    # map features (boat ramps, trail signs, private community facilities) separate.
+    if p['cat'] in ('food','stay'): return True
+    if p['cat'] not in ('water','nature') or p['name'] in ('Marina','Boat launch','Beach'): return False
+    return (p['id'] in published or bool(p.get('facts')) or p['kind'] in ('Golf course','Boat rental','Marina','Arts and entertainment')
+            or (p['kind']=='Farm' and 'Beach' not in p['name']))
+PAGED = sorted((p for p in POIS if has_profile(p)),key=lambda p:p['name'])
+for p in PAGED:
+    p.setdefault('facts',[])
+    slug(p)
 exec(open('listings.py').read())
 PCAT['shops'] = 'Shops and services'
 plink = lambda pid, name=None: (f'<a href="/place/{slugs[pid]}.html">{e(name or BY[pid]["name"])}</a>' if pid in slugs else e(name or ''))
@@ -138,7 +158,7 @@ def _card(p, g=None, note='', extra=''):
     acts = (f'<a href="{e(maph)}">3D map</a>' if maph else '') + (f'<a href="tel:{e(re.sub(r"[^+0-9]", "", f["Phone"]))}">Call</a>' if f.get('Phone') else '') + (f'<a href="{e(p["url"])}" rel="nofollow noopener">{e(p.get("urlw", "Website"))}</a>' if p.get('url') else '')
     geo = f' data-la="{p["dlat"]}" data-lo="{p["dlon"]}" data-x="{p["x"]:.0f}" data-z="{p["z"]:.0f}"' if has else ''
     pcl = 'pic' + (' ph' if ph else '') + ('' if has else ' np')
-    return (f'<li class="fc" id="f-{e(p["id"])}" data-g="{g or ''}" data-t="{e(tw)}" data-n="{e((p["name"] + " " + p["kind"] + " " + f.get("Serves", "") + " " + p.get("sub", "") + " " + tw).lower())}"{geo}{" data-b=1" if p["id"] in _BOAT else ""}>'
+    return (f'<li class="fc" id="f-{e(p["id"])}" data-g="{g or ''}" data-t="{e(tw)}" data-n="{e((p["name"] + " " + p["kind"] + " " + f.get("Serves", "") + " " + f.get("Address", "") + " " + p.get("sub", "") + " " + tw).lower())}"{geo}{" data-b=1" if p["id"] in _BOAT else ""}>'
             + (f'<a class="{pcl}" href="{e(href)}"{rel} tabindex="-1" aria-hidden="true">{pic}</a>' if href else f'<span class="{pcl}">{pic}</span>')
             + f'<div class="bd"><h3>' + (f'<a href="{e(href)}"{rel}>{e(p["name"])}</a>' if href else f'<span>{e(p["name"])}</span>') + f'</h3><p class="k">{e(p["kind"])}{" · " + e(tw) if tw else ""}<span class="dist"></span></p>'
             + (f'<p class="ad">{e(f["Address"])}</p>' if f.get('Address') else '') + (f'<p class="ad">{e(p["sub"])}</p>' if p.get('sub') else '') + (f'<p class="ad">Serves {e(f["Serves"])}</p>' if f.get('Serves') else '') + ('<p class="bt">Arrive by boat</p>' if p['id'] in _BOAT else '')
@@ -152,6 +172,7 @@ if os.path.exists('../docs/market.json'): NAV += [('real-estate', 'Real estate m
 NAV += [('local-businesses', 'Local shops and services'), ('groceries-beer-and-liquor', 'Groceries, beer and liquor'), ('gas-prices', 'Gas prices and stations'), ('utilities-and-services', 'Utilities and services'), ('boat-rentals', 'Boat rentals and tours'), ('waterfront-dining', 'By the water'), ('communities', 'Lake communities'), ('towns', 'Towns')]
 PARKS = {p['poi']: p for p in J('parks')['parks']}
 exec(open('profiles.py').read())
+exec(open('service_pages.py').read())
 for p in PAGED:
     f = dict(p['facts'])
     rows = ''.join(f'<dt>{e(k)}</dt><dd>{e(v)}</dd>' for k,v in p['facts'] if k not in ('Hours','Address'))
@@ -199,7 +220,7 @@ def guide(sl, title, desc, body, mapq='', path=None, top=None, ptitle=None, mapw
     if not path: GDESC[sl] = desc
     page(path or f'guide/{sl}.html', ptitle or f'{title} | Lake Wallenpaupack map', desc, (top(btns) if top else hero(_gimg(sl), 'Guide', title, desc, btns)) + body, kick='', mapb=(mapq, mapw) if mapq else None)
 cat = lambda c, kinds=None: [p for p in PAGED if p['cat'] == c and (kinds is None or p['kind'] in kinds)]
-_marina_call = lambda: cardguide('marinas', 'Marinas on Lake Wallenpaupack', 'Every marina on Lake Wallenpaupack with its address, phone and website, and a traced layout of its docks on the 3D map.', [('marinas', 'Marinas', cat('water', ('Marina',)))], 'Search marinas', _PFINE)
+_marina_call = lambda: cardguide('marinas', 'Marinas on Lake Wallenpaupack', 'Every marina on Lake Wallenpaupack with its address, phone and website, and a traced layout of its docks on the 3D map.', [('marinas', 'Marinas', cat('water', ('Marina',))), ('boat-services', 'Boat dealers and services', cat('water', ('Boat dealer','Boat service')))], 'Search marinas', _PFINE)
 d = J('access'); guide('public-access', 'Public beaches and boat launches on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq=secq(d))
 d = J('dine'); guide('dock-and-dine', 'Dock and dine on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq=secq(d))
 FOODG = [('restaurants', 'Restaurants', ('Restaurant', 'American restaurant', 'Comfort food restaurant', 'Buffet restaurant', 'Seafood restaurant', 'French restaurant', 'German restaurant', 'Polish restaurant', 'Vegan restaurant', 'Vegetarian restaurant', 'Gastropub', 'Food and drink')),
@@ -363,13 +384,14 @@ exec(open('seo_agents.py').read())
 if os.path.exists('../docs/market.json'):
     exec(open('seo_market.py').read())
     exec(open('seo_homes.py').read())       # homes for sale: search links per ZIP code and homes agents send in
-shop_groups = _bykind(additions, [
+shop_groups = _bykind(cat("shops"), [
     ('food-shops', 'Food and groceries', r'(?i)grocer|market|food|cider|butcher|produce|maple'),
     ('health-care','Pharmacies and pet care',r'(?i)pharmacy|veterinary|pet '),
     ('home-garden','Home and garden',r'(?i)furniture|lumber|hardware|garden|nursery|paint|appliance|home goods'),
-    ('auto-travel','Auto and travel',r'(?i)auto|gas station|vehicle|trailer|travel|motor'),
+    ('auto-travel','Auto and travel',r'(?i)auto|gas station|fuel|vehicle|trailer|travel|motor'),
     ('gifts','Gifts, flowers and antiques',r'(?i)gift|flower|antique|florist|jewelry'),
-    ('services','Local services',r'(?i)service|storage|cleaning|restoration|auction')])
+    ('style','Clothing and accessories',r'(?i)clothing|fashion|boutique'),
+    ('services','Local services',r'(?i)service|storage|cleaning|restoration|auction|library|post office|plumbing|real estate')])
 cardguide('local-businesses','Local shops and services near Lake Wallenpaupack',
           'Search local businesses by name, town or type. Get directions, check listed hours or call ahead.',
           shop_groups,'Search shops and services',
@@ -387,7 +409,7 @@ page('guide/index.html', 'Guides to Lake Wallenpaupack | WallyMap', _idesc,
      + '<p class="fine">Lake photographs: ' + '; '.join(f'<a href="{e(c["source"])}" rel="noopener">{e(c["title"])}</a> by {e(c["artist"].split(" from ")[0])}, {e(c["licence"])}' for k, c in _CRD.items() if k in _HIMG) + '.</p>', kick='')
 # drop pages for places that no longer exist
 live = set(URLS) | set(retired) | {'place/'+name+'.html' for name,target in DETAILS.get('pageAliases',{}).items() if target in slugs}
-for f in glob.glob('../docs/place/*.html') + glob.glob('../docs/guide/*.html') + glob.glob('../docs/community/*.html') + glob.glob('../docs/town/*.html'):
+for f in glob.glob('../docs/service/*.html') + glob.glob('../docs/place/*.html') + glob.glob('../docs/guide/*.html') + glob.glob('../docs/community/*.html') + glob.glob('../docs/town/*.html'):
     if f[len('../docs/'):] not in live: os.remove(f)
 # lastmod only moves when a page's own content does: a site that claims every page changed every day is not believed
 _lmf = 'lastmod.json'; _lm = json.load(open(_lmf)) if os.path.exists(_lmf) else {}; _new = {}
@@ -398,5 +420,5 @@ json.dump(_new, open(_lmf, 'w'), indent=0, sort_keys=True)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod></url>\n' + f'<url><loc>{SITE}/visit/</loc><lastmod>{TODAY}</lastmod></url>\n' + ''.join(f'<url><loc>{SITE}/{u.replace("guide/index.html", "guide/")}</loc><lastmod>{_new[u][1]}</lastmod></url>\n' for u in URLS) + '</urlset>\n'
 open('../docs/sitemap.xml', 'w').write(sm); open('../docs/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 json.dump(slugs, open('../docs/place/index.json', 'w'), separators=(',', ':'))
-sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups'], [(q_, 'Quick answer', f'/guide/{s_}.html', 1) for s_, q_, g_ in ANSWERS] + [(r['n'], 'Real estate' + (' · ' + r['t'] if r.get('t') else ''), '/guide/real-estate.html#agents', 2, 'realtor real estate agent') for r in (J('realtors')['items'] if os.path.exists('../docs/realtors.json') else [])]); sitenav.check()
+sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups'], service_search + [(q_, 'Quick answer', f'/guide/{s_}.html', 1) for s_, q_, g_ in ANSWERS] + [(r['n'], 'Real estate' + (' · ' + r['t'] if r.get('t') else ''), '/guide/real-estate.html#agents', 2, 'realtor real estate agent') for r in (J('realtors')['items'] if os.path.exists('../docs/realtors.json') else []) if r['k']=='agent']); sitenav.check()
 print(len(PAGED), 'place pages', len(NAV), 'guides', len(URLS), 'urls', _ns, 'search entries')

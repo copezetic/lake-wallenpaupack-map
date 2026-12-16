@@ -250,7 +250,7 @@ body.touch .pin{touch-action:none}body.touch .pin .tag{padding:3px 8px 4px}body.
   .pin .tag{font-size:14px}
 }
 </style>
-<link rel="stylesheet" href="visitor.css?v=6">
+<link rel="stylesheet" href="visitor.css?v=7">
 <style>
 /* shared look with the visitor guide: warm accent, rounded shapes, soft shadows */
 :root{--accent:#b54a24;--sun:#c9562c;--soft:0 10px 30px rgba(30,47,58,.16)}
@@ -366,11 +366,11 @@ body.vg-open #vgTab{display:none}
 <script type="module">
 import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
-import { initSky } from './sky.js?v=11';
+import { initSky } from './sky.js?v=12';
 import { initFishing } from './fishing.js?v=1';
-import { initExtras, openNow } from './extras.js?v=34';
-import { initVisitor } from './visitor.js?v=10';
-import { searchEntries, applyPlaceDetails } from './discovery.js?v=2';
+import { initExtras, openNow } from './extras.js?v=35';
+import { initVisitor } from './visitor.js?v=11';
+import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=3';
 import { initImmersive } from './immersive.js?v=4';
 
 const EX = 2.0;            // vertical exaggeration
@@ -747,11 +747,25 @@ function flyTo(x, z, d, az){
 canvas.addEventListener('pointerdown', () => { fly = null; });
 // frame a set of points (or, with none, the opening view of the lake); used by the Explore menu
 // Fit weekend locations in the part of the map above the phone sheet.
-function frameEvents(pts){
+function frameEvents(pts,fit=false){
   const mobile=innerWidth<=760, xs=pts.map(e=>e.x), zs=pts.map(e=>e.z);
   const mid=a=>(Math.min(...a)+Math.max(...a))/2, span=a=>Math.max(...a)-Math.min(...a);
   const aspect=innerWidth/innerHeight;
   const distance=Math.min(99000,Math.max(6000,span(xs)*2.25/aspect,span(zs)*(mobile?3.8:2.2)));
+  if(fit){
+    const room=mobile?Math.max(.16,.48-(document.querySelector('header').offsetHeight+92)/innerHeight):.59;
+    const fitWidth=span(xs)*2.06/(aspect*(mobile ? .94 : Math.max(.38,1-445/innerWidth)));
+    const fitDepth=span(zs)*(mobile ? .78 : 1.65)/room;
+    const extent=Math.max(fitWidth,fitDepth,6000);
+    const d=Math.min(extent,96000);
+    controls.maxDistance=Math.max(64000,d);
+    camera.zoom=Math.max(.48,d/extent);
+    if(mobile)camera.setViewOffset(innerWidth,innerHeight,0,Math.round(innerHeight*.19),innerWidth,innerHeight);
+    camera.updateProjectionMatrix();
+    flyTo(mid(xs)+(mobile?0:extent*104/innerHeight),mid(zs),d,0);
+    fly.p1=mobile ? .91 : .8;
+    return;
+  }
   controls.maxDistance=Math.max(64000,distance);
   flyTo(mid(xs)+(mobile?0:distance*.13),mid(zs)+(mobile?distance*.16:0),distance,0);
   fly.p1=mobile?1.08:.8;
@@ -797,10 +811,14 @@ function markFound(name, x, z){
 const v = new THREE.Vector3();
 function layout(){
   const w = canvas.clientWidth, h = canvas.clientHeight, one = document.body.classList.contains('onecat');   // one category chosen: every pin of it shows at any zoom
+  const used=[], layer=document.body.classList.contains('map-layer');
+  const bounds=layer?(small?[21,document.querySelector('header').offsetHeight+20,w-21,h*.48-74]:[30,164,w-395,h-56]):null;
   const overview=document.body.classList.contains('wk-overview');
   for (const it of items){
     it.shown = false;
+    if(it.keyLine)it.keyLine.hidden=true;
     if (overview && it.poi) continue;
+    if (layer && it.poi)continue;
     if(it.el.classList.contains('search-off')){it.el.style.visibility='hidden';continue;}
     if (iso && it.isoOut){ it.el.style.visibility = 'hidden'; continue; }
     if (it.maxD && camD > it.maxD && !(one && it.poi) && !it.el.classList.contains('sel') && !it.el.classList.contains('collection-pin')){ it.el.style.visibility = 'hidden'; continue; }
@@ -809,6 +827,16 @@ function layout(){
     it.el.style.visibility = '';
     if (!it.w){ it.w = it.el.offsetWidth; it.h = it.el.offsetHeight; }
     const sx = (v.x * .5 + .5) * w, sy = (-v.y * .5 + .5) * h;
+    if(it.keyLine){
+      const [x,y]=markerPosition(sx,sy,used,bounds);
+      used.push([x,y]);
+      const length=Math.hypot(sx-x,sy-y);
+      it.keyLine.style.width=length+'px';
+      it.keyLine.style.transform=`translate(${sx}px,${sy}px) rotate(${Math.atan2(y-sy,x-sx)}rad)`;
+      it.keyLine.hidden=length<12;
+      it.el.style.transform=`translate(${Math.round(x-15)}px,${Math.round(y-15)}px)`;
+      continue;
+    }
     const dy = it.anchor === 'center' ? it.h / 2 : it.ring ? it.h - 8 : it.h - 4;
     it.el.style.transform = `translate(${Math.round(sx - it.w / 2)}px,${Math.round(sy - dy)}px)`;
     it.r = [sx - it.w / 2 - 3, sy - dy - 2, sx + it.w / 2 + 3, sy - dy + (it.poi ? it.h - 22 : it.h) + 2];
@@ -819,7 +847,7 @@ function layout(){
   const rank = it => it.ring ? 0 : it.poi ? (it.el.classList.contains('sel') ? 1 : it.poi.major ? 3 : 5) : it.el.classList.contains('big') || it.el.classList.contains('t1') ? 2 : 4;
   const live = items.filter(it => it.shown && !it.el.classList.contains('off') && !it.el.classList.contains('search-off')).sort((a, b) => rank(a) - rank(b));
   for (const it of live){
-    if (it.poi && !it.poi.major && far){ it.el.classList.remove('tuck'); continue; }
+    if (it.poi && !it.poi.major && far && !it.el.classList.contains('collection-pin')){ it.el.classList.remove('tuck'); continue; }
     if (it.dot) continue;                                     // a bare dot (a home for sale) never steps aside for a name tag
     const dotX = (it.r[0]+it.r[2])/2, dotY = it.r[3]+16;
     const obscured = small && it.poi && kept.some(k => dotX > k[0]-7 && dotX < k[2]+7 && dotY > k[1]-7 && dotY < k[3]+7);
@@ -833,8 +861,10 @@ function layout(){
 /* ---------------- panel ---------------- */
 const panel = document.getElementById('panel');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const hooks = {flying: () => !!fly, frame: pts => frameOn(pts)};                                    // filled in by extras.js: the claim form and the business page
+const hooks = {frameEvents, leaveCommunity:()=>{if(iso)isolate(null);}, flying: () => !!fly, frame: pts => frameOn(pts)};                                    // filled in by extras.js: the claim form and the business page
 function openPlace(p){
+  hooks.navigation=(hooks.navigation||0)+1;
+  hooks.endLayer?.();
   document.dispatchEvent(new Event('wm-place'));
   for (const el of pinEls.values()) el.classList.remove('sel');
   pinEls.get(p.id)?.classList.add('sel');
@@ -868,6 +898,8 @@ function share(title, query){                       // hand the link to the phon
   else say(url);
 }
 function openSheet(kick, title, html){
+  hooks.navigation=(hooks.navigation||0)+1;
+  hooks.endLayer?.();
   for (const el of pinEls.values()) el.classList.remove('sel');
   panel.style.setProperty('--c', 'var(--accent)');
   panel.innerHTML = `<button class="x" aria-label="Close">×</button><div class="kick"><i></i>${esc(kick)}</div><h2>${esc(title)}</h2>${html}`;
@@ -890,7 +922,7 @@ document.getElementById('bInfo').onclick = () => openSheet('About', 'The whole l
    <p class="fine">An independent map. Not an official publication of any community, association or business shown.</p>` + LEGAL);
 let back = null, placeOpen = false;      // the view you had before opening a place card
 function view(){ const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); return {x: controls.target.x, z: controls.target.z, d: s.radius, az: s.theta}; }
-function closePanel(){ clearRoute(); panel.classList.remove('open', 'route'); for (const el of pinEls.values()) el.classList.remove('sel'); back = null; placeOpen = false; }
+function closePanel(){ hooks.navigation=(hooks.navigation||0)+1; hooks.endLayer?.(); clearRoute(); panel.classList.remove('open', 'route'); for (const el of pinEls.values()) el.classList.remove('sel'); back = null; placeOpen = false; }
 function dismiss(){ const b = back, now = view(); closePanel(); if (b && b.d > now.d * 1.15) flyTo(b.x, b.z, b.d, b.az); }   // step back out to where you were
 addEventListener('keydown', e => { if (e.key === 'Escape'){ dismiss(); hideResults(); } });
 function zoomBy(f){ const v = view(); flyTo(v.x, v.z, Math.min(controls.maxDistance, Math.max(controls.minDistance, v.d * f))); fly.ms = 380; fly.p1 = fly.p0; }   // zooming keeps whatever tilt you chose
@@ -1009,6 +1041,7 @@ function showResults(){
 }
 
 function pick(e){
+  hooks.resetView?.();
   hideResults(); q.blur(); q.value = e.n;
   if (e.p) return openPlace(e.p);
   closePanel();
@@ -1482,7 +1515,7 @@ if (EDIT){
 }
 
 const imm = {riding: () => false, update(){}};      // filled in below once the page is up: rides, sound, moving water, the time and season dial
-const sky = initSky({THREE, scene, camera, M, D, Y, openSheet, flyTo, esc, chips, maxH, panel, tiles, getCamD: () => camD, LITE, frame: pts => frameOn(pts)});
+const sky = initSky({hooks,THREE, scene, camera, M, D, Y, openSheet, flyTo, esc, chips, maxH, panel, tiles, getCamD: () => camD, LITE, frame: pts => frameOn(pts)});
 
 /* ---------------- loop ---------------- */
 function resize(){ const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();

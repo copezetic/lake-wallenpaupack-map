@@ -33,6 +33,52 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   const addChip = (label, fn, cls = '') => { const b = document.createElement('button'); b.className = 'chip sky ' + cls; b.textContent = label; b.onclick = fn; chips.insertBefore(b, chips.querySelector('.chip:not(.sky)')); return b; };
   const itemOf = p => items.find(it => it.poi === p);
 
+  // Match rows that carry their own coordinates (including events without POI IDs).
+  // Repeat performances at the same venue share a marker.
+  c.hooks.mapRows=(selector,resolve)=>{
+    const sites=new Map();
+    for(const b of panel.querySelectorAll(selector)){
+      const p=resolve(b);
+      if(!p||![p.x,p.z].every(Number.isFinite))continue;
+      const key=Math.round(p.x)+','+Math.round(p.z);
+      if(!sites.has(key))sites.set(key,{...p,label:b.textContent.trim(),buttons:[]});
+      sites.get(key).buttons.push(b);
+    }
+    const all=[...sites.values()];
+    if(!all.length)return;
+    const bar=document.createElement('div');
+    bar.className='acts map-pager';
+    panel.querySelector('h2').after(bar);
+    const size=12;
+    const render=(page=0,active=-1)=>{
+      const start=page*size,rows=all.slice(start,start+size);
+      const select=i=>{
+        render(page,i);
+        const b=rows[i].buttons[0];
+        panel.scrollTop=Math.max(0,b.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-86);
+      };
+      layer(rows,select,active);
+      bar.replaceChildren();
+      const control=(name,fn)=>{
+        const b=document.createElement('button');b.className='btn';b.textContent=name;
+        b.onclick=fn;bar.append(b);
+      };
+      if(active>=0)control('← Back to pins',()=>render(page));
+      else {
+        if(page)control('Previous',()=>render(page-1));
+        bar.append(document.createTextNode(all.length>size?`Pins ${start+1}–${start+rows.length} of ${all.length}`:`${all.length} mapped locations`));
+        if(start+size<all.length)control('Next',()=>render(page+1));
+      }
+      all.forEach((site,i)=>site.buttons.forEach(b=>{
+        b.classList.toggle('current-stop',i===start+active&&active>=0);
+        b.onclick=()=>{if(site.poi)openPlace(site.poi);else{render(Math.floor(i/size),i%size);}};
+      }));
+      rows.forEach((site,i)=>site.buttons.forEach(b=>{b.dataset.pinNumber=i+1;}));
+      all.forEach((site,i)=>{if(i<start||i>=start+rows.length)for(const b of site.buttons)delete b.dataset.pinNumber;});
+    };
+    render();
+  };
+
   /* a guide sheet: sections of short entries kept in a JSON file, each with its own source */
   function guide(F, kick, title, extra = ''){
     const list = [];
@@ -42,8 +88,18 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       `<p class="fine">${esc(F.fine || '')}${F.updated ? ' Checked ' + esc(F.updated) + '.' : ''}</p>` +
       (F.sources ? `<p class="fine">Sources: ${F.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.n)}</a>`).join(' · ')}</p>` : '');
     openSheet(kick, title, html);
-    panel.querySelectorAll('button[data-g]').forEach(b => b.onclick = () => { const it = list[+b.dataset.g], p = it.poi && D.pois.find(p => p.id === it.poi);
-      if (p) return openPlace(p); const [x, z] = toXZ(it.lat, it.lon); flyTo(x, z, it.d || 1800); });
+    if(list.some(it=>!it.poi)){
+      c.hooks.mapRows('[data-g]',b=>{
+        const it=list[+b.dataset.g],poi=D.pois.find(p=>p.id===it.poi);
+        return poi?{x:poi.x,z:poi.z,poi}:point(it,it.n);
+      });
+    } else if(list.length){
+      c.hooks.showCollection?.(list.map(it=>it.poi),()=>guide(F,kick,title,extra));
+      panel.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{
+        const id=list[+b.dataset.g].poi,p=D.pois.find(p=>p.id===(D.redirects[id]||id));
+        if(p)openPlace(p);
+      });
+    }
   }
 
   /* ---------- sponsored places: a paid pin is bigger, always shown, listed first, and always marked ---------- */
@@ -76,6 +132,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       ORDER.map(k => { const l = here.filter(p => p.cat === k); return l.length ? `<div class="sec">${esc(CATS[k].label)} · ${l.length}</div><div class="plist">${l.map(row).join('')}</div>` : ''; }).join('') +
       `<p class="fine">From public map data; nobody has visited or called each place. Sponsored places have paid to be listed first and are always marked.</p>
        <button class="wide" id="townShare">Share this guide</button>`);
+    c.hooks.showCollection?.(here.map(p=>p.id),()=>townSheet(t.n));
     panel.querySelectorAll('button[data-town]').forEach(b => b.onclick = () => townSheet(b.dataset.town));
     panel.querySelector('#townShare').onclick = () => share(t.n, '?town=' + encodeURIComponent(t.n.toLowerCase()));
     flyTo(t.x, t.z, 4200);
@@ -129,7 +186,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
     if (Number.isFinite(la) && Number.isFinite(lo)){ const [x, z] = toXZ(la, lo); lightHouse(x, z).then(h => { say(h ? 'This is the house that would be lit.' : 'No building within 70 m of that spot.'); setTimeout(() => flyTo(h ? h.x : x, h ? h.z : z, 520), 600); }); }
   }
   function homeSheet(l){
-    if (l.free && !homesOn) showHomes(true);
+    const fromMarket=!!panel.querySelector('[data-market]');
     const a = l.agent;
     openSheet(l.opens.length ? 'Open house' : 'Home for sale', l.t,
       (l.price ? `<p style="font:600 22px var(--serif);margin:0 0 6px">${esc(l.price)}</p>` : '') + (l.note ? `<p>${esc(l.note)}</p>` : '') +
@@ -138,7 +195,20 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
        <div class="acts">${l.ag ? `<a class="btn pri" href="${esc(linkOf(l))}">What's nearby</a>` : ''}${l.url ? `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Listing</a>` : ''}<button class="btn" id="hShare">Share</button></div>
        <p class="fine">${l.free ? 'Sent in by the listing agent. The pin is placed from the street address and may not sit exactly on the house.' : 'Sponsored: a paid placement for the listing agent.'} Details come from the agent; confirm everything with them.</p>`);
     panel.querySelector('#hShare').onclick = () => share(l.t, linkOf(l));
-    flyTo(l.x, l.z, l.lit ? 620 : 1700);
+    if(fromMarket){
+      c.hooks.showCollection?.([],null);
+      for(const h of homes)if(h.it)h.it.el.classList.toggle('off',h!==l);
+    }else if(l.free)showHomes(true);
+    c.hooks.endLayer=()=>{
+      delete c.hooks.endLayer;
+      for(const h of homes)if(h.it)h.it.el.classList.toggle('off',!!h.free);
+      showHomes(false);
+      c.hooks.resetView?.();
+    };
+    const back=document.createElement('button'); back.className='btn'; back.textContent='Back to homes';
+    back.onclick=()=>fromMarket?c.hooks.market():homesSheet();
+    panel.querySelector('h2').after(back);
+    c.hooks.frame([l]);
   }
   let homesOn = false, homesChip = null;
   const showHomes = on => { homesOn = on; for (const l of homes) if (l.free && l.it) l.it.el.classList.toggle('off', !on); if (homesChip) homesChip.textContent = homesChip.textContent.split(':')[0] + (on ? ': take off the map' : ''); };      // agents' free homes are pinned only once someone asks for homes
@@ -152,23 +222,23 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   }
   if (c.hooks) c.hooks.homesOff = () => showHomes(false);
   function homesSheet(){
-    showHomes(true);
+    c.hooks.resetView?.(); showHomes(true);
     const open = homes.filter(l => l.opens.length).sort((a, b) => a.opens[0].d.localeCompare(b.opens[0].d)), rest = homes.filter(l => !l.opens.length);
     const row = (l, i) => `<button data-h="${i}">${esc(l.t)}<small>${l.opens.length ? esc(fmtDay(l.opens[0].d)) + (l.opens[0].time ? ' · ' + esc(l.opens[0].time) : '') : esc(l.price || '') + (l.free ? '' : ' · Sponsored')}</small></button>`;
     const all = [...open, ...rest];
     openSheet('Homes', 'Open houses and homes for sale', (open.length ? `<div class="sec">Open houses</div><div class="plist">${open.map((l, i) => row(l, i)).join('')}</div>` : '') +
       (rest.length ? `<div class="sec">For sale</div><div class="plist">${rest.map((l, i) => row(l, open.length + i)).join('')}</div>` : '') +
       `<p class="fine">Homes sent in by their listing agents. Houses lit up on the map are paid placements, marked Sponsored. This is not every home for sale around the lake. <a href="/guide/homes-for-sale.html">Search every home for sale →</a></p>`);
+    c.hooks.showCollection?.([],homesSheet);
+    showHomes(true); c.hooks.frameEvents(homes);
+    c.hooks.endLayer=()=>{delete c.hooks.endLayer;showHomes(false);c.hooks.resetView();};
     panel.querySelectorAll('button[data-h]').forEach(b => b.onclick = () => homeSheet(all[+b.dataset.h]));
   }
   if (homes.length) homesChip = addChip(homes.some(l => l.opens.length) ? 'Open houses' : 'Homes for sale', () => {      // a switch: on puts the homes on the map with their list, off takes them away
     if (!homesOn) return homesSheet();
     showHomes(false); if (panel.classList.contains('open') && /homes for sale/i.test(panel.textContent)) panel.querySelector('.x')?.click(); say('Homes for sale are off the map.'); }, 'fx');
-  if (Q.has('homes')){                                        // ?homes: the map pulled back to take in every home, with the list open (the Homes for sale page's button)
-    if (homes.length){ const xs = homes.map(l => l.x), zs = homes.map(l => l.z), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
-      homesSheet(); setTimeout(() => flyTo((x0 + x1) / 2, (z0 + z1) / 2, Math.max(9000, Math.hypot(x1 - x0, z1 - z0) * 1.25)), 500); }
-    else say('No homes are on the map yet.');
-  }
+  if(homesChip) homesChip.dataset.homesToggle='true';
+  if(Q.has('homes') && homes.length)setTimeout(()=>c.hooks.market?c.hooks.market():homesSheet(),800);
 
   /* ---------- trails ---------- */
   const OUT = await getJSON('outdoors.json');
@@ -391,21 +461,93 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   }
 
   /* ---------- essentials and getting here (built by data/fetch_essentials.py from OpenStreetMap) ---------- */
+  // Temporary markers share the 3D projection, with one cleanup when the sheet changes.
+  function layer(points, select, active=-1){
+    c.hooks.showCollection?.([],null);
+    const markers=[];
+    if(document.body.classList.contains('vg-open'))document.getElementById('vgMin')?.click();
+    document.body.classList.add('map-layer');
+    points.forEach((pt,i)=>{
+      if(active>=0 && active!==i)return;
+      const b=document.createElement('button');
+      b.className='lb map-key'; b.textContent=i+1;
+      b.setAttribute('aria-label',pt.label);
+      if(i===active)b.classList.add('active');
+      b.onclick=ev=>{ev.stopPropagation();select(i);};
+      const it=addLabel(b,pt.x,pt.z,6,'center');it.ring=true;
+      it.keyLine=document.createElement('span');it.keyLine.className='key-line';b.before(it.keyLine);
+      markers.push(it);
+    });
+    const oldMax=controls.maxDistance;
+    c.hooks.endLayer=()=>{
+      delete c.hooks.endLayer;
+      for(const it of markers){it.keyLine.remove();it.el.remove();const i=items.indexOf(it);if(i>=0)items.splice(i,1);}
+      controls.maxDistance=oldMax;camera.zoom=1;camera.clearViewOffset();camera.updateProjectionMatrix();
+      document.body.classList.remove('map-layer');
+      c.hooks.resetView?.();
+    };
+
+    if(points.length)c.hooks.frameEvents(active<0?points:[points[active]],true);
+  }
+  function point(r,label){
+    const [x,z]=toXZ(r.lat,r.lon);
+    return {x,z,label};
+  }
+
   /* the housing market: listing statistics for the counties and ZIP codes around the lake (market.json, built by data/build_market.py) */
-  const MK = await getJSON('market.json');
+  const [MK,serviceIndex,brokerages]=await Promise.all(['market.json','service-index.json','realtors.json'].map(getJSON));
+  const providerPath=it=>serviceIndex?.[[it.n,it.a,it.t||''].join('|')];
+  const requestedProvider=rows=>Q.get('provider')?rows.findIndex(it=>providerPath(it)==='/service/'+Q.get('provider')+'.html'):-1;
+  function profileLink(it){
+    const path=providerPath(it);
+    return path?`<a class="btn" href="${esc(path)}">Full listing</a>`:'';
+  }
   if (MK && MK.counties && MK.counties.length && !c.EMBED){
     const usd = v => v == null ? '—' : '$' + Math.round(v).toLocaleString('en-US'), n0 = v => v == null ? '—' : Math.round(v).toLocaleString('en-US'), yy = v => v == null ? '' : ` <span style="opacity:.7">${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v * 100))}%</span>`;
     const mon = new Date(+MK.month.slice(0, 4), +MK.month.slice(4) - 1, 1).toLocaleDateString('en-US', {month: 'long', year: 'numeric'});
     const tb = (rows) => `<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;font-size:14px;margin-top:6px"><tr style="opacity:.7;font-size:12px"><td></td><td style="text-align:right;padding:4px 6px">Asking price</td><td style="text-align:right;padding:4px 6px">For sale</td><td style="text-align:right;padding:4px 0 4px 6px">Days listed</td></tr>${rows}</table></div>`;
     const tr = (n, x) => `<tr style="border-top:1px solid rgba(128,128,128,.3)"><td style="padding:6px 6px 6px 0"><b>${esc(n)}</b></td><td style="text-align:right;padding:6px">${usd(x.price)}${yy(x.price_yy)}</td><td style="text-align:right;padding:6px">${n0(x.active)}${yy(x.active_yy)}</td><td style="text-align:right;padding:6px 0 6px 6px">${n0(x.days)}</td></tr>`;
-    const marketSheet = () => openSheet('The housing market', mon,
+    const marketSummary = () => (
       `<p>Median asking prices, homes for sale and how long a typical listing has been on the market. Percentages compare with the same month a year ago.</p>` +
       `<div class="sec">Counties</div>` + tb(MK.counties.map(x => tr(x.n, x)).join('')) +
       `<div class="sec">Around the lake, by ZIP code</div>` + tb(MK.zips.map(x => tr(`${x.n} ${x.zip}`, x)).join('')) +
       ((MK.seasonal || []).length ? `<div class="sec">A second-home market</div>` + MK.seasonal.map(x => `<p style="margin:6px 0 0"><b>${esc(x.n)}</b><br>${x.share.toFixed(1)}% of housing units are kept for seasonal or occasional use</p>`).join('') : '') +
       `<p style="margin-top:14px"><a href="/guide/real-estate.html">Every year since 2016 →</a></p>` +
       `<p class="fine">Listing figures: <a href="${esc(MK.source_url)}" target="_blank" rel="noopener">${esc(MK.source)}</a>. They describe homes listed for sale (asking prices), not recorded sale prices, and cover whole counties and ZIP codes, not just lakefront. ZIP codes with few listings swing widely. Seasonal shares: U.S. Census Bureau, American Community Survey. General information only, not an appraisal or advice.</p>`);
-    addChip('Market', marketSheet); if (Q.has('market')) setTimeout(marketSheet, 800);
+    const zips=MK.zips.map(z=>({...z,...D.towns.find(t=>t.n===z.n && ['town','hamlet'].includes(t.k))})).filter(z=>Number.isFinite(z.x));
+    const offices=(brokerages?.items||[]).filter(r=>r.k==='office' && Number.isFinite(r.lat) && Number.isFinite(r.lon));
+    const views=[['homes','For sale',homes],['zips','ZIP prices',zips],['offices','Offices',offices]].filter(([, ,rows])=>rows.length);
+    function marketSheet(mode=views[0]?.[0],active=-1){
+      const selected=views.find(([id])=>id===mode)||views[0];
+      mode=selected?.[0];
+      if(!selected)return openSheet('Real estate market',mon,marketSummary());
+      const [,label,rows]=selected;
+      const isZip=mode==='zips', isHome=mode==='homes';
+      const describe=r=>isZip?[r.n+' '+r.zip,usd(r.price)+' median · '+n0(r.active)+' for sale · '+n0(r.days)+' days listed']
+        :isHome?[r.t,[r.price,r.town,r.opens.length?'Open '+fmtDay(r.opens[0].d):'',r.free?'':'Sponsored'].filter(Boolean).join(' · ')]
+        :[r.n,[r.a,r.t].filter(Boolean).join(', ')];
+      const detail=r=>isZip?`<a class="btn" href="/guide/homes-for-sale.html#z${esc(r.zip)}">Homes in ${esc(r.zip)} ↗</a>`:
+        `${profileLink(r)}${r.ph?`<a class="btn" href="tel:${esc(r.ph)}">Call office</a>`:''}${r.url?`<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Website ↗</a>`:''}<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=${r.lat},${r.lon}">Directions</a>`;
+      const prompt=isHome?'Select a home or its numbered pin. These listings were submitted by agents.':isZip?'Median asking prices for '+mon+'. Markers show towns within each ZIP code.':'Select an office for contact details and directions.';
+      const row=(r,i)=>`<button class="map-choice" data-index="${i}" aria-pressed="${active===i}"><b>${i+1}</b><span>${esc(describe(r)[0])}<small>${esc(describe(r)[1])}</small></span></button>`;
+      openSheet('Homes · '+rows.length+' '+label.toLowerCase(),'Real estate market',
+        `<div class="tabs" data-market>${views.map(([id,name])=>`<button data-view="${id}" aria-pressed="${mode===id}">${name}</button>`).join('')}</div>
+        <p class="fine">${esc(prompt)}</p>
+        ${active<0?rows.map(row).join(''):row(rows[active],active)+`<div class="acts">${detail(rows[active])}<button class="btn" id="backMarket">Show all ${rows.length}</button></div>`}
+        <div class="acts"><a class="btn" href="/guide/homes-for-sale.html">Browse homes by ZIP</a><a class="btn" href="/guide/real-estate.html#agents">Find an agent</a></div>
+        <details class="market-stats"><summary>County and ZIP trends · ${mon}</summary>${marketSummary()}</details>`);
+      const select=i=>isHome?homeSheet(rows[i]):marketSheet(mode,i);
+      layer(rows.map((r,i)=>{const text=(i+1)+'. '+describe(r).join(' · ');return isZip||isHome?{x:r.x,z:r.z,label:text}:point(r,text);}),select,active);
+      panel.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>marketSheet(b.dataset.view));
+      panel.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>select(+b.dataset.index));
+      const back=panel.querySelector('#backMarket');if(back)back.onclick=()=>marketSheet(mode);
+    }
+    c.hooks.market=()=>marketSheet();
+    if(homesChip)homesChip.onclick=()=>marketSheet('homes');
+    addChip('Market',c.hooks.market);
+    if(offices.length)addChip('Brokerage offices',()=>marketSheet('offices')).dataset.menu='homes';
+    if(Q.has('market') || (Q.has('homes')&&!homes.length)) setTimeout(()=>marketSheet(Q.get('market')||undefined,Q.get('market')==='offices'?requestedProvider(offices):-1),800);
+
   }
   /* ---------- a small joke for anyone who zooms in on the public campground: a black bear making off with a picnic basket ---------- */
   { const camp = D.pois.find(p => /Wilsonville Recreation Area Campground/.test(p.name)) || D.pois.find(p => p.kind === 'Campground');
@@ -480,6 +622,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
           KS.map(([k, lab]) => { const l = D.pois.filter(p => p.kind === k).sort((a, b) => Math.hypot(a.x - t.x, a.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z));
             return l.length ? `<div class="sec">${lab} · ${l.length}</div><div class="plist">${l.map(p => `<button data-stk="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc((p.facts || []).filter(f => f[0] === 'Address').map(f => f[1])[0] || '')}</small></button>`).join('')}</div>` : ''; }).join('') +
           `<p class="fine">From public map data; hours are not listed, so check before a late run.</p>`);
+        c.hooks.showCollection?.(D.pois.filter(p=>KS.some(([k])=>k===p.kind)).map(p=>p.id),sheet(kick,title,intro,KS));
         panel.querySelectorAll('button[data-stk]').forEach(b => b.onclick = () => { const p = D.pois.find(p => p.id === b.dataset.stk); if (p) openPlace(p); }); };
     const has = KS => D.pois.some(p => KS.some(k => k[0] === p.kind));
     if (!c.EMBED){
@@ -491,12 +634,16 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   /* gas prices: the federal weekly average for the region, and every station; one station's price shows only when somebody has reported it (data/build_gas.py) */
   const GAS = await getJSON('gas.json');
   if (GAS && (GAS.stations || []).length && !c.EMBED){
-    const byId = new Map(D.pois.map(p => [p.id, p])), $ = v => '$' + v.toFixed(2), day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+    const byId = new Map(D.pois.map(p => [p.id, p]));
+    for(const [old,id] of Object.entries(D.redirects))if(byId.has(id))byId.set(old,byId.get(id));
+    const $ = v => '$' + v.toFixed(2), day = d => new Date(d + 'T12:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
     const mail = n => `mailto:info@wallymap.com?subject=${encodeURIComponent('Gas price' + (n ? ': ' + n : ''))}&body=${encodeURIComponent('Station: ' + (n || '') + '\nRegular: $\nDiesel: $\nSeen on (date): ')}`;
     let LIVE = {}, liveAt = 0;                                // visitors' reports, from the small price service (worker/gas-worker.js)
     const pull = async () => { if (!GAS.api || Date.now() - liveAt < 60e3) return; liveAt = Date.now(); try { const r = await fetch(GAS.api); if (r.ok) LIVE = (await r.json()).reports || {}; } catch (e) {} };
     const ago = at => { const d = Math.floor((Date.now() - at) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; };
-    const gasSheet = async sel => { await pull(); const t = controls.target, A = GAS.avg, far = p => Math.hypot(p.x - t.x, p.z - t.z);
+    const gasSheet = async sel => {
+      const token=c.hooks.navigation;
+      await pull(); if(token!==c.hooks.navigation)return; const t = controls.target, A = GAS.avg, far = p => Math.hypot(p.x - t.x, p.z - t.z);
       const near = l => l.filter(r => byId.has(r.poi)).sort((a, b) => far(byId.get(a.poi)) - far(byId.get(b.poi)));
       const form = !GAS.api ? `<a class="wide" href="${mail('')}" style="display:block;text-align:center;text-decoration:none;margin:0 0 6px">Report a price you saw</a>` :
         `<form id="gasForm" class="gasf"><div class="sec">Seen a price? Add it</div><select id="gasPoi" aria-label="Station">${near([...GAS.stations, ...GAS.docks]).map(r => `<option value="${esc(r.poi)}" ${r.poi === sel ? 'selected' : ''}>${esc(r.n)}${r.a ? ' · ' + esc(r.a.split(',').slice(-1)[0].trim()) : ''}</option>`).join('')}</select>
@@ -513,6 +660,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
         <div class="sec">Stations · nearest to the middle of your view first</div><div class="plist">${rows(GAS.stations)}</div>` +
         (GAS.docks.length ? `<div class="sec">Fuel on the water</div><p>Marinas that say they have a gas dock. Dock fuel costs more than fuel on the road, and the docks close for the winter; prices will be listed here when they reopen.</p><div class="plist">${rows(GAS.docks)}</div>` : '') +
         `<p class="fine">Station prices here come only from people who saw them and marinas that send theirs, each with its date, and drop off after ten days. Nothing is copied from price-tracking sites. Prices change daily: the sign at the station is the price.</p>`);
+      c.hooks.showCollection?.([...GAS.stations,...GAS.docks].map(r=>r.poi),()=>gasSheet());
       panel.querySelectorAll('button[data-gas]').forEach(b => b.onclick = () => { const p = byId.get(b.dataset.gas); if (p) openPlace(p); });
       const f = panel.querySelector('#gasForm'); if (f) f.onsubmit = async e => { e.preventDefault(); const msg = f.querySelector('#gasMsg'), num = id => f.querySelector(id).value.trim().replace(/^\$/, '');
         const body = {poi: f.querySelector('#gasPoi').value}; if (num('#gasReg')) body.regular = num('#gasReg'); if (num('#gasDsl')) body.diesel = num('#gasDsl');
@@ -536,34 +684,53 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
     if (Q.has('outages') || Q.has('power')) setTimeout(outSheet, 800);
     /* utilities and services: power first, then trades and emergency services from services.json (a directory, not pins) */
     const SV = await getJSON('services.json'), SG = (SV && SV.groups) || [];
-    const grpSheet = i => { const g = SG[i]; if (!g) return;
-      openSheet('Utilities & services', g.t, `<p><a href="#" id="svBack">← All services</a></p>` + (g.t === 'Emergency services' ? `<p><b>In an emergency, call 911.</b> These are stations and clinics, not dispatch numbers.</p>` : '') +
-        g.items.map((it, k) => `<div style="padding:9px 0;border-bottom:1px solid rgba(141,154,151,.55)"><b style="font:600 17px var(--serif)">${esc(it.n)}</b>${it.a ? `<br><span style="opacity:.75;font-size:14.5px">${esc(it.a)}</span>` : ''}<div class="acts" style="margin-top:6px">` +
-          (it.ph ? `<a class="btn" href="tel:${esc(it.ph.replace(/[^0-9+]/g, ''))}">Call ${esc(it.ph)}</a>` : '') + (it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">Website</a>` : '') + `<button class="btn" data-svm="${k}">On the map</button></div></div>`).join('') +
-        `<p class="fine">${esc(SV.fine || '')}</p>`);
-      panel.querySelector('#svBack').onclick = e => { e.preventDefault(); svcSheet(); };
-      panel.querySelectorAll('button[data-svm]').forEach(b => b.onclick = () => { const it = g.items[+b.dataset.svm], [x, z] = toXZ(it.lat, it.lon); flyTo(x, z, 1500); say(it.n); }); };
+    const groupKey=g=>g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const grpSheet = (i,page=0,active=-1) => {
+      const g=SG[i];if(!g)return;
+      const size=12, rows=g.items.slice(page*size,page*size+size);
+      const row=(it,k)=>`<button class="map-choice" data-svm="${k}"><b>${k+1}</b><span>${esc(it.n)}<small>${esc(it.a||'')}</small></span></button>`;
+      const actions=it=>`<div class="acts">${profileLink(it)}
+        ${it.ph?`<a class="btn" href="tel:${esc(it.ph.replace(/[^0-9+]/g,''))}">Call ${esc(it.ph)}</a>`:''}
+        ${it.url?`<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">Website</a>`:''}</div>`;
+      const pages=Math.ceil(g.items.length/size);
+      openSheet('Utilities & services',g.t,`<div class="acts"><button class="btn" id="svBack">← ${active<0?'All services':'Back to list'}</button>
+        ${active<0 && pages>1?`${page?'<button class="btn" id="svPrev">Previous</button>':''} ${page+1} / ${pages} ${page+1<pages?'<button class="btn" id="svNext">Next</button>':''}`:''}</div>
+        ${g.t==='Emergency services'?'<p><b>In an emergency, call 911.</b> These are stations and clinics, not dispatch numbers.</p>':''}
+        ${active<0?rows.map((r,n)=>row(r,n)+actions(r)).join(''):row(rows[active],active)+actions(rows[active])}
+        <p class="fine">${esc(SV.fine||'')}</p>`);
+      const select=k=>grpSheet(i,page,k);
+      layer(rows.map((r,k)=>point(r,(k+1)+'. '+r.n)),select,active);
+      panel.querySelector('#svBack').onclick=()=>active<0?svcSheet():grpSheet(i,page);
+      const prev=panel.querySelector('#svPrev'),next=panel.querySelector('#svNext');
+      if(prev)prev.onclick=()=>grpSheet(i,page-1);
+      if(next)next.onclick=()=>grpSheet(i,page+1);
+      panel.querySelectorAll('[data-svm]').forEach(b=>b.onclick=()=>select(+b.dataset.svm));
+    };
     const svcSheet = () => { openSheet('Who to call', 'Utilities & services',
         `<div class="sec">Power</div><p>${esc(PWR.utilities[0].n)} serves most homes here. <a href="#" id="svPwr">Outage map, reporting and what to do →</a></p>` +
         (SG.length ? `<div class="sec">Services</div><p>${esc(SV.intro || '')}</p><div class="plist">${SG.map((g, i) => `<button data-svg="${i}"><b>${esc(g.t)}</b> <small>${g.items.length}</small></button>`).join('')}</div>` : '') +
         `<p class="fine">${esc((SV && SV.fine) || '')}</p>`);
       panel.querySelector('#svPwr').onclick = e => { e.preventDefault(); outSheet(); };
       panel.querySelectorAll('button[data-svg]').forEach(b => b.onclick = () => grpSheet(+b.dataset.svg)); };
-    addChip('Utilities & services', svcSheet); if (Q.has('services')) setTimeout(svcSheet, 800);
+    addChip('Utilities & services', svcSheet); if(Q.has('services'))setTimeout(()=>{
+      const i=SG.findIndex(g=>groupKey(g)===Q.get('services'));
+      if(i<0)return svcSheet();
+      const n=requestedProvider(SG[i].items);
+      if(n<0)grpSheet(i);else grpSheet(i,Math.floor(n/12),n%12);
+    },800);
   }
   const ES = await getJSON('essentials.json');
   if (ES && ((ES.groups || []).some(g => g.items.length) || (ES.here || []).length)){
     const GOT = (ES.groups || []).some(g => g.items.length);
     const ONE = {'Hospital and urgent care': 'Clinic', 'Pharmacy': 'Pharmacy', 'Groceries': 'Supermarket', 'Gas': 'Gas station', 'EV charging': 'EV charger', 'ATM and banks': 'ATM', 'Public restrooms': 'Restroom'};
-    let pinned = false; const flat = [];
+    const flat = [];
     const essSheet = () => {
       flat.length = 0; const hrs = m => { m = Math.round(m / 5) * 5; return m < 60 ? m + ' min' : `${Math.floor(m / 60)} h${m % 60 ? ' ' + m % 60 + ' min' : ''}`; };
       openSheet('Practical', GOT ? 'Essentials' : 'Getting here', (ES.groups.filter(g => g.items.length).map(g => `<div class="sec">${esc(g.t)} · ${g.items.length}</div><div class="plist">${g.items.map(it => { flat.push(it);
           return `<button data-e="${flat.length - 1}">${esc(it.n || ONE[g.t] || g.t)}${it.er ? ' · emergency room' : ''}<small>${esc([it.a, it.h].filter(Boolean).join(' · '))}</small></button>`; }).join('')}</div>`).join('')) +
         (ES.here && ES.here.length ? `<div class="sec">Getting here</div>${ES.here.map(h => `<p style="margin:3px 0"><b>${esc(h.n)}</b> · ${h.mi} miles · about ${hrs(h.min)}</p>`).join('')}<p class="fine">Driving to the visitors center by the dam, worked out from OpenStreetMap roads with no traffic or stops. Allow more on summer weekends.</p>` : '') +
         (!GOT ? '' : `<p class="fine">In an emergency call 911. Places come from OpenStreetMap volunteers and may be out of date or missing: phone ahead for anything urgent.${ES.updated ? ' Gathered ' + esc(ES.updated) + '.' : ''}</p>`));
-      panel.querySelectorAll('button[data-e]').forEach(b => b.onclick = () => { const it = flat[+b.dataset.e], [x, z] = toXZ(it.lat, it.lon); flyTo(x, z, 1300); });
-      if (!pinned){ pinned = true; for (const g of ES.groups) for (const it of g.items){ const [x, z] = toXZ(it.lat, it.lon), el = document.createElement('div'); el.className = 'lb pk fa'; el.textContent = it.n || ONE[g.t] || g.t; addLabel(el, x, z, 6, 'center').maxD = 4200; } }
+      c.hooks.mapRows('[data-e]',b=>point(flat[+b.dataset.e],b.textContent));
     };
     addChip(GOT ? 'Essentials' : 'Getting here', essSheet); if (Q.has('essentials')) setTimeout(essSheet, 800);
   }
@@ -582,6 +749,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       openSheet('Find by', t.label, `<div class="tabs">${lists.map(o => `<button data-tag="${esc(o.id)}" aria-pressed="${o === t}">${esc(o.label)}</button>`).join('')}</div><p>${esc(t.why)}</p>` +
         (t.got.length ? `<div class="plist">${t.got.map(p => `<button data-poi="${esc(p.id)}">${esc(p.name)}<small>${esc(p.kind || '')}</small></button>`).join('')}</div>` : '<p><b>None right now.</b></p>') +
         `<p class="fine">Run a place? Use 'Claim or correct' on its pin to add dog friendly, kid friendly, open late and more.</p>`);
+      c.hooks.showCollection?.(t.got.map(p=>p.id),()=>findSheet(t.id));
       panel.querySelectorAll('button[data-tag]').forEach(b => b.onclick = () => findSheet(b.dataset.tag)); };
     addChip('Find by…', () => findSheet()); if (Q.has('find')) setTimeout(() => findSheet(Q.get('find')), 800);
   }
@@ -595,6 +763,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
         (PL.approved ? '' : '<p class="fine" style="margin:0 0 8px">Draft for review: not shown to the public yet.</p>') + (pl.intro ? `<p>${esc(pl.intro)}</p>` : '') +
         stops.map((s, i) => `<div class="gi"><h3><button data-poi="${esc(s.p.id)}">${i + 1}. ${esc(s.p.name)}</button></h3><p>${esc(s.note || s.p.kind || '')}</p></div>`).join('') +
         `<p class="fine">${esc(PL.fine || '')}</p><button class="wide" id="planShare">Share this plan</button><button class="wide" id="planSave">Add stops to my weekend</button>`);
+      c.hooks.showCollection?.(stops.map(s=>s.p.id),()=>planSheet(pl.id));
       panel.querySelectorAll('button[data-plan]').forEach(b => b.onclick = () => planSheet(b.dataset.plan));
       panel.querySelector('#planSave').onclick = () => c.hooks.addStops?.(stops.map(s=>s.p.id));
       panel.querySelector('#planShare').onclick = () => share(pl.title, '?plan=' + encodeURIComponent(pl.id));

@@ -44,3 +44,4 @@ main{max-width:1020px;padding:26px 22px 50px}
 @media(prefers-color-scheme:dark){.hours .open{color:#8fdba3}}
 .profile [hidden]{display:none!important}
 .profile #moreDates{margin-top:12px;padding-inline:18px}
+.provider .profile-grid>div{margin-bottom:24px}

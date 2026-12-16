@@ -28,5 +28,16 @@ for item in directory:
     additions.append(p)
     PAGED.append(p)
     slug(p)
+# Public pins are already in lake-data. Only send overrides to the map a second time.
+for p in sorted(POIS,key=lambda q:q['id']):
+    if p['cat']!='shops' or p['id'] in slugs: continue
+    p.setdefault('facts',[])
+    PAGED.append(p)
+    slug(p)
+PAGED.sort(key=lambda p:p['name'].casefold())
+assert len(PAGED)==len(slugs)==len(set(slugs.values()))
+with open('place_urls.json','w') as registry:
+    json.dump({**published,**slugs},registry,indent=2,sort_keys=True)
+    registry.write(chr(10))
 with open('../docs/profiles.json','w') as out:
     json.dump({'slugs':slugs,'places':additions+[pins[p['id']] for p in DETAILS.get('additional',[])]},out,ensure_ascii=False,separators=(',',':'))

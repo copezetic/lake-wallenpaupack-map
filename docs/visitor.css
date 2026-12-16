@@ -26,7 +26,7 @@ body.embed #nav,body.tour #nav,body.riding #nav{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.pin.collection-pin .tag,.pin.collection-pin .stem{visibility:visible!important}.pin.collection-pin .tag{background:var(--accent);color:#fffdf6;border-color:var(--accent)}.pin.collection-pin .dot{background:var(--accent)!important;width:13px;height:13px}
+.pin.collection-pin .tag,.pin.collection-pin .stem{visibility:inherit!important}.pin.collection-pin .tag{background:var(--accent);color:#fffdf6;border-color:var(--accent)}.pin.collection-pin .dot{background:var(--accent)!important;width:13px;height:13px}
 
 .search-note{margin:0;padding:8px 12px;font:12px/1.4 system-ui,sans-serif;color:var(--ink-soft);border-bottom:1px solid var(--rule)}body.is-offline #panel{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
 
@@ -85,3 +85,20 @@ body #panel:has(#listSearch) .kick,body #panel:has(#listSearch)>h2{display:none}
 #panel #listInfo{font:13px/1.4 system-ui;color:var(--ink-soft);display:block}
 #panel #placeResults h3 button{text-align:left}
 @media(max-width:760px){body #panel:has(#listSearch):not(.mini){max-height:63dvh}}
+
+/* Match the numbered location rows to their map markers. */
+.map-layer .pin,.map-layer .lb.town{display:none}
+.map-key,.map-choice b{display:grid;place-items:center;border:2px solid #fff9eb;color:#fff;background:#ad401b;border-radius:50%;font:700 13px system-ui;width:30px;height:30px;box-sizing:border-box;flex:none}
+.map-key{pointer-events:auto;cursor:pointer;z-index:3;touch-action:none;padding:0;box-shadow:0 2px 6px #182d3977}
+.map-key:hover,.map-key:focus-visible,.map-key.active,.map-choice[aria-pressed=true] b{background:#173843;z-index:4;outline:2px solid white}
+#panel .map-choice{display:flex;gap:11px;align-items:center;width:100%;color:var(--ink);text-align:left;cursor:pointer;border:0;border-bottom:1px solid var(--rule);padding:11px 0;font:600 17px/1.25 var(--serif);background:none}
+#panel .map-choice small{display:block;color:var(--ink-soft);margin-top:3px;font:13px/1.4 system-ui}
+#panel .map-choice:hover span{color:var(--accent)}
+#panel .market-stats summary{cursor:pointer;font:600 15px/1.4 system-ui;padding:12px 0}
+.pin.collection-pin.tuck:not(.sel) .tag,.pin.collection-pin.tuck:not(.sel) .stem{visibility:hidden!important}
+
+.key-line{pointer-events:none;position:absolute;top:0;left:0;height:2px;transform-origin:left center;background:#843919;box-shadow:0 0 0 1px #fff9eb99;z-index:2}.key-line:before{content:"";position:absolute;width:6px;height:6px;left:-3px;top:-3px;border-radius:50%;background:#843919;border:1px solid white}
+body.touch .pin.collection-pin:not(.tuck){pointer-events:auto}
+#panel .map-pager{position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0;align-items:center;gap:6px;font:600 13px system-ui}
+#panel [data-pin-number]::before{content:attr(data-pin-number);display:inline-block;min-width:22px;margin-right:6px;border-radius:14px;font:700 12px/22px system-ui;text-align:center;color:white;background:#ad401b}
+#panel button.current-stop{color:var(--accent);font-weight:700}

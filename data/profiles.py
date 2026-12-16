@@ -117,7 +117,19 @@ types = {'Pub':'BarOrPub','Bar':'BarOrPub','Brewpub':'Brewery','Cafe':'CafeOrCof
          'Hardware store':'HardwareStore','Self storage':'SelfStorage','Veterinary clinic':'VeterinaryCare',
          'Septic service':'HomeAndConstructionBusiness','Cleaning and restoration':'HomeAndConstructionBusiness',
          'History museum':'Museum','Nature reserve':'Park','Recreational vehicle dealer':'AutoDealer'}
+types.update({'Title services':'LocalBusiness','Café':'CafeOrCoffeeShop','Bookstore':'BookStore',
+    'Fuel':'GasStation','Clothing store':'ClothingStore','Pet store':'PetStore','Hardware':'HardwareStore',
+    'Plumbing and heating':'HomeAndConstructionBusiness','Discount store':'Store','Real estate office':'RealEstateAgent',
+    'Convenience store':'ConvenienceStore','Library':'Library','Post office':'PostOffice',
+    'Department store':'DepartmentStore','Distribution center':'Place','Online retailer':'Place',
+    'Shopping mall':'ShoppingCenter','Wine and spirits store':'LiquorStore','Sporting goods store':'SportingGoodsStore'})
+
+def miles(a,b):
+    meters=math.hypot(a['x']-b['x'],a['z']-b['z'])
+    return f'{meters/1609.344:.1f} mi' if meters>=160 else 'Under 0.1 mi'
+
 def schema_type(p):
+    if not dict(p['facts']).get('Address') and p['cat'] in ('food','shops','stay'): return 'Place'
     kind = p['kind']
     if kind in types: return types[kind]
     if kind in ('Hotel','Motel','Resort','Campground','Winery','Brewery','Museum','Park','Beach','Bakery'): return kind
@@ -167,9 +179,13 @@ def render_profile(p, rows, pk, ph, galh):
     address = f.get('Address','')
     street = address.rsplit(',',1)[0] if city else address
     line = f'{street}, {location} {zipcode}'.strip() if city else address
+    # A nearby town is a reference point, never a guessed mailing address.
+    anchor=min((t for t in D['towns'] if t['k'] in ('town','hamlet')),key=lambda t:math.hypot(p['x']-t['x'],p['z']-t['z']))
+    if not city: location='Near '+anchor['n']+', PA'
+    branch_location=(street+', ' if name_counts[name.casefold()]>1 and street else '')+location
     pin = '/?p='+urllib.parse.quote(p['id'])
     guide_key = {'food':'restaurants','nature':'things-to-do','water':'public-access','stay':'places-to-stay','shops':'local-businesses'}[p['cat']]
-    if kind=='Marina': guide_key='marinas'
+    if kind in ('Marina','Boat dealer','Boat service'): guide_key='marinas'
     if 'boat rental' in kind.lower(): guide_key='boat-rentals'
     category_url = '/guide/'+guide_key+'.html'
     city_slug = re.sub('[^a-z0-9]+','-',city.lower())
@@ -180,16 +196,28 @@ def render_profile(p, rows, pk, ph, galh):
     for group in (('nature','water'),('food',),('stay','shops')):
         nearby.extend([q for q in near if q['cat'] in group and dist(q)<16093][:2])
     nearby = sorted(nearby+[q for q in near if q not in nearby][:max(0,4-len(nearby))],key=dist)
-    related = ''.join(f'<a class="line" href="/place/{slugs[q["id"]]}.html"><span>{e(q["name"])}<small>{e(q["kind"])} · {dist(q)/1609.34:.1f} mi</small></span></a>' for q in nearby)
+    if not p.get('blurb') and not pk:
+        landmark=next((q for q in near if q.get('major') or q['cat'] in ('nature','water')),near[0])
+        bearing=math.degrees(math.atan2(p['x']-landmark['x'],landmark['z']-p['z']))
+        way=('north','northeast','east','southeast','south','southwest','west','northwest')[round(bearing/45)%8]
+        how=f'{miles(p,landmark)} {way} of' if dist(landmark)>=160 else 'Less than 0.1 mi from'
+        rows+=f'<dt>Map reference</dt><dd>{how} {plink(landmark["id"])} in a straight line</dd>'
+        if not street: rows+=f'<dt>Location</dt><dd>Approximate pin near {e(anchor["n"])}. Confirm the address and public access before you go.</dd>'
+    related = ''.join(f'<a class="line" href="/place/{slugs[q["id"]]}.html"><span>{e(q["name"])}<small>{e(q["kind"])} · {miles(q,p)}</small></span></a>' for q in nearby)
     events = agenda(key)
     extra = ['Map']+(['Hours'] if f.get('Hours') else [])+(['Events'] if events else [])
     features = 'Map' if len(extra)==1 else ', '.join(extra[:-1])+' & '+extra[-1]
-    title = f'{name} – {location} | {features} | WallyMap'
-    desc = f'{name} · {kind} at {line}.' if line else f'{name} · {kind} near Lake Wallenpaupack, PA.'
-    desc += ' Get directions, '+('see hours, ' if f.get('Hours') else '')+('find events and ' if events else '')+'explore nearby stops on WallyMap.'
-    desc = desc.replace('directions, explore','directions and explore').replace('hours, explore','hours and explore')
+    title = f'{name} – {branch_location} | {features} | WallyMap'
+    desc = f'{name} · {kind} at {line}.' if line else f'{name} · {kind} near {anchor["n"]}, PA.'
+    if name_counts[name.casefold()]>1 and not street:
+        title = f'{name} – {location} ({p["dlat"]:.4f}, {p["dlon"]:.4f}) | WallyMap'
+        desc += f' Map pin at {p["dlat"]:.4f}, {p["dlon"]:.4f}.'
+    has_directions = street and kind not in ('Online retailer','Distribution center') and not p.get('notice')
+    desc += (' Get directions, ' if has_directions else ' View the map, ')+('see hours, ' if f.get('Hours') else '')+('find events and ' if events else '')+'explore nearby stops on WallyMap.'
+    desc = desc.replace('directions, explore','directions and explore').replace('hours, explore','hours and explore').replace('map, explore','map and explore')
     dest = f'{p["dlat"]},{p["dlon"]}'
     actions = f'<a href="https://www.google.com/maps/dir/?api=1&amp;destination={dest}">Directions</a>'
+    if not has_directions: actions = ''
     if f.get('Phone'): actions += f'<a href="tel:{re.sub(r"[^+0-9]", "", f["Phone"])}">Call</a>'
     partner = next((s['name'] for s in p.get('sources',[]) if s['name'] in ('FedEx location','U-Haul')),None)
     if p.get('url'): actions += f'<a rel="noopener" href="{e(p["url"])}">{partner or "Website"}</a>'

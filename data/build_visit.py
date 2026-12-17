@@ -69,8 +69,14 @@ def build():
     tiles = lambda L: '<div class="tiles">' + ''.join(f'<a href="{h}">{e(t)}</a>' for h, t in L) + '</div>'
     def chips(key):
         items=next(m for m in sitenav.MENU if m[0]==key)[4]
-        return tiles([(h+'#landmarks','Historical landmarks') if h=='/guide/history.html' else (h,l)
-                      for l,h,_ in items if not re.match('All (rest|things|places)', l)])
+        links=[]
+        for label,href,_ in items:
+            if re.match('All (rest|things|places)', label): continue
+            if href=='/guide/history.html':
+                links.extend([(href+'#landmarks','Historical landmarks'),(href+'#archive','Historic photos')])
+            else:
+                links.append((href,label))
+        return tiles(links)
     sec = lambda sid, h2, lead, gid, more, mt, key: f'<section id="{sid}"><div class="sh"><h2>{h2}</h2><a class="btn sm ghost" href="{more}">{mt}</a></div><p class="lead">{lead}</p><div class="strip" id="{gid}"></div>{chips(key)}</section>'
     jump = '<nav class="jump" aria-label="On this page"><div>' + ''.join(f'<a href="#{i}">{t}</a>' for i, t in [('events', 'Coming up'), ('picks', 'Ideas'), ('eat', 'Eat'), ('do', 'Things to do'), *([('ideas', 'Outings')] if plans else []), ('water', 'On the water'), ('stay', 'Stay'), ('need', 'Shops &amp; services')]) + '</div></nav>'
     shortcuts = tiles([(url, label) for _, label, url in sitenav.TILES])

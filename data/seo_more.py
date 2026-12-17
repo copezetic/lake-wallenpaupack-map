@@ -23,7 +23,8 @@ for s_ in J('access')['sections'][:2]:
         ACC.append({**q, 'name': i['n'], 'kind': kd} if q else _pp(pid, i['n'], kd, la, lo, cat='water', href='/guide/public-access.html', maph=None))
 _lat = lambda t: M['lat0'] - t['z'] / M['kz']; _lon = lambda t: M['lon0'] + t['x'] / M['kx']
 _CPG = {k: v for k, v in json.load(open('community_pages.json')).items() if not k.startswith('_')}
-_CPH = json.load(open('community_photos.json'))['photos'] if os.path.exists('community_photos.json') else {}
+_community_media = json.load(open('community_photos.json'))
+_CPH, _logos = _community_media['photos'], _community_media['logos']
 _CFX = {k: v for k, v in json.load(open('community_facts.json')).items() if not k.startswith('_')} if os.path.exists('community_facts.json') else {}
 def _cfacts(n):
     """Facts the association publishes on its own website, then plain facts from local brokerage community guides (community_facts.json), each credited and linked."""
@@ -75,12 +76,12 @@ for t in COMS_:
     shore = _LAKE.distance(_Pt(t['x'], t['z'])) / 1609.34
     lake = f'{shore:.1f} mi from Lake Wallenpaupack' if shore > 2 else 'Near Lake Wallenpaupack'
     full = _CPG.get(n)
-    source = full['source']['url'] if full else _CFX.get(n, {}).get('web') or _CPH.get(n, {}).get('page')
+    source = full['source']['url'] if full else _CFX.get(n, {}).get('web') or _CPH.get(n, {}).get('page') or _logos.get(n, {}).get('page')
     site_label = 'Owner fees' if n == 'The Escape' else 'Community website'
     site_link = f'<a class="btn ghost" href="{e(source)}" rel="nofollow noopener">{site_label}</a>' if source else ''
     detail = (f'<h2>For property owners and guests</h2><div class="cx">{e(full["access"])}</div>' if full else _cfacts(n))
     ph = _CPH.get(n)
-    if ph and not ph.get('logo'):
+    if ph:
         detail = (f'<div class="community-details"><div>{detail}</div><figure><img loading="lazy" referrerpolicy="no-referrer" src="{e(ph["src"])}" alt="{e(n)}" onerror="this.parentNode.remove()">'
                   f'<figcaption>Photo from <a href="{e(ph["page"])}" rel="nofollow noopener">{e(ph["credit"])}</a></figcaption></figure></div>')
     if full: detail += _full(t, full)
@@ -113,7 +114,8 @@ for t in COMS_:
     group = _inland if shore > 2 else _near
     group.append(_pp('c-'+slug, n, ref, _lat(t), _lon(t), cat='stay', href='/'+path, maph='/?c='+slug,
                      sub=lake if shore > 2 else '', note='Amenities, hours and events' if full else '',
-                     ph={'src':src+'-sm.jpg', 'credit':'USDA FSA NAIP 2024'}))
+                     ph={'src':src+'-sm.jpg', 'credit':'USDA FSA NAIP 2024', 'emblem':_logos.get(n)},
+                     url=_logos.get(n, {}).get('page'), urlw='Association'))
 # Keep the photo list within reach on phones. The map remains visible without JavaScript.
 _COMMUNITY_TOOLS = """<script>(()=>{
   const map = document.getElementById('fmap');
@@ -134,9 +136,9 @@ _COMMUNITY_TOOLS = """<script>(()=>{
   }
 })();</script>"""
 cardguide('communities', 'Communities around Lake Wallenpaupack',
-          f'Explore {len(COMS_)} communities by name or nearby town. Select a photo to find public lake access and places to eat nearby.',
+          f'Explore {len(COMS_)} communities by name or nearby town. Choose a community for public lake access and nearby dining.',
           [('communities', 'Near the lake', _near), ('inland', 'Inland', _inland)], 'Search by community or nearby town',
-          f'<p class="fine">Aerial views from {_NAIP} show the surrounding area. They do not mark property boundaries.</p>'+_LOCATIONS+_COMMUNITY_TOOLS,
+          f'<p class="fine">Community logos belong to the associations linked above. Aerial views from {_NAIP} show the surrounding area. They do not mark property boundaries.</p>'+_LOCATIONS+_COMMUNITY_TOOLS,
           pre='<p>Near the lake means within two miles of shore in a straight line. Many docks and beaches are private. <a href="/guide/public-access.html">Find public access →</a></p>',
           mapq='?open=communities', mapw='Map communities', noun='community|communities', keep=True)
 # ---- towns

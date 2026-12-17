@@ -31,3 +31,9 @@
   .fmw:has(#community-map-toggle[aria-expanded=false]) #fcount{display:inline;margin-left:10px}
   .fs h2{margin-top:12px}
 }
+
+/* Association artwork varies from white wordmarks to small oval seals. */
+.fc .pic img.community-logo{object-fit:contain;padding:clamp(14px,2vw,24px);background:white}
+.fc .pic img.community-logo.dark{background:#123e39}
+.fc .pic img.community-logo.compact{padding:11% 20%}
+.pic .community-logo:not(.ready),.pic:has(.community-logo.ready) .cr{opacity:0}

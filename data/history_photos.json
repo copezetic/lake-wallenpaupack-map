@@ -1,0 +1,73 @@
+{
+  "_note": "Wilsonville, the dam and the canal are public-domain photographs via Wikimedia Commons. The Stourbridge Lion print comes from the Library of Congress, and the Dorflinger goblet from The Met (CC0). Remote images are displayed from the credited websites linked in docs/history.json.",
+  "archive": [
+    {
+      "id": "wilsonville",
+      "title": "Wilsonville before the lake",
+      "date": "Before 1926",
+      "alt": "Construction equipment, a bridge and houses in the Wilsonville valley",
+      "caption": "Look beyond the construction equipment for the little bridge across the creek. The village once stood near today’s Wilsonville Recreation Area.",
+      "source": "https://commons.wikimedia.org/wiki/File:Wilsonville,_Pennsylvania.jpg"
+    },
+    {
+      "id": "valley",
+      "title": "Work begins at Wilsonville",
+      "date": "1924",
+      "alt": "The Wilsonville construction site in the valley in 1924",
+      "caption": "Construction brought thousands of workers into the valley. Crews built a railroad for the project and rerouted 17 miles of road.",
+      "source": "https://commons.wikimedia.org/wiki/File:Wilsonville,_Pennsylvania2.jpg"
+    },
+    {
+      "id": "dam",
+      "title": "Building the dam",
+      "date": "1924–1926",
+      "alt": "The concrete dam taking shape across Wallenpaupack Creek",
+      "caption": "The 1,280-foot dam held back Wallenpaupack Creek. It took about seven months for water to fill the valley.",
+      "source": "https://commons.wikimedia.org/wiki/File:Construction_of_Lake_Wallenpaupack_dam.jpg"
+    },
+    {
+      "id": "canal",
+      "title": "Coal boats at Honesdale",
+      "date": "19th century",
+      "alt": "Barges gathered in the Honesdale canal basin",
+      "caption": "Barges waited here for loads of anthracite coal. You can still follow a stretch of the Delaware & Hudson Canal towpath at Lock 31.",
+      "source": "https://commons.wikimedia.org/wiki/File:Delaware_and_Hudson_Canal_Honesdale_basin.jpg"
+    }
+  ],
+  "landmarks": {
+    "silk-mill": {
+      "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-about-originsandarchitecture-67fe5d442ee47.webp",
+      "credit": "Hawley Silk Mill"
+    },
+    "silver-birches": {
+      "src": "https://historic.cdn.tambourine.com/silver-birches/media/silverbirches-postcard-resized-69b067121bb3f.png",
+      "credit": "Historic Hotels of America"
+    },
+    "lacawac": {
+      "src": "https://lacawac.org/wp-content/uploads/2025/11/connell-park-page-08_orig.jpg",
+      "credit": "Lacawac Sanctuary"
+    },
+    "ledgedale": {
+      "src": "https://www.greenedreherhs.org/wp-content/uploads/2024/07/2016pho2082-web-500x280.jpg",
+      "credit": "Greene-Dreher Historical Society"
+    },
+    "glass-factory": {
+      "src": "/img/history/goblet.jpg",
+      "credit": "The Met · CC0",
+      "label": "Dorflinger goblet, c. 1886",
+      "page": "https://commons.wikimedia.org/wiki/File:Goblet_MET_DP208162.jpg"
+    },
+    "lock-31": {
+      "src": "/img/history/canal.jpg",
+      "credit": "Wikimedia Commons",
+      "label": "Canal boats at Honesdale",
+      "page": "https://commons.wikimedia.org/wiki/File:Delaware_and_Hudson_Canal_Honesdale_basin.jpg"
+    },
+    "wayne-history": {
+      "src": "/img/history/lion.jpg",
+      "credit": "Library of Congress",
+      "label": "Stourbridge Lion illustration, 1916",
+      "page": "https://www.loc.gov/item/93517692/"
+    }
+  }
+}

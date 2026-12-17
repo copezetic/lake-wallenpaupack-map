@@ -28,6 +28,9 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
     elif path != canonical: styles += f'<meta http-equiv="refresh" content="0; url=/{canonical}">'
     elif path.startswith('place/'): styles += '<link rel="stylesheet" href="/profile.css"><script type="module" src="/profile.js"></script>'
     if path == '404.html': styles += '<meta name="robots" content="noindex"><script src="/recover.js"></script>'
+    if path == 'guide/history.html':
+        styles += '<link rel="stylesheet" href="/history.css"><script defer src="/history.js"></script>'
+        share, sw, sh = SITE+'/img/history/wilsonville.jpg', 1280, 816
     if path == 'guide/this-weekend.html': styles += '<link rel="stylesheet" href="/weekend.css">'
     nav = ''.join(f'<a href="/guide/{s}.html">{e(t)}</a>' for s, t in NAV)
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -121,8 +124,14 @@ def _card(p, g=None, note='', extra=''):
     maph = p['maph'] if 'maph' in p else f'/?p={p["id"]}'
     rel = ' rel="nofollow noopener"' if href.startswith('http') else ''
     pic = (f'<svg viewBox="{p["x"] - 2400:.0f} {p["z"] - 1500:.0f} 4800 3000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="140" fill="{col}"/></svg>' if has else '') + (p.get('badge') or f'<span class="ico">{ico}</span>')
-    # a photo is shown from the place's own address; if it ever fails to load the drawn map underneath shows instead
-    if ph: pic += f'<img loading="lazy" referrerpolicy="no-referrer" src="{e(ph["src"])}" alt="{e(p["name"])}" onerror="this.parentNode.classList.remove(\'ph\');this.remove()"><span class="cr">Photo: {e(ph["credit"])}</span>'
+    # Keep the map underneath each photo. With a logo, the local aerial stays
+    # visible while the association image loads, including on offline visits.
+    if ph:
+        pic += f'<img loading="lazy" referrerpolicy="no-referrer" src="{e(ph["src"])}" alt="{e(p["name"])}" onerror="this.parentNode.classList.remove(\'ph\');this.remove()"><span class="cr">Photo: {e(ph["credit"])}</span>'
+        if logo := ph.get('emblem'):
+            theme = ' dark' if logo.get('dark') else ' compact' if logo.get('compact') else ''
+            pic += (f'<img class="community-logo{theme}" loading="lazy" referrerpolicy="no-referrer" src="{e(logo["src"])}" '
+                    f'alt="{e(p["name"])} logo" onload="this.classList.add(\'ready\')" onerror="this.remove()">')
     acts = (f'<a href="{e(maph)}">3D map</a>' if maph else '') + (f'<a href="tel:{e(re.sub(r"[^+0-9]", "", f["Phone"]))}">Call</a>' if f.get('Phone') else '') + (f'<a href="{e(p["url"])}" rel="nofollow noopener">{e(p.get("urlw", "Website"))}</a>' if p.get('url') else '')
     geo = f' data-la="{p["dlat"]}" data-lo="{p["dlon"]}" data-x="{p["x"]:.0f}" data-z="{p["z"]:.0f}"' if has else ''
     pcl = 'pic' + (' ph' if ph else '') + ('' if has else ' np')
@@ -302,7 +311,51 @@ d = J('outdoors'); guide('hiking-and-outdoors', 'Hiking and the outdoors at Lake
 d = J('fishing'); guide('fishing', 'Fishing Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq=secq(d) or '?open=fishing')
 d = J('boating'); guide('boating-rules', 'Boating rules on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq='?open=boating', mapw='See the boating rules on the map')
 HS = J('history')
-hist = '<p>' + e(HS['intro']) + '</p>' + ''.join('<h2>' + e(er['t']) + '</h2><ol class="tl">' + ''.join('<li><b>' + e(i['y']) + '</b><div>' + e(i['text']) + '<small>Source: ' + ', '.join(f'<a href="{e(x["u"])}" rel="nofollow noopener">{e(x["n"])}</a>' for x in i['src']) + '</small></div></li>' for i in er['items']) + '</ol>' for er in HS['eras']) + '<p class="fine">' + e(HS['fine']) + '</p>'
+_history_media = json.load(open('history_photos.json'))
+_archive = _history_media['archive']
+_landmark_photos = _history_media['landmarks']
+for _site, _photo in [('dam-overlook','dam'), ('wilsonville','wilsonville')]:
+    _landmark_photos[_site] = {'src':'/img/history/'+_photo+'.jpg','credit':'Wikimedia Commons'}
+
+def archive_item(photo):
+    src = '/img/history/' + photo['id'] + '.jpg'
+    return (f'<figure class="archive-photo"><a class="archive-open" href="{src}" aria-label="View photo of {e(photo["title"])}">'
+            f'<img src="{src}" alt="{e(photo["alt"])}"><span aria-hidden="true">⤢</span></a>'
+            f'<figcaption><strong>{e(photo["title"])}</strong><small>{e(photo["date"])}</small>'
+            f'<p>{e(photo["caption"])}</p><a href="{src}" target="_blank" rel="noopener">Open full size ↗</a>'
+            f'<a href="{e(photo["source"])}" target="_blank" rel="noopener">Wikimedia Commons ↗</a></figcaption></figure>')
+
+def history_top(_):
+    return f"""
+<section class="history-feature" id="archive">
+  <div class="history-copy"><div class="kick">Photo archive</div>
+    <h1>The history of Lake Wallenpaupack</h1>
+    <p>Before the lake opened in 1926, a creek ran through a valley of farms, mills and homes. Start in Wilsonville, the village that stood in the path of the water.</p>
+    <div class="history-actions"><a class="btn" href="/?history">Map the landmarks</a><a class="btn ghost" href="/?old">Compare old maps</a></div>
+  </div>
+  {archive_item(_archive[0])}
+</section>
+<div class="history-strip">{''.join(archive_item(f) for f in _archive[1:])}</div>
+<dialog id="photo-view" aria-labelledby="archive-title">
+  <div class="viewer-tools"><button type="button" data-step="-1" aria-label="Previous photo">←</button>
+  <span id="archive-count"></span><button type="button" data-step="1" aria-label="Next photo">→</button>
+  <button type="button" id="archive-close" autofocus>Close ×</button></div>
+  <figure id="archive-current" aria-live="polite"></figure>
+</dialog>
+<nav class="history-jumps" aria-label="Explore lake history">
+  <a href="#landmarks">Landmarks</a><a href="#timeline">Lake timeline</a><a href="#markers">State markers</a><a href="/guide/">All guides</a>
+</nav>"""
+
+def history_era(era, index):
+    rows = ''
+    for item in era['items']:
+        sources = ', '.join(f'<a href="{e(ref["u"])}" rel="nofollow noopener">{e(ref["n"])}</a>' for ref in item['src'])
+        rows += f'<li><b>{e(item["y"])}</b><div>{e(item["text"])}<small>Sources · {sources}</small></div></li>'
+    return f'<section class="history-era" id="era-{index}"><h3>{e(era["t"])}</h3><ol class="tl">{rows}</ol><a href="#timeline">↑ Back to timeline</a></section>'
+
+hist = ('<nav class="history-jumps" aria-label="Choose an era">' +
+        ''.join(f'<a href="#era-{i}">{e(era["t"])}</a>' for i,era in enumerate(HS['eras'])) + '</nav>' +
+        ''.join(history_era(era,i) for i,era in enumerate(HS['eras'])) + f'<p class="fine">{e(HS["fine"])}</p>')
 def historic_card(r, marker=False):
     href='/?history='+r['id']
     poi=r.get('poi')
@@ -314,18 +367,22 @@ def historic_card(r, marker=False):
     links=[]
     if poi in slugs: links.append(f'<a href="/place/{slugs[poi]}.html">Place details</a>')
     if r.get('source'): links.append(f'<a href="{e(r["source"])}" rel="noopener">Source ↗</a>')
+    photo = _landmark_photos.get(r['id'])
+    if photo and photo.get('label'):
+        links.append(f'<a href="{e(photo["page"])}" rel="noopener">{e(photo["label"])} ↗</a>')
     card=_pp(poi or r['id'],r['n'],kind,*coords,cat='nature',col='#c2552d',href=href,maph=href,
+             ph=photo,
              badge='<span class="ico">🪧</span>' if marker else '<span class="ico">🏛️</span>')
     return _card(card,note=note,extra='<p>'+' · '.join(links)+'</p>' if links else '')
 guide('history', 'The history of Lake Wallenpaupack',
-    'Explore historical landmarks around Lake Wallenpaupack, from the lost village of Wilsonville to Hawley’s silk mill, and trace the story of the lake.',
-    '<h2 id="landmarks">Historical landmarks</h2><p><a href="/?history">Map all landmarks</a> · <a href="#timeline">Lake timeline</a> · <a href="#markers">State markers</a></p>'
+    'See archival photos of Wilsonville and the dam, explore historic landmarks on the map and follow the Lake Wallenpaupack timeline.',
+    '<h2 id="landmarks">Historical landmarks</h2><p>Former sites are approximate. <a href="/?history">Map all landmarks</a> · <a href="#archive">Photo archive ↑</a></p>'
     + '<ul class="fg">' + ''.join(historic_card(r) for r in HS['landmarks']) + '</ul>'
     + '<h2 id="timeline">Lake timeline</h2>' + hist
     + '<h2 id="markers">State historical markers</h2><p>Locations are approximate and based on street addresses. <a href="/?history=markers">Map all state markers</a></p><ul class="fg">'
     + ''.join(historic_card(m,True) for m in J('markers')['markers'])
     + '</ul><p class="fine">Marker names, positions and years are from the Pennsylvania Historical and Museum Commission dataset on data.pa.gov.</p>',
-    '?history',mapw='Map the landmarks')
+    '?history',mapw='Map the landmarks',top=history_top)
 d = J('events'); _EPH = json.load(open('event_photos.json'))['photos']; _D = datetime.date.fromisoformat; _DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 def _when(x):
     a = _D(x['d0']); b = _D(x['d1']) if x.get('d1') else None

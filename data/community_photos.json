@@ -1,14 +1,77 @@
 {
- "_note": "Supplementary photos linked from association websites. Exclude logos from photo slots. Every community also has a USDA aerial view from fetch_community_aerials.py.",
+ "_note": "Display association images from the credited websites. The guide prefers logos and falls back to local USDA aerials. Profile pages keep the aerial and any secondary photograph.",
  "checked": "2026-12-17",
  "photos": {
-  "Wallenpaupack Lake Estates": {"src": "https://wleonline.org/site/wp-content/uploads/2022/03/1052221_540985049282677_909740815_o.jpeg", "page": "https://wleonline.org/", "credit": "wleonline.org"},
-  "Tanglwood Lakes": {"src": "https://engage.goenumerate.com/s/tanglwoodlakesca/images/8613/misc/photo8_8613.jpg", "page": "https://www.tanglwood.org/", "credit": "tanglwood.org"},
-  "Beechwood Cove": {"src": "https://beechwoodcove.org/wp-content/uploads/2020/06/1.jpg", "page": "https://beechwoodcove.org/", "credit": "beechwoodcove.org"},
-  "Cove Point Club": {"src": "https://www.covepointclub.org/editor_upload/Image/CPC%20Logo.png", "page": "https://www.covepointclub.org/home/", "credit": "covepointclub.org", "logo": true},
-  "Lakeland Colony": {"src": "https://img1.wsimg.com/isteam/ip/7014c4b0-442d-4ddd-ac57-933ae9cce1c2/blob-e2d51fa.png", "page": "https://lakelandcolony.org/", "credit": "lakelandcolony.org", "logo": true},
-  "Spinnler Point": {"src": "https://images.squarespace-cdn.com/content/v1/5ef76fc7f129cf1266f2e8f5/1615477330550-LO4QSCXMC4YE3PRDC9A4/test.jpg", "page": "https://www.spinnlerpoint.com/", "credit": "spinnlerpoint.com"},
-  "The Escape": {"src": "https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/Lake%20Wallenpaupack.JPG", "page": "https://theescapepoa.com/", "credit": "theescapepoa.com"},
-  "The Hideout": {"src": "https://hideoutassoc.com/sitedesign/images2/logo.aspx", "page": "https://hideoutassoc.com/", "credit": "hideoutassoc.com", "logo": true}
+  "Wallenpaupack Lake Estates": {
+   "src": "https://wleonline.org/site/wp-content/uploads/2022/03/1052221_540985049282677_909740815_o.jpeg",
+   "page": "https://wleonline.org/",
+   "credit": "wleonline.org"
+  },
+  "Tanglwood Lakes": {
+   "src": "https://engage.goenumerate.com/s/tanglwoodlakesca/images/8613/misc/photo8_8613.jpg",
+   "page": "https://www.tanglwood.org/",
+   "credit": "tanglwood.org"
+  },
+  "Beechwood Cove": {
+   "src": "https://beechwoodcove.org/wp-content/uploads/2020/06/1.jpg",
+   "page": "https://beechwoodcove.org/",
+   "credit": "beechwoodcove.org"
+  },
+  "Spinnler Point": {
+   "src": "https://images.squarespace-cdn.com/content/v1/5ef76fc7f129cf1266f2e8f5/1615477330550-LO4QSCXMC4YE3PRDC9A4/test.jpg",
+   "page": "https://www.spinnlerpoint.com/",
+   "credit": "spinnlerpoint.com"
+  },
+  "The Escape": {
+   "src": "https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/Lake%20Wallenpaupack.JPG",
+   "page": "https://theescapepoa.com/",
+   "credit": "theescapepoa.com"
+  }
+ },
+ "logos": {
+  "Beechwood Cove": {
+   "src": "https://beechwoodcove.org/wp-content/uploads/2022/05/BCPOA-LOGO-160-144.jpg",
+   "page": "https://beechwoodcove.org/"
+  },
+  "Cove Point Club": {
+   "src": "https://www.covepointclub.org/editor_upload/Image/CPC%20Logo.png",
+   "page": "https://www.covepointclub.org/home/"
+  },
+  "Lakeland Colony": {
+   "src": "https://img1.wsimg.com/isteam/ip/7014c4b0-442d-4ddd-ac57-933ae9cce1c2/blob-e2d51fa.png",
+   "page": "https://lakelandcolony.org/"
+  },
+  "Lake Wallenpaupack Estates": {
+   "src": "https://static.wixstatic.com/media/25132f_837e13643db84bf1920e81d612a232a8~mv2.png/v1/fill/w_160,h_80,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/cropped-lake-wallenpaupack-black-and-white-21.png",
+   "page": "https://www.lwepoa.org/"
+  },
+  "Paradise Point": {
+   "src": "https://site-cdn.payhoa.com/__published_site_images__/9abf73e14aae693c2e34a0169a9aac05496a015692e2a9aa8fcd66724a7b80f1.png",
+   "page": "https://www.wallyppa.com/"
+  },
+  "Spinnler Point": {
+   "src": "https://images.squarespace-cdn.com/content/v1/5ef76fc7f129cf1266f2e8f5/1594227638993-JM0ZNSG4UXDKV5T74LGR/Spinnler+Point+Logo+-+All+White.png?format=1500w",
+   "page": "https://www.spinnlerpoint.com/",
+   "dark": true
+  },
+  "Tanglwood Lakes": {
+   "src": "https://engage.goenumerate.com/s/tanglwoodlakesca/images/8613/misc/photo9_8613.png",
+   "page": "https://www.tanglwood.org/",
+   "compact": true
+  },
+  "The Forest Lake Club": {
+   "src": "https://static.clubessential.com/CEFED/_Axis-Website/Sites/TheForestLakeClub/images/LogoColor2x.png",
+   "page": "https://forestlakeclub.net/"
+  },
+  "The Hideout": {
+   "src": "https://hideoutassoc.com/sitedesign/images2/logo.aspx",
+   "page": "https://hideoutassoc.com/",
+   "dark": true
+  },
+  "Wallenpaupack Lake Estates": {
+   "src": "https://wleonline.org/site/wp-content/uploads/2022/04/logowithtext.png",
+   "page": "https://wleonline.org/",
+   "dark": true
+  }
  }
 }

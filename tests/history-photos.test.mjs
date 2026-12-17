@@ -38,3 +38,25 @@ test('provider photos include a visible credit, failure fallback and structured 
     assert.ok(html.includes('"image"') && html.includes(photo.src),path);
   }
 });
+
+test('archive photographs have captions, sources and offline files, and each landmark has imagery', async () => {
+  const {archive} = await json('../data/history_photos');
+  const {landmarks} = await json('history');
+  const guide = await read('guide/history.html');
+  const files = new Set((await json('offline-manifest')).files);
+  assert.match(await read('visit/index.html'),/href="\/guide\/history.html#archive"/);
+  assert.equal(guide.match(/class="archive-open"/g).length,archive.length);
+  assert.ok(guide.includes('href="/?old"') && files.has('history.css') && files.has('history.js'));
+  for(const photo of archive) {
+    const path = 'img/history/'+photo.id+'.jpg';
+    assert.ok(files.has(path) && guide.includes('href="/'+path+'"'),path);
+    assert.ok(photo.alt && photo.caption && photo.date && guide.includes('href="'+photo.source+'"'),path);
+    const img = await readFile(new URL('../docs/'+path,import.meta.url));
+    assert.equal(img.readUInt16BE(0),0xffd8);
+  }
+  for (const r of landmarks) {
+    const item = guide.split('id="f-'+(r.poi || r.id)+'"')[1].split('</li>')[0];
+    assert.match(item,/<img [^>]*src="(https:\/\/|\/img\/history\/)/);
+    assert.match(item,/class="cr">Photo: .+?<\/span>/);
+  }
+});

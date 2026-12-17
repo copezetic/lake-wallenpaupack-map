@@ -8,6 +8,9 @@ test('one guide card, photo pair and deep-linked page per distinct community', a
   const {towns} = JSON.parse(await read('lake-data.json'));
   const names = new Set(towns.filter(t=>t.k==='community'||t.a).map(t=>t.n));
   const guide = await read('guide/communities.html');
+  const {logos} = JSON.parse(await read('../data/community_photos.json'));
+  assert.ok(Object.keys(logos).length>0);
+  assert.equal(guide.match(/class="community-logo/g).length,Object.keys(logos).length);
   const sitemap = await read('sitemap.xml');
   const offline = new Set(JSON.parse(await read('offline-manifest.json')).files);
   assert.equal(guide.match(/id="f-c-/g).length,names.size);
@@ -19,7 +22,16 @@ test('one guide card, photo pair and deep-linked page per distinct community', a
     const image = 'img/communities/'+slug;
     const page = await read(url);
     assert.equal(guide.split('id="f-c-'+slug+'"').length-1,1,name);
-    assert.ok(guide.includes('href="/'+url+'"') && guide.includes('src="/'+image+'-sm.jpg"'),name);
+    const card = guide.split('id="f-c-'+slug+'"')[1].split('</li>')[0];
+    assert.ok(card.includes('href="/'+url+'"'),name);
+    if (logos[name]) {
+      const {src,page} = logos[name];
+      assert.ok(src.startsWith('https://') && card.includes('src="'+src+'"'),name);
+      assert.ok(card.includes('href="'+page+'"') && card.includes('src="/'+image+'-sm.jpg"'),name);
+      assert.match(card,/class="community-logo[^"]*"[^>]*onerror="this.remove\(\)"/);
+    } else {
+      assert.ok(card.includes('src="/'+image+'-sm.jpg"'),name);
+    }
     assert.ok(sitemap.includes('/'+url+'</loc>'),name);
     assert.ok(page.includes('href="/?c='+slug+'"') && page.includes('id="public-access"'),name);
     assert.ok(page.includes('src="/'+image+'.jpg"') && page.includes('USDA FSA NAIP 2024 via PASDA'),name);

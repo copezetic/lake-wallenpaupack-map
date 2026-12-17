@@ -327,32 +327,57 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({map: tex, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6}));
       m.renderOrder = 2; m.visible = false; scene.add(m); return m;
     };
-    const MK = await getJSON('markers.json'); let pinned = false;
+    const MK = await getJSON('markers.json');
     const HS = await getJSON('history.json');            // the story of the lake: hand-kept, every entry with its source
     const story = () => !HS ? '' : `<p>${esc(HS.intro)}</p>` + HS.eras.map((era, i) => `<div class="sec">${esc(era.t)}</div>` + era.items.map((it, j) =>
       `<div class="hrow"><b>${esc(it.y)}</b><p>${esc(it.text)}${it.lat ? ` <button class="lnk" data-hs="${i}.${j}">Show on the map</button>` : ''}<small>${it.src.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`).join(' · ')}</small></p></div>`).join('')).join('') +
       `<p class="fine">${esc(HS.fine)}</p><div class="sec">The first maps of the new lake</div>`;
-    const histSheet = auto => {
-      const ms = (MK && MK.markers) || [];
-      openSheet('History', HS ? 'The story of the lake' : 'The lake when it was new',
-        story() + `<p>The dam at Wilsonville was finished in 1926. These are the first government survey maps made afterwards: the western sheet was surveyed in 1927–28 and the eastern in 1935, when the lake was a few years old and most of today's communities were still farms and woods.</p>
+    const landmarks = (HS?.landmarks || []).map(r => ({...r, place:D.pois.find(p=>p.id===r.poi)}))
+      .filter(r=>r.place || r.lat!=null);
+    const markers = (MK?.markers || []).map(m=>({...m,
+      note:[m.location, m.year && 'Dedicated '+m.year, m.missing && 'May no longer be standing'].filter(Boolean).join(' · ')}));
+    function histSheet(auto=false, state=false, active=-1){
+      const rows=state?markers:landmarks, selected=rows[active];
+      const row=(r,i)=>`<button class="map-choice" data-history="${i}" aria-pressed="${active===i}"><b>${i+1}</b><span>${esc(r.n)}<small>${esc(r.note)}${!state&&!r.place?' · Approximate former site':''}</small></span></button>`;
+      const list=selected?row(selected,active)+`<div class="acts">
+        ${selected.place?'<button class="btn" id="historicPlace">Place details</button>':''}
+        ${selected.source?`<a class="btn" href="${esc(selected.source)}" target="_blank" rel="noopener">Source ↗</a>`:''}
+        <button class="btn" id="allHistory">Show all ${rows.length}</button></div>`:rows.map(row).join('');
+      openSheet('History', state?'State historical markers':'Historical landmarks',
+        `<div class="tabs"><button data-state="0" aria-pressed="${!state}">Landmarks · ${landmarks.length}</button><button data-state="1" aria-pressed="${state}">State markers · ${markers.length}</button></div>
+        <div class="acts"><a class="btn" href="/guide/history.html#${state?'markers':'landmarks'}">Visitor guide ↗</a><button class="btn" id="readStory">Lake timeline</button></div>
+        ${state?'<p class="fine">Approximate locations from Pennsylvania Historical and Museum Commission street addresses.</p>':''}
+        ${list}<div id="lakeStory" class="sec">The story of the lake</div>` + story() + `<p>The dam at Wilsonville was finished in 1926. These are the first government survey maps made afterwards: the western sheet was surveyed in 1927–28 and the eastern in 1935, when the lake was a few years old and most of today's communities were still farms and woods.</p>
          <button class="wide" id="oldBtn" style="margin:0 0 10px"></button>
          <label style="display:block;font:700 11px var(--sc);letter-spacing:.13em">Old map ⟷ today<input id="oldOp" type="range" min="0" max="100" value="${Math.round(op * 100)}" style="display:block;width:100%;margin-top:6px"></label>
          <p class="fine">No survey of the valley before the flooding exists in this collection, so the farms and the village of Wilsonville under the water are not shown. The two sheets were printed in different colours and meet down the middle of the lake. They cover the lake and south; Honesdale is off the top.</p>` +
-        (ms.length ? `<div class="sec">State historical markers · ${ms.length}</div><div class="plist">${ms.map((m, i) => `<button data-mk="${i}">${esc(m.n)}<small>${m.year ? 'Dedicated ' + esc(m.year) : 'Marker'}${m.missing ? ' · may no longer be standing' : ''}</small></button>`).join('')}</div>
-         <p class="fine">Markers: Pennsylvania Historical and Museum Commission, public-domain data. Positions come from street addresses and are approximate; read the marker itself for its story.</p>` : '') +
         `<p class="fine">Maps: U.S. Geological Survey, Historical Topographic Map Collection (Ariel, Pa., surveyed 1927–28; Hawley, Pa., 1935 edition).</p>`);
       const b = panel.querySelector('#oldBtn'), r = panel.querySelector('#oldOp');
       const label = () => b.textContent = old && old.visible ? 'Hide the old map' : 'Show the old map';
       const toggle = on => { old = old || make(); old.visible = on; chip.classList.toggle('fx', on); label(); };
       b.onclick = () => toggle(!(old && old.visible)); r.oninput = () => { op = r.value / 100; if (old) old.material.opacity = op; };
       if (auto && !(old && old.visible)) toggle(true); else label();
-      if (!pinned){ pinned = true; for (const m of ms){ const [x, z] = toXZ(m.lat, m.lon), el = document.createElement('div'); el.className = 'lb pk hm'; el.textContent = m.n; addLabel(el, x, z, 7, 'center').maxD = 7000; } }
-      panel.querySelectorAll('button[data-hs]').forEach(bt => bt.onclick = () => { const [i, j] = bt.dataset.hs.split('.'), it = HS.eras[+i].items[+j], [x, z] = toXZ(it.lat, it.lon); flyTo(x, z, it.d || 2600); });
-      panel.querySelectorAll('button[data-mk]').forEach(bt => bt.onclick = () => { const m = ms[+bt.dataset.mk], [x, z] = toXZ(m.lat, m.lon); flyTo(x, z, 1300); });
-    };
-    const chip = addChip('History', () => histSheet(false));
-    if (Q.has('history')) setTimeout(() => histSheet(false), 800);
+      const select=i=>histSheet(false,state,i);
+      const pin=(r,i)=>{
+        const label=(i+1)+'. '+r.n+(r.location?' · '+r.location:'');
+        return r.place?{x:r.place.x,z:r.place.z,label}:point(r,label);
+      };
+      layer(rows.map(pin),select,active);
+      panel.querySelectorAll('[data-state]').forEach(bt=>bt.onclick=()=>histSheet(false,bt.dataset.state==='1'));
+      panel.querySelectorAll('[data-history]').forEach(bt=>bt.onclick=()=>select(+bt.dataset.history));
+      if(selected)panel.querySelector('#allHistory').onclick=()=>histSheet(false,state);
+      if(selected?.place)panel.querySelector('#historicPlace').onclick=()=>openPlace(selected.place);
+      panel.querySelector('#readStory').onclick=()=>panel.querySelector('#lakeStory').scrollIntoView({block:'start'});
+      panel.querySelectorAll('button[data-hs]').forEach(bt => bt.onclick = () => {
+        const [i,j]=bt.dataset.hs.split('.'), it=HS.eras[i].items[j];
+        layer([point(it,it.y)],()=>histSheet());
+      });
+    }
+    const chip = addChip('History', () => histSheet());
+    if (Q.has('history')) setTimeout(() => {
+      const id=Q.get('history'), state=id==='markers'||id.startsWith('marker-');
+      histSheet(false,state,(state?markers:landmarks).findIndex(r=>r.id===id));
+    }, 800);
     if (Q.has('old')) setTimeout(() => histSheet(true), 800);
   }
 

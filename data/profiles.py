@@ -168,6 +168,9 @@ def owner(p,key,url):
     <a download href="/badges/{key}.svg">Download badge</a>
     {copy('Badge HTML',badge)}{copy('3D map embed',embed)}{copy('Listing link',url)}</details>'''
 
+def portrait(ph,name):
+    return f'''<figure class="portrait"><img src="{e(ph["src"])}" alt="{e(name)}" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a></figure>''' if ph else ''
+
 def render_profile(p, rows, pk, ph, galh):
     key = slugs[p['id']]
     url = f'{SITE}/place/{key}.html'
@@ -225,7 +228,7 @@ def render_profile(p, rows, pk, ph, galh):
     if f.get('Hours'):
         raw = e(f['Hours'])
         hours = f'''<details class="hours" data-hours="{raw}" data-checked="{e(p.get('checked',''))}" data-closures="{e(json.dumps(p.get('closures',[])))}"><summary><b>Opening hours</b><span>All hours ⌄</span></summary><p>{raw}</p><small>Local time. Confirm seasonal and holiday hours before visiting.</small></details>'''
-    art = f'''<figure class="portrait"><img src="{e(ph["src"])}" alt="{e(name)}" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a></figure>''' if ph else ''
+    art = portrait(ph,name)
     park = ''.join(f'<p>{e(l)}</p>' for l in (pk or {}).get('lines', []))
     if pk: park += f'<a href="/?park={e(pk["id"])}">{e(pk.get("button","A closer look"))}</a>'
     body = f'''<article class="profile" data-id="{e(p['id'])}" data-previous-ids="{e(json.dumps([k for k,v in DETAILS['redirects'].items() if v==p['id']]))}">

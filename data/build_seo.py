@@ -293,8 +293,29 @@ d = J('fishing'); guide('fishing', 'Fishing Lake Wallenpaupack', d['intro'], sec
 d = J('boating'); guide('boating-rules', 'Boating rules on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq='?open=boating', mapw='See the boating rules on the map')
 HS = J('history')
 hist = '<p>' + e(HS['intro']) + '</p>' + ''.join('<h2>' + e(er['t']) + '</h2><ol class="tl">' + ''.join('<li><b>' + e(i['y']) + '</b><div>' + e(i['text']) + '<small>Source: ' + ', '.join(f'<a href="{e(x["u"])}" rel="nofollow noopener">{e(x["n"])}</a>' for x in i['src']) + '</small></div></li>' for i in er['items']) + '</ol>' for er in HS['eras']) + '<p class="fine">' + e(HS['fine']) + '</p>'
-d = J('markers'); guide('history', 'The history of Lake Wallenpaupack', 'How Lake Wallenpaupack was built in 1924-26: the name, the valley and village of Wilsonville before the water, the dam and flow line, and the lake since, each line with its source.',
-    hist + '<h2>State historical markers</h2><ul class="fg">' + ''.join(_card(_pp(f'mk-{i}', m['n'], f'State historical marker · dedicated {m["year"]}', m.get('lat'), m.get('lon'), cat='nature', col='#c2552d', href='/?history', maph='/?history', badge='<span class="ico">🪧</span>')) for i, m in enumerate(d['markers'])) + '</ul><p class="fine">Marker names, positions and years are from the Pennsylvania Historical and Museum Commission dataset on data.pa.gov.</p>', '?history')
+def historic_card(r, marker=False):
+    href='/?history='+r['id']
+    poi=r.get('poi')
+    coords=(BY[poi]['dlat'],BY[poi]['dlon']) if poi else (r['lat'],r['lon'])
+    kind='Historical landmark' if poi else 'Former site · approximate location'
+    if marker:
+        kind=r.get('location','State marker')+' · Dedicated '+r['year']
+    note='This marker may no longer be standing.' if r.get('missing') else r.get('note','')
+    links=[]
+    if poi in slugs: links.append(f'<a href="/place/{slugs[poi]}.html">Place details</a>')
+    if r.get('source'): links.append(f'<a href="{e(r["source"])}" rel="noopener">Source ↗</a>')
+    card=_pp(poi or r['id'],r['n'],kind,*coords,cat='nature',col='#c2552d',href=href,maph=href,
+             badge='<span class="ico">🪧</span>' if marker else '<span class="ico">🏛️</span>')
+    return _card(card,note=note,extra='<p>'+' · '.join(links)+'</p>' if links else '')
+guide('history', 'The history of Lake Wallenpaupack',
+    'Explore historical landmarks around Lake Wallenpaupack, from the lost village of Wilsonville to Hawley’s silk mill, and trace the story of the lake.',
+    '<h2 id="landmarks">Historical landmarks</h2><p><a href="/?history">Map all landmarks</a> · <a href="#timeline">Lake timeline</a> · <a href="#markers">State markers</a></p>'
+    + '<ul class="fg">' + ''.join(historic_card(r) for r in HS['landmarks']) + '</ul>'
+    + '<h2 id="timeline">Lake timeline</h2>' + hist
+    + '<h2 id="markers">State historical markers</h2><p>Locations are approximate and based on street addresses. <a href="/?history=markers">Map all state markers</a></p><ul class="fg">'
+    + ''.join(historic_card(m,True) for m in J('markers')['markers'])
+    + '</ul><p class="fine">Marker names, positions and years are from the Pennsylvania Historical and Museum Commission dataset on data.pa.gov.</p>',
+    '?history',mapw='Map the landmarks')
 d = J('events'); _EPH = json.load(open('event_photos.json'))['photos']; _D = datetime.date.fromisoformat; _DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 def _when(x):
     a = _D(x['d0']); b = _D(x['d1']) if x.get('d1') else None

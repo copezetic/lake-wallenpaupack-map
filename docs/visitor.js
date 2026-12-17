@@ -26,6 +26,37 @@ export function initVisitor(c) {
   // On a phone the ideas sheet covers the lower screen, where a menu choice shows its list: put the sheet away first.
   menu.addEventListener('click',e=>{if(document.body.classList.contains('vg-open')&&e.target.closest('button.chip'))document.getElementById('vgMin')?.click();},true);
   function button(text,group,fn){const b=document.createElement('button');b.className='chip';b.textContent=text;b.onclick=()=>{closeMenus();fn();};groups[group].append(b);return b;}
+  // The primary button switches panels without navigating. The optional directory
+  // link is a shortcut to a full page for this particular collection.
+  const categoryGuide = {
+    food:['Restaurants','restaurants'], nature:['Activities','things-to-do'],
+    water:['Lake access','public-access'], stay:['Lodging','places-to-stay'],
+    shops:['Businesses','local-businesses'], everyday:['Essentials','utilities-and-services'],
+    community:['Communities','communities']
+  };
+  const directoryLink = (a,guide) => {
+    const [name,slug] = guide || ['All guides','index'];
+    a.href='/guide/'+slug+(slug.includes('.html')?'':'.html');
+    a.textContent=name+' ↗';
+    a.setAttribute('aria-label',name+' — open full guide page');
+  };
+  hooks.listGuide = guide => {
+    if(!guide && !panel.querySelector('.plist,.clist,.map-choice,.wk-sheet,.ev,[data-poi],[data-g],[data-town],[data-plan],[data-tag],[data-outing],#placeResults,#tripMap'))return;
+    if(document.body.classList.contains('vg-open'))G('vgMin').click();
+    const bar=document.createElement('div'), close=panel.querySelector('.x');
+    bar.className='list-tools';
+    bar.innerHTML='<button class="list-guide" type="button" aria-controls="vg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg>Visitor guide</button><a class="list-page"></a>';
+    bar.querySelector('button').onclick=()=>G('bVisit').click();
+    const topics = [
+      ['[data-ev],[data-mk]','Events','events'], ['[data-gig]','Live music','live-music-near-lake-wallenpaupack'],
+      ['[data-town]','Towns','towns'], ['[data-com]','Communities','communities'],
+      ['[data-gas]','Gas prices','gas-prices'], ['[data-outing]','Wine trail','beer-wine-trail'],
+      ['.wk-sheet','Weekend','this-weekend'], ['[data-plan]','Activities','things-to-do']
+    ];
+    directoryLink(bar.querySelector('a'),guide || topics.find(([selector])=>panel.querySelector(selector))?.slice(1));
+    close.before(bar);
+    bar.append(close);
+  };
   const catChips=new Map();
   const clearCollection=()=>{hooks.endLayer?.();resetList();mapFilter=false;collectionBack=null;setSearchIds(null);pinEls.forEach(el=>el.classList.remove('collection-pin'));};
   function setCats(only){
@@ -42,13 +73,13 @@ export function initVisitor(c) {
     setSearchIds(null);
     const loc=c.hasLocation(), o=getOrigin(), ps=D.pois.filter(p=>p.cat===k).map(p=>({p,d:Math.hypot(p.x-o[0],p.z-o[1])}));
     ps.sort(loc?(a,b)=>a.d-b.d:(a,b)=>a.p.name.localeCompare(b.p.name)); mapFilter=true; collectionBack=()=>catSheet(k);
-    openSheet('On the map',`${CATS[k].label} · ${ps.length}`,`<p>${loc?'Nearest to you first.':'Listed A to Z.'} Tap a name to go to it on the map.</p><input id="catFind" type="search" aria-label="Narrow this list" placeholder="Narrow the list: pizza, Hawley…" style="width:100%;box-sizing:border-box"><div class="acts"><button class="btn" id="catAll">Show all places</button></div><div class="plist cat">${ps.map(e=>`<button data-poi="${esc(e.p.id)}">${esc(e.p.name)}<small>${esc([e.p.kind,town(e.p),loc?(e.d/1609.34).toFixed(1)+' mi':''].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`);
+    openSheet('On the map',`${CATS[k].label} · ${ps.length}`,`<p>${loc?'Nearest to you first.':'Listed A to Z.'} Tap a name to go to it on the map.</p><input id="catFind" type="search" aria-label="Narrow this list" placeholder="Narrow the list: pizza, Hawley…" style="width:100%;box-sizing:border-box"><div class="acts"><button class="btn" id="catAll">Show all places</button></div><div class="plist cat">${ps.map(e=>`<button data-poi="${esc(e.p.id)}">${esc(e.p.name)}<small>${esc([e.p.kind,town(e.p),loc?(e.d/1609.34).toFixed(1)+' mi':''].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`,categoryGuide[k]);
     panel.querySelector('#catAll').onclick=()=>{c.closePanel();showAll();};
     panel.querySelector('#catFind').oninput=e=>{const q=e.target.value.trim().toLowerCase();const shown=new Set();
       panel.querySelectorAll('.plist.cat button').forEach(b=>{b.hidden=!!q&&!b.textContent.toLowerCase().includes(q);if(!b.hidden)shown.add(b.dataset.poi);});
       setSearchIds(q?shown:null);if(shown.size)hooks.frame([...shown].map(id=>byId.get(id)));};
   }
-  function showCat(k){ if(!CATS[k])return; hooks.leaveCommunity(); clearCollection(); setCats(k); c.closePanel?.(); catSheet(k); hooks.frame?.(D.pois.filter(p=>p.cat===k)); say('Showing '+CATS[k].label+' only.'+BACK); }
+  function showCat(k){ if(!CATS[k])return; hooks.leaveCommunity(); clearCollection(); setCats(k); c.closePanel?.(); catSheet(k); hooks.frame?.(D.pois.filter(p=>p.cat===k)); }
   function showPins(ids){ const ps=ids.map(id=>D.pois.find(p=>p.id===id)).filter(Boolean); if(!ps.length)return; setCats(null); hooks.showCollection(ps.map(p=>p.id),null); c.closePanel?.(); hooks.frame?.(ps); say('Showing '+ps.length+(ps.length===1?' place.':' places.')+BACK); }
   function showAll(){ hooks.leaveCommunity(); c.closePanel(); clearCollection(); setCats(null); hooks.frame?.(null); say('Showing every kind of place.'); }
   function move(b){
@@ -176,6 +207,7 @@ export function initVisitor(c) {
     }
     function update(){
       clearTimeout(timer);
+      if(!input.isConnected)return;
       searchText=input.value.trim();origin=near||listOrigin;
       entries=searchEntries(D.pois.map(p=>({n:p.name,p})),searchText,{cats:CATS,origin,hidden})
         .filter(e=>!category||e.p.cat===category).map(e=>({...e,status:openNow(e.p)}))
@@ -183,6 +215,7 @@ export function initVisitor(c) {
       if(sort==='name')entries.sort((a,b)=>a.n.localeCompare(b.n));
       if(sort==='distance')entries.sort((a,b)=>a.distance-b.distance);
       const matches=new Set(entries.map(e=>e.p.id));
+      directoryLink(panel.querySelector('.list-page'),categoryGuide[category]);
       const filtered=!!(searchText||category||onlyOpen);
       setSearchIds(filtered?matches:null);
       pinEls.forEach((el,id)=>el.classList.toggle('collection-pin',filtered&&matches.has(id)));
@@ -305,18 +338,21 @@ body.vg-mini #compass{bottom:calc(66px + var(--lift,0px))}body.vg-mini #locate{b
       if(sh.state()==='mini'||panel.querySelector('#reportProblem'))sh.set('half');
     };
     new MutationObserver(ensure).observe(panel,{attributes:true,attributeFilter:['class'],childList:true});mq.addEventListener('change',ensure);ensure();
-    panel.addEventListener('click',e=>{if(sh.state()==='mini'&&!e.target.closest('.grab,.x')){e.preventDefault();e.stopPropagation();sh.set('half');}},true);
+    panel.addEventListener('click',e=>{if(sh.state()==='mini'&&!e.target.closest('.grab,.x,.list-tools')){e.preventDefault();e.stopPropagation();sh.set('half');}},true);
     sh.bind(panel,e=>!!e.target.closest('.grab'),()=>panel.scrollTop);}
    // the ideas guide: the bar always resizes; inside the guide page a swipe resizes only when it is not a scroll
    {const vg=document.getElementById('vg'),bar=vg?.querySelector('.vh'),fr=document.getElementById('vgFrame');
     if(vg&&bar&&fr){
       const live=()=>mq.matches&&document.body.classList.contains('vg-open');
       const sh=sheet(vg,{live,changed:s=>{if(s==='mini')vg.style.setProperty('--bar',bar.offsetHeight+'px');document.body.classList.toggle('vg-mini',s==='mini');}});
+      hooks.expandGuide=()=>{if(live())sh.set('full');};
       bar.prepend(sh.handle());
       new MutationObserver(()=>{if(!live())sh.set('half');}).observe(document.body,{attributes:true,attributeFilter:['class']});mq.addEventListener('change',()=>{if(!live())sh.set('half');});
       bar.addEventListener('click',e=>{if(sh.state()==='mini'&&!e.target.closest('button,a'))sh.set('half');});
       sh.bind(bar,()=>true,()=>0);
-      const inside=()=>{try{const d=fr.contentDocument,w=fr.contentWindow;if(d&&w){sh.bind(d,()=>false,()=>w.scrollY||d.scrollingElement?.scrollTop||0);
+      const inside=()=>{try{const d=fr.contentDocument,w=fr.contentWindow;if(d&&w){
+        d.addEventListener('keydown',ev=>{if(ev.key==='Escape' && !ev.defaultPrevented)hooks.resumeList?.();});
+        sh.bind(d,()=>false,()=>w.scrollY||d.scrollingElement?.scrollTop||0);
         // reading on down the guide at half height also takes it full screen, however the scroll was made
         w.addEventListener('scroll',()=>{if(live()&&sh.state()==='half'&&(w.scrollY||0)>24)sh.set('full');},{passive:true});}}catch{}};
       fr.addEventListener('load',inside);if(fr.src)inside();
@@ -324,5 +360,3 @@ body.vg-mini #compass{bottom:calc(66px + var(--lift,0px))}body.vg-mini #locate{b
   }
   return {tripSheet};
 }
-// On a phone the floating button opens the ideas sheet; the header button of the same name opens the full guide page.
-if(innerWidth<=760){const t=document.getElementById('vgTab');if(t)t.textContent='Ideas';}

@@ -22,3 +22,15 @@ test('weekend and visitor pages offer signup and channel tracking',()=>{
     assert(page.includes('method="post"')); assert(page.includes('/growth.js'));
   }
 });
+test('weekend, music and events cards have credited pictures',()=>{
+  for(const file of ['guide/this-weekend.html','guide/live-music-near-lake-wallenpaupack.html','guide/events.html']){
+    const page=read(file);
+    const cards=page.match(/<li class="fc"[^>]*>[\s\S]*?<\/li>/g) || [];
+    if(file==='guide/this-weekend.html') assert.equal(cards.length,data.events.length);
+    for(const card of cards) {
+      assert.match(card,/<img [^>]*src="(?:https:\/\/|\/img\/)[^"]+"/);
+      assert.match(card,/<span class="cr">[^<]+<\/span>/);
+      if(card.includes('eventPhotoFallback(this)')) assert(page.includes('function eventPhotoFallback(img)'));
+    }
+  }
+});

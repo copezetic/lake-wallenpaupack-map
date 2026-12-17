@@ -280,12 +280,15 @@ if os.path.exists('../docs/audience.json'):
 _EV = J('events'); _MU = J('music') if os.path.exists('../docs/music.json') else {'gigs': [], 'weekly': []}
 _Dt = datetime.date.fromisoformat; _td = datetime.date.fromisoformat(TODAY)
 # pictures: an event shows the one on file under its name (event_photos.json); a gig borrows the one on file for its venue.
-# Each is shown from the organiser's or venue's own website, credited, never copied.
+# Explicit venue pictures take priority over matching a host by its domain.
 _VSITE = {'The Settlers Inn': 'thesettlersinn.com', 'The Dock on Wallenpaupack': 'silverbirchesresortpa.com', 'Wallenpaupack Brewing Company': 'wallenpaupackbrewingco.com', 'Glass – wine.bar.kitchen': 'ledgeshotel.com',
           'The Cooperage': 'thecooperageproject.org', 'Vault 240': 'vault240.com'}
-_vph = lambda venue: next((v for v in _EPH.values() if v['credit'] == _VSITE.get(venue)), None)
+def _vph(venue):
+    if photo := _event_media.get('venues', {}).get(venue):
+        return dict(photo, event=True)
+    return next((v for v in _EPH.values() if v['credit'] == _VSITE.get(venue)), LAKE_PHOTO)
 def _phero(ph, alt, kick, title, desc, btns):
-    return (f'<div class="hero"><img src="{e(ph["src"])}" alt="{e(alt)}" referrerpolicy="no-referrer" onerror="this.remove()"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a>'
+    return (f'<div class="hero"><img src="{e(ph["src"])}" alt="{e(ph.get("alt",alt))}" referrerpolicy="no-referrer" onerror="eventPhotoFallback(this)"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a>'
             f'<div class="in"><div class="kick">{e(kick)}</div><h1>{e(title)}</h1><p>{e(desc)}</p>{btns}</div></div>')
 _evg = {}
 for x in _EV['events']: _evg.setdefault(sl(x['n']), []).append(x)
@@ -355,7 +358,7 @@ for i, g in enumerate(_MU.get('gigs', [])):
     if d in _wk: _wk[d].append(_pp(f'twg-{i}', f'{g["act"]} at {g["venue"]}', 'Live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>', ph=_EPH.get(g['act']) or _vph(g['venue'])))
 for i, g in enumerate(_MU.get('weekly', [])):
     for d in _days:
-        if _jd(d) == g['dow'] and g.get('d0', '') <= d.isoformat() <= g.get('d1', '9') and d.isoformat() not in g.get('skip', []): _wk[d].append(_pp(f'tww-{i}', f'{g["act"]} · {g["venue"]}', 'Weekly live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>'))
+        if _jd(d) == g['dow'] and g.get('d0', '') <= d.isoformat() <= g.get('d1', '9') and d.isoformat() not in g.get('skip', []): _wk[d].append(_pp(f'tww-{i}', f'{g["act"]} · {g["venue"]}', 'Weekly live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>', ph=_EPH.get(g['act']) or _vph(g['venue'])))
 _rng = _fri.strftime('%B %-d') + '–' + (_sun.strftime('%-d') if _sun.month == _fri.month else _sun.strftime('%B %-d'))
 _n = len({c['id'] for c in _all + [c for rows in _wk.values() for c in rows]})
 _twd = f'What is on around Lake Wallenpaupack this weekend, {_rng}: events, markets and live music in Hawley, Honesdale and around the lake, each linked to the organiser.'

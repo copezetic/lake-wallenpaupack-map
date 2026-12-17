@@ -39,9 +39,10 @@ for pl in PLANS['plans'] if PLANS.get('approved') else []:
     if st: plans.append({'id': pl['id'], 'short': pl['short'], 'title': pl['title'], 'intro': pl['intro'], 'stops': st, **({'z': 's'} if pl.get('season') == 'warm' else {'z': 'w'} if pl.get('season') == 'cold' else {})})
 import os
 _sl = lambda n: re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
-_EPH = json.load(open('event_photos.json'))['photos']
+from event_images import EVENT_PHOTO_SCRIPT, event_photos
+_EPH = event_photos(json.load(open('../docs/events.json')), json.load(open('event_photos.json')))
 EVS = {}                                            # event name -> [its page, picture, credit]
-for n_ in sorted({v['n'] for v in json.load(open('../docs/events.json'))['events']} | set(_EPH)):
+for n_ in sorted(_EPH):
     h_ = f'/event/{_sl(n_)}.html'; p_ = _EPH.get(n_, {}); EVS[n_] = [h_ if os.path.exists('../docs' + h_) else '', p_.get('src', ''), p_.get('credit', '')]
 DATA = json.dumps({'ev': EVS, 'pool': POOL, 'plans': plans, 'fine': PLANS.get('fine', '')}, separators=(',', ':')).replace('</', '<\\/')
 credit = lambda k: f'{e(CR[k]["artist"].split(" from ")[0])}, {e(CR[k]["licence"])}'
@@ -90,7 +91,7 @@ def build():
 <title>Visit Lake Wallenpaupack: Where to Eat, Events and Things to Do | WallyMap</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="https://wallymap.com/visit/">
 <meta property="og:title" content="Visit Lake Wallenpaupack"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://wallymap.com/img/{HERO[0]}.jpg"><meta property="og:url" content="https://wallymap.com/visit/"><meta property="og:site_name" content="WallyMap"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png">{sitenav.STYLES}
-{weekly.STYLES}<link rel="stylesheet" href="/visit/guide.css">{weekly.SCRIPT}</head><body>
+{weekly.STYLES}<link rel="stylesheet" href="/visit/guide.css">{weekly.SCRIPT}{EVENT_PHOTO_SCRIPT}</head><body>
 {sitenav.header('/visit/', ' sm')}<script>{sitenav.JS}</script>
 <div class="hero">
 {hero}

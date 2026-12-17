@@ -1,6 +1,6 @@
 {
- "_note": "Pictures on event cards, keyed by event name. Each is shown from the organiser's or venue's own website, credited, never copied. Reviewed one by one (no adverts, flyers, logos alone, identifiable people ). poconomountains.com is not used. Since 2026-12-08, an event with no picture from its organiser may show an openly licensed Wikimedia Commons photograph of the venue, street or lake, credited with author and licence and linked to its Commons page.",
- "checked": "2026-12-16",
+ "_note": "Event and venue photos are shown from their source with credit. Use the organizer, venue or a licensed local photo first. Unsplash images illustrate an activity, not a specific performance. No flyers, logos alone or identifiable people. Keep source pages and credits with each image.",
+ "checked": "2026-12-17",
  "photos": {
   "Santa Christmas Tree Express": {
    "src": "https://img1.wsimg.com/isteam/ip/b62fb450-2aba-4138-8b70-48c94085a058/Website%20cover%20christmas-d348bc9.jpg",
@@ -391,6 +391,80 @@
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg/960px-Hawley%2C_Pennsylvania_%284094600627%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "page": "https://commons.wikimedia.org/wiki/File:Hawley,_Pennsylvania_(4094600627)_(2).jpg",
    "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Holiday Cookie Walk with Santa": {
+   "src": "https://images.unsplash.com/photo-1770378316247-c7667d330393?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/gingerbread-cookies-decorated-with-icing-and-scarves-TOOOESkKvg4",
+   "credit": "Foodie Flavours · Unsplash",
+   "alt": "Decorated gingerbread cookies"
+  },
+  "Meet Santa at Quick Bin Liquidation": {
+   "src": "https://images.unsplash.com/photo-1759661419832-5bb7d9324f4c?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/christmas-decorations-with-pine-cone-and-santa-hat-MRoicf-iaNA",
+   "credit": "Fer Troulik · Unsplash",
+   "alt": "Santa hat and Christmas decorations"
+  },
+  "Music Bingo at Runaway Train Brewery": {
+   "src": "https://static.wixstatic.com/media/026b7f_aff4afa8844b469c836e570654668db8~mv2.jpg/v1/crop/x_0%2Cy_0%2Cw_1279%2Ch_565/fill/w_980%2Ch_433%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/wings%20for%20webpage_1280_570.jpg",
+   "page": "https://www.runawaytrainbrewery.com/",
+   "credit": "runawaytrainbrewery.com",
+   "alt": "Wings at Runaway Train Brewery"
+  },
+  "Line Dance Night at Runaway Train Brewery": {
+   "src": "https://static.wixstatic.com/media/026b7f_aff4afa8844b469c836e570654668db8~mv2.jpg/v1/crop/x_0%2Cy_0%2Cw_1279%2Ch_565/fill/w_980%2Ch_433%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/wings%20for%20webpage_1280_570.jpg",
+   "page": "https://www.runawaytrainbrewery.com/",
+   "credit": "runawaytrainbrewery.com",
+   "alt": "Wings at Runaway Train Brewery"
+  },
+  "Open Mic Night at Cocoon": {
+   "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/untitled-design---2025-05-06t163021_083-681a7258951b7.png",
+   "page": "https://www.hawleysilkmill.com/hawley-silk-mill-hawley-pa",
+   "credit": "hawleysilkmill.com",
+   "alt": "Hawley Silk Mill"
+  },
+  "Vertical Library Tasting: Grenache": {
+   "src": "https://cdn.grapegears.net/public/media/2024/12/website1-lQus5.jpg",
+   "page": "https://threehammerswinery.com/winery-hawley",
+   "credit": "threehammerswinery.com",
+   "alt": "Three Hammers Winery"
+  },
+  "Wayne County Farmers Market": {
+   "src": "https://images.unsplash.com/photo-1776074060963-b300c40d0d34?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/fresh-tomatoes-and-dill-at-a-market-stall-KGBBdP2Wgjw",
+   "credit": "Lauren Smith · Unsplash",
+   "alt": "Fresh tomatoes at a farm stand"
+  }
+ },
+ "venues": {
+  "Three Hammers Winery": {
+   "src": "https://cdn.grapegears.net/public/media/2024/12/website1-lQus5.jpg",
+   "page": "https://threehammerswinery.com/winery-hawley",
+   "credit": "threehammerswinery.com",
+   "alt": "Three Hammers Winery"
+  },
+  "Runaway Train Brewery": {
+   "src": "https://static.wixstatic.com/media/026b7f_aff4afa8844b469c836e570654668db8~mv2.jpg/v1/crop/x_0%2Cy_0%2Cw_1279%2Ch_565/fill/w_980%2Ch_433%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/wings%20for%20webpage_1280_570.jpg",
+   "page": "https://www.runawaytrainbrewery.com/",
+   "credit": "runawaytrainbrewery.com",
+   "alt": "Wings at Runaway Train Brewery"
+  },
+  "Here & Now Brewing": {
+   "src": "https://images.squarespace-cdn.com/content/v1/68a5f9043403625ee8e15927/b84f85c4-e816-4160-a80f-0bffd23dac18/Domkozuch.jpg",
+   "page": "https://www.hereandnowbrewing.com/",
+   "credit": "hereandnowbrewing.com",
+   "alt": "Pizza being prepared at Here & Now Brewing"
+  },
+  "Totem Pole Inn": {
+   "src": "https://images.unsplash.com/photo-1453090927415-5f45085b65c0?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/photo-of-microphone-on-foggy-stage-ojVMh1QTVGY",
+   "credit": "Oscar Keys · Unsplash",
+   "alt": "Microphone under stage lights"
+  },
+  "Leunes’ Bar & Lounge": {
+   "src": "https://images.unsplash.com/photo-1631220706319-657942774d02?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/a-microphone-on-a-stand-in-front-of-a-red-background-rAoQn6kwv64",
+   "credit": "Allie Reefer · Unsplash",
+   "alt": "Microphone in front of red seats"
   }
  }
 }

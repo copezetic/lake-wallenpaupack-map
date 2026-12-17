@@ -12,6 +12,7 @@ J = lambda f: json.load(open(f'../docs/{f}.json'))
 e = lambda s: html.escape(str(s), quote=True)
 GUIDES = []   # (slug, title) filled as pages are written
 import weekly
+from event_images import EVENT_PHOTO_SCRIPT, LAKE_PHOTO, event_photos
 import sitenav
 def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None):
     signup = path.startswith('event/') or path in ('guide/events.html','guide/this-weekend.html','guide/live-music-near-lake-wallenpaupack.html','guide/index.html')
@@ -32,6 +33,8 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
         styles += '<link rel="stylesheet" href="/history.css"><script defer src="/history.js"></script>'
         share, sw, sh = SITE+'/img/history/wilsonville.jpg', 1280, 816
     if path == 'guide/this-weekend.html': styles += '<link rel="stylesheet" href="/weekend.css">'
+    if 'eventPhotoFallback(this)' in body:
+        styles += EVENT_PHOTO_SCRIPT
     nav = ''.join(f'<a href="/guide/{s}.html">{e(t)}</a>' for s, t in NAV)
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc[:158])}"><link rel="canonical" href="{SITE}/{canonical}">
@@ -128,7 +131,8 @@ def _card(p, g=None, note='', extra=''):
     # Keep the map underneath each photo. With a logo, the local aerial stays
     # visible while the association image loads, including on offline visits.
     if ph:
-        pic += f'<img loading="lazy" referrerpolicy="no-referrer" src="{e(ph["src"])}" alt="{e(p["name"])}" onerror="this.parentNode.classList.remove(\'ph\');this.remove()"><span class="cr">Photo: {e(ph["credit"])}</span>'
+        failed = "eventPhotoFallback(this)" if ph.get("event") else "this.parentNode.classList.remove('ph');this.remove()"
+        pic += f'<img loading="lazy" referrerpolicy="no-referrer" src="{e(ph["src"])}" alt="{e(ph.get("alt",p["name"]))}" onerror="{failed}"><span class="cr">Photo: {e(ph["credit"])}</span>'
         if logo := ph.get('emblem'):
             theme = ' dark' if logo.get('dark') else ' compact' if logo.get('compact') else ''
             pic += (f'<img class="community-logo{theme}" loading="lazy" referrerpolicy="no-referrer" src="{e(logo["src"])}" '
@@ -390,7 +394,10 @@ guide('history', 'The history of Lake Wallenpaupack',
     + ''.join(historic_card(m,True) for m in J('markers')['markers'])
     + '</ul><p class="fine">Marker names, positions and years are from the Pennsylvania Historical and Museum Commission dataset on data.pa.gov.</p>',
     '?history',mapw='Map the landmarks',top=history_top)
-d = J('events'); _EPH = json.load(open('event_photos.json'))['photos']; _D = datetime.date.fromisoformat; _DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+_event_media = json.load(open('event_photos.json'))
+d = J('events')
+_EPH = event_photos(d, _event_media)
+_D = datetime.date.fromisoformat; _DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 def _when(x):
     a = _D(x['d0']); b = _D(x['d1']) if x.get('d1') else None
     if not b or b == a: return a.strftime('%A, %B %-d, %Y')
@@ -419,7 +426,7 @@ for i, m in enumerate(d.get('markets', [])):
                    sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page', ph=_EPH.get(m['n'])))
 cardguide('events', 'Events around Lake Wallenpaupack', 'What is on in Hawley, Honesdale and around the lake: dated events by month, the weekly farmers markets, and the yearly events whose next date is not out yet. Each links to its organiser.',
     ([('on-now', 'On now', _now)] if _now else []) + [('m' + k, t, l) for k, (t, l) in sorted(_mon.items())] + [('weekly', 'Every week', _mk), ('yearly', 'Every year, date to come', _yr)],
-    'Search events, e.g. market, Santa, concert', f'<p class="fine">Dates come from the organisers\' own listings, checked {e(d["updated"])}. A card with "date to come" is a yearly event whose next date has not been published; the usual timing and the last date held are shown. Confirm before you travel. A picture is shown from the organiser’s or venue’s own website, or is a Wikimedia Commons photograph of the place used under the Creative Commons licence named on it; the event’s own page links to the source.</p>', noun='event|events', keep=True, mapq='?open=events', mapw='See events on the map')
+    'Search events, e.g. market, Santa, concert', f'<p class="fine">Dates come from the organisers\' own listings, checked {e(d["updated"])}. A card with "date to come" is a yearly event whose next date has not been published; the usual timing and the last date held are shown. Confirm before you travel. Pictures come from organisers, venues and credited Wikimedia Commons photographers. Unsplash photos illustrate the activity. The event page links to the source.</p>', noun='event|events', keep=True, mapq='?open=events', mapw='See events on the map')
 d = J('beer-wine')
 _bs = {t['poi']: t for t in d['stops']}
 body = ''.join('<h2>' + e(o['title']) + '</h2><p>' + e(o['note']) + '</p><ul class="fg">' + ''.join(_card(BY[pid], None, _bs[pid]['note'], '<p class="nt"><a href="' + e(_bs[pid]['url']) + '" rel="nofollow noopener">Official site and current hours</a></p>') for pid in o['stops'] if pid in BY) + '</ul>' for o in d['outings'])

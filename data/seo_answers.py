@@ -283,14 +283,14 @@ def _gc(g, i):
                badge=f'<span class="dtb"><i>{a.strftime("%b")}</i><b>{a.day}</b><u>{a.strftime("%a")}</u></span>', ph=_EPH.get(g['act']) or _vph(g['venue']))
 _wk = _mu.get('weekly', [])
 _wkc = [_pp(f'wk-{i}', w['act'], f'Every {_DOW[w["dow"]]} · {w["time"]}', w.get('lat'), w.get('lon'), cat='nature', sub=w['venue'] + ' · ' + w['where'], note=w.get('what', ''), href=w.get('url', ''), maph=None, url=w.get('url'), urlw='Venue’s page',
-            badge=f'<span class="dtb"><i>Every</i><b>{_DOW[w["dow"]][:3]}</b><u>weekly</u></span>') for i, w in enumerate(_wk)]
+            badge=f'<span class="dtb"><i>Every</i><b>{_DOW[w["dow"]][:3]}</b><u>weekly</u></span>', ph=_EPH.get(w['act']) or _vph(w['venue'])) for i, w in enumerate(_wk)]
 if _gigs or _wk:
     _g0 = _gigs[0] if _gigs else None; _vn = sorted({g['venue'] for g in _gigs})
     answer('live-music-near-lake-wallenpaupack', 'Live music near Lake Wallenpaupack',
         (f'{len(_gigs)} dated gigs are listed from the venues\' own pages, at {len(_vn)} venues. Next: {_g0["act"]} at {_g0["venue"]} on {_D(_g0["d"]).strftime("%A, %B %-d")}{", " + _g0["time"] if _g0.get("time") else ""}. ' if _g0 else '')
         + (f'{len(_wk)} weekly music nights run in Honesdale.' if _wk and all('Honesdale' in w['where'] for w in _wk) else (f'{len(_wk)} weekly music nights are listed.' if _wk else '')),
         (f'<h2>Coming up · {len(_gigs)}</h2><ul class="fg">' + ''.join(_card(_gc(g, i)) for i, g in enumerate(_gigs)) + '</ul>' if _gigs else '') + (f'<h2>Every week · {len(_wk)}</h2><ul class="fg">' + ''.join(_card(c) for c in _wkc) + '</ul>' if _wk else '')
-        + f'<p class="fine">Acts, dates and times come from each venue\'s own page, checked {e(_mu["updated"])}. Line-ups change: confirm with the venue.</p>',
+        + f'<p class="fine">Acts, dates and times come from each venue\'s own page, checked {e(_mu["updated"])}. Confirm the lineup with the venue. Unsplash images illustrate live music.</p>',
         ([('Where is there live music near Lake Wallenpaupack this week?', f'Next listed: {_g0["act"]} at {_g0["venue"]}, {_g0["where"]}, on {_D(_g0["d"]).strftime("%A, %B %-d")}{", " + _g0["time"] if _g0.get("time") else ""}.')] if _g0 else [])
         + [(f'Which places have live music every week?', '; '.join(f'{w["venue"]}, {w["where"]}: {w["act"]}, every {_DOW[w["dow"]]} at {w["time"]}' for w in _wk) + '.')] * bool(_wk),
         [('Events', '/guide/events.html'), ('This weekend', '/guide/this-weekend.html'), ('Restaurants and bars', '/guide/restaurants.html#bars')], 'Things to do')
@@ -299,7 +299,7 @@ _y = datetime.date.today().year if datetime.date.today().month > 6 else datetime
 _nye = [g for g in _gigs if g['d'] == _eve]; _nyd = [x for x in _evd['events'] if x.get('d0') == _day and not x.get('d1')] ; _nyg = [g for g in _gigs if g['d'] == _day]
 if TODAY <= _day and (_nye or _nyd):
     _evp = lambda x, i: _pp(f'ny-{i}', x['n'], 'New Year’s Day' + (' · ' + x['time'] if x.get('time') else ''), x.get('lat'), x.get('lon'), cat='nature', sub=x.get('where', ''), note=x.get('note', ''), href=x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page',
-                            badge='<span class="dtb"><i>Jan</i><b>1</b><u>New Year</u></span>')
+                            badge='<span class="dtb"><i>Jan</i><b>1</b><u>New Year</u></span>', ph=_EPH.get(x['n']))
     answer('new-years-eve-at-lake-wallenpaupack', f'New Year’s Eve at Lake Wallenpaupack, {_y}–{str(_y + 1)[2:]}',
         (f'New Year’s Eve: live music from {" and ".join(g["act"] + " at " + g["venue"] for g in _nye)}. ' if _nye else '') + (f'New Year’s Day: {" and the ".join(x["n"] + (" at " + x["where"].split(",")[0] if x.get("where") else "") for x in _nyd)}.' if _nyd else ''),
         (f'<h2>New Year’s Eve, December 31</h2><ul class="fg">' + ''.join(_card(_gc(g, 900 + i)) for i, g in enumerate(_nye)) + '</ul><p>These are the performances the venues list for the night. Ask the venue about dinner bookings.</p>' if _nye else '')

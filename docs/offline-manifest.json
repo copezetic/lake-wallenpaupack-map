@@ -1,6 +1,6 @@
 {
-  "version": "c49ede9a4a804a17",
-  "bytes": 91207293,
+  "version": "acabf18a5517ad93",
+  "bytes": 91437517,
   "files": [
     "./",
     "404.html",
@@ -3092,6 +3092,9 @@
     "town/lakeville.html",
     "town/newfoundland.html",
     "town/tafton.html",
+    "visit/explore.png",
+    "visit/guide.css",
+    "visit/guide.js",
     "visit/index.html",
     "visitor.css",
     "visitor.js",

@@ -56,7 +56,9 @@
     "ov-abc591a2-0f7": "joe-s-kwik-marts-9307614566",
     "exxon-9307614565": "joe-s-kwik-marts-9307614566",
     "ov-d699ce72-061": "ov-7da0dbdf-f47",
-    "ov-4ea2acac-7e7": "ov-e6ee0aaa-04f"
+    "ov-4ea2acac-7e7": "ov-e6ee0aaa-04f",
+    "wilson-campground-7802210334": "ov-8baf5cca-3bc",
+    "sunoco-7837509258": "mirabito-7837509259"
   },
   "places": {
     "ov-471d5411-9bd": {
@@ -2151,17 +2153,27 @@
     },
     "ov-8baf5cca-3bc": {
       "facts": {
-        "Phone": "610-472-9467"
+        "Phone": "610-472-9467",
+        "Address": "16 Edgar Lane, Greentown"
       },
       "zip": "18426",
       "url": "https://campferncrest.com/locations/promised-land",
-      "checked": "2026-12-16",
+      "checked": "2026-12-17",
       "sources": [
         {
           "name": "Ferncrest Promised Land",
           "url": "https://campferncrest.com/locations/promised-land"
+        },
+        {
+          "name": "Ferncrest history",
+          "url": "https://campferncrest.com/about"
         }
-      ]
+      ],
+      "keywords": [
+        "Wilson Campground"
+      ],
+      "urlLabel": "Check availability",
+      "blurb": "Ferncrest offers glamping on the former Wilson Campground property in Greentown. Check the campground’s booking page for dates and accommodations."
     },
     "panther-lodging-7808747786": {
       "facts": {
@@ -4812,9 +4824,6 @@
         "Phone": "570-253-4735"
       }
     },
-    "84-country-store-437852103": {
-      "kind": "Country store"
-    },
     "ov-26806b24-5b7": {
       "kind": "Tree service",
       "sources": [
@@ -5035,9 +5044,6 @@
         "Phone": "570-676-0110"
       }
     },
-    "gregory-ameo-auto-sales-7814420136": {
-      "kind": "Vehicle dealer"
-    },
     "platinum-auto-group-7851463946": {
       "kind": "Vehicle dealer"
     },
@@ -5107,7 +5113,23 @@
       "kind": "Towing service"
     },
     "pine-cone-gift-shop-7802372904": {
-      "kind": "Gift shop"
+      "kind": "Gift shop",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Local business directory",
+          "url": "https://localitybiz.com/pennsylvania/store-in-greentown"
+        },
+        {
+          "name": "Ogden telephone directory",
+          "url": "https://fliphtml5.com/ahvux/kfhg/REVISED_MOE24_WEB_Flipbook_FINAL/"
+        }
+      ],
+      "zip": "18426",
+      "facts": {
+        "Address": "1075 Route 390, Greentown",
+        "Phone": "570-676-4428"
+      }
     },
     "pocono-mountain-sporting-goods-7853732859": {
       "kind": "Sporting goods store"
@@ -5138,7 +5160,25 @@
       "kind": "Kitchen and bath showroom"
     },
     "ov-e5646e9b-113": {
-      "kind": "Shoe store"
+      "kind": "Shoe store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Yellow Pages",
+          "url": "https://www.yellowpages.com/vandling-pa/shoe-stores"
+        },
+        {
+          "name": "Better Business Bureau",
+          "url": "https://www.bbb.org/us/pa/plains/profile/retail-sportswear/sneaker-king-0241-235960530"
+        }
+      ],
+      "zip": "18431",
+      "notice": "Call to confirm the store is open at this location before traveling.",
+      "noDirections": true,
+      "facts": {
+        "Address": "650 Old Willow Avenue, Suite A, Honesdale",
+        "Phone": "570-251-9930"
+      }
     },
     "ov-969162dd-70e": {
       "kind": "Christmas tree farm"
@@ -5819,6 +5859,178 @@
       "facts": {
         "Address": "54 Main Avenue, Hawley"
       }
+    },
+    "ov-04e490b6-b6c": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Evolve",
+          "url": "https://evolve.com/vacation-rentals/us/pa/hawley/554881"
+        },
+        {
+          "name": "Vacasa",
+          "url": "https://www.vacasa.com/unit/1024726"
+        }
+      ],
+      "kind": "Vacation rental",
+      "locality": "Hawley",
+      "urlLabel": "Check availability",
+      "noDirections": true,
+      "blurb": "This lakefront home has a private dock and a game room. Check the rental listing for dates, rates and house rules.",
+      "notice": "The pin shows the general area. Use the host’s check-in directions after booking.",
+      "url": "https://evolve.com/vacation-rentals/us/pa/hawley/554881",
+      "facts": {
+        "Area": "Lake Wallenpaupack, Hawley, PA",
+        "Bedrooms": "5",
+        "Bathrooms": "3 full and 1 half",
+        "Sleeps": "Up to 12 guests",
+        "Booking": "Evolve property 554881"
+      }
+    },
+    "ov-6670b243-7a1": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Lander’s River Trips",
+          "url": "https://landersrivertrips.com/camping/"
+        },
+        {
+          "name": "Narrowsburg Campground",
+          "url": "https://camplore.co/us/ny/narrowsburg-campground-landers-river-trips"
+        }
+      ],
+      "name": "Lander’s Narrowsburg Campground",
+      "keywords": [
+        "Landers River Campground",
+        "Lander’s River Trips"
+      ],
+      "region": "NY",
+      "zip": "12764",
+      "blurb": "Camp along the Delaware River in Narrowsburg, New York. Lander’s offers wooded and riverfront sites, with electric hookups at select sites.",
+      "url": "https://landersrivertrips.com/camping/",
+      "facts": {
+        "Address": "69 De Mauro Lane, Narrowsburg",
+        "Phone": "800-252-3925",
+        "Reservations": "Call for camping reservations. Online booking is for river trips only."
+      }
+    },
+    "ov-bdc170c5-d19": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/the-village-bath-shop/"
+        }
+      ],
+      "name": "The Village Bath Shop",
+      "kind": "Bath and gift shop",
+      "zip": "18428",
+      "keywords": [
+        "soaps",
+        "bath products",
+        "personal care",
+        "candles"
+      ],
+      "blurb": "Browse soaps, bath products, candles and small gifts on Church Street in Hawley.",
+      "url": "https://discovernepa.com/listing/the-village-bath-shop/",
+      "facts": {
+        "Address": "518 Church Street, Hawley"
+      }
+    },
+    "ov-5214c41e-f7a": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Hawley Silk Mill",
+          "url": "https://www.hawleysilkmill.com/hawley-silk-mill-hawley-pa"
+        },
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/art-on-the-edge/"
+        },
+        {
+          "name": "Yarn Over the Falls",
+          "url": "https://yarnoverthefalls.com/pages/location"
+        }
+      ],
+      "kind": "Art and gift shop",
+      "cat": "shops",
+      "zip": "18428",
+      "keywords": [
+        "gallery",
+        "boutique",
+        "gifts"
+      ],
+      "url": "https://www.hawleysilkmill.com/hawley-silk-mill-hawley-pa",
+      "facts": {
+        "Address": "8 Silk Mill Drive, Hawley",
+        "Phone": "570-390-4747",
+        "Location": "First floor of the Hawley Silk Mill. Yarn Over the Falls is inside the shop."
+      }
+    },
+    "wendy-s-13998508106": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Wendy’s",
+          "url": "https://locations.wendys.com/united-states/pa/honesdale/1188-texas-palmyra-hwy"
+        }
+      ],
+      "kind": "Fast food restaurant",
+      "zip": "18431",
+      "url": "https://locations.wendys.com/united-states/pa/honesdale/1188-texas-palmyra-hwy",
+      "facts": {
+        "Address": "1188 Texas Palmyra Highway, Honesdale",
+        "Phone": "570-251-9606"
+      }
+    },
+    "ov-b7474044-bb4": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Local business directory",
+          "url": "https://usabusinesssearch.com/pennsylvania/greentown/"
+        },
+        {
+          "name": "The French Manor",
+          "url": "https://thefrenchmanor.com/blog/best-coffee-in-the-poconos"
+        }
+      ],
+      "name": "Gallagher’s Coffee, Candy & More",
+      "keywords": [
+        "Gallagher’s Coffee And More"
+      ],
+      "zip": "18426",
+      "facts": {
+        "Address": "1079 Route 390, Greentown",
+        "Phone": "570-676-6333"
+      }
+    },
+    "mirabito-7837509259": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Mirabito store 125",
+          "url": "https://www.mirabitostores.com/location/mirabito-convenience-store-125/"
+        },
+        {
+          "name": "Subway",
+          "url": "https://restaurants.subway.com/united-states/pa/hawley/604-route-739-%26-i-84"
+        }
+      ],
+      "name": "Mirabito – Lords Valley",
+      "zip": "18428",
+      "keywords": [
+        "Sunoco",
+        "Mirabito #125"
+      ],
+      "url": "https://www.mirabitostores.com/location/mirabito-convenience-store-125/",
+      "facts": {
+        "Address": "604 Route 739, Hawley",
+        "Phone": "570-775-6323",
+        "Fuel": "Gas station on site with gasoline and diesel",
+        "Location": "Off I-84 in Lords Valley. Dunkin’ and Subway are at this stop."
+      }
     }
   },
   "pageAliases": {
@@ -5858,7 +6070,9 @@
     "cap-waymart": "joe-s-kwik-marts-9307614566",
     "exxon-waymart": "joe-s-kwik-marts-9307614566",
     "exxon-jefferson-twp": "ov-7da0dbdf-f47",
-    "exxon-honesdale": "ov-e6ee0aaa-04f"
+    "exxon-honesdale": "ov-e6ee0aaa-04f",
+    "wilson-campground": "ov-8baf5cca-3bc",
+    "sunoco-4": "mirabito-7837509259"
   },
   "retired": {
     "ov-af4fbac9-1c5": {
@@ -6010,6 +6224,61 @@
       "slug": "sinclair",
       "source": "https://stations.sinclairoil.com/co/grand-junction/2515-highway-6-and-50",
       "background": true
+    },
+    "ov-469eb8ca-021": {
+      "name": "Rockfish Lodge at Big Bass Lake",
+      "reason": "We could not verify public reservations for Rockfish Lodge at Big Bass Lake. Please use the address in your booking confirmation if you have a reservation.",
+      "slug": "rockfish-lodge-at-big-bass-lake"
+    },
+    "ov-d1071767-4cc": {
+      "name": "Wurtz Resort",
+      "reason": "We could not verify a public lodging business or a booking contact for Wurtz Resort. Please check with your host before traveling.",
+      "slug": "wurtz-resort"
+    },
+    "gregory-ameo-auto-sales-7814420136": {
+      "name": "Gregory Ameo Auto Sales",
+      "reason": "We found a transportation record but could not confirm a public car lot or current sales contact. We have removed the pin from the visitor map.",
+      "slug": "gregory-ameo-auto-sales"
+    },
+    "a-and-j-roadside-grill-7802210436": {
+      "name": "A and J Roadside Grill",
+      "reason": "We could not verify a current location or public food service for A and J Roadside Grill. We have removed this pin from the restaurant guide.",
+      "slug": "a-and-j-roadside-grill"
+    },
+    "84-country-store-437852103": {
+      "name": "84 Country Store",
+      "reason": "The former 84 Country Store is listed as closed. Jam Room Brewing Company is at 101 Creamery Road in Greentown.",
+      "slug": "84-country-store",
+      "source": "https://www.tripadvisor.co.uk/Attraction_Review-g52764-d2522742-Reviews-84_Country_Store-Greentown_Pocono_Mountains_Region_Pennsylvania.html",
+      "background": true,
+      "currentAtAddress": "ov-529e06f0-743"
+    },
+    "ov-bc6d830b-8dc": {
+      "name": "The Travelers From The Stars",
+      "reason": "The Travelers from the Stars was advertised as a photography exhibition in Narrowsburg, New York. We could not verify ongoing public gallery hours.",
+      "slug": "the-travelers-from-the-stars",
+      "source": "https://cdn1.creativecirclemedia.com/riverreporter/files/20220713-080915-28RR%202022.pdf#page=14",
+      "background": true
+    },
+    "ov-e0b23b0b-6d2": {
+      "name": "All About Honesdale, PA",
+      "reason": "This regional or municipal label does not identify a specific historical landmark."
+    },
+    "ov-6b246330-4ad": {
+      "name": "Cherry Ridge Twp",
+      "reason": "This regional or municipal label does not identify a specific historical landmark."
+    },
+    "ov-2a5b14b5-d5b": {
+      "name": "Cherry Ridge Twp",
+      "reason": "This regional or municipal label does not identify a specific historical landmark."
+    },
+    "ov-c3ec8604-f64": {
+      "name": "Hrabstwo Pike (Pensylwania)",
+      "reason": "This regional or municipal label does not identify a specific historical landmark."
+    },
+    "ov-b85d5dd4-8df": {
+      "name": "Northeastern Pennsylvania",
+      "reason": "This regional or municipal label does not identify a specific historical landmark."
     }
   },
   "additional": [

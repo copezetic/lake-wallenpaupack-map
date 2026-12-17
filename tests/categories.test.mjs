@@ -162,3 +162,41 @@ test('Onvo Lakewood has one pin for fuel and store searches and receives former 
   for(const id of ['ov-7a7cc8e4-de7','shelly-s-444463290','ov-0721f4fb-eeb','white-rock-cafe-4512117841'])
     assert.ok(!data.pois.some(p=>p.id===id),id);
 });
+
+test('public food, lodging and shopping pins have an address, phone or website',()=>{
+  for(const p of data.pois.filter(p=>['food','stay','shops'].includes(p.cat))){
+    const facts=new Map(p.facts);
+    assert.ok(facts.get('Address')||facts.get('Phone')||p.url,p.id);
+  }
+});
+
+test('Windward Lodge has booking information without directions to an approximate pin',async()=>{
+  const id='ov-04e490b6-b6c';
+  const html=await read('place/windward-lodge.html');
+  assert.equal(pins.get(id).noDirections,true);
+  assert.ok((await group('places-to-stay','cabins')).includes(id));
+  assert.match(html,/Windward Lodge – Hawley, PA/);
+  assert.match(html,/evolve\.com\/vacation-rentals\/us\/pa\/hawley\/554881">Check availability/);
+  assert.doesNotMatch(html,/google.com\/maps\/dir/);
+  for(const term of ['rockfish lodge','wurtz resort','gregory ameo','a and j roadside grill'])
+    assert.deepEqual(ids(term),[]);
+});
+
+test('Narrowsburg stays in New York in the guide, visible address and structured data',async()=>{
+  const html=await read('place/landers-river-campground.html');
+  const [entity]=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(entity.address.addressRegion,'NY');
+  assert.equal(entity.address.addressLocality,'Narrowsburg');
+  assert.ok(html.includes('69 De Mauro Lane, Narrowsburg, NY 12764'));
+  assert.doesNotMatch(html,/Narrowsburg, PA/);
+  assert.ok((await guide('places-to-stay')).includes('Narrowsburg, NY'));
+});
+
+test('former campground and fuel markers resolve once, and both Hawley gift shops appear',async()=>{
+  const matches=ids('wilson campground');
+  assert.ok(matches.includes('ov-8baf5cca-3bc')&&!matches.includes('wilson-campground-7802210334'));
+  assert.equal(data.redirects['wilson-campground-7802210334'],'ov-8baf5cca-3bc');
+  assert.equal(data.redirects['sunoco-7837509258'],'mirabito-7837509259');
+  const shops=await group('local-businesses','gifts');
+  for(const id of ['ov-bdc170c5-d19','ov-5214c41e-f7a']) assert.ok(shops.includes(id));
+});

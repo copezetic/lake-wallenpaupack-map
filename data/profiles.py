@@ -185,13 +185,14 @@ def render_profile(p, rows, pk, ph, galh):
     f = dict(p['facts'])
     name, city, kind = p['name'], _tw(p), p['kind']
     zipcode = '18428' if key=='wallenpaupack-brewing-company' else p.get('zip','')
-    location = city+', PA' if city else 'Lake Wallenpaupack'
+    region = p.get('region', 'PA')
+    location = f'{city}, {region}' if city else 'Lake Wallenpaupack'
     address = f.get('Address','')
     street = address.rsplit(',',1)[0] if city else address
-    line = f'{street}, {location} {zipcode}'.strip() if city else address
+    line = f'{street}, {location} {zipcode}'.strip() if street and city else address
     # A nearby town is a reference point, never a guessed mailing address.
     anchor=min((t for t in D['towns'] if t['k'] in ('town','hamlet')),key=lambda t:math.hypot(p['x']-t['x'],p['z']-t['z']))
-    if not city: location='Near '+anchor['n']+', PA'
+    if not city: location='Near '+anchor['n']+', '+region
     branch_location=(street+', ' if name_counts[name.casefold()]>1 and street else '')+location
     pin = '/?p='+urllib.parse.quote(p['id'])
     guide_key = {'food':'restaurants','nature':'things-to-do','water':'public-access','stay':'places-to-stay','shops':'local-businesses'}[p['cat']]
@@ -229,9 +230,11 @@ def render_profile(p, rows, pk, ph, galh):
     title = f'{name} – {branch_location} | {features} | WallyMap'
     desc = f'{name} · {kind} at {line}.' if line else f'{name} · {kind} near {anchor["n"]}, PA.'
     # Without a street, identify the location by the nearest town. Keep GPS data in the map and schema.
-    if not street and p.get('notice'):
-        desc = f'{name} near {anchor["n"]}, PA. {p["notice"]}'
-    has_directions = street and kind not in ('Online retailer','Distribution center') and not p.get('notice')
+    if not street and city:
+        desc = f'{name} · {kind} in {location}. ' + p.get('notice', '')
+    elif not street and p.get('notice'):
+        desc = f'{name} near {anchor["n"]}, {region}. {p["notice"]}'
+    has_directions = street and kind not in ('Online retailer','Distribution center') and not p.get('notice') and not p.get('noDirections')
     desc += (' Get directions, ' if has_directions else ' View the map, ')+('see hours, ' if f.get('Hours') else '')+('find events and ' if events else '')+'explore nearby stops on WallyMap.'
     desc = desc.replace('directions, explore','directions and explore').replace('hours, explore','hours and explore').replace('map, explore','map and explore')
     dest = f'{p["dlat"]},{p["dlon"]}'
@@ -239,7 +242,7 @@ def render_profile(p, rows, pk, ph, galh):
     if not has_directions: actions = ''
     if f.get('Phone'): actions += f'<a href="tel:{re.sub(r"[^+0-9]", "", f["Phone"])}">Call</a>'
     partner = next((s['name'] for s in p.get('sources',[]) if s['name'] in ('FedEx location','U-Haul')),None)
-    if p.get('url'): actions += f'<a rel="noopener" href="{e(p["url"])}">{partner or "Website"}</a>'
+    if p.get('url'): actions += f'<a rel="noopener" href="{e(p["url"])}">{e(p.get("urlLabel") or partner or "Website")}</a>'
     hours = ''
     if f.get('Hours'):
         raw = e(f['Hours'])
@@ -266,7 +269,7 @@ def render_profile(p, rows, pk, ph, galh):
     place = {'@context':'https://schema.org','@type':schema_type(p),'@id':url+'#place','url':url,'name':name,'description':p.get('blurb') or desc,
              'geo':{'@type':'GeoCoordinates','latitude':p['dlat'],'longitude':p['dlon']},'hasMap':SITE+pin}
     if street:
-        place['address'] = {'@type':'PostalAddress','streetAddress':street,'addressRegion':'PA','addressCountry':'US'}
+        place['address'] = {'@type':'PostalAddress','streetAddress':street,'addressRegion':region,'addressCountry':'US'}
         if city: place['address']['addressLocality']=city
         if zipcode: place['address']['postalCode']=zipcode
     if f.get('Phone'): place['telephone']=f['Phone']

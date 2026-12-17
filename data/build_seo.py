@@ -49,6 +49,7 @@ URLS = []
 # ---- place pages
 PCAT = {'water': 'On the water', 'food': 'Food and drink', 'stay': 'Places to stay', 'nature': 'Things to do'}
 def town(p):
+    if p.get('locality'): return p['locality']
     for k, v in p.get('facts', []):
         if k == 'Address' and ',' in v: return v.rsplit(',', 1)[1].strip()
     return ''
@@ -132,12 +133,12 @@ def _card(p, g=None, note='', extra=''):
             theme = ' dark' if logo.get('dark') else ' compact' if logo.get('compact') else ''
             pic += (f'<img class="community-logo{theme}" loading="lazy" referrerpolicy="no-referrer" src="{e(logo["src"])}" '
                     f'alt="{e(p["name"])} logo" onload="this.classList.add(\'ready\')" onerror="this.remove()">')
-    acts = (f'<a href="{e(maph)}">3D map</a>' if maph else '') + (f'<a href="tel:{e(re.sub(r"[^+0-9]", "", f["Phone"]))}">Call</a>' if f.get('Phone') else '') + (f'<a href="{e(p["url"])}" rel="nofollow noopener">{e(p.get("urlw", "Website"))}</a>' if p.get('url') else '')
+    acts = (f'<a href="{e(maph)}">3D map</a>' if maph else '') + (f'<a href="tel:{e(re.sub(r"[^+0-9]", "", f["Phone"]))}">Call</a>' if f.get('Phone') else '') + (f'<a href="{e(p["url"])}" rel="nofollow noopener">{e(p.get("urlLabel") or p.get("urlw", "Website"))}</a>' if p.get('url') else '')
     geo = f' data-la="{p["dlat"]}" data-lo="{p["dlon"]}" data-x="{p["x"]:.0f}" data-z="{p["z"]:.0f}"' if has else ''
     pcl = 'pic' + (' ph' if ph else '') + ('' if has else ' np')
     return (f'<li class="fc" id="f-{e(p["id"])}" data-g="{g or ''}" data-t="{e(tw)}" data-n="{e((p["name"] + " " + p["kind"] + " " + f.get("Serves", "") + " " + f.get("Address", "") + " " + p.get("sub", "") + " " + tw).lower())}"{geo}{" data-b=1" if p["id"] in _BOAT else ""}>'
             + (f'<a class="{pcl}" href="{e(href)}"{rel} tabindex="-1" aria-hidden="true">{pic}</a>' if href else f'<span class="{pcl}">{pic}</span>')
-            + f'<div class="bd"><h3>' + (f'<a href="{e(href)}"{rel}>{e(p["name"])}</a>' if href else f'<span>{e(p["name"])}</span>') + f'</h3><p class="k">{e(p["kind"])}{" · " + e(tw) if tw else ""}<span class="dist"></span></p>'
+            + f'<div class="bd"><h3>' + (f'<a href="{e(href)}"{rel}>{e(p["name"])}</a>' if href else f'<span>{e(p["name"])}</span>') + f'</h3><p class="k">{e(p["kind"])}{" · " + e(tw) if tw else ""}{", " + e(p["region"]) if tw and p.get("region") else ""}<span class="dist"></span></p>'
             + (f'<p class="ad">{e(f["Address"])}</p>' if f.get('Address') else '') + (f'<p class="ad">{e(p["sub"])}</p>' if p.get('sub') else '') + (f'<p class="ad">Serves {e(f["Serves"])}</p>' if f.get('Serves') else '') + ('<p class="bt">Arrive by boat</p>' if p['id'] in _BOAT else '')
             + (f'<p class="nt">{e(p["notice"])}</p>' if p.get('notice') else '')
             + (f'<p class="nt">{e(note or p.get("note", ""))}</p>' if note or p.get('note') else '') + extra + (f'<div class="ac">{acts}</div>' if acts else '') + '</div></li>')

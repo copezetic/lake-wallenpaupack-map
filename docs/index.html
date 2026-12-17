@@ -905,8 +905,8 @@ function openPlace(p){
     ${p.facts?.length ? `<dl>${p.facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>` : ''}
     ${p.park ? `<button class="wide" id="goPark" style="margin:0 0 4px">${esc(p.park.button || 'A closer look')}</button>` : ''}
     ${p.cat === 'food' && hooks.food ? hooks.food(p) : ''}
-    <div class="acts">${p.outside ? '' : '<button class="btn pri" id="goRoute">Route on this map</button>'}${p.url ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.urlLabel || 'Website')}</a>` : ''}
-    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0].toFixed(6)},${ll[1].toFixed(6)}" target="_blank" rel="noopener">Google Maps</a><button class="btn" id="goShare">Share</button></div>
+    <div class="acts">${p.outside || p.noDirections ? '' : '<button class="btn pri" id="goRoute">Route on this map</button>'}${p.url ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.urlLabel || 'Website')}</a>` : ''}
+    ${p.noDirections ? '' : `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0].toFixed(6)},${ll[1].toFixed(6)}" target="_blank" rel="noopener">Google Maps</a>`}<button class="btn" id="goShare">Share</button></div>
     <button class="wide" id="goClaim" style="width:100%">Run this place? Claim or correct this listing</button>`;
   addPhoto(p);
   if (p.park) panel.querySelector('#goPark').onclick = () => hooks.parks[p.id]();

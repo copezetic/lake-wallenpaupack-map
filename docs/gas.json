@@ -82,6 +82,11 @@
    "a": "665 PA-739, Hawley"
   },
   {
+   "poi": "mirabito-7837509259",
+   "n": "Mirabito \u2013 Lords Valley",
+   "a": "604 Route 739, Hawley"
+  },
+  {
    "poi": "mobil-7813408718",
    "n": "Mobil",
    "a": "1564 PA-507, Greentown"
@@ -160,11 +165,6 @@
    "poi": "sunoco-7815303230",
    "n": "Sunoco",
    "a": "1404 Route 507, Greentown"
-  },
-  {
-   "poi": "sunoco-7837509258",
-   "n": "Sunoco",
-   "a": ""
   },
   {
    "poi": "ov-3df7f938-84c",

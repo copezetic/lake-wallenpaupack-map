@@ -43,19 +43,9 @@ DATA = json.dumps({'ev': EVS, 'pool': POOL, 'plans': plans, 'fine': PLANS.get('f
 credit = lambda k: f'{e(CR[k]["artist"].split(" from ")[0])}, {e(CR[k]["licence"])}'
 import sitenav, weekly
 HERO = ['lake-mist', 'lake-dawn', 'lake-shore', 'lake-dusk']
-# Keep the full shared menu above the guide. These are the six primary destinations.
-EXPLORE = [
-    ('Eat & drink', '/guide/restaurants.html'),
-    ('This weekend', '/guide/this-weekend.html'),
-    ('On the water', '#water'),
-    ('Things to do', '/guide/things-to-do.html'),
-    ('Places to stay', '/guide/places-to-stay.html'),
-    ('Shops & services', '#need'),
-]
 
 def explore():
-    links = ''.join(f'<a href="{href}"><i class="spot" aria-hidden="true"></i>{e(label)}</a>'
-                    for label, href in EXPLORE)
+    links = sitenav.illustrated_links()
     return ('<section id="find" aria-labelledby="explore-title"><div class="sh">'
             '<h2 id="explore-title">Explore the lake</h2><a class="more" href="/guide/">All guides</a>'
             f'</div><nav class="explore" aria-label="Visitor guides">{links}</nav></section>')
@@ -86,8 +76,8 @@ def build():
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Visit Lake Wallenpaupack: Where to Eat, Events and Things to Do | WallyMap</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="https://wallymap.com/visit/">
 <meta property="og:title" content="Visit Lake Wallenpaupack"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://wallymap.com/img/{HERO[0]}.jpg"><meta property="og:url" content="https://wallymap.com/visit/"><meta property="og:site_name" content="WallyMap"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-<style>{sitenav.CSS}</style>{weekly.STYLES}<link rel="stylesheet" href="/visit/guide.css">{weekly.SCRIPT}</head><body>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png">{sitenav.STYLES}
+{weekly.STYLES}<link rel="stylesheet" href="/visit/guide.css">{weekly.SCRIPT}</head><body>
 {sitenav.header('/visit/', ' sm')}<script>{sitenav.JS}</script>
 <div class="hero">
 {hero}
@@ -98,7 +88,7 @@ def build():
 {jump}
 <main>
 {explore()}
-<section id="events"><div class="sh"><h2>Coming up</h2><a class="more" href="/guide/events.html">Events calendar</a></div>
+<section id="events"><div class="sh"><h2 class="calendar-title">Coming up</h2><a class="more" href="/guide/events.html">Events calendar</a></div>
 <p class="sr-only" id="evn">Upcoming events around the lake.</p><div class="strip" id="sEv"></div>
 <button id="expand" class="disclose" type="button" hidden aria-expanded="false" aria-controls="sEv">More events</button></section>
 {weekly.FORM}

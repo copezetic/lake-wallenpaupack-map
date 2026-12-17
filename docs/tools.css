@@ -1,0 +1,13 @@
+/* On-screen controls only. Preserve print dimensions and exported artwork. */
+body{font:16px/1.45 var(--sans);background:var(--paper);color:var(--ink);padding-inline:10px}
+.card{--ink:#0c352e;--card:#fffdf6;--accent:#b73c09;color:var(--ink);max-width:100%;font-family:var(--serif)}
+.bar{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px}
+.bar button,.bar select,.bar input,.bar a.b{font:650 15px var(--sans);letter-spacing:0;border-radius:24px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 16px;min-height:44px;box-sizing:border-box}
+.bar button{background:var(--action);color:white;border-color:transparent;cursor:pointer}
+.bar button:hover{background:var(--action-hover)}
+canvas{border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+p.note{color:var(--mut);font:14px/1.5 var(--sans)}
+@media(max-width:460px){
+  .bar{width:100%;flex-wrap:wrap}
+  .bar input{width:100%;font-weight:400}
+}

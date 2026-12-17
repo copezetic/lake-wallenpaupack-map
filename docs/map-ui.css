@@ -1,0 +1,86 @@
+/* Keep map labels on their original type metrics for collision detection. */
+:root{--ink-soft:var(--mut);--rule:var(--line);--accent:var(--sun);--paper-2:#eee7d6;--soft:var(--shadow)}
+@media(prefers-color-scheme:dark){:root{--paper-2:#25433d}}
+body{font-family:var(--sans)}
+.pin .tag{font-family:'Cormorant Garamond',Georgia,serif}
+.mast{gap:12px}
+.mono{border:0;padding:0}
+.title h1{font:700 clamp(21px,2.15vw,31px)/1.05 var(--serif);letter-spacing:-.036em}
+.title p{font:500 12px/1.4 var(--sans);letter-spacing:0}
+.tools,.find{min-width:0}
+.find input{font:400 16px var(--sans);min-height:43px}
+.find input::placeholder{font-style:normal;color:var(--mut)}
+#bVisit,#vg .vh a,#vg .vh button,#vgTab{
+  font:650 14px/1.35 var(--sans);letter-spacing:0;text-transform:none;border-radius:99px;white-space:nowrap
+}
+#bVisit,#vg .vh button,#vgTab,#mapShortcuts a,#panel a.btn.pri{
+  background:var(--action);color:white;border-color:var(--action)
+}
+#bVisit:hover,#vg .vh button:hover,#vgTab:hover,#mapShortcuts a:hover,#panel a.btn.pri:hover{background:var(--action-hover)}
+#vg .vh{border-color:var(--line);background:var(--paper)}
+#vg .vh b{font:700 20px/1.1 var(--serif);letter-spacing:-.03em}
+#vg .vh a{border-color:var(--line)}
+#vg .vh a,#vg .vh button{font-size:13px}
+#nav summary:hover,#nav>.navbtn:hover{border-color:var(--lake)}
+#nav details[open]>summary{background:var(--lake);border-color:var(--lake);color:var(--paper)}
+.navmenu{border-color:var(--line)}
+#nav .navmenu .chip:hover{border-color:var(--sun)}
+#panel{font:15px/1.45 var(--sans);overflow-wrap:anywhere}
+#panel h2{font-size:27px;letter-spacing:-.032em}
+#panel .kick{font:700 11px var(--sans);letter-spacing:.1em;color:var(--sun);text-transform:uppercase}
+#panel p{font-size:15px;line-height:1.45}
+#panel .fine,#panel .cred{font:13px/1.45 var(--sans)}
+#panel .acts{flex-wrap:wrap}
+#panel .acts a.btn,#panel .acts button.btn,#panel .wide{font:650 14px var(--sans);letter-spacing:0;border-radius:24px;min-height:42px}
+#panel .acts a.btn,#panel .acts button.btn{display:flex;align-items:center;justify-content:center;min-width:75px}
+#panel .acts [hidden]{display:none!important}
+#panel img.ph{border-color:var(--line)}
+#panel .offer,#panel :is(input,select,textarea){background:var(--paper);border-radius:12px}
+#zoom button.tl,#zoom button:last-child{font:650 11px/1.2 var(--sans);letter-spacing:0}
+#credit{font-family:var(--sans)}
+@media(min-width:761px){
+  body #credit,body #hint{padding:6px 9px;border-radius:9px;background:color-mix(in srgb,var(--paper) 95%,transparent);text-shadow:none;font:12px/1.4 var(--sans)}
+  body #credit{max-width:min(56vw - 98px,790px);max-height:84px;overflow:auto;touch-action:pan-y}
+  body.vg-open #credit{max-width:calc(100vw - var(--vgw) - 110px)}
+  body.vg-open #hint{display:none}
+  #hint{max-width:34vw}
+}
+@media(min-width:761px){
+  #nav details>summary,#nav>.navbtn{font:700 15px/1.1 var(--serif);letter-spacing:-.015em;padding-inline:13px}
+  .vg-open .title p{display:none}
+  .vg-open .title{flex-shrink:0}
+}
+@media(min-width:761px) and (max-width:1190px){
+  .title p{display:none}
+  .vg-open .mast{flex-wrap:wrap;gap:7px 10px}
+  .vg-open .tools{flex-basis:100%}
+  .vg-open .find{flex:1;max-width:none}
+  #vg .vh b{font-size:16px}
+  #vg .vh a,#vg .vh button{font-size:12px;padding:8px}
+}
+@media(max-width:760px){
+  .mast{gap:8px}
+  .title h1{font-size:clamp(20px,6.2vw,26px)}
+  #vg .vh b{font-size:18px}
+  .title p{display:none}
+}
+#panel a:not(.btn,.wide,.chip){color:var(--sun);text-underline-offset:3px}
+#panel button.btn.pri{background:var(--action);border-color:transparent;color:white}
+#panel .acts .btn:hover{border-color:var(--sun)}
+#panel .acts .btn.pri:hover{background:var(--action-hover)}
+#panel dt,#panel .sec{font:650 13px/1.35 var(--sans);letter-spacing:0;color:var(--mut)}
+#panel dl,#panel .sec{border-color:var(--line)}
+#panel dd{font-size:15px}
+#panel .cred{margin-top:0}
+#hint{transition:opacity .2s}
+body.sheet #hint,body:has(#panel.open) #hint{visibility:hidden}
+@media(min-width:761px){body:has(#panel.open) #credit{max-width:calc(100vw - 480px)}
+body.vg-open:has(#panel.open) #credit{max-width:calc(100vw - var(--vgw) - 480px)}}
+@media(min-width:761px) and (max-width:1160px){
+  body.vg-open:has(#panel.open) #credit{visibility:hidden}
+}
+@media(max-width:360px){
+  #mapShortcuts>*{font-size:13px;padding-inline:10px}
+  .find input{padding-left:30px;padding-right:5px}
+  .find svg{left:10px}
+}

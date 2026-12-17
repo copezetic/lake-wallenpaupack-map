@@ -1,4 +1,4 @@
-#wk .hero{min-height:190px;margin:0}
+#wk .hero{min-height:210px;margin-bottom:0}
 #wk .hero .in{padding:22px}
 #wk .hero h1{font-size:clamp(38px,6vw,56px);line-height:1.04;margin:6px 0}
 #wk .hero p{margin:0;font-size:17px;font-weight:600}
@@ -22,10 +22,10 @@
 #wk details{font-size:13px}#wk summary{cursor:pointer;font-weight:600}
 #wk .ac{padding-top:3px;align-items:center}
 #wk .ac a{padding:9px 12px;font-size:13px;line-height:1.4}
-#wk .ac a:first-child{background:#b0441c;border:0;color:white}
+#wk .ac a:first-child{background:var(--action);border:0;color:white}
 #wk .ac a+a{border:0;padding-inline:6px;background:none;color:var(--ink)}
 @media(max-width:600px){
- #wk .hero{min-height:158px}#wk .hero .in{padding:16px}
+ #wk .hero{min-height:182px}#wk .hero .in{padding:16px}
  #wk nav a{flex:1;white-space:nowrap;padding:10px 2px;font-size:14px}
  #wk .bd h3{font-size:21px}#wk .bd{padding:10px 11px}#wk .ac a{padding:9px}
 }

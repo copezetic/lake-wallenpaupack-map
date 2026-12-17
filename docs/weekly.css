@@ -1,12 +1,12 @@
-#weekly{box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:24px 0;padding:clamp(16px,3vw,30px);border-radius:16px;background:#183b48;color:#fffdf6;scroll-margin-top:85px}
+#weekly{box-sizing:border-box;display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:24px 0;padding:clamp(16px,3vw,30px);border-radius:16px;background:#0e4038;color:#fffdf6;scroll-margin-top:85px}
 #weekly>*{flex:1 1 310px;min-width:0}
-#weekly h2{font:700 32px/1.06 'Cormorant Garamond',Georgia,serif;letter-spacing:0;margin:0 0 8px;color:inherit}
+#weekly h2{font:700 32px/1.06 var(--serif);letter-spacing:0;margin:0 0 8px;color:inherit}
 #weekly p{font:16px/1.4 system-ui;color:inherit;margin:0}
 #weekly label,#weekly small{display:block;font:13px/1.5 system-ui;color:#e3ecee}
 #weekly form>div{display:flex;flex-wrap:wrap;gap:7px;margin:5px 0 8px}
-#weekly input,#weekly button{min-height:46px;border:0;border-radius:12px;padding:8px 12px;font:16px system-ui;background:white;color:#183b48;box-sizing:border-box}
+#weekly input,#weekly button{min-height:46px;border:0;border-radius:99px;padding:8px 12px;font:16px system-ui;background:white;color:#0e4038;box-sizing:border-box}
 #weekly input{flex:1 1 132px;min-width:0}
-#weekly button{font-size:14px;background:#b6441a;color:white;cursor:pointer;font-weight:700}
+#weekly button{font-size:14px;background:var(--action);color:white;cursor:pointer;font-weight:700}
 #weekly :focus-visible{outline:3px solid #f9d99a;outline-offset:2px}
 #weekly .wm-trap{position:absolute;left:-10000px;width:1px;height:1px;opacity:0}
 #weekly p[role]:not(:empty){margin-top:10px;font-weight:600}

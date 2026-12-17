@@ -203,7 +203,7 @@ def render_profile(p, rows, pk, ph, galh):
         how=f'{miles(p,landmark)} {way} of' if dist(landmark)>=160 else 'Less than 0.1 mi from'
         rows+=f'<dt>Map reference</dt><dd>{how} {plink(landmark["id"])} in a straight line</dd>'
         if not street: rows+=f'<dt>Location</dt><dd>Approximate pin near {e(anchor["n"])}. Confirm the address and public access before you go.</dd>'
-    related = ''.join(f'<a class="line" href="/place/{slugs[q["id"]]}.html"><span>{e(q["name"])}<small>{e(q["kind"])} · {miles(q,p)}</small></span></a>' for q in nearby)
+    related = ''.join(f'<a class="line" href="/place/{slugs[q["id"]]}.html"><i class="art {q["cat"]}" aria-hidden="true"></i><span>{e(q["name"])}<small>{e(q["kind"])} · {miles(q,p)}</small></span></a>' for q in nearby)
     events = agenda(key)
     extra = ['Map']+(['Hours'] if f.get('Hours') else [])+(['Events'] if events else [])
     features = 'Map' if len(extra)==1 else ', '.join(extra[:-1])+' & '+extra[-1]
@@ -225,21 +225,23 @@ def render_profile(p, rows, pk, ph, galh):
     if f.get('Hours'):
         raw = e(f['Hours'])
         hours = f'''<details class="hours" data-hours="{raw}" data-checked="{e(p.get('checked',''))}" data-closures="{e(json.dumps(p.get('closures',[])))}"><summary><b>Opening hours</b><span>All hours ⌄</span></summary><p>{raw}</p><small>Local time. Confirm seasonal and holiday hours before visiting.</small></details>'''
-    art = f'''<figure class="portrait"><img src="{e(ph["src"])}" alt="{e(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a></figure>''' if ph else ''
+    art = f'''<figure class="portrait"><img src="{e(ph["src"])}" alt="{e(name)}" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><a class="pc" href="{e(ph["page"])}" rel="nofollow noopener">Photo: {e(ph["credit"])}</a></figure>''' if ph else ''
     park = ''.join(f'<p>{e(l)}</p>' for l in (pk or {}).get('lines', []))
     if pk: park += f'<a href="/?park={e(pk["id"])}">{e(pk.get("button","A closer look"))}</a>'
     body = f'''<article class="profile" data-id="{e(p['id'])}" data-previous-ids="{e(json.dumps([k for k,v in DETAILS['redirects'].items() if v==p['id']]))}">
-<div class="eyebrow">{city_link} &nbsp; / &nbsp; <a href="{category_url}">{e(kind)}</a></div>
-<h1>{e(name)}</h1>{f'<p>{e(line)}</p>' if line else ''}
+<div class="intro">
+<div class="eyebrow"><i aria-hidden="true" class="art {p['cat']}"></i><span>{city_link} &nbsp; / &nbsp; <a href="{category_url}">{e(kind)}</a></span></div>
+<h1>{e(name)}</h1>{f'<p class="address">{e(line)}</p>' if line else ''}
 {f'<p class="notice"><strong>{e(p["notice"])}</strong></p>' if p.get("notice") else ''}
-<div class="profile-grid"><div>
-<a class="locator" href="{pin}">{locator(p,near)}<strong>Open 3D map ↗</strong></a>
 <div class="actions">{actions}</div>{hours}
 <div class="savebar" hidden><button id="save" aria-pressed="false">Save to weekend</button><button id="share">Share</button><a href="/?weekend" hidden>My weekend →</a></div>
 <small role="status" id="feedback"></small>
-</div><div>{events}<section><h2>Plan your visit</h2>
-{f'<p>{e(p["blurb"])}</p>' if p.get('blurb') else ''}{art}<dl>{rows}</dl>{park}{galh}</section></div></div>
-<section><h2>Nearby</h2><small>Straight-line distances from {e(name)}</small><div class="related">{related}</div></section>
+</div>
+{art}
+<a class="locator" href="{pin}">{locator(p,near)}<strong>Open 3D map ↗</strong></a>
+<div class="facts"><section><h2>Plan your visit</h2>
+{f'<p>{e(p["blurb"])}</p>' if p.get('blurb') else ''}<dl>{rows}</dl>{park}{galh}</section>{events}</div>
+<section class="nearby"><h2>Nearby</h2><small>Straight-line distances from {e(name)}</small><div class="related">{related}</div></section>
 <p class="fine">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and Overture Maps. <a href="{pin}&amp;claim">Claim or correct this listing</a></p>
 {owner(p,key,url)}</article>'''
     place = {'@context':'https://schema.org','@type':schema_type(p),'@id':url+'#place','url':url,'name':name,'description':p.get('blurb') or desc,

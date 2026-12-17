@@ -82,7 +82,7 @@ TABS = [('🧭', 'Guide', '/visit/'), ('🍽️', 'Eat', G + 'restaurants.html')
 
 def header(logo='/visit/', btn='', maph='/', mapw='Open the 3D map'):
     """The bar on every page: the six menus, a search box and the map button. On a phone: Search at the top, and the same five tabs along the bottom."""
-    groups = ''.join(f'<div class="sg"><button type="button" aria-expanded="false"><i aria-hidden="true">{ic}</i><span>{e(t)}<small>{e(sub)}</small></span></button><div class="sd"><span class="sdh">{ic} {e(sub)}</span>'
+    groups = ''.join(f'<div class="sg"><button type="button" aria-expanded="false"><i class="art {k}" aria-hidden="true"></i><span>{e(t)}<small>{e(sub)}</small></span></button><div class="sd"><span class="sdh">{e(sub)}</span>'
                      + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h, _ in items) + '</div></div>' for k, t, ic, sub, items in MENU)
     tabs = ''.join(f'<a href="{h}"><i aria-hidden="true">{ic}</i>{e(t)}</a>' for ic, t, h in TABS)
     return (f'<header class="bar"><a class="logo" href="{logo}" aria-label="WallyMap visitor guide"><img src="/logo.svg" alt="" width="34" height="34">WallyMap</a>'
@@ -90,49 +90,38 @@ def header(logo='/visit/', btn='', maph='/', mapw='Open the 3D map'):
             f'<a class="btn{btn}" href="{e(maph)}">{e(mapw)}</a><button class="smb ssb" id="ssb" type="button" aria-expanded="false" aria-controls="sn">Search</button><button class="smb" id="smb" type="button" aria-expanded="false" aria-controls="sn">Menu</button></header>'
             f'<nav class="tabs" aria-label="Main">{tabs}<a href="{e(maph)}"><i aria-hidden="true">🗺️</i>3D map</a><button type="button" id="tmb" aria-expanded="false" aria-controls="sn"><i aria-hidden="true">☰</i><span>Menu</span></button></nav>')
 
-def tiles(h='What are you looking for?'):
-    return (f'<section class="wl" id="find"><h2>{e(h)}</h2><div class="wlg">' + ''.join(f'<a href="{e(u)}"><span>{ic}</span>{e(t)}</a>' for ic, t, u in TILES) + '</div></section>')
+# Use the same illustrated routes as the visitor guide, with direct anchors for the index.
+EXPLORE = [
+    ('eat', 'Eat & drink', '/guide/restaurants.html'),
+    ('events', 'This weekend', '/guide/this-weekend.html'),
+    ('water', 'On the water', '#water'),
+    ('do', 'Things to do', '/guide/things-to-do.html'),
+    ('stay', 'Places to stay', '/guide/places-to-stay.html'),
+    ('stock', 'Shops & services', '#need'),
+]
+
+def illustrated_links(index=False):
+    def target(k, href):
+        return f'#guide-{k}' if index and k != 'events' else href
+    return ''.join(f'<a href="{target(k, href)}"><i class="art {k}" aria-hidden="true"></i>{e(label)}</a>'
+                   for k, label, href in EXPLORE)
+
+def tiles():
+    extras = [(u, t) for _, t, u in TILES if u != G + 'this-weekend.html']
+    extras.append(('#guide-homes', 'Homes'))
+    return ('<nav class="shortcuts" aria-label="Guide categories">' + illustrated_links(index=True) + '</nav>'
+            '<div class="snl shortcuts-extra">' +
+            ''.join(f'<a href="{e(u)}">{e(t)}</a>' for u, t in extras) + '</div>')
 
 def footer():
     """Every link in the menus, set out in columns at the foot of a page."""
     return '<nav class="sf" aria-label="All sections">' + ''.join(f'<div><b>{e(t)}</b>' + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h, _ in items) + '</div>' for k, t, ic, sub, items in MENU) + '<div><b>Answers</b><a href="/guide/answers.html">Lake questions, answered</a></div></nav>'
 
-# colours come from whichever page carries the bar: --bg on the guide pages, --paper on the visitor page
-CSS = """
-.bar{gap:10px}.bar .sn{display:flex;gap:2px;flex:1;align-items:center;min-width:0}.sg{position:relative}
-.sg>button,.smb{font:600 15px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:none;border:0;border-radius:99px;padding:7px 11px;cursor:pointer;white-space:nowrap}
-.sg>button::after{content:'';display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 3px 7px;opacity:.55}
-.sg>button:hover,.sg.on>button{background:var(--line)}
-.sd{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:30;min-width:270px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px}
-.sg>button i,.sg>button small{display:none}.sg.cur>button{box-shadow:inset 0 -2px 0 var(--sun);border-radius:10px 10px 0 0}.sd a[aria-current]{color:var(--sun);font-weight:700}.tabs,.smb.ssb{display:none}
-.sg.on .sd{display:block}.sd a,.sr a{display:block;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:10px;font-size:15.5px;font-weight:500;line-height:1.3}.sd a:hover,.sr a:hover,.sr a.on{background:var(--line)}
-.sdh{display:block;font-size:13px;color:var(--mut);padding:6px 12px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
-.ss{position:relative;order:9;margin-left:auto;flex:0 1 250px;min-width:150px}.ss input{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px}
-.ss input:focus{outline:2px solid var(--sun);outline-offset:1px}
-.sr{position:absolute;right:0;top:calc(100% + 8px);z-index:31;width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px}
-.sr small{display:block;color:var(--mut);font-size:13px;font-weight:400}.sr p{margin:8px 12px;color:var(--mut);font-size:15px}
-.smb{display:none;border:1px solid var(--line);background:var(--card);font-weight:700;margin-left:auto}
-@media(max-width:1080px){.bar .sn{display:none}.smb{display:inline-block}.bar .btn{margin-left:auto!important}.bar .btn+.smb{margin-left:0}
- body.sno{overflow:hidden}body.sno .bar .sn{display:block;position:absolute;left:0;right:0;top:100%;height:calc(100dvh - var(--barh,54px));z-index:19;overflow:auto;overscroll-behavior:contain;background:var(--bg,var(--paper));padding:14px 16px 60px}
- .ss{margin:0 0 6px;max-width:none}.ss input{font-size:17px;padding:11px 16px}.sr{position:static;width:auto;max-height:none;box-shadow:none;margin-top:8px}
- .sg{border-bottom:1px solid var(--line)}.sg>button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;font:700 24px/1.1 'Cormorant Garamond',Georgia,serif;padding:13px 6px;border-radius:0;background:none!important;box-shadow:none!important;white-space:normal}
- .sg>button i{display:block;font:24px/1 system-ui;width:30px;text-align:center}.sg>button span{flex:1}.sg>button small{display:block;font:400 14.5px/1.3 system-ui,-apple-system,sans-serif;color:var(--mut);margin-top:2px}
- .sg>button::after{width:9px;height:9px;margin:0 8px 4px;transition:transform .2s}.sg.on>button::after{transform:rotate(-135deg);margin-bottom:-6px}
- .sg.on .sd{display:block;position:static;border:0;box-shadow:none;background:none;padding:0 0 12px 43px;min-width:0}.sdh{display:none}.sd a{padding:11px 6px;font-size:17px}}
-@media(max-width:1080px) and (min-width:701px){.bar .btn{display:inline-block}}@media(max-width:700px){.bar .smb{margin-left:auto!important}}body.sno .pop{display:none}
-@media(max-width:700px){.bar .smb{display:none}.bar .smb.ssb{display:inline-block}body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}body.sno .bar .sn{padding-bottom:110px}.pop{bottom:calc(72px + env(safe-area-inset-bottom))!important}
- .tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--card);border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.12)}
- .tabs a,.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px;justify-content:center;border:0;border-radius:12px;background:none;color:var(--ink);text-decoration:none;font:600 12px/1.1 system-ui,-apple-system,sans-serif;cursor:pointer;padding:2px}.tabs i{font:20px/1 system-ui}
- .tabs [aria-current],.tabs [aria-expanded=true]{background:var(--line)}}
-.emb .tabs{display:none}body.emb{padding-bottom:0}@media print{.tabs{display:none}}
-.wl{margin:26px 0 8px}.wl h2{margin:0 0 12px}.wlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
-.wlg a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-weight:650;font-size:16px;line-height:1.2}
-.wlg a:hover{border-color:var(--sun);box-shadow:var(--shadow)}.wlg span{font-size:24px;line-height:1}
-@media(max-width:520px){.wlg{grid-template-columns:repeat(3,1fr);gap:8px}.wlg a{flex-direction:column;justify-content:flex-start;text-align:center;padding:12px 6px;font-size:14px;gap:6px}.wlg span{font-size:25px}}
-.snl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.snl a{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:15.5px;font-weight:600}.snl a:hover{border-color:var(--sun)}
-.sf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px 22px;margin:34px 0 18px;padding-top:22px;border-top:1px solid var(--line)}
-.sf b{display:block;font:700 21px 'Cormorant Garamond',Georgia,serif;margin-bottom:4px}.sf a{display:block;color:var(--ink);text-decoration:none;font-size:14.5px;padding:3px 0;opacity:.85}.sf a:hover{text-decoration:underline;opacity:1}
-"""
+STYLES = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+          '<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">'
+          '<link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/navigation.css">')
+
 # menus open on a click (and close on a click elsewhere or Escape); the search index is fetched the first time the box is used
 JS = r"""(()=>{const $=s=>document.querySelector(s),bar=$('.bar'),nav=$('#sn'),mb=$('#smb'),sb=$('#ssb'),tb=$('#tmb'),tabs=$('.tabs');if(!nav)return;
 const small=()=>matchMedia('(max-width:1080px)').matches,G=[...nav.querySelectorAll('.sg')],set=(g,on)=>{g.classList.toggle('on',on);g.firstChild.setAttribute('aria-expanded',on)},shut=x=>G.forEach(g=>{if(g!==x)set(g,false)});

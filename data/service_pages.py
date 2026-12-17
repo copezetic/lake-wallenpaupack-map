@@ -60,16 +60,17 @@ def directory_profiles():
         dest=f'{it["lat"]},{it["lon"]}'
         actions=f'<a href="tel:{phone}">Call {number}</a>' if number else ''
         if web: actions+=f'<a href="{e(web)}" rel="noopener nofollow">Website ↗</a>'
-        other=''.join(f'<a class="line" href="/place/{slugs[q["id"]]}.html"><span>{e(q["name"])}<small>{e(q["kind"])} · {miles(q,p)}</small></span></a>' for q in near[:4])
+        other=''.join(f'<a class="line" href="/place/{slugs[q["id"]]}.html"><i class="art {q["cat"]}" aria-hidden="true"></i><span>{e(q["name"])}<small>{e(q["kind"])} · {miles(q,p)}</small></span></a>' for q in near[:4])
         mapurl=('/?market=offices' if office else '/?services='+service_slug(kind))+'&provider='+path.split('/')[-1][:-5]
-        body=f"""<article class="profile provider"><div class="eyebrow"><a href="{link}">{e(kind)}</a> / {e(city)}, PA</div>
-<h1>{e(name)}</h1><p>{e(address)}</p>
-<div class="profile-grid"><div><a class="locator" href="https://www.google.com/maps/search/?api=1&amp;query={dest}">{locator(p,near)}<strong>View location ↗</strong></a>
+        body=f"""<article class="profile provider"><div class="intro">
+<div class="eyebrow"><i class="art {'homes' if office else 'shops'}" aria-hidden="true"></i><span><a href="{link}">{e(kind)}</a> / {e(city)}, PA</span></div>
+<h1>{e(name)}</h1><p class="address">{e(address)}</p>
 <div class="actions">{actions}</div>
 <p class="notice">Confirm appointments and service area before traveling. The listed address may be a private office.</p>
 <a href="{e(mapurl)}">Show on WallyMap ↗</a></div>
-<section><h2>More in this category</h2>{rows}<a href="{link}">See the directory →</a></section></div>
-<section><h2>Nearby places</h2><small>Straight-line distances from the listed location</small><div class="related">{other}</div></section>
+<a class="locator" href="https://www.google.com/maps/search/?api=1&amp;query={dest}">{locator(p,near)}<strong>View location ↗</strong></a>
+<section class="facts"><h2>More in this category</h2>{rows}<a href="{link}">See the directory →</a></section>
+<section class="nearby"><h2>Nearby places</h2><small>Straight-line distances from the listed location</small><div class="related">{other}</div></section>
 <p class="fine">From WallyMap’s public directory and Overture Maps. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Listings are independent of sponsorship. Credentials and availability have not been verified. <a href="mailto:info@wallymap.com?subject={urllib.parse.quote('Listing correction '+name)}">Correct this listing</a></p></article>"""
         entity={'@context':'https://schema.org','@type':('RealEstateAgent' if office else 'LocalBusiness') if street else 'Place',
                 '@id':url+'#place','url':url,'name':name,'geo':{'@type':'GeoCoordinates','latitude':it['lat'],'longitude':it['lon']},

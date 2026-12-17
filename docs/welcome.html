@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <title>Welcome card for guests · Lake Wallenpaupack map</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Cormorant+SC:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Cormorant+SC:wght@600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#22303a;--card:#f7f2e6;--paper:#f1eadb;--accent:#7a3b2e}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 12px}
@@ -28,6 +28,7 @@ button{font:700 12px 'Cormorant SC',Georgia,serif;letter-spacing:.14em;color:var
 p.note{max-width:4.4in;font-size:16px;margin:0;text-align:center}
 @media print{body{background:#fff;padding:0}.bar,p.note{display:none}.card{margin:0}@page{size:4in 6in;margin:0}}
 </style>
+<link rel="stylesheet" href="/theme.css" media="screen"><link rel="stylesheet" href="/tools.css" media="screen">
 </head>
 <body>
 <div class="card">
@@ -41,7 +42,7 @@ p.note{max-width:4.4in;font-size:16px;margin:0;text-align:center}
   <div class="url">wallymap.com</div>
   <div class="host" id="host" hidden></div>
 </div>
-<div class="bar"><input id="hn" placeholder="Your name or company (optional)" aria-label="Your name or company"><button onclick="print()">Print this card</button></div>
+<div class="bar"><input id="hn" placeholder="Name or company" aria-label="Your name or company"><button onclick="print()">Print this card</button></div>
 <p class="note">A free card for rentals and guest books. Prints on a 4 × 6 inch card. Add your name and it reads "Compliments of" it. The code opens the WallyMap visitor guide; nothing is collected from your guests.</p>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>

@@ -1,6 +1,6 @@
 {
-  "version": "3a7dddff323d2e14",
-  "bytes": 85738382,
+  "version": "2a0af538f9f3e057",
+  "bytes": 85786193,
   "files": [
     "./",
     "404.html",
@@ -1184,6 +1184,7 @@
     "outings.json",
     "parks.json",
     "patches.json",
+    "photos.json",
     "place/1st-klas-marina-tafton.html",
     "place/1st-klas-marina.html",
     "place/24-7-innovations.html",

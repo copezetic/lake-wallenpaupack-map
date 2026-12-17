@@ -862,6 +862,19 @@ function layout(){
 const panel = document.getElementById('panel');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hooks = {frameEvents, leaveCommunity:()=>{if(iso)isolate(null);}, flying: () => !!fly, frame: pts => frameOn(pts)};                                    // filled in by extras.js: the claim form and the business page
+// place pictures (data/build_seo.py writes photos.json): shown from the place's own site or Wikimedia Commons, credited and linked; one that fails to load takes its credit with it
+const PHOTOS = fetch('photos.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+function addPhoto(p){
+  const nav = hooks.navigation;
+  if (!p.photo) PHOTOS.then(all => {
+    const ph = all[p.id], h2 = panel.querySelector('h2'); if (!ph || !h2 || hooks.navigation !== nav) return;
+    const im = new Image(), cr = document.createElement('div');
+    im.className = 'ph'; im.alt = p.name; im.referrerPolicy = 'no-referrer'; im.decoding = 'async';
+    cr.className = 'cred'; cr.innerHTML = `<a href="${esc(ph[1])}" target="_blank" rel="nofollow noopener" style="color:inherit">Photo: ${esc(ph[2])}</a>`;
+    im.onerror = () => { im.remove(); cr.remove(); };
+    im.src = ph[0]; panel.querySelector('.x').after(im); h2.after(cr);
+  });
+}
 function openPlace(p){
   hooks.navigation=(hooks.navigation||0)+1;
   hooks.endLayer?.();
@@ -880,6 +893,7 @@ function openPlace(p){
     <div class="acts">${p.outside ? '' : '<button class="btn pri" id="goRoute">Route on this map</button>'}${p.url ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.urlLabel || 'Website')}</a>` : ''}
     <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0].toFixed(6)},${ll[1].toFixed(6)}" target="_blank" rel="noopener">Google Maps</a><button class="btn" id="goShare">Share</button></div>
     <button class="wide" id="goClaim" style="width:100%">Run this place? Claim or correct this listing</button>`;
+  addPhoto(p);
   if (p.park) panel.querySelector('#goPark').onclick = () => hooks.parks[p.id]();
   panel.querySelector('#goClaim').onclick = e => { e.preventDefault(); hooks.claim ? hooks.claim(p) : say('One moment…'); };
   panel.querySelector('#goShare').onclick = () => share(p.name, '?p=' + encodeURIComponent(p.id));

@@ -64,7 +64,7 @@ main a:not(.btn):hover{text-decoration:underline}
 .shortcuts{display:grid;grid-template-columns:repeat(6,1fr);background:var(--art,transparent);border-radius:16px;padding:10px 0;color:#0c352e}
 .shortcuts a{font:700 clamp(16px,1.5vw,22px)/1.2 var(--serif);display:grid;justify-items:center;align-content:start;color:inherit;text-decoration:none;text-align:center}
 .shortcuts a+a{border-left:1px solid #ddceb1}
-.shortcuts .art{width:clamp(80px,9vw,128px);margin:-8px 0 -3px;border-radius:0}
+.shortcuts .art{width:clamp(80px,9vw,128px);margin:-8px 0 .2em;border-radius:0;background-color:transparent}
 .shortcuts-extra{justify-content:center;margin:22px 0 30px}
 .ff,.fch{gap:8px}
 .ff input{background:var(--card);padding-inline:20px}

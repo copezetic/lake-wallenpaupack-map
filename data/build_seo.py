@@ -200,13 +200,13 @@ cat = lambda c, kinds=None: [p for p in PAGED if p['cat'] == c and (kinds is Non
 _marina_call = lambda: cardguide('marinas', 'Marinas on Lake Wallenpaupack', 'Every marina on Lake Wallenpaupack with its address, phone and website, and a traced layout of its docks on the 3D map.', [('marinas', 'Marinas', cat('water', ('Marina',))), ('boat-services', 'Boat dealers and services', cat('water', ('Boat dealer','Boat service')))], 'Search marinas', _PFINE)
 d = J('access'); guide('public-access', 'Public beaches and boat launches on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq=secq(d))
 d = J('dine'); guide('dock-and-dine', 'Dock and dine on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq=secq(d))
-FOODG = [('restaurants', 'Restaurants', ('Restaurant', 'American restaurant', 'Comfort food restaurant', 'Buffet restaurant', 'Seafood restaurant', 'French restaurant', 'German restaurant', 'Polish restaurant', 'Vegan restaurant', 'Vegetarian restaurant', 'Gastropub', 'Food and drink')),
+FOODG = [('restaurants', 'Restaurants', ('Restaurant', 'American restaurant', 'Comfort food restaurant', 'Buffet restaurant', 'Seafood restaurant', 'French restaurant', 'German restaurant', 'Polish restaurant', 'Vegan restaurant', 'Vegetarian restaurant', 'Wood-fired grill', 'Food and drink')),
     ('italian-pizza', 'Italian and pizza', ('Italian restaurant', 'Pizza restaurant')),
-    ('bars', 'Bars, pubs and grills', ('Bar', 'Bar and grill restaurant', 'Pub', 'Dive bar', 'Beer bar', 'Wine bar')),
-    ('breweries-wineries', 'Breweries and wineries', ('Brewery', 'Winery')),
-    ('asian', 'Chinese, sushi and other Asian', ('Chinese restaurant', 'Vietnamese restaurant', 'Sushi restaurant', 'Asian restaurant')),
-    ('quick', 'Barbecue, burgers, delis and quick bites', ('Barbecue restaurant', 'Burger restaurant', 'Hot dog restaurant', 'Taco restaurant', 'Fast food restaurant', 'Quick bite', 'Sandwich shop', 'Delicatessen', 'Food truck stand')),
-    ('breakfast-coffee', 'Breakfast, coffee and bakeries', ('Diner', 'Breakfast and brunch restaurant', 'Cafe', 'Café', 'Coffee shop', 'Bagel shop', 'Bakery', 'Bubble tea shop')),
+    ('bars', 'Bars, pubs and grills', ('Bar', 'Bar and grill restaurant', 'Pub', 'Dive bar', 'Beer bar', 'Wine bar', 'Gastropub', 'Bar and grill', 'Seasonal lakeside bar and grill', 'Tavern', 'Indoor golf and taproom')),
+    ('breweries-wineries', 'Breweries and wineries', ('Brewery', 'Brewpub', 'Winery')),
+    ('asian', 'Chinese, sushi and other Asian', ('Chinese restaurant', 'Vietnamese restaurant', 'Sushi restaurant', 'Asian restaurant', 'Asian buffet restaurant')),
+    ('quick', 'Barbecue, burgers, delis and quick bites', ('Barbecue restaurant', 'Burger restaurant', 'Hot dog restaurant', 'Taco restaurant', 'Fast food restaurant', 'Quick bite', 'Sandwich shop', 'Delicatessen', 'Italian deli', 'Food truck stand', 'Food truck')),
+    ('breakfast-coffee', 'Breakfast, coffee and bakeries', ('Diner', 'Breakfast and brunch restaurant', 'Cafe', 'Café', 'Coffee shop', 'Bagel shop', 'Bakery', 'Bubble tea shop', 'Chocolate factory and cafe')),
     ('sweets', 'Ice cream and sweets', ('Ice cream shop', 'Candy store', 'Chocolatier', 'Pretzel shop'))]
 _food = cat('food'); _used = {k for g in FOODG for k in g[2]}
 # a place typed only as "Restaurant" (or the like) is sorted by, in order: a hand entry backed by its own website (food_groups.json),
@@ -286,13 +286,18 @@ def _bykind(ps, G):
     out = [(s, t, [p for p in ps if re.search(r, p['kind'])]) for s, t, r in G]; used = {p['id'] for g in out for p in g[2]}
     seen = set(); out = [(s, t, [p for p in l if not (p['id'] in seen or seen.add(p['id']))]) for s, t, l in out]
     return out + [('other', 'More', [p for p in ps if p['id'] not in used])]
+CAMPING = ('Campground', 'RV park', 'Equestrian campground')
 cardguide('places-to-stay', 'Places to stay near Lake Wallenpaupack', f'{len(cat("stay"))} hotels, inns, lodges, cabins and campgrounds around Lake Wallenpaupack. Search by name, filter by type or town, and tap a dot on the map.',
-    _bykind(cat('stay'), [('hotels', 'Hotels, resorts and lodges', r'Hotel|Resort|Lodg'), ('inns', 'Inns, motels and B&Bs', r'Inn|Motel|Bed and breakfast|Guest'), ('cabins', 'Cabins and rentals', r'Cabin|Cottage|Chalet|rental|Rental'), ('camping', 'Campgrounds', r'Camp|RV')]), 'Search places to stay', _PFINE)
+    _bykind(cat('stay'), [('hotels', 'Hotels, resorts and lodges', r'(?i)hotel|resort|lodg'), ('inns', 'Inns, motels and B&Bs', r'Inn|Motel|Bed and breakfast|Guest'), ('cabins', 'Cabins and rentals', r'Cabin|Cottage|Chalet|rental|Rental'), ('camping', 'Campgrounds and RV parks', '^('+'|'.join(CAMPING)+')$')]),
+    'Search places to stay', _PFINE,
+    pre='<p>Looking for a <a href="/guide/things-to-do.html#camps">summer camp or group retreat</a>?</p>')
 _COLDNOW = datetime.date.today().month in (11, 12, 1, 2, 3)
-_TDG = [('parks', 'Parks, trails and nature', r'Park|Nature|trail|Trail|Picnic|Waterfall|Viewpoint|Forest'), ('museums', 'Museums and history', r'[Mm]useum|Historic'), ('arts', 'Arts and music', r'Art|Music|Theat|Cinema|entertainment'), ('farms', 'Farms', r'Farm|Orchard'), ('golf', 'Golf', r'Golf'), ('fun', 'Amusements, animals and stables', r'Amusement|Bowling|Sport|Stable|Zoo')]
-_SKI = ('winter', 'Skiing and sledding', r'Ski')
+_TDG = [('parks', 'Parks, trails and nature', r'(?i)park|nature|trail|picnic|waterfall|viewpoint|forest|wildlife sanctuary|wildlife refuge|natural area|protected land'), ('museums', 'Museums and history', r'[Mm]useum|Historic'), ('arts', 'Arts and music', r'(?i)art|music|theat|cinema|entertainment|event venue|comedy|dance club|glass blowing'), ('farms', 'Farms', r'Farm|Orchard'), ('golf', 'Golf', r'Golf'), ('fun', 'Amusements, animals and stables', r'(?i)amusement|bowling|sport|stable|zoo|rail bike|fairground')]
+_SKI = ('winter', 'Skiing and sledding', r'(?i)\bski')
 # the season decides the order: indoors and winter sports lead from November to March, the outdoors the rest of the year
 _TDG = ([_SKI] + [_TDG[i] for i in (1, 2, 0, 3, 4, 5)]) if _COLDNOW else (_TDG + [_SKI])
+_TDG += [('camps','Summer camps and group retreats',r'^(Summer camp|Scout camp|Group camp|Camp and retreat center|Youth group campground)$'),
+         ('communities','Private communities',r'^Private (camping )?community$')]
 _tdp = [p for p in cat('nature') + [p for p in POIS if p['cat'] != 'nature' and re.search(r'Ski resort', p.get('kind', ''))] if 'Tanglwood' not in p['name']]  # Tanglwood: no site of its own and not confirmed as operating
 _tdw = re.compile(r'Golf|Amusement|Zoo|Fairground|Picnic|Stable')
 cardguide('things-to-do', 'Things to do around Lake Wallenpaupack', ('Museums, galleries, music, winter sports, parks and farms around the lake, with the cold-season choices first.' if _COLDNOW else 'Parks, golf courses, museums, galleries, farms and historic sites around the lake.') + ' Search by name, filter by type or town, and tap a dot on the map.',
@@ -442,13 +447,22 @@ if os.path.exists('../docs/market.json'):
 shop_groups = _bykind(cat("shops"), [
     ('grocery-stores', 'Grocery stores', r'^Grocery store$'),
     ('convenience-stores', 'Convenience stores', r'^Convenience store$'),
-    ('food-shops', 'Farm & specialty shops', r'(?i)market|food|cider|butcher|produce|maple|bakery'),
-    ('health-care','Pharmacies and pet care',r'(?i)pharmacy|veterinary|pet '),
-    ('home-garden','Home and garden',r'(?i)furniture|lumber|hardware|garden|nursery|paint|appliance|home goods'),
-    ('auto-travel','Auto and travel',r'(?i)auto|gas station|fuel|vehicle|trailer|travel|motor'),
-    ('gifts','Gifts, flowers and antiques',r'(?i)gift|flower|antique|florist|jewelry'),
-    ('style','Clothing and accessories',r'(?i)clothing|fashion|boutique'),
-    ('services','Local services',r'(?i)service|storage|cleaning|restoration|auction|library|post office|plumbing|real estate')])
+    ('food-shops', 'Farm & specialty shops', r'(?i)grocer|market|food|cider|butcher|produce|maple|^bakery|country store and deli|christmas tree farm'),
+    ('health-care','Pharmacies and health',r'(?i)pharmacy|drugstore|vitamin|dispensary'),
+    ('pets','Pets and veterinary care',r'(?i)veterinary|pet |dog bakery|horse boarding'),
+    ('home-garden','Home and garden',r'(?i)furniture|lumber|hardware|garden|nursery|paint|appliance.*store|landscaping supplies|home goods|building supply|home improvement|farm equipment|kitchen and bath|hot tub|mattress|plumbing and heating supply|lawn mower|propane supplier'),
+    ('auto-travel','Auto and travel',r'(?i)auto|gas station|^fuel$|vehicle|trailer|travel|motor|towing|safety equipment|junkyard|battery store'),
+    ('gifts','Gifts, books and antiques',r'(?i)gift|flower|antique|florist|jewelry|bookstore|books store|vintage|candle|framing'),
+    ('style','Clothing and accessories',r'(?i)clothing|fashion|boutique|shoe store'),
+    ('beauty','Salons and personal care',r'(?i)salon|barber|tattoo|^spa$|beauty supply|personal care'),
+    ('outdoor','Sports and outdoors',r'(?i)sporting goods|ski |outdoor store|hunting|fishing|bicycle|skate store'),
+    ('crafts','Arts, hobbies and music',r'(?i)hobby|hobbies|arts crafts|yarn|quilt|fabric|musical instrument store|toy store'),
+    ('drinks','Beer, wine and spirits',r'^(Beer distributor|Wine and spirits store)$'),
+    ('discount','Discount and secondhand',r'(?i)discount|second hand'),
+    ('shopping','Shopping centers',r'(?i)shopping (mall|center)'),
+    ('specialty','Fireworks, firearms and tobacco',r'(?i)fireworks|gun and ammo|tobacco|smoke and vape'),
+    ('phones','Mobile phones',r'(?i)mobile phone'),
+    ('services','Local services',r'(?i)service|storage|cleaning|restoration|auction|library|post office|plumbing|real estate|contractor|fuel delivery|organization|publisher|radio station|machine shop|equipment supplier')])
 cardguide('local-businesses','Local shops and services near Lake Wallenpaupack',
           'Search local businesses by name, town or type. Get directions, check listed hours or call ahead.',
           shop_groups,'Search shops and services',

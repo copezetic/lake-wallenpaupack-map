@@ -47,7 +47,7 @@
   {"id":"ov-7003edbf-390","zip":"18428","url":"https://www.vangorders.com/index.html","checked":"2026-12-16","address":"2561 Route 6, Hawley"},
   {"id":"walgreens-839783814","zip":"18428","kind":"Pharmacy","hours":"Mo-Sa 09:00-21:00; Su 09:00-20:00","url":"https://www.walgreens.com/locator/walgreens-667+route+739-hawley-pa-18428/id=19444","checked":"2026-12-16","notice":"Store hours are shown. The pharmacy counter has a separate schedule."},
   {"id":"ov-35a3edd3-a98","zip":"18436","address":"1671 Mt Cobb Road, Jefferson Township","name":"Aurel’s TV & Appliances","url":"https://www.aurelsappliance.com","checked":"2026-12-16"},
-  {"id":"ov-c4be09ec-7f9","zip":"18436","url":"https://www.bmadigan.com/","checked":"2026-12-16"},
+  {"id":"ov-c4be09ec-7f9","kind":"Jewelry and gift shop","zip":"18436","url":"https://www.bmadigan.com/","checked":"2026-12-16"},
   {"id":"ov-ad928d2e-b2c","zip":"18436","url":"https://countrysidefloral.net/","checked":"2026-12-16"},
   {"id":"ov-01a31ec8-381","zip":"18436","kind":"Discount store","url":"https://locations.dollartree.com/pa/lake-ariel/576-hamlin-hwy","checked":"2026-12-16"},
   {"id":"ov-d458a5fd-32e","zip":"18436","address":"56 Purdytown Turnpike, Lake Ariel","url":"https://lakevillesupply.com/","checked":"2026-12-16"},

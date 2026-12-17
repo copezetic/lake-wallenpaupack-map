@@ -1,17 +1,30 @@
 // Pure helpers shared by search, the map list, and saved trips.
 export const normalize = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’‘]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
-const groups = [ ['pizza','pizzeria'], ['coffee','cafe','coffeehouse'], ['beer','brewery','brewing','brewpub'], ['wine','winery'], ['food','restaurant','dining','eat'], ['stay','hotel','lodging','lodge','inn','resort','campground'], ['boat','boating','marina','launch'], ['hike','hiking','trail'], ['gas','fuel','petrol'], ['station','stations'], ['grocery','groceries','supermarket','supermarkets'], ['convenience','minimart','snacks'], ['shop','shopping','store','stores'] ];
+const groups = [ ['pizza','pizzeria'], ['coffee','cafe','coffeehouse'], ['beer','brewery','brewing','brewpub'], ['wine','winery'], ['food','restaurant','dining','eat'], ['stay','lodging'], ['boat','boating'], ['hike','hiking','trail'], ['gas','fuel','petrol'], ['station','stations'], ['grocery','groceries','supermarket','supermarkets'], ['convenience','minimart','snacks'], ['shop','shopping','store','stores'] ];
 export function searchable(p, cats = {}) {
   const raw = normalize([p.name, p.kind, cats[p.cat]?.label, ...(p.facts || []).flat(), ...(p.tags || []), ...(p.keywords || [])].join(' '));
   return raw + ' ' + groups.filter(g => g.some(w => raw.split(' ').includes(w))).flat().join(' ');
 }
+// Exact category searches should not expand to other kinds of lodging or boating.
+const categorySearch = [
+  [/^rv parks?$/, p => p.kind === 'RV park'],
+  [/^(campgrounds?|camping)$/, p => p.cat === 'stay' && ['Campground','Equestrian campground','RV park'].includes(p.kind)],
+  [/^hotels?$/, p => p.cat === 'stay' && /hotel|resort|lodge/i.test(p.kind)],
+  [/^(stay|lodging|places to stay)$/, p => p.cat === 'stay'],
+  [/^summer camps?$/, p => p.kind === 'Summer camp'],
+  [/^marinas?$/, p => p.kind === 'Marina'],
+  [/^boat (launch(es)?|ramps?)$/, p => p.kind === 'Boat launch'],
+  [/^boat rentals?$/, p => /boat rental|boat hire/i.test(p.kind)],
+  [/^pharmac(y|ies)$/, p => ['Pharmacy','Drugstore'].includes(p.kind)]
+];
 export function searchEntries(entries, query, {cats = {}, origin, hidden = new Set()} = {}) {
   const terms = normalize(query).split(' ').filter(Boolean), exact = normalize(query);
+  const matchKind = categorySearch.find(([query]) => query.test(exact))?.[1];
   return entries.filter(e => !e.p || !hidden.has(e.p.cat)).map(e => {
     const name = normalize(e.n), words = e.p ? searchable(e.p, cats) : name;
     return {...e, score: name === exact ? 3 : name.startsWith(exact) ? 2 : name.includes(exact) ? 1 : 0,
       distance: e.p && origin ? Math.hypot(e.p.x-origin[0], e.p.z-origin[1]) : Infinity,
-      matches: terms.every(t => words.includes(t))};
+      matches: matchKind && e.p ? matchKind(e.p) : terms.every(t => words.includes(t))};
   }).filter(e => e.matches).sort((a,b) => b.score-a.score || (origin ? a.distance-b.distance : 0) || a.n.localeCompare(b.n));
 }
 export function cleanTrip(raw, ids, redirects={}) {

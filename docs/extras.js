@@ -647,7 +647,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   const stores = {
     groceries: ['Grocery stores', 'grocery-stores', ['Grocery store']],
     convenience: ['Convenience stores', 'convenience-stores', ['Convenience store']],
-    specialty: ['Farm & specialty shops', 'farm-specialty-shops', ['Butcher shop', 'Bakery', 'Produce store', 'Specialty foods store', 'Health food store', 'Farmers market', 'Farm market', 'Seasonal farm market and gift shop']],
+    specialty: ['Farm & specialty shops', 'farm-specialty-shops', ['Butcher shop', 'Bakery', 'Cider mill', 'Country store and deli', 'Market and grill', 'Produce store', 'Specialty foods store', 'Health food store', 'Farmers market', 'Farm market', 'Seasonal farm market and gift shop']],
     beer: ['Beer distributors', 'beer-distributors', ['Beer distributor']],
     wine: ['Wine and spirits stores', 'wine-and-spirits-stores', ['Wine and spirits store']]
   };
@@ -742,7 +742,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       const pages=Math.ceil(g.items.length/size);
       openSheet('Utilities & services',g.t,`<div class="acts"><button class="btn" id="svBack">← ${active<0?'All services':'Back to list'}</button>
         ${active<0 && pages>1?`${page?'<button class="btn" id="svPrev">Previous</button>':''} ${page+1} / ${pages} ${page+1<pages?'<button class="btn" id="svNext">Next</button>':''}`:''}</div>
-        ${g.t==='Emergency services'?'<p><b>In an emergency, call 911.</b> These are stations and clinics, not dispatch numbers.</p>':''}
+        ${g.t==='Emergency services'?'<p><b>In an emergency, call 911.</b> Contact the listed stations directly only for routine inquiries.</p>':''}
         ${active<0?rows.map((r,n)=>row(r,n)+actions(r)).join(''):row(rows[active],active)+actions(rows[active])}
         <p class="fine">${esc(SV.fine||'')}</p>`, ['Services','utilities-and-services']);
       const select=k=>grpSheet(i,page,k);
@@ -768,19 +768,20 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   }
   const ES = await getJSON('essentials.json');
   if (ES && ((ES.groups || []).some(g => g.items.length) || (ES.here || []).length)){
-    const groups = (ES.groups || []).filter(g => g.t !== 'Groceries');
-    groups.splice(2, 0, ...['groceries','convenience'].map(k => ({
+    const groups = (ES.groups || []).filter(g => !['Groceries','Pharmacy'].includes(g.t));
+    groups.splice(1, 0, {t:'Pharmacy', items:D.pois.filter(p => ['Pharmacy','Drugstore'].includes(p.kind))
+      .map(p => ({n:p.name, a:address(p), lat:p.dlat, lon:p.dlon}))}, ...['groceries','convenience'].map(k => ({
       t: stores[k][0], items: stock[k].map(p => ({n:p.name, a:address(p), lat:p.dlat, lon:p.dlon}))
     })));
     const GOT = groups.some(g => g.items.length);
-    const ONE = {'Hospital and urgent care': 'Clinic', 'Pharmacy': 'Pharmacy', 'Gas': 'Gas station', 'EV charging': 'EV charger', 'ATM and banks': 'ATM', 'Public restrooms': 'Restroom'};
+    const ONE = {'Hospital and walk-in care': 'Health care', 'Pharmacy': 'Pharmacy', 'Gas': 'Gas station', 'EV charging': 'EV charger', 'ATM and banks': 'ATM', 'Public restrooms': 'Restroom'};
     const flat = [];
     const essSheet = () => {
       flat.length = 0; const hrs = m => { m = Math.round(m / 5) * 5; return m < 60 ? m + ' min' : `${Math.floor(m / 60)} h${m % 60 ? ' ' + m % 60 + ' min' : ''}`; };
       openSheet('Practical', GOT ? 'Essentials' : 'Getting here', (groups.filter(g => g.items.length).map(g => `<div class="sec">${esc(g.t)} · ${g.items.length}</div><div class="plist">${g.items.map(it => { flat.push(it);
           return `<button data-e="${flat.length - 1}">${esc(it.n || ONE[g.t] || g.t)}${it.er ? ' · emergency room' : ''}<small>${esc([it.a, it.h].filter(Boolean).join(' · '))}</small></button>`; }).join('')}</div>`).join('')) +
         (ES.here && ES.here.length ? `<div class="sec">Getting here</div>${ES.here.map(h => `<p style="margin:3px 0"><b>${esc(h.n)}</b> · ${h.mi} miles · about ${hrs(h.min)}</p>`).join('')}<p class="fine">Driving to the visitors center by the dam, worked out from OpenStreetMap roads with no traffic or stops. Allow more on summer weekends.</p>` : '') +
-        (!GOT ? '' : `<p class="fine">In an emergency call 911. Places come from OpenStreetMap volunteers and may be out of date or missing: phone ahead for anything urgent.${ES.updated ? ' Gathered ' + esc(ES.updated) + '.' : ''}</p>`));
+        (!GOT ? '' : `<p class="fine">In an emergency call 911. Check current hours and services with the provider before visiting.${ES.updated ? ' Gathered ' + esc(ES.updated) + '.' : ''}</p>`));
       c.hooks.mapRows('[data-e]',b=>point(flat[+b.dataset.e],b.textContent));
     };
     addChip(GOT ? 'Essentials' : 'Getting here', essSheet); if (Q.has('essentials')) setTimeout(essSheet, 800);

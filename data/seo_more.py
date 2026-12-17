@@ -172,7 +172,7 @@ cardguide('waterfront-dining', 'Restaurants by the water on Lake Wallenpaupack',
 _ST = [
     ('Grocery stores', ['Grocery store'], 'groceries'),
     ('Convenience stores', ['Convenience store'], 'convenience'),
-    ('Farm & specialty shops', ['Butcher shop', 'Bakery', 'Produce store', 'Specialty foods store', 'Health food store', 'Farmers market', 'Farm market', 'Seasonal farm market and gift shop'], 'specialty'),
+    ('Farm & specialty shops', ['Butcher shop', 'Bakery', 'Cider mill', 'Country store and deli', 'Market and grill', 'Produce store', 'Specialty foods store', 'Health food store', 'Farmers market', 'Farm market', 'Seasonal farm market and gift shop'], 'specialty'),
     ('Beer distributors', ['Beer distributor'], 'beer'),
     ('Wine and spirits stores', ['Wine and spirits store'], 'wine')]
 # Match both map buttons to the active store filter, including same-page menu links.
@@ -209,7 +209,7 @@ cardguide('groceries-beer-and-liquor', 'Groceries & quick stops',
 if os.path.exists('../docs/gas.json'):
     _G = json.load(open('../docs/gas.json')); _ga = _G['avg']
     _yy = lambda k: f'${_ga[k]["yearAgo"]:.2f} a year ago'
-    cardguide('gas-prices', 'Gas prices and gas stations around Lake Wallenpaupack', f'This week\'s average gas price for the region and the {len(_G["stations"])} gas stations around Lake Wallenpaupack, plus the marinas with a gas dock.',
+    cardguide('gas-prices', 'Gas prices and gas stations around Lake Wallenpaupack', f'This week\'s average gas price for the region and the {len(_G["stations"])} gas stations around Lake Wallenpaupack, plus the locations with a gas dock.',
           [('stations', 'Gas stations', [BY[x['poi']] for x in _G['stations'] if x['poi'] in BY]), ('docks', 'Fuel on the water', [BY[x['poi']] for x in _G['docks'] if x['poi'] in BY])], 'Search stations',
           '<p class="fine">Station list from OpenStreetMap and Overture Maps. No station\'s own price is shown here.</p>', mapq='?gas', notes={x['poi']: 'Says it has a gas dock. Docks close for the winter.' for x in _G['docks']},
           pre=f'<div class="st"><div><b>${_ga["regular"]["price"]:.2f}</b><span>Regular, regional average</span><em>{_yy("regular")}</em></div><div><b>${_ga["diesel"]["price"]:.2f}</b><span>Diesel, regional average</span><em>{_yy("diesel")}</em></div></div>'

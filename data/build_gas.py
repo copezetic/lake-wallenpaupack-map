@@ -23,7 +23,10 @@ for k in SER:
 D = json.load(open('../docs/lake-data.json'))
 BAD = re.compile(r'Pueblo|Grand Junction', re.I)                                       # Colorado stations misplaced here by the source data
 GENERIC = {'Exxon', 'Sunoco', 'Shell', 'Mobil', 'Gulf', 'Turkey Hill', 'Mirabito', 'Sinclair'}
-cand = [p for p in D['pois'] if p.get('kind') in ('Gas station', 'Fuel') and not BAD.search(dict(p.get('facts', [])).get('Address', ''))
+# Keep dual-use forecourts. Exclude bulk delivery suppliers even if tagged as pumps.
+overrides = json.load(open('../docs/place-details.json'))['places']
+cand = [p for p in D['pois'] if overrides.get(p['id'],{}).get('kind') != 'Heating oil and fuel delivery'
+        and p.get('kind') in ('Gas station', 'Fuel') and not BAD.search(dict(p.get('facts', [])).get('Address', ''))
         and not re.search(r'Exit On I84', p['name'])]
 addr = lambda p: dict(p.get('facts', [])).get('Address', '')
 cand.sort(key=lambda p: (not addr(p), p['name'] in GENERIC and not addr(p), p['id']))
@@ -31,6 +34,11 @@ keep = []
 for p in cand:                                                                         # one row per forecourt: the sources overlap
     if any(math.hypot(p['x'] - q['x'], p['z'] - q['z']) < 160 for q in keep): continue
     keep.append(p)
+for p in keep:
+    change = overrides.get(p['id'], {})
+    if change.get('kind') == 'Gas station':
+        p['name'] = change.get('name',p['name'])
+        p['facts'] = list({**dict(p.get('facts',[])),**change.get('facts',{})}.items())
 PR = {r['poi']: r for r in json.load(open('gas_prices.json'))} if os.path.exists('gas_prices.json') else {}
 BO = json.load(open('../docs/boating.json'))
 docks = [dict(poi=i['poi'], n=i['n'], url=i.get('url')) for s in BO['sections'] if s['title'] == 'Fuel on the water' for i in s['items']]

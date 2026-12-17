@@ -132,6 +132,14 @@ def schema_type(p):
     if not dict(p['facts']).get('Address') and p['cat'] in ('food','shops','stay'): return 'Place'
     kind = p['kind']
     if kind in types: return types[kind]
+    if kind in ('Kitchen and bath showroom','Home improvement store'): return 'HomeGoodsStore'
+    if kind in ('Bar and grill','Seasonal lakeside bar and grill','Tavern'): return 'BarOrPub'
+    if kind in ('Bookstore and cafe','Bookstore and gift shop'): return 'BookStore'
+    if kind in ('Auto repair service','Auto repair and towing service'): return 'AutoRepair'
+    if kind in ('Salon and spa','Hair salon','Barber shop'): return 'HairSalon'
+    if kind in ('Youth organization','Motorcycle club'): return 'Organization'
+    if kind=='Equestrian campground': return 'Campground'
+    if p['cat']=='shops' and re.search(r'(?i)service|contractor|publisher|storage|delivery|radio station|artist|grooming|boarding stable|tattoo studio',kind): return 'LocalBusiness'
     if kind in ('Hotel','Motel','Resort','Campground','Winery','Brewery','Museum','Park','Beach','Bakery'): return kind
     if 'restaurant' in kind.lower() or kind=='Diner': return 'Restaurant'
     return {'food':'FoodEstablishment','stay':'LodgingBusiness','shops':'Store'}.get(p['cat'],'Place')
@@ -176,7 +184,6 @@ def render_profile(p, rows, pk, ph, galh):
     url = f'{SITE}/place/{key}.html'
     f = dict(p['facts'])
     name, city, kind = p['name'], _tw(p), p['kind']
-    if key=='wallenpaupack-brewing-company': kind='Brewpub'
     zipcode = '18428' if key=='wallenpaupack-brewing-company' else p.get('zip','')
     location = city+', PA' if city else 'Lake Wallenpaupack'
     address = f.get('Address','')
@@ -189,10 +196,17 @@ def render_profile(p, rows, pk, ph, galh):
     pin = '/?p='+urllib.parse.quote(p['id'])
     guide_key = {'food':'restaurants','nature':'things-to-do','water':'public-access','stay':'places-to-stay','shops':'local-businesses'}[p['cat']]
     if kind in ('Marina','Boat dealer','Boat service'): guide_key='marinas'
-    if 'boat rental' in kind.lower(): guide_key='boat-rentals'
+    if 'boat rental' in kind.lower() or kind=='Boat tour': guide_key='boat-rentals'
+    if kind=='Marine fuel dock': guide_key='gas-prices'
     category_url = '/guide/'+guide_key+'.html'
     if kind in ('Grocery store','Convenience store'):
         category_url = '/guide/groceries-beer-and-liquor.html#' + ('grocery-stores' if kind == 'Grocery store' else 'convenience-stores')
+    if kind in ('Summer camp','Scout camp','Group camp','Camp and retreat center','Youth group campground'):
+        category_url = '/guide/things-to-do.html#camps'
+    elif kind in ('Private camping community','Private community'):
+        category_url = '/guide/things-to-do.html#communities'
+    elif kind in ('Campground','RV park','Equestrian campground'):
+        category_url = '/guide/places-to-stay.html#camping'
     city_slug = re.sub('[^a-z0-9]+','-',city.lower())
     city_link = f'<a href="/town/{city_slug}.html">{e(location)}</a>' if city_slug in ('greentown','hamlin','hawley','honesdale','lake-ariel','lakeville','newfoundland','tafton') else e(location)
     dist = lambda q: math.hypot(q['x']-p['x'],q['z']-p['z'])

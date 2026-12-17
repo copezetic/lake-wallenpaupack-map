@@ -35,7 +35,9 @@
     "joe-s-quickmart-440644220": "ov-fe08e0f3-6e5",
     "ov-adef63fe-00d": "ov-73ac73b2-978",
     "ov-f20104a7-0cd": "ov-37c54f17-b49",
-    "ov-29496025-18d": "ov-eff97f61-5d2"
+    "ov-29496025-18d": "ov-eff97f61-5d2",
+    "smitty-s-744356795": "gulf-7223154188",
+    "ov-c1cb8b30-cfd": "ov-909530ea-f4a"
   },
   "places": {
     "ov-471d5411-9bd": {
@@ -54,6 +56,10 @@
         {
           "name": "Official source",
           "url": "https://wallenpaupackbrewingco.com/new-home-page/"
+        },
+        {
+          "name": "wallenpaupackbrewingco.com",
+          "url": "https://wallenpaupackbrewingco.com/"
         }
       ],
       "blurb": "Hawley brewpub serving its own beer and food.",
@@ -66,7 +72,8 @@
       "keywords": [
         "beer",
         "brewery"
-      ]
+      ],
+      "kind": "Brewpub"
     },
     "ov-9ff88f25-004": {
       "checked": "2026-11-27",
@@ -712,11 +719,17 @@
         {
           "name": "Official source",
           "url": "https://dorflinger.org/?p=213"
+        },
+        {
+          "name": "dorflinger.org",
+          "url": "https://dorflinger.org/dorflinger-suydam/visit-dorflinger/"
         }
       ],
       "blurb": "Trails at White Mills. No pets.",
       "url": "https://dorflinger.org/?p=213",
-      "facts": {}
+      "facts": {},
+      "kind": "Wildlife sanctuary",
+      "cat": "nature"
     },
     "lm-ledgedale-natural-area": {
       "checked": "2026-11-26",
@@ -761,7 +774,9 @@
           "url": "https://www.breezewoodacres.com/"
         }
       ],
-      "url": "https://www.breezewoodacres.com/"
+      "url": "https://www.breezewoodacres.com/",
+      "kind": "Private camping community",
+      "cat": "nature"
     },
     "camp-timber-tops-1238474388": {
       "checked": "2026-12-10",
@@ -772,7 +787,9 @@
           "url": "https://www.timbertops.com/"
         }
       ],
-      "url": "https://www.timbertops.com/"
+      "url": "https://www.timbertops.com/",
+      "kind": "Summer camp",
+      "cat": "nature"
     },
     "ov-30a0ba84-318": {
       "checked": "2026-12-10",
@@ -827,7 +844,9 @@
           "url": "https://gpsr.nepabsa.org/"
         }
       ],
-      "url": "https://gpsr.nepabsa.org/"
+      "url": "https://gpsr.nepabsa.org/",
+      "kind": "Scout camp",
+      "cat": "nature"
     },
     "ov-ff91e97e-5bb": {
       "checked": "2026-12-10",
@@ -849,7 +868,9 @@
           "url": "https://lakeadventure.net/"
         }
       ],
-      "url": "https://lakeadventure.net/"
+      "url": "https://lakeadventure.net/",
+      "kind": "Private camping community",
+      "cat": "nature"
     },
     "lake-owego-camp-7873685640": {
       "checked": "2026-12-10",
@@ -860,7 +881,9 @@
           "url": "https://www.lakeowego.com/"
         }
       ],
-      "url": "https://www.lakeowego.com/"
+      "url": "https://www.lakeowego.com/",
+      "kind": "Summer camp",
+      "cat": "nature"
     },
     "ov-6d00a37d-8d4": {
       "checked": "2026-12-10",
@@ -1083,12 +1106,17 @@
         {
           "url": "https://staytherex.com/contact/",
           "name": "Business website"
+        },
+        {
+          "name": "staytherex.com",
+          "url": "https://staytherex.com/about/"
         }
       ],
       "zip": "18426",
       "keywords": [
         "Tauschmans Motel"
-      ]
+      ],
+      "kind": "Hotel"
     },
     "ov-580d45ae-058": {
       "url": "https://moseysroadhouse.com/",
@@ -1193,7 +1221,8 @@
           "url": "https://brookvalleyfarmpa.com/",
           "name": "Business website"
         }
-      ]
+      ],
+      "kind": "Petting zoo"
     },
     "ov-8d882d02-98f": {
       "url": "https://calkinscreamery.com/",
@@ -1215,7 +1244,9 @@
           "url": "https://www.camptowanda.com/",
           "name": "Business website"
         }
-      ]
+      ],
+      "kind": "Summer camp",
+      "cat": "nature"
     },
     "ov-f922f4fe-c0c": {
       "url": "https://caprimarine.com/",
@@ -1433,7 +1464,9 @@
           "url": "https://www.journeysendfarm.org/",
           "name": "Business website"
         }
-      ]
+      ],
+      "kind": "Summer camp",
+      "cat": "nature"
     },
     "keen-lake-camping-and-cottage-resort-7916522871": {
       "url": "https://keenlake.com/",
@@ -1466,7 +1499,9 @@
           "url": "https://www.campbrynmawr.com/",
           "name": "Business website"
         }
-      ]
+      ],
+      "kind": "Summer camp",
+      "cat": "nature"
     },
     "ov-6b7407f1-e2c": {
       "url": "https://www.lakelynlodge.com/",
@@ -1509,8 +1544,14 @@
         {
           "url": "https://masthope.org/",
           "name": "Business website"
+        },
+        {
+          "name": "masthope.org",
+          "url": "https://masthope.org/amenities/"
         }
-      ]
+      ],
+      "kind": "Private community",
+      "cat": "nature"
     },
     "ov-e3b1e91d-537": {
       "url": "https://moshava.org/",
@@ -1521,7 +1562,9 @@
           "url": "https://moshava.org/",
           "name": "Business website"
         }
-      ]
+      ],
+      "kind": "Summer camp",
+      "cat": "nature"
     },
     "ov-2504add0-108": {
       "url": "https://www.nativehonesdale.com/",
@@ -1575,8 +1618,14 @@
         {
           "url": "https://www.parailbike.com/",
           "name": "Business website"
+        },
+        {
+          "name": "poconomountains.com",
+          "url": "https://www.poconomountains.com/ptn-detail/pennsylvania-rail-bike-in-hawley-pa/64f5e84c5c14130cb3499465/"
         }
-      ]
+      ],
+      "kind": "Rail bike tours",
+      "cat": "nature"
     },
     "ov-a091143b-376": {
       "url": "https://www.pieroshamlin.com/",
@@ -1645,7 +1694,8 @@
           "url": "https://www.rubberduckieboatrentals.com",
           "name": "Business website"
         }
-      ]
+      ],
+      "kind": "Boat rental"
     },
     "ov-24ef908c-994": {
       "url": "https://safarifarmpettingzoo.com/web/",
@@ -1678,7 +1728,9 @@
           "url": "https://www.stonehavenhill.com/",
           "name": "Business website"
         }
-      ]
+      ],
+      "kind": "Private horse boarding stable",
+      "cat": "shops"
     },
     "ov-338be193-e24": {
       "url": "https://summitcamp.com/",
@@ -1689,7 +1741,9 @@
           "url": "https://summitcamp.com/",
           "name": "Business website"
         }
-      ]
+      ],
+      "kind": "Summer camp",
+      "cat": "nature"
     },
     "ov-fadb379b-186": {
       "url": "https://mustardseedwaymart.com/",
@@ -1759,7 +1813,9 @@
           "url": "https://trailsendcamp.com/",
           "name": "Business website"
         }
-      ]
+      ],
+      "kind": "Summer camp",
+      "cat": "nature"
     },
     "ov-ca0e8224-bea": {
       "url": "https://delawarehighlands.org/vsnr/",
@@ -1902,12 +1958,28 @@
     "ov-c818a082-fb7": {
       "facts": {
         "Address": "637 Roosevelt Highway, Waymart"
-      }
+      },
+      "kind": "Pizza restaurant",
+      "sources": [
+        {
+          "name": "locations.papajohns.com",
+          "url": "https://locations.papajohns.com/united-states/pa/18472/waymart/637-roosevelt-hwy"
+        }
+      ],
+      "checked": "2026-12-17"
     },
     "ov-77b59afc-570": {
       "facts": {
         "Address": "1223 Main Street, Honesdale"
-      }
+      },
+      "kind": "Pizza restaurant",
+      "sources": [
+        {
+          "name": "locations.papajohns.com",
+          "url": "https://locations.papajohns.com/united-states/pa/18431/honesdale/1223-main-st"
+        }
+      ],
+      "checked": "2026-12-17"
     },
     "ov-590e3f92-d5f": {
       "facts": {
@@ -2042,7 +2114,9 @@
           "name": "The Marketplace at Masthope",
           "url": "https://masthope.org/marketplace/"
         }
-      ]
+      ],
+      "kind": "Market and grill",
+      "cat": "shops"
     },
     "ov-8baf5cca-3bc": {
       "facts": {
@@ -2113,7 +2187,8 @@
           "name": "Wood Winery",
           "url": "https://www.woodwines.com/"
         }
-      ]
+      ],
+      "cat": "food"
     },
     "costa-s-family-fun-park-7863514314": {
       "facts": {
@@ -2246,7 +2321,8 @@
           "name": "Drafts Bar & Grill",
           "url": "https://draftsbar.com/"
         }
-      ]
+      ],
+      "kind": "Bar and grill"
     },
     "mountainhouse-tavern-7802210422": {
       "facts": {
@@ -2315,7 +2391,8 @@
       "notice": "We could not confirm that Alley Whey still operates at this address. Please check before visiting."
     },
     "ov-ee334860-b60": {
-      "notice": "We could not confirm that this inn is still taking reservations. Check with the property before traveling."
+      "notice": "We could not confirm that this inn is still taking reservations. Check with the property before traveling.",
+      "kind": "Inn"
     },
     "the-golf-course-at-paupack-hills-1570479105": {
       "facts": {
@@ -2737,7 +2814,8 @@
       "keywords": [
         "Hamlin",
         "California Taco"
-      ]
+      ],
+      "kind": "Taco restaurant"
     },
     "ov-cba2900c-e4b": {
       "facts": {
@@ -2881,7 +2959,8 @@
       "checked": "2026-12-16",
       "keywords": [
         "Spanky's Country Restaurant"
-      ]
+      ],
+      "kind": "Breakfast and brunch restaurant"
     },
     "ov-c93c1173-724": {
       "facts": {
@@ -3372,7 +3451,8 @@
           "url": "https://www.poconomountains.com/listing/lakeside-cabins/9552/"
         }
       ],
-      "notice": "The visitors bureau lists Lakeside Cabins here. We could not confirm a separate operation under the Lakeside Country Cottages name. Check your reservation before traveling."
+      "notice": "The visitors bureau lists Lakeside Cabins here. We could not confirm a separate operation under the Lakeside Country Cottages name. Check your reservation before traveling.",
+      "kind": "Cottage"
     },
     "ov-7e93babb-cf7": {
       "url": "https://www.lakefrontcottage.com/",
@@ -3633,7 +3713,8 @@
           "name": "Pocono Mountains 2026 travel guide",
           "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/poconos/TravelGuide2026_095d3cf8-faea-42f2-971a-9bb2283a0438.pdf#page=44"
         }
-      ]
+      ],
+      "cat": "water"
     },
     "ov-d7e3e1f7-053": {
       "url": "https://www.ledgedalerecreationarea.com/5mile",
@@ -3650,7 +3731,8 @@
           "name": "Ledgedale Recreation Area",
           "url": "https://www.ledgedalerecreationarea.com/5mile"
         }
-      ]
+      ],
+      "cat": "nature"
     },
     "secluded-acres-campground-1236540152": {
       "url": "https://www.secludedacrescampground.com/contact.html",
@@ -3736,7 +3818,8 @@
           "name": "Promised Land State Park office",
           "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park"
         }
-      ]
+      ],
+      "kind": "Equestrian campground"
     },
     "beyond-bagels-7817709248": {
       "kind": "Bagel shop",
@@ -3776,7 +3859,8 @@
           "name": "Restaurantji directory",
           "url": "https://www.restaurantji.com/pa/honesdale/arthur-ave-italian-deli-/"
         }
-      ]
+      ],
+      "kind": "Italian deli"
     },
     "bistro-1202-14028926808": {
       "url": "https://hotelwayne.com/fine-dining.html",
@@ -4359,6 +4443,725 @@
         "Address": "589 Hamlin Highway, Hamlin"
       },
       "name": "Weis Markets"
+    },
+    "ov-54a71ba3-329": {
+      "kind": "Summer camp",
+      "cat": "nature",
+      "sources": [
+        {
+          "name": "camphavaya.org",
+          "url": "https://camphavaya.org/"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-812fe9f6-1f1": {
+      "kind": "Summer camp",
+      "cat": "nature",
+      "sources": [
+        {
+          "name": "senecalake.com",
+          "url": "http://www.senecalake.com"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-2c4af844-ebc": {
+      "kind": "Summer camp",
+      "cat": "nature",
+      "sources": [
+        {
+          "name": "chestnutlakecamp.com",
+          "url": "http://www.chestnutlakecamp.com"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-ea67e786-823": {
+      "kind": "Group camp",
+      "cat": "nature",
+      "sources": [
+        {
+          "name": "mapcarta.com",
+          "url": "https://mapcarta.com/N14029393895"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-7da96a82-4e7": {
+      "kind": "Group camp",
+      "cat": "nature",
+      "sources": [
+        {
+          "name": "watonkaoutdoor.com",
+          "url": "https://www.watonkaoutdoor.com/group-rentals"
+        }
+      ],
+      "checked": "2026-12-17",
+      "url": "https://www.watonkaoutdoor.com/group-rentals"
+    },
+    "ov-50fa4ef4-631": {
+      "kind": "Camp and retreat center",
+      "cat": "nature",
+      "sources": [
+        {
+          "name": "ladore.org",
+          "url": "https://ladore.org/"
+        }
+      ],
+      "checked": "2026-12-17",
+      "url": "https://ladore.org/"
+    },
+    "ov-36537ed4-424": {
+      "kind": "Youth organization",
+      "cat": "shops",
+      "sources": [
+        {
+          "name": "nonprofitsearch.org",
+          "url": "https://nonprofitsearch.org/state/pa/lake-ariel/"
+        }
+      ],
+      "checked": "2026-12-17",
+      "notice": "No visitor lodging has been confirmed at this address."
+    },
+    "ov-5f74f989-211": {
+      "kind": "Private ski area",
+      "cat": "nature",
+      "sources": [
+        {
+          "name": "hideoutassoc.com",
+          "url": "https://www.hideoutassoc.com/Amenities/Ski_Hill"
+        }
+      ],
+      "checked": "2026-12-17",
+      "notice": "Access is for Hideout members and their guests."
+    },
+    "ov-50e03196-5aa": {
+      "kind": "Community beach",
+      "cat": "water",
+      "sources": [
+        {
+          "name": "hemlockfarms.org",
+          "url": "https://www.hemlockfarms.org/outdoor-amenities"
+        }
+      ],
+      "checked": "2026-12-17",
+      "notice": "Community amenity. Check guest access with Hemlock Farms."
+    },
+    "st-tikhon-s-bookstore-cafe-1377088844": {
+      "kind": "Bookstore and cafe",
+      "cat": "shops",
+      "sources": [
+        {
+          "name": "sttikhonsmonastery.org",
+          "url": "https://sttikhonsmonastery.org/"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-2fd0f3e4-53a": {
+      "kind": "Event venue"
+    },
+    "ov-ee8d6c8f-b44": {
+      "kind": "Radio station",
+      "cat": "shops",
+      "sources": [
+        {
+          "name": "boldgoldlakeregion.com",
+          "url": "https://www.boldgoldlakeregion.com/classichits1053"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-0496c8ee-0a1": {
+      "kind": "Equipment supplier",
+      "cat": "shops"
+    },
+    "a-d-marine-7815266250": {
+      "kind": "Boat dealer",
+      "cat": "water",
+      "sources": [
+        {
+          "name": "bbb.org",
+          "url": "https://www.bbb.org/us/pa/greentown/profile/boat-dealers/all-american-marine-0241-235971730"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-a6cdb177-fbb": {
+      "kind": "Farm equipment dealer",
+      "sources": [
+        {
+          "name": "snpartners.com",
+          "url": "https://www.snpartners.com/locations/honesdale-pa"
+        }
+      ],
+      "checked": "2026-12-17",
+      "name": "Sydenstricker Nobbe Partners – John Deere",
+      "url": "https://www.snpartners.com/locations/honesdale-pa"
+    },
+    "ov-1fcea9ff-195": {
+      "kind": "Farm market",
+      "cat": "shops"
+    },
+    "ov-4037b393-fd8": {
+      "kind": "Cider mill",
+      "cat": "shops"
+    },
+    "ov-d719706f-351": {
+      "kind": "Country store and deli",
+      "cat": "shops",
+      "sources": [
+        {
+          "name": "repfritz.com",
+          "url": "https://www.repfritz.com/News/16884/Press-Releases/Congratulations-to-Watson-Brothers-for-Over-50-Years-of-Service%2C-Says-Fritz%2C-Peifer-"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-c219e454-45d": {
+      "kind": "Asian buffet restaurant",
+      "sources": [
+        {
+          "name": "restaurantguru.com",
+          "url": "https://restaurantguru.com/new-asian-buffet-Honesdale"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "panda-garden-7835181357": {
+      "kind": "Chinese restaurant",
+      "sources": [
+        {
+          "name": "restaurantji.com",
+          "url": "https://www.restaurantji.com/pa/hawley/panda-garden-/"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "subway-7815303231": {
+      "kind": "Sandwich shop",
+      "sources": [
+        {
+          "name": "restaurants.subway.com",
+          "url": "https://restaurants.subway.com/united-states/pa/greentown/1425-rte-507"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "subway-7837509260": {
+      "kind": "Sandwich shop",
+      "sources": [
+        {
+          "name": "restaurants.subway.com",
+          "url": "https://restaurants.subway.com/united-states/pa/hawley/604-route-739-&-i-84"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-607b2a10-0e2": {
+      "kind": "Ice cream shop"
+    },
+    "gravity-ice-cream-4562170803": {
+      "kind": "Ice cream shop"
+    },
+    "dunkin-donuts-7837509261": {
+      "kind": "Coffee shop"
+    },
+    "bruno-pizza-7835181359": {
+      "kind": "Pizza restaurant"
+    },
+    "ov-ba98746b-f89": {
+      "kind": "Pizza restaurant"
+    },
+    "auto-pros-7872950012": {
+      "kind": "Auto repair service",
+      "sources": [
+        {
+          "name": "carfax.com",
+          "url": "https://www.carfax.com/Reviews-The-Auto-Pros-Greeley-PA_EQCOXBR65L"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "automarx-7870767358": {
+      "kind": "Auto repair service",
+      "sources": [
+        {
+          "name": "automarxinc.com",
+          "url": "https://automarxinc.com/contact/"
+        }
+      ],
+      "checked": "2026-12-17",
+      "url": "https://automarxinc.com/contact/"
+    },
+    "dean-fowler-service-station-1372183388": {
+      "kind": "Auto repair service",
+      "sources": [
+        {
+          "name": "deanfowlerservicestation.com",
+          "url": "https://deanfowlerservicestation.com/"
+        }
+      ],
+      "checked": "2026-12-17",
+      "url": "https://deanfowlerservicestation.com/",
+      "facts": {
+        "Fuel": "Gas station on site"
+      }
+    },
+    "stickman-bodycare-13462078677": {
+      "kind": "Personal care store",
+      "sources": [
+        {
+          "name": "stickmanbodycare.com",
+          "url": "https://www.stickmanbodycare.com/store-locations"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "agway-7813024630": {
+      "kind": "Farm and garden store"
+    },
+    "tobacco-road-7835181356": {
+      "kind": "Tobacco shop"
+    },
+    "northeast-firearms-14028889888": {
+      "kind": "Gun and ammo store"
+    },
+    "84-country-store-437852103": {
+      "kind": "Country store"
+    },
+    "ov-26806b24-5b7": {
+      "kind": "Tree service",
+      "sources": [
+        {
+          "name": "crumtreeservice.com",
+          "url": "https://crumtreeservice.com/"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-dfa92754-021": {
+      "kind": "Tree service and excavation",
+      "sources": [
+        {
+          "name": "thebusybeavertreeservice.com",
+          "url": "https://thebusybeavertreeservice.com/"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-8c0068f7-891": {
+      "kind": "Appliance repair service",
+      "sources": [
+        {
+          "name": "gersheyappliance.com",
+          "url": "https://www.gersheyappliance.com/contact-us"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-92916e0a-ac0": {
+      "kind": "Photography service",
+      "sources": [
+        {
+          "name": "ginalenzphotography.com",
+          "url": "https://www.ginalenzphotography.com/"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-cbb59134-aa0": {
+      "kind": "Auto repair service",
+      "sources": [
+        {
+          "name": "autoyas.com",
+          "url": "https://www.autoyas.com/US/Lake-Ariel/102648115960129/McCane-Auto-Repair-LLC"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-9207292c-41d": {
+      "kind": "Plumbing and heating supply",
+      "sources": [
+        {
+          "name": "ussbdirectory.com",
+          "url": "https://www.ussbdirectory.com/listing/roche-supply-inc"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-e80b0605-34b": {
+      "kind": "Pet grooming service",
+      "sources": [
+        {
+          "name": "uspetgroomers.com",
+          "url": "https://uspetgroomers.com/groomers/pa/hawley/elite-pet-grooming"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-3c5e4762-129": {
+      "kind": "Junk removal service",
+      "sources": [
+        {
+          "name": "comparejunkremoval.com",
+          "url": "https://comparejunkremoval.com/company/hometown-junk-haulers-hawley-pa"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-4fa15146-360": {
+      "kind": "Small engine repair service",
+      "sources": [
+        {
+          "name": "progardentips.com",
+          "url": "https://progardentips.com/directory/lawn-mower-repair/pennsylvania/lake-ariel/t-and-s-small-engine-repair"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "lords-valley-village-pharmacy-7836352341": {
+      "kind": "Pharmacy",
+      "sources": [
+        {
+          "name": "healthgrades.com",
+          "url": "https://www.healthgrades.com/pharmacy/lords-valley-village-pharmacy-inc-pdyxji"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-44503c0e-e73": {
+      "kind": "Wholesale door hardware",
+      "sources": [
+        {
+          "name": "topnotchinc.com",
+          "url": "https://www.topnotchinc.com/about-us/"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "pocono-fuels-7858996010": {
+      "kind": "Heating oil and fuel delivery",
+      "sources": [
+        {
+          "name": "poconofuels.com",
+          "url": "https://poconofuels.com/"
+        }
+      ],
+      "checked": "2026-12-17",
+      "url": "https://poconofuels.com/"
+    },
+    "ov-e407d1be-266": {
+      "kind": "Hardware store",
+      "sources": [
+        {
+          "name": "tractorsupply.com",
+          "url": "https://www.tractorsupply.com/tsc/store_Honesdale-PA-18431_1712"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "the-home-depot-505187064": {
+      "kind": "Home improvement store",
+      "sources": [
+        {
+          "name": "homedepot.com",
+          "url": "https://www.homedepot.com/l/Honesdale/PA/Honesdale/18431/6956"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ski-big-bear-rental-shop-198639309": {
+      "kind": "Ski rental shop",
+      "sources": [
+        {
+          "name": "ski-bigbear.com",
+          "url": "https://www.ski-bigbear.com/"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "big-d-s-fireworks-7856908428": {
+      "kind": "Fireworks store"
+    },
+    "july-4-ever-fireworks-7858996009": {
+      "kind": "Fireworks store"
+    },
+    "aj-s-automotive-7813389770": {
+      "kind": "Auto repair service"
+    },
+    "d-r-auto-repair-7223278493": {
+      "kind": "Auto repair service"
+    },
+    "jack-williams-tire-and-auto-service-center-444467948": {
+      "kind": "Auto repair service"
+    },
+    "napa-autocare-center-14028926805": {
+      "kind": "Auto repair service"
+    },
+    "tom-pardi-s-garage-1222576099": {
+      "kind": "Auto repair service"
+    },
+    "gregory-ameo-auto-sales-7814420136": {
+      "kind": "Vehicle dealer"
+    },
+    "platinum-auto-group-7851463946": {
+      "kind": "Vehicle dealer"
+    },
+    "cherry-ridge-self-storage-5783116994": {
+      "kind": "Self storage"
+    },
+    "storage-king-7836352322": {
+      "kind": "Self storage"
+    },
+    "beauty-creations-salon-spa-7851463926": {
+      "kind": "Salon and spa"
+    },
+    "bella-tina-s-salon-spa-7870767355": {
+      "kind": "Salon and spa"
+    },
+    "katmar-hair-salon-7836352303": {
+      "kind": "Hair salon"
+    },
+    "the-farmhouse-hair-company-7808747810": {
+      "kind": "Hair salon"
+    },
+    "84-lumber-7851463933": {
+      "kind": "Lumber store"
+    },
+    "amystika-spa-7836352342": {
+      "kind": "Spa"
+    },
+    "dollar-general-1301636506": {
+      "kind": "Discount store"
+    },
+    "hooke-machine-shop-7801464039": {
+      "kind": "Machine shop"
+    },
+    "pike-county-towing-tire-auto-7873685696": {
+      "kind": "Towing service"
+    },
+    "pine-cone-gift-shop-7802372904": {
+      "kind": "Gift shop"
+    },
+    "pocono-mountain-sporting-goods-7853732859": {
+      "kind": "Sporting goods store"
+    },
+    "provisions-home-garden-7858996007": {
+      "kind": "Home goods store"
+    },
+    "valley-barber-shop-7836352325": {
+      "kind": "Barber shop"
+    },
+    "valley-tattoo-7837410025": {
+      "kind": "Tattoo studio"
+    },
+    "the-kitchen-bath-showroom-7858996012": {
+      "kind": "Kitchen and bath showroom"
+    },
+    "ov-e5646e9b-113": {
+      "kind": "Shoe store"
+    },
+    "ov-969162dd-70e": {
+      "kind": "Christmas tree farm"
+    },
+    "ov-be7cad66-dde": {
+      "kind": "Newspaper publisher"
+    },
+    "ov-c0e4e436-d51": {
+      "kind": "Magazine publisher"
+    },
+    "ov-8c067f19-d7a": {
+      "kind": "Motorcycle club"
+    },
+    "ov-981b8516-199": {
+      "kind": "Musical instrument repair service"
+    },
+    "ov-dc4e6e78-324": {
+      "kind": "Contractor"
+    },
+    "deer-processing-7870562477": {
+      "kind": "Meat processing service"
+    },
+    "terry-s-auto-7802210249": {
+      "kind": "Auto repair and towing service",
+      "sources": [
+        {
+          "name": "dot.state.pa.us",
+          "url": "https://www.dot.state.pa.us/public/dvspubsforms/BMV/BMV%20Safety%20Inspection%20Bulletins/enhancedstations.pdf#page=9"
+        }
+      ],
+      "checked": "2026-12-17",
+      "name": "Terry’s Auto & Towing",
+      "facts": {
+        "Address": "218 Haldeman Lane South, Greentown"
+      }
+    },
+    "24-7-innovations-7815303245": {
+      "kind": "Boat service",
+      "cat": "water",
+      "sources": [
+        {
+          "name": "boatandstore.com",
+          "url": "https://www.boatandstore.com/"
+        }
+      ],
+      "checked": "2026-12-17",
+      "url": "https://www.boatandstore.com/",
+      "keywords": [
+        "marine repair",
+        "boat storage"
+      ]
+    },
+    "bonnie-lyn-mccaffery-quilts-7870767357": {
+      "kind": "Quilt artist",
+      "sources": [
+        {
+          "name": "bonniemccaffery.com",
+          "url": "https://bonniemccaffery.com/teaching/brochure.pdf#page=2"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "double-eagle-pocono-firearms-resort-7808747787": {
+      "kind": "Gun and ammo store",
+      "sources": [
+        {
+          "name": "mapcarta.com",
+          "url": "https://mapcarta.com/N7808747787"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "future-visions-farms-7813024594": {
+      "kind": "Poultry farm and processing service",
+      "cat": "shops",
+      "sources": [
+        {
+          "name": "futurevisionsfarms.com",
+          "url": "https://www.futurevisionsfarms.com/"
+        }
+      ],
+      "checked": "2026-12-17",
+      "url": "https://www.futurevisionsfarms.com/",
+      "facts": {
+        "Address": "170 Hemlock Grove Road, Greentown"
+      }
+    },
+    "growers-1218350828": {
+      "kind": "Nursery and gardening store",
+      "sources": [
+        {
+          "name": "loc8nearme.com",
+          "url": "https://www.loc8nearme.com/pennsylvania/newfoundland/growers-nursery/3199120/"
+        }
+      ],
+      "checked": "2026-12-17",
+      "notice": "We could not verify current opening dates. Check with the nursery before visiting."
+    },
+    "mario-s-market-7836352343": {
+      "kind": "Butcher shop",
+      "sources": [
+        {
+          "name": "businessyab.com",
+          "url": "https://www.businessyab.com/explore/united_states/pennsylvania/pike_county/blooming_grove_township?directory=store"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "music-video-express-4563454602": {
+      "kind": "Appliance and electronics store",
+      "sources": [
+        {
+          "name": "musicandvideoexpress.com",
+          "url": "https://www.musicandvideoexpress.com/"
+        }
+      ],
+      "checked": "2026-12-17",
+      "url": "https://www.musicandvideoexpress.com/"
+    },
+    "nanny-s-attic-7813323288": {
+      "kind": "Gift shop",
+      "sources": [
+        {
+          "name": "mapcarta.com",
+          "url": "https://mapcarta.com/W837167853"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "ov-a7977002-b19": {
+      "kind": "Landscaping supplies",
+      "sources": [
+        {
+          "name": "whereorg.com",
+          "url": "https://www.whereorg.com/outside-matters-36203701"
+        }
+      ],
+      "checked": "2026-12-17"
+    },
+    "promo-gear-7836352302": {
+      "kind": "Screen printing service"
+    },
+    "spolem-440643924": {
+      "kind": "Delicatessen",
+      "cat": "food",
+      "sources": [
+        {
+          "name": "waynecountypa.net",
+          "url": "https://waynecountypa.net/directory/spolem-deli"
+        }
+      ],
+      "checked": "2026-12-17",
+      "name": "Spolem Deli",
+      "url": "https://waynecountypa.net/directory/spolem-deli",
+      "facts": {
+        "Address": "955 Main Street, Newfoundland",
+        "Phone": "570-676-6330",
+        "Serves": "Pierogi, kielbasa and soups"
+      }
+    },
+    "ulu-lagoon-14125204873": {
+      "kind": "Candle shop",
+      "sources": [
+        {
+          "name": "ululagoon.com",
+          "url": "https://ululagoon.com/pages/contact-us"
+        }
+      ],
+      "checked": "2026-12-17",
+      "facts": {
+        "Address": "2489 Route 6, Unit 4, Hawley"
+      }
+    },
+    "rodgers-care-care-1218350820": {
+      "kind": "Auto repair service",
+      "sources": [
+        {
+          "name": "theoilchangenearme.com",
+          "url": "https://www.theoilchangenearme.com/oil-change/pennsylvania/newfoundland/"
+        }
+      ],
+      "checked": "2026-12-17",
+      "notice": "Check the business name and street address before traveling. The map location is approximate."
+    },
+    "gulf-7223154188": {
+      "kind": "Gas station",
+      "sources": [
+        {
+          "name": "gaswiser.com",
+          "url": "https://www.gaswiser.com/station/carbondale-pa/church-street"
+        }
+      ],
+      "checked": "2026-12-17",
+      "name": "Smitty's",
+      "keywords": [
+        "Gulf"
+      ],
+      "facts": {
+        "Address": "Church Street, Carbondale"
+      }
     }
   },
   "pageAliases": {
@@ -4377,7 +5180,9 @@
     "1st-klas-marina-tafton": "ov-d0966c87-9bc",
     "wayne-county-fair-grounds": "wayne-county-fairgrounds-1301636507",
     "pine-crest-marina": "ov-37c54f17-b49",
-    "akwaaba-bed-and-breakfast": "ov-eff97f61-5d2"
+    "akwaaba-bed-and-breakfast": "ov-eff97f61-5d2",
+    "smittys": "gulf-7223154188",
+    "wejo": "ov-909530ea-f4a"
   },
   "retired": {
     "ov-af4fbac9-1c5": {
@@ -4454,6 +5259,19 @@
       "currentAtAddress": "dollar-general-417759631",
       "reason": "Dollar General now lists this address at 24 Main Avenue in Hawley. Lake Region IGA is at 52 Welwood Avenue.",
       "source": "https://www.dollargeneral.com/store-directory/pa/hawley/16158"
+    },
+    "ov-c85ef4f5-c06": {
+      "name": "Poconos, Camelback Mountain Resort",
+      "reason": "The Lake Ariel pin was misplaced. Camelback Resort lists its location in Tannersville, outside this map.",
+      "slug": "poconos-camelback-mountain-resort",
+      "source": "https://www.camelbackresort.com/about"
+    },
+    "ov-8d834f22-358": {
+      "name": "Stephens Pharmacy",
+      "reason": "We could not verify a Stephens Pharmacy at 24 Main Avenue in Hawley. Stephens lists its pharmacy at 1101 Main Street in Honesdale.",
+      "slug": "stephens-pharmacy-hawley",
+      "source": "https://stephenspharmacy.net/",
+      "currentAtAddress": "dollar-general-417759631"
     }
   },
   "additional": [

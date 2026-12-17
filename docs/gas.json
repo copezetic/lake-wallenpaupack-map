@@ -68,8 +68,8 @@
   },
   {
    "poi": "gulf-7223154188",
-   "n": "Gulf",
-   "a": ""
+   "n": "Smitty's",
+   "a": "Church Street, Carbondale"
   },
   {
    "poi": "ov-f9b7a444-eb3",
@@ -110,11 +110,6 @@
    "poi": "pickerel-inn-835187172",
    "n": "Pickerel Inn",
    "a": "1524 Route 402 Road, Dingmans Ferry"
-  },
-  {
-   "poi": "pocono-fuels-7858996010",
-   "n": "Pocono Fuels",
-   "a": "2203 US-6, Hawley"
   },
   {
    "poi": "exxon-9743872111",
@@ -187,6 +182,11 @@
    "poi": "ov-d0966c87-9bc",
    "n": "1st Klas Marina",
    "url": "https://www.1stklas.com/"
+  },
+  {
+   "n": "Caffrey Fuel Dock",
+   "poi": "lake-wallenpaupack-gas-693341447",
+   "url": "https://caffreyrecreation.com/regular-camping-rates/"
   }
  ]
 }

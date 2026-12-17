@@ -62,7 +62,7 @@
   },
   {
    "title": "Fuel on the water",
-   "text": "Only marinas that say on their own websites that they have a gas dock are listed. Others may sell fuel: call ahead, and expect docks to close for the winter.",
+   "text": "These locations list gas docks on their websites. Call ahead for availability and seasonal hours.",
    "items": [
     {
      "n": "Lighthouse Harbor Marina",
@@ -77,6 +77,13 @@
      "note": "Advertises a gas dock.",
      "url": "https://www.1stklas.com/",
      "link": "Marina's site"
+    },
+    {
+     "n": "Caffrey Fuel Dock",
+     "poi": "lake-wallenpaupack-gas-693341447",
+     "url": "https://caffreyrecreation.com/regular-camping-rates/",
+     "note": "The recreation area lists a gas dock among its amenities.",
+     "link": "Recreation area website"
     }
    ]
   },

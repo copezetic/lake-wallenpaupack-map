@@ -90,8 +90,8 @@ assert 'Between sunset and sunrise' in _s25['note'] and 'Sunrise to sunset on we
 _fu = _sec(_bt, 'Fuel on the water'); _fp = [BY[i['poi']] for i in _fu['items'] if i['poi'] in BY]; assert len(_fp) == len(_fu['items']) >= 1
 answer('boat-gas-on-lake-wallenpaupack', 'Where can you get gas for a boat on Lake Wallenpaupack?',
     f'{_names(_fp)} say on their own websites that they have a gas dock. Other marinas may sell fuel, so call ahead, and expect docks to close for the winter.',
-    '<h2>Marinas with a gas dock</h2>' + _cards(_fp, 'Says it has a gas dock. Docks close for the winter.') + f'<p>{e(_fu["text"])}</p>' + _sub(_bt, 'Pump-out') + srcs(_bt),
-    [('Which marinas on Lake Wallenpaupack sell gas?', f'{_names(_fp)} say on their own websites that they have a gas dock. Others may sell fuel: call ahead.'),
+    '<h2>Gas docks on the lake</h2>' + _cards(_fp, 'Says it has a gas dock. Docks close for the winter.') + f'<p>{e(_fu["text"])}</p>' + _sub(_bt, 'Pump-out') + srcs(_bt),
+    [('Which locations on Lake Wallenpaupack sell boat gas?', f'{_names(_fp)} say on their own websites that they have a gas dock. Others may sell fuel: call ahead.'),
      ('Where can you pump out?', 'The Fish and Boat Commission says sewage pump-out is available for a fee at Wilsonville Recreation Area and Caffrey Recreation Area.')],
     [('Gas prices and stations', '/guide/gas-prices.html'), ('Marinas', '/guide/marinas.html'), ('Boating rules', '/guide/boating-rules.html')])
 
@@ -224,12 +224,12 @@ near('convenience-stores-near-lake-wallenpaupack', 'Convenience stores near Lake
      lead='Look here for snacks, drinks and everyday basics, including shops at gas stations.',
      rel=[('Grocery stores', '/guide/grocery-stores-near-lake-wallenpaupack.html'), ('Gas stations and prices', '/guide/gas-prices.html'), ('All stores', '/guide/groceries-beer-and-liquor.html')], group='Stock up')
 
-_camp = [p for p in cat('stay') if re.search(r'Camp|RV', p['kind'])]
+_camp = [p for p in cat('stay') if p['kind'] in CAMPING]
 _rec = [i['n'] for i in _ls['items'] if 'campground' in i['note'].lower()]; assert len(_rec) == 4
 near('campgrounds-near-lake-wallenpaupack', 'Campgrounds near Lake Wallenpaupack', _camp, 'campground is', 'campgrounds are',
-     'Four of them are on the lake itself, each with its own boat launch: the ' + ', '.join(n.replace(' Recreation Area', '') for n in _rec[:-1]) + ' and ' + _rec[-1].replace(' Recreation Area', '') + ' recreation areas.',
+     'Check booking and access rules before visiting. Hemlock Hill offers equestrian camping. Four campgrounds are on the lake itself, each with its own boat launch: the ' + ', '.join(n.replace(' Recreation Area', '') for n in _rec[:-1]) + ' and ' + _rec[-1].replace(' Recreation Area', '') + ' recreation areas.',
      [('Can you camp on Lake Wallenpaupack?', 'Yes. The ' + ', '.join(_rec[:-1]) + ' and ' + _rec[-1] + ' each have a campground and a boat launch on the lake; the launch fee is waived for campers.')],
-     [('Places to stay', '/guide/places-to-stay.html#camping'), ('Boat launches', '/guide/boat-launches-on-lake-wallenpaupack.html'), ('Hiking and outdoors', '/guide/hiking-and-outdoors.html')], 'Stay')
+     [('Campgrounds and RV parks', '/guide/places-to-stay.html#camping'), ('Summer camps and group retreats', '/guide/things-to-do.html#camps'), ('Boat launches', '/guide/boat-launches-on-lake-wallenpaupack.html'), ('Hiking and outdoors', '/guide/hiking-and-outdoors.html')], 'Stay')
 
 _wst = _bysh([p for p in cat('stay') if _shm(p) <= 150])
 _wh = [p for p in _wst if re.search(r'Hotel|Resort|Lodg|Inn|Motel|Bed and breakfast', p['kind'])]
@@ -263,14 +263,14 @@ if _mk:
         [('Events', '/guide/events.html'), ('This weekend', '/guide/this-weekend.html'), ('Grocery stores', '/guide/grocery-stores-near-lake-wallenpaupack.html')], 'Stock up')
 
 # ---------------------------------------------------------------- in a hurry: hospital and pharmacies
-_hg = next(g for g in _ess['groups'] if g['t'] == 'Hospital and urgent care')['items']; _er = [i for i in _hg if i.get('er')]; assert len(_er) == 1 and _er[0].get('a') and _er[0].get('h') == 'Open 24 hours'
-_hc = [_pp(f'hs-{i}', it['n'], 'Hospital · emergency room' if it.get('er') else 'Health center', it['lat'], it['lon'], cat='shops', col='#b0456a', badge='<span class="ico">🏥</span>',
-           facts=[v for v in (('Address', it['a']) if it.get('a') else None, ('Phone', it['ph']) if it.get('ph') else None) if v], sub=it.get('h', ''), href='', maph='/?services') for i, it in enumerate(_hg)]
+_hg = next(g for g in _ess['groups'] if g['t'] == 'Hospital and walk-in care')['items']; _er = [i for i in _hg if i.get('er')]; assert len(_er) == 1 and _er[0].get('a') and _er[0].get('h') == 'Open 24 hours'
+_hc = [_pp(f'hs-{i}', it['n'], 'Hospital · emergency room' if it.get('er') else 'Walk-in care', it['lat'], it['lon'], cat='shops', col='#b0456a', badge='<span class="ico">🏥</span>',
+           facts=[v for v in (('Address', it['a']) if it.get('a') else None, ('Phone', it['ph']) if it.get('ph') else None) if v], sub=it.get('h', ''), href=it['url'], maph='/?services='+('emergency-services' if it.get('er') else 'walk-in-care')) for i, it in enumerate(_hg)]
 _ph = _bysh(_kind(r'^(Pharmacy|Drugstore)$')); _er0 = _er[0]; _erc = next(c for c in _hc if c['name'] == _er0['n'])
 answer('hospital-and-pharmacy-near-lake-wallenpaupack', 'Where is the nearest hospital or pharmacy to Lake Wallenpaupack?',
-    f'In an emergency, call 911. The hospital with an emergency room is {_er0["n"]}, {_er0["a"]}, open 24 hours, {_shm(_erc) / 1609.34:.0f} miles from the lake in a straight line. There are {len(_ph)} pharmacies on the map; the nearest to the water is {_ph[0]["name"]}{" in " + _tw(_ph[0]) if _tw(_ph[0]) else ""}.',
-    '<p><b>In an emergency, call 911.</b></p><h2>Hospital and health centers</h2>' + _cards(sorted(_hc, key=lambda c: not any(c['name'] == i['n'] for i in _er)))
-    + f'<h2>Pharmacies · {len(_ph)}</h2>' + _cards(_ph) + '<p class="fine">Hospital and health centers as listed in OpenStreetMap; pharmacies from OpenStreetMap and Overture Maps. Hours and services are not confirmed here, so call first unless it is an emergency. Distances are straight lines from the edge of the lake on this map.</p>',
+    f'In an emergency, call 911. One hospital with an emergency room is {_er0["n"]}, {_er0["a"]}, open 24 hours, {_shm(_erc) / 1609.34:.0f} miles from the lake in a straight line. Of the {len(_ph)} listed pharmacies, the nearest to the water is {_ph[0]["name"]}{" in " + _tw(_ph[0]) if _tw(_ph[0]) else ""}.',
+    '<p><b>In an emergency, call 911.</b></p><h2>Hospital and walk-in care</h2>' + _cards(sorted(_hc, key=lambda c: not any(c['name'] == i['n'] for i in _er)))
+    + f'<h2>Pharmacies · {len(_ph)}</h2>' + _cards(_ph) + '<p class="fine">Hospital and walk-in care details from Wayne Memorial. Pharmacy listings include OpenStreetMap and Overture Maps. Hours and services are not confirmed here, so call first unless it is an emergency. Distances are straight lines from the edge of the lake on this map.</p>',
     [('Is there a hospital near Lake Wallenpaupack?', f'{_er0["n"]}, {_er0["a"]}, has an emergency room and is listed as open 24 hours. Phone {_er0.get("ph", "").replace("+1 ", "")}.'),
      ('Where is the nearest pharmacy?', 'Nearest the lake: ' + '; '.join(p['name'] + (' in ' + _tw(p) if _tw(p) else '') for p in _ph[:3]) + '.')],
     [('Utilities and local services', '/guide/utilities-and-services.html'), ('Grocery stores', '/guide/grocery-stores-near-lake-wallenpaupack.html'), ('Gas stations', '/guide/gas-prices.html')], 'Stock up')

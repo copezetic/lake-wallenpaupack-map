@@ -170,7 +170,7 @@ def check():
 
 # the plain word people type for a kind of place the data files under another name
 _KW = [(r'Wine and spirits', 'liquor store'), (r'Beer distributor', 'beer store'), (r'Grocery', 'supermarkets groceries grocery stores'), (r'Convenience store', 'convenience stores snacks drinks minimart'), (r'Gas station|Fuel', 'gas fuel'), (r'Real estate', 'realtor real estate agent'),
-       (r'Pharmacy', 'drugstore drug store'), (r'Bed and breakfast', 'b&b bnb'), (r'Campground', 'camping rv'), (r'Marina', 'boat slip'), (r'Boat rental', 'rent a boat pontoon')]
+       (r'Pharmacy', 'drugstore drug store'), (r'Bed and breakfast', 'b&b bnb'), (r'^(Campground|RV park|Equestrian campground)$', 'campgrounds camping rv'), (r'^(Summer camp|Scout camp|Group camp)$','summer camps programs'), (r'Marina', 'boat slip'), (r'Boat rental', 'rent a boat pontoon')]
 def write_search(pois, slugs, town, urls, guides, services=None, more=()):
     """[title, what it is, url, rank, extra words]. Rank 0 the sections people ask for by name, 1 guides, 2 places, 3 events and the rest."""
     rows, seen = [], set()

@@ -373,9 +373,9 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=12';
 import { initFishing } from './fishing.js?v=1';
 import { initAreas } from './areas.js?v=1';
-import { initExtras, openNow } from './extras.js?v=39';
-import { initVisitor } from './visitor.js?v=16';
-import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=5';
+import { initExtras, openNow } from './extras.js?v=40';
+import { initVisitor } from './visitor.js?v=17';
+import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=6';
 import { initImmersive } from './immersive.js?v=4';
 
 const EX = 2.0;            // vertical exaggeration
@@ -389,8 +389,8 @@ const CATS = {
   water:  {label:'On the Water',   c:'#4f79a6'},
   food:   {label:'Food & Drink',   c:'#b5562f'},
   stay:   {label:'Places to Stay', c:'#7a5a8c'},
-  nature: {label:'Parks & Sights', c:'#6f8a4a'},
-  shops:  {label:'Shopping',       c:'#9a7426'},
+  nature: {label:'Things to Do', c:'#6f8a4a'},
+  shops:  {label:'Shops & Services', c:'#9a7426'},
   everyday: {label:'Fuel & Essentials', c:'#5f6f78'},
   community: {label:'Community amenities', c:'#3f7f7a'},
 };
@@ -422,7 +422,7 @@ if (profiles) {
 const DETAILS = await fetch('place-details.json', {cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
 const REDIRECTS = applyPlaceDetails(D, DETAILS);
 // shopping is the browsing kind of shop; the errand stops (fuel, groceries, pharmacy, post office and the like) get their own category
-{ const EVERYDAY = /^(Septic service|Cleaning and restoration|Veterinary clinic|Self storage|Gas station|Fuel|Convenience store|Grocery store|Pharmacy|Drugstore|Post office|Library|Beer distributor|Wine and spirits store|Liquor store|Auto parts store|Hardware( store)?|Building supply store|Lumber store|Discount store|Superstore|Warehouse club store|Mobile phone store|Real estate office|Junkyard|Battery store|Safety equipment store|Paint store|Appliance store|Commercial vehicle dealer|Trailer dealer|Lawn mower store|Butcher shop|Produce store|Smoke and vape store|Tobacco shop)$/;
+{ const EVERYDAY = /^(Septic service|Cleaning and restoration|Veterinary clinic|Self storage|Gas station|Fuel|Heating oil and fuel delivery|Convenience store|Grocery store|Pharmacy|Drugstore|Post office|Library|Beer distributor|Wine and spirits store|Liquor store|Auto parts store|Auto repair service|Towing service|Farm equipment dealer|Home improvement store|Hardware( store)?|Building supply store|Lumber store|Discount store|Superstore|Warehouse club store|Mobile phone store|Real estate office|Junkyard|Battery store|Safety equipment store|Paint store|Appliance store|Commercial vehicle dealer|Trailer dealer|Lawn mower store|Butcher shop|Produce store|Smoke and vape store|Tobacco shop)$/;
   for (const p of D.pois) if (p.cat === 'shops' && EVERYDAY.test(p.kind || '')) p.cat = 'everyday'; }
 const M = D.meta, XS = M.xmax - M.xmin, ZS = M.zmax - M.zmin;
 

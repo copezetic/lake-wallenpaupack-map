@@ -1,10 +1,9 @@
-"""Essentials (hospital, urgent care, pharmacy, fuel, EV charging, ATM/bank, public toilets) from OpenStreetMap, and
+"""Essentials (fuel, EV charging, ATM/bank, public toilets) from OpenStreetMap, and
 drive distances to the lake from nearby cities computed with the public OSRM router (OpenStreetMap roads, no traffic).
-Writes ../docs/essentials.json. Nothing here is typed in by hand except the city centre points."""
+Writes ../docs/essentials.json. Hospital and walk-in locations are reviewed in service_categories.py."""
 import json, urllib.request, urllib.parse, datetime
 A = json.load(open('area.json')); bb = f"{A['S']},{A['W']},{A['N']},{A['E']}"
-GROUPS = [('Hospital and urgent care', ['nwr["amenity"="hospital"]', 'nwr["amenity"="clinic"]', 'nwr["healthcare"="urgent_care"]']),
-          ('Pharmacy', ['nwr["amenity"="pharmacy"]']), ('Gas', ['nwr["amenity"="fuel"]']),
+GROUPS = [('Gas', ['nwr["amenity"="fuel"]']),
           ('EV charging', ['nwr["amenity"="charging_station"]']), ('ATM and banks', ['nwr["amenity"="atm"]', 'nwr["amenity"="bank"]']),
           ('Public restrooms', ['nwr["amenity"="toilets"]["access"!="private"]["access"!="customers"]'])]
 import time
@@ -46,4 +45,6 @@ for n, la, lo in CITIES:
     r = j['routes'][0]; here.append({'n': n, 'mi': round(r['distance'] / 1609.34), 'min': round(r['duration'] / 60)}); print(here[-1])
 import os
 if not ok: out = json.load(open('../docs/essentials.json')).get('groups', []) if os.path.exists('../docs/essentials.json') else []
+from service_categories import correct_essentials
+out = correct_essentials(out)
 json.dump({'updated': datetime.date.today().isoformat(), 'groups': out, 'here': here}, open('../docs/essentials.json', 'w'), ensure_ascii=False, separators=(',', ':'))

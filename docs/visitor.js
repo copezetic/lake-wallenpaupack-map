@@ -1,5 +1,5 @@
 import {openNow} from './hours.js';
-import {cleanTrip, parseTrip, searchEntries} from './discovery.js?v=5';
+import {cleanTrip, parseTrip, searchEntries} from './discovery.js?v=6';
 export function initVisitor(c) {
   const {D,CATS,hooks,panel,esc,openSheet,openPlace,flyTo,say,share,pinEls,getOrigin,hidden,setSearchIds,LITE} = c;
   const ids = new Set(D.pois.map(p=>p.id)), byId = new Map(D.pois.map(p=>[p.id,p]));
@@ -115,10 +115,10 @@ export function initVisitor(c) {
   { const first=(text,group,fn)=>groups[group].prepend(button(text,group,fn));
     first('All places','cats',showAll);
     first('Restaurants and bars on the map','eat',()=>showCat('food'));
-    first('Parks and sights on the map','do',()=>showCat('nature'));
+    first('Things to do on the map','do',()=>showCat('nature'));
     first('Marinas, beaches and launches on the map','water',()=>showCat('water'));
     first('Places to stay on the map','stay',()=>showCat('stay'));
-    first('Shops on the map','stock',()=>showCat('shops')); }
+    first('Shops and services on the map','stock',()=>showCat('shops')); }
   { // links from the guide pages: ?show=food (one category), ?pins=id,id (that page's places), ?open=fishing (one of the map's own views)
     const P=new URLSearchParams(location.search);
     if(P.get('show')) setTimeout(()=>showCat(P.get('show')),900);

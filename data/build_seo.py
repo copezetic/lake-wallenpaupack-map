@@ -33,6 +33,8 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
     if path == 'guide/history.html':
         styles += '<link rel="stylesheet" href="/history.css"><script defer src="/history.js"></script>'
         share, sw, sh = SITE+'/img/history/wilsonville.jpg', 1280, 816
+    if path in ('guide/fishing.html', 'guide/what-fish-are-in-lake-wallenpaupack.html'):
+        styles += '<link rel="stylesheet" href="/angler.css">'
     if path in story_covers:
         share, sw, sh = story_covers[path]
         styles += '<link rel="stylesheet" href="/discover.css"><script defer src="/discover.js"></script>'
@@ -323,7 +325,6 @@ cardguide('winter', 'Winter at Lake Wallenpaupack: ice fishing, snowmobiling and
     pre='<h2>How thick is thick enough?</h2><div class="st">' + ''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in d['ice']['tiles'])
         + f'</div><p class="fine" style="margin-top:8px">General guidance from the <a href="{e(d["ice"]["source"]["url"])}" rel="nofollow noopener">{e(d["ice"]["source"]["n"])}</a>, which also says never to assume ice is safe. Nobody measures the ice on Lake Wallenpaupack.</p>')
 d = J('outdoors'); guide('hiking-and-outdoors', 'Hiking and the outdoors at Lake Wallenpaupack', 'Where to hike and get outside around Lake Wallenpaupack, from the organisations that look after each place.', sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq=secq(d) or '?open=trails')
-d = J('fishing'); guide('fishing', 'Fishing Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq=secq(d) or '?open=fishing')
 d = J('boating'); guide('boating-rules', 'Boating rules on Lake Wallenpaupack', d['intro'], sections(d) + f'<p class="fine">{e(d["fine"])}</p>' + srcs(d), mapq='?open=boating', mapw='See the boating rules on the map')
 HS = J('history')
 _history_media = json.load(open('history_photos.json'))
@@ -480,10 +481,13 @@ cardguide('local-businesses','Local shops and services near Lake Wallenpaupack',
           'Search local businesses by name, town or type. Get directions, check listed hours or call ahead.',
           shop_groups,'Search shops and services',
           '<p><a href="/guide/utilities-and-services.html">More utilities and trades</a></p>')
+from discover import build_discover, guide_components
+from angler import fishing_guide, survey, species_header
+_photo_html, _atlas = guide_components(story_covers, D, BY, HS, _LA, _CRD, _archive, slugs, SITE, _pth)
+GDESC['fishing'], fish_search = fishing_guide(page, J('fishing'), _photo_html, _atlas, sections, srcs, SITE)
 exec(open('seo_more.py').read())
 exec(open('seo_answers.py').read())      # one page per search question; after seo_more because it uses the lake outline
-from discover import build_discover
-story_search, GDESC['discover-the-lake'] = build_discover(page, story_covers, D, BY, HS, _LA, _CRD, _archive, slugs, SITE, _pth)
+story_search, GDESC['discover-the-lake'] = build_discover(page, story_covers, SITE, _photo_html, _atlas)
 NAV.append(('discover-the-lake', 'Discover the Lake'))
 json.dump({'guides': NAV}, open('../docs/guides.json', 'w'), indent=0)      # the Guides menu on the map reads this
 _GE = {'marinas': '⚓', 'public-access': '🏖️', 'dock-and-dine': '🚤', 'restaurants': '🍽️', 'places-to-stay': '🛏️', 'things-to-do': '🎡', 'hiking-and-outdoors': '🥾', 'winter': '❄️', 'fishing': '🎣', 'boating-rules': '🛟', 'history': '🏛️', 'events': '🎟️', 'beer-wine-trail': '🍺',
@@ -507,5 +511,5 @@ json.dump(_new, open(_lmf, 'w'), indent=0, sort_keys=True)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod></url>\n' + f'<url><loc>{SITE}/visit/</loc><lastmod>{TODAY}</lastmod></url>\n' + ''.join(f'<url><loc>{SITE}/{u.replace("guide/index.html", "guide/")}</loc><lastmod>{_new[u][1]}</lastmod></url>\n' for u in URLS) + '</urlset>\n'
 open('../docs/sitemap.xml', 'w').write(sm); open('../docs/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 json.dump(slugs, open('../docs/place/index.json', 'w'), separators=(',', ':'))
-sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups'], service_search + story_search + [(a['n'], 'On the water · ' + a['k'], f'/?area={a["id"]}', 2, a['n'].replace("'", '') + ' ' + a['n'].replace("'s", '') + ' ' + a['k'].lower()) for a in _LA['areas']] + [(q_, 'Quick answer', f'/guide/{s_}.html', 1) for s_, q_, g_ in ANSWERS] + [(r['n'], 'Real estate' + (' · ' + r['t'] if r.get('t') else ''), '/guide/real-estate.html#agents', 2, 'realtor real estate agent') for r in (J('realtors')['items'] if os.path.exists('../docs/realtors.json') else []) if r['k']=='agent']); sitenav.check()
+sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups'], service_search + story_search + fish_search + [(a['n'], 'On the water · ' + a['k'], f'/?area={a["id"]}', 2, a['n'].replace("'", '') + ' ' + a['n'].replace("'s", '') + ' ' + a['k'].lower()) for a in _LA['areas']] + [(q_, 'Quick answer', f'/guide/{s_}.html', 1) for s_, q_, g_ in ANSWERS] + [(r['n'], 'Real estate' + (' · ' + r['t'] if r.get('t') else ''), '/guide/real-estate.html#agents', 2, 'realtor real estate agent') for r in (J('realtors')['items'] if os.path.exists('../docs/realtors.json') else []) if r['k']=='agent']); sitenav.check()
 print(len(PAGED), 'place pages', len(NAV), 'guides', len(URLS), 'urls', _ns, 'search entries')

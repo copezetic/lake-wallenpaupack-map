@@ -12,7 +12,7 @@ export async function initFishing({D, M, openSheet, openPlace, flyTo, esc, panel
   const items = [];
   function sheet(){
     items.length = 0;
-    const html = (F.intro ? `<p>${esc(F.intro)}</p>` : '') + F.sections.map(s => `<div class="sec">${esc(s.title)}</div>${s.text ? `<p>${esc(s.text)}</p>` : ''}` +
+    const html = '<p><a class="btn" href="/guide/fishing.html">Fishing access map</a> <a href="/guide/what-fish-are-in-lake-wallenpaupack.html#survey">Fish by species</a></p>' + (F.intro ? `<p>${esc(F.intro)}</p>` : '') + F.sections.map(s => `<div class="sec">${esc(s.title)}</div>${s.text ? `<p>${esc(s.text)}</p>` : ''}` +
       (s.items || []).map(it => { const go = it.poi || it.lat != null; if (go) items.push(it);
         return `<div class="fi"><h3>${go ? `<button data-i="${items.length - 1}">${esc(it.n)}</button>` : esc(it.n)}</h3>${it.note ? `<p>${esc(it.note)}</p>` : ''}${it.url ? `<p><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.link || 'More')}</a></p>` : ''}</div>`; }).join('')).join('') +
       `<p class="fine">${esc(F.fine || '')} Checked ${esc(F.updated || '')}.</p>` +

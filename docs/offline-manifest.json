@@ -1,6 +1,6 @@
 {
-  "version": "3bb733d02ec044ab",
-  "bytes": 82052897,
+  "version": "479475b31016bec9",
+  "bytes": 82091019,
   "files": [
     "./",
     "404.html",
@@ -8,6 +8,7 @@
     "activity.js",
     "advertise/index.html",
     "agents.json",
+    "angler.css",
     "areas.js",
     "audience.json",
     "badges/1st-klas-marina-tafton.svg",

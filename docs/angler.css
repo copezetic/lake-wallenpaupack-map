@@ -1,0 +1,51 @@
+.methods{display:flex;justify-content:center;gap:clamp(6px,3vw,48px);border-bottom:1px solid var(--line);margin-bottom:24px}
+.methods a{display:block;text-align:center;color:var(--lake);font:700 clamp(15px,2vw,20px)/1.2 var(--serif);padding:15px 8px 12px;text-decoration:none;border-bottom:4px solid transparent}
+.methods a:hover,.methods [aria-current]{color:var(--sun);border-color:currentColor}
+.trip:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,1fr);grid-template-rows:auto 1fr;gap:16px clamp(20px,4vw,48px);align-items:start;scroll-margin-top:70px}
+.trip .atlas{grid-row:1/3;grid-column:2}
+.trip-info h2{margin:0;font-size:clamp(28px,3vw,38px)}
+.trip-info p{margin:10px 0 15px}
+.trip-info p:last-child{font-weight:700;font-size:14px;margin-bottom:0}
+.stop-list{border-top:1px solid var(--line)}
+.stop-list a{display:flex;min-height:50px;gap:12px;align-items:center;line-height:1.2;border-bottom:1px solid var(--line);color:var(--lake);text-decoration:none;font-weight:700;padding:8px 0}
+.stop-list b{background:var(--lake);color:white;border-radius:50%;width:29px;flex:none;line-height:29px;text-align:center;font-size:14px}
+.stop-list a:after{content:'↗';margin-left:auto}
+.stop-list a:hover,.stop-list [aria-current]{color:var(--sun)}
+.stop-list [aria-current] b{background:var(--sun)}
+.dock-note{border-left:4px solid var(--sun);background:var(--card);padding:18px;margin:30px 0}
+#reference,#survey{max-width:820px;margin:40px auto}
+#survey h2,#reference h2{margin:8px 0}
+#survey details,#reference details{border-top:1px solid var(--line)}
+#survey summary,#reference summary{padding:14px 0;cursor:pointer;font-weight:700;color:var(--lake)}
+#survey summary{display:grid;grid-template-columns:minmax(9em,1fr) 2fr 3ch 1em;gap:12px;align-items:center}
+#survey summary::after{content:'+'}
+#survey [open] summary::after{content:'−'}
+#survey summary b{font-variant-numeric:tabular-nums;text-align:right}
+#survey summary::-webkit-details-marker{display:none}
+#survey details p{margin:0 0 1em}
+#survey summary:hover,#reference summary:hover,#survey details[open] summary{color:var(--sun)}
+.catch-bar{background:#e3e4d5;height:10px;border-radius:6px}
+.catch-bar i{display:block;min-width:2px;height:100%;background:var(--lake);border-radius:inherit}
+[open] .catch-bar i{background:var(--sun)}
+.survey-label{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:5px;font-weight:700}
+@media(max-width:850px){
+ .trip:not([hidden]){display:flex;flex-direction:column;align-items:stretch}
+ .trip-info p{font-size:16px}
+ .trip .atlas{position:static}
+ .methods{margin-bottom:18px}
+ .stop-list a{min-height:46px}
+}
+@media(max-width:480px){
+ .methods a{padding-inline:4px}
+ .methods{justify-content:space-around;gap:2px}
+ #survey summary{font-size:15px;gap:6px;grid-template-columns:8em 1fr 3ch 1em}
+}
+.survey-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(380px,1fr);align-items:start;gap:4%;padding:32px 0;border-bottom:1px solid var(--line)}
+.survey-layout #survey{min-width:0;margin:0}
+.survey-layout .kick{margin-top:0}
+.survey-places .atlas{position:static}
+.survey-places p{font-size:15px}
+@media(max-width:850px){
+ .survey-layout{display:block;padding-top:24px}
+ .survey-places{margin-top:28px}
+}

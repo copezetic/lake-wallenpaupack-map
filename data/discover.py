@@ -27,10 +27,12 @@ def write_map(data, path):
         f.write('<svg xmlns="http://www.w3.org/2000/svg"><defs>')
         for key, lines in roads.items():
             f.write(f'<path id="{key}" fill="none" vector-effect="non-scaling-stroke" d="{"".join(lines)}"/>')
+        lake = max(data['water'], key=lambda w: len(w['o']))
+        f.write(f'<path id="outline" d="{path(lake["o"], 3, True)}"/>')
         f.write(f'<path id="lk" fill-rule="evenodd" d="{water}"/></defs></svg>')
 
 
-def build_discover(page, covers, data, places, history, areas, credits, archive, slugs, site, path_fn):
+def guide_components(covers, data, places, history, areas, credits, archive, slugs, site, path_fn):
     write_map(data, path_fn)
     meta = data['meta']
     old = {item['id']: item for item in archive}
@@ -43,7 +45,7 @@ def build_discover(page, covers, data, places, history, areas, credits, archive,
         if key in old:
             a = old[key]
             src, alt = f'/img/history/{key}.jpg', a['alt']
-            caption, source, credit = a['title'] + ' · ' + a['date'], a['source'], 'Wikimedia Commons'
+            caption, source, credit = a['title'] + ' · ' + a['date'], a['source'], 'Public domain · Wikimedia Commons'
         elif key in water:
             src = f'/img/areas/{key}.jpg'
             alt = caption = water[key]['n'] + ' from above'
@@ -60,6 +62,12 @@ def build_discover(page, covers, data, places, history, areas, credits, archive,
         load = 'fetchpriority="high"' if cover else 'loading="lazy"'
         img = f'<img src="{src}" width="{w}" height="{h}" alt="{e(alt)}" {load}>'
         label = f'<a href="{e(source)}">{e(credit)}</a>'
+        if key in SCENES:
+            licence = a['licence']
+            url = 'https://creativecommons.org/licenses/by/' + licence.split()[-1] + '/'
+            label = (f'<a href="{e(source)}">{e(a["title"].removesuffix(".jpg"))}</a> · '
+                     f'{e(a["artist"].split(" from ")[0])} · <a href="{url}">{e(licence)}</a> · '
+                     + ('cropped for preview' if thumbnail else 'web edition'))
         if thumbnail:
             return img, label
         return (f'<figure><a href="{src}" aria-label="Full photograph · {e(alt)}">{img}</a>'
@@ -72,8 +80,8 @@ def build_discover(page, covers, data, places, history, areas, credits, archive,
     right, bottom = xy(bounds['E'], bounds['S'])
 
     def stop(key, note):
-        if key in PINS:
-            pid, title = PINS[key]
+        if isinstance(key, tuple) or key in PINS:
+            pid, title = key if isinstance(key, tuple) else PINS[key]
             record, href = places[pid], '/?p=' + pid
         elif key == 'kimbles':
             record = next(i for era in history['eras'] for i in era['items'] if i['y'] == 'June 1926')
@@ -95,10 +103,10 @@ def build_discover(page, covers, data, places, history, areas, credits, archive,
         return (f'<li data-x="{round(x)}" data-z="{round(z)}"><strong>{e(title)}</strong>'
                 f'<p>{e(note)}</p><div><a href="{href}">{action} ↗</a>{details}</div></li>')
 
-    def atlas(story):
+    def atlas(story, ident="story-map"):
         stops = ''.join(stop(k, n) for k, n in story['stops'])
-        return f"""<aside class="atlas" id="story-map" aria-labelledby="map-heading">
-<h2 id="map-heading">{e(story['map_title'])}</h2>
+        return f"""<aside class="atlas" id="{ident}" aria-labelledby="{ident}-heading">
+<h2 id="{ident}-heading">{e(story['map_title'])}</h2>
 <div class="map-tools" hidden>
 <div class="canvas" role="group" aria-label="Interactive map. Choose a numbered pin or use the list below.">
 <svg aria-hidden="true" preserveAspectRatio="none">
@@ -119,6 +127,16 @@ def build_discover(page, covers, data, places, history, areas, credits, archive,
 <small>Approximate locations · For orientation only<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="{SOURCES['maps'][1]}">USGS maps</a> · USGS 3DEP</small>
 </aside>"""
 
+    return photo, atlas
+
+
+def masthead(topic, title, deck, links):
+    return f"""<header class="journal">
+<div class="journal-rule"><svg aria-hidden="true" viewBox="-5800 -3800 12800 11200"><use href="/discover-map.svg#outline"/></svg></div>
+<div class="kick">{e(topic)}</div><h1>{e(title)}</h1><p>{e(deck)}</p>{links}</header>"""
+
+
+def build_discover(page, covers, site, photo, atlas):
     cards, search, entries = [], [], []
     for i, story in enumerate(STORIES):
         title, deck, topic = story['title'], story['deck'], story['topic']
@@ -134,11 +152,12 @@ def build_discover(page, covers, data, places, history, areas, credits, archive,
         sources = ''.join(f'<li><a href="{e(SOURCES[s][1])}">{e(SOURCES[s][0])}</a></li>' for s in story['sources'])
         slug, label, fragment = story['related']
         nxt = STORIES[(i+1) % len(STORIES)]
+        links = (f'<a href="#story-map">{len(story["stops"])} map stops ↓</a> · '
+                 '<a href="#story-text">Read the story ↓</a>')
         body = f"""<article class="discover">
 <nav class="crumb"><a href="/guide/">Guides</a> / <a href="/{HUB}">Discover the Lake</a></nav>
-<header class="opener"><div>{eyebrow}<h1>{e(title)}</h1><p>{e(deck)}</p>
-<a href="#story-map">Explore the map ↓</a> · <a href="#read">Read the story ↓</a></div>{lead}</header>
-<div class="story-layout">{atlas(story)}<div id="read">{sections}
+{masthead(f'Lake journal · {i+1:02} / {len(STORIES):02} · {topic}', title, deck, links)}
+<div class="story-layout">{atlas(story)}<div id="read">{lead}<div id="story-text">{sections}</div>
 <p><a class="btn" href="/guide/{slug}.html{fragment}">{e(label)} →</a></p>
 <div class="references"><h2>Sources</h2><ul>{sources}</ul></div></div></div>
 <nav class="next-story"><a href="/{HUB}">All eight stories</a><a href="/guide/{nxt['slug']}.html">Next · {e(nxt['title'])} →</a></nav></article>"""
@@ -152,8 +171,9 @@ def build_discover(page, covers, data, places, history, areas, credits, archive,
     banner = photo('lake-dawn', HUB)
     body = f"""<div class="discover">
 <nav class="crumb"><a href="/guide/">Guides</a> / Discover the Lake</nav>
-<header class="opener"><div><div class="kick">Lake Wallenpaupack · Field guide</div>
-<h1>Discover the Lake</h1><p>{e(desc)}</p><a class="btn" href="#stories">Choose a story ↓</a></div>{banner}</header>
+{masthead('WallyMap · Lake journal', 'Discover the Lake', desc, '<a href="#stories">Browse the collection ↓</a>')}
+<div class="panorama">{banner}</div>
+<p class="fish-link"><a href="/guide/fishing.html">Going fishing? Find a pier, launch or tackle shop →</a></p>
 <div id="stories">{''.join(cards)}</div></div>"""
     ld = {'@context':'https://schema.org','@type':'ItemList','name':'Discover the Lake','itemListElement':entries}
     page(HUB, 'Discover the Lake | Lake Wallenpaupack stories and maps · WallyMap', desc, body, ld, kick='')

@@ -99,7 +99,7 @@ _sf = _it(_sec(_fsh, "What's in the lake"), 'Sport fish')['note']; _stk = _it(_s
 _eat = _it(_rb, 'Eating your catch')['note']; assert 'Smallmouth and largemouth bass, walleye' in _sf and 'licence is required from age 16' in _rb['text']
 answer('what-fish-are-in-lake-wallenpaupack', 'What fish are in Lake Wallenpaupack?',
     _sf.split('. ')[0] + '. ' + _fsh['intro'].split('. ')[0] + '.',
-    _sub(_fsh, "What's in the lake", 'Rules in brief (2026)', 'Fishing from shore') + f'<p class="fine">{e(_fsh["fine"])}</p>' + srcs({**_fsh, 'sources': [s for s in _fsh['sources'] if 'safewaters' not in s['url']]}),
+    survey(_fsh, _photo_html, _atlas) + _sub(_fsh, "What's in the lake", 'Rules in brief (2026)', 'Fishing from shore') + f'<p class="fine">{e(_fsh["fine"])}</p>' + srcs({**_fsh, 'sources': [s for s in _fsh['sources'] if 'safewaters' not in s['url']]}),
     [('What kind of fish are in Lake Wallenpaupack?', _sf),
      ('Is Lake Wallenpaupack stocked?', _stk),
      ('Do you need a fishing licence?', 'Yes, from age 16. There are no special rules for this lake; the statewide inland limits apply.'),
@@ -331,8 +331,12 @@ for a in ANS:
     faq = [(a['q'], a['short'])] * a['q'].endswith('?') + a['faq']
     others = [o for o in ANS if o is not a and o['group'] == a['group']] + [o for o in ANS if o is not a and o['group'] != a['group']]
     map_link = {'grocery-stores-near-lake-wallenpaupack':'?groceries','convenience-stores-near-lake-wallenpaupack':'?convenience'}.get(a['sl'],'')
-    body = (_ACSS + hero(_gimg(a['sl']), 'Quick answer', a['q'], '', f'<a class="btn" href="/{map_link}">Open the 3D map</a><a class="btn ghost" href="/guide/answers.html">More answers</a>')
-            + f'<p class="lead">{e(a["short"])}</p>' + a['body']
+    if a['sl'] == 'what-fish-are-in-lake-wallenpaupack':
+        opening = species_header(a['q'], a['short'])
+    else:
+        opening = (hero(_gimg(a['sl']), 'Quick answer', a['q'], '', f'<a class="btn" href="/{map_link}">Open the 3D map</a><a class="btn ghost" href="/guide/answers.html">More answers</a>')
+                   + f'<p class="lead">{e(a["short"])}</p>')
+    body = (_ACSS + opening + a['body']
             + ('<h2>Questions people ask</h2><div class="qa">' + ''.join(f'<h3>{e(q)}</h3><p>{e(t)}</p>' for q, t in a['faq']) + '</div>' if a['faq'] else '')
             + '<h2>Keep going</h2><nav class="g">' + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h in a['rel']) + '</nav>'
             + '<h2>More answers</h2><nav class="g">' + ''.join(f'<a href="/guide/{o["sl"]}.html">{e(o["q"])}</a>' for o in others[:8]) + '</nav>')

@@ -17,6 +17,15 @@ function storyMap(atlas) {
     return {x: +item.dataset.x, y: +item.dataset.z, item, pin};
   });
 
+  const entries = [...(atlas.closest('.trip')?.querySelectorAll('[data-stop]') || [])];
+  entries.forEach((link, i) => {
+    link.onclick = event => {
+      event.preventDefault();
+      choose(i);
+      atlas.scrollIntoView({block:'nearest'});
+      select.focus({preventScroll:true});
+    };
+  });
   let selected = 0, cx, cy, scale, fit, drag;
   const xs = stops.map(s => s.x), ys = stops.map(s => s.y);
   const west = Math.min(...xs), east = Math.max(...xs);
@@ -60,6 +69,7 @@ function storyMap(atlas) {
   }
 
   function overview() {
+    if (!canvas.clientWidth) return;
     cx = (east + west) / 2;
 
     fit = Math.min((canvas.clientWidth-100)/Math.max(east-west,900),
@@ -70,6 +80,10 @@ function storyMap(atlas) {
   }
   function choose(i, focus = true) {
     selected = select.selectedIndex = i;
+    entries.forEach((link,n) => {
+      if (n === i) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
     stops.forEach(({pin,item}, n) => {
       item.hidden = i !== n;
       pin.setAttribute('aria-pressed', n === i);
@@ -121,5 +135,29 @@ function storyMap(atlas) {
   choose(0, false);
   overview();
   new ResizeObserver(overview).observe(canvas);
+}
+// Each method retains its own selection. Native anchors keep the full guide usable without JS.
+const methods = document.querySelector('.methods');
+if (methods) {
+  const trips = [...document.querySelectorAll('.trip')];
+  const openMethod = hash => {
+    const active = trips.find(t => '#'+t.id === hash || '#map-'+t.id === hash);
+    if (!active) return;
+    trips.forEach(t => { t.hidden = t !== active; });
+    for (const link of methods.querySelectorAll('a')) {
+      if (link.hash === '#'+active.id) link.setAttribute('aria-current','true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  openMethod('#shore');
+  openMethod(location.hash);
+  methods.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    openMethod(link.hash);
+    history.replaceState(null, '', link.hash);
+  });
+  window.addEventListener('hashchange', () => openMethod(location.hash));
 }
 document.querySelectorAll('.atlas').forEach(storyMap);

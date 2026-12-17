@@ -112,9 +112,53 @@ test('unverified visitor destinations stay out of active pages and sitemaps',asy
 });
 
 test('guide cards show cautions before a visitor opens a listing',async()=>{
-  for(const [file,id] of [['places-to-stay','ov-ee334860-b60'],['groceries-beer-and-liquor','grandma-goldsack-s-7840331058'],
+  for(const [file,id] of [['places-to-stay','ov-ee334860-b60'],['local-businesses','growers-1218350828'],
                           ['local-businesses','lords-valley-village-pharmacy-7836352341']]){
     const card=(await guide(file)).split('id="f-'+id+'"')[1]?.split('</li>')[0];
     assert.ok(card?.includes(pins.get(id).notice),id);
   }
+});
+
+test('bakery directions use the storefront while unverified availability keeps a caution',async()=>{
+  const page=await read('place/grandma-goldsacks.html');
+  assert.match(page,/110 Hemlock Farms Road, Lords Valley/);
+  assert.match(page,/google.com\/maps\/dir/);
+  assert.doesNotMatch(page,/1007 Hemlock|different street numbers/);
+  for(const slug of ['pocono-pines-motor-inn','growers','lords-valley-village-pharmacy']){
+    const page=await read('place/'+slug+'.html');
+    assert.match(page,/class="notice"/);
+    assert.doesNotMatch(page,/google.com\/maps\/dir/);
+  }
+});
+
+test('gas guide and Essentials use the same active stations, including close neighbors',async()=>{
+  const {stations}=await json('gas');
+  const active=new Map(data.pois.map(p=>[p.id,p]));
+  const ids=stations.map(p=>p.poi);
+  assert.equal(new Set(ids).size,ids.length);
+  assert.deepEqual(await group('gas-prices','stations'),ids.slice().sort());
+  const essentials=(await json('essentials')).groups.find(g=>g.t==='Gas').items;
+  assert.deepEqual(essentials.map(it=>[it.n,it.a||'']),stations.map(it=>[it.n,it.a]));
+  for(const id of ids){
+    const pin=active.get(id);
+    assert.ok(pin,id);
+    assert.ok(['Fuel','Gas station'].includes(pin.kind) ||
+      (pin.kind==='Convenience store' && new Map(pin.facts).get('Fuel')),id);
+  }
+  for(const address of ['1404 Route 507, Greentown','1414 Route 507, Greentown',
+                         '1140 Main Street, Honesdale','1210 North Main Street, Honesdale',
+                         '403 Belmont Street, Waymart','637 Roosevelt Hwy, Waymart']){
+    assert.equal(stations.filter(s=>s.a===address).length,1,address);
+  }
+  assert.deepEqual(essentials.map(p=>[p.lat,p.lon]),ids.map(id=>[active.get(id).dlat,active.get(id).dlon]));
+});
+
+test('Onvo Lakewood has one pin for fuel and store searches and receives former links',async()=>{
+  const stop='lakewood-84-truck-stop-7815303217';
+  for(const query of ['exxon greentown','liberty petroleum','onvo lakewood']) assert.deepEqual(ids(query),[stop]);
+  assert.ok(ids('convenience stores').includes(stop));
+  for(const id of ['exxon-7815303216','ov-7b221a82-692','ov-ec4b9b2d-420'])assert.equal(data.redirects[id],stop);
+  assert.match((await guide('gas-prices')).split('id="f-'+stop+'"')[1].split('</li>')[0],/Exxon gas station/);
+  for(const id of ['ov-7a7cc8e4-de7','shelly-s-444463290','ov-0721f4fb-eeb','white-rock-cafe-4512117841'])
+    assert.ok(!data.pois.some(p=>p.id===id),id);
 });

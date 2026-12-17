@@ -39,9 +39,16 @@ def correct_services(groups):
 
 def correct_essentials(groups):
     # Pharmacies now come from the same corrected place pins as the guide.
-    groups = [g for g in groups if g['t'] not in ('Hospital and urgent care', 'Hospital and walk-in care', 'Pharmacy')]
-    for group in groups:
-        if group['t'] == 'Gas':
-            group['items'] = [it for it in group['items'] if it.get('n') != 'Pocono Fuels']
+    groups = [g for g in groups if g['t'] not in ('Hospital and urgent care', 'Hospital and walk-in care', 'Pharmacy', 'Gas')]
+    from curation import road_stations
+    gas = []
+    for p in road_stations():
+        facts = dict(p['facts'])
+        it = dict(n=p['name'], lat=p['dlat'], lon=p['dlon'])
+        if facts.get('Address'): it['a'] = facts['Address']
+        if facts.get('Phone'): it['ph'] = facts['Phone']
+        if facts.get('Hours') == '24/7': it['h'] = 'Open 24 hours'
+        gas.append(it)
+    groups.insert(0, {'t': 'Gas', 'items': gas})
     return [{'t': 'Hospital and walk-in care',
              'items': [dict(HOSPITAL, er=True, h='Open 24 hours'), *WALK_IN]}, *groups]

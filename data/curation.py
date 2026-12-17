@@ -22,3 +22,20 @@ def curated(D, DETAILS):
             p['z'] = round(-(lat-m['lat0'])*m['kz'], 1)
         p.update(detail); p['facts'] = list(facts.items())
     return POIS
+
+
+def road_stations():
+    """Shared by the gas guide and Essentials. Place redirects resolve duplicate
+    records without dropping different businesses on the same block."""
+    import json
+    from pathlib import Path
+    docs = Path(__file__).resolve().parent.parent / 'docs'
+    points = curated(json.loads((docs / 'lake-data.json').read_text()),
+                     json.loads((docs / 'place-details.json').read_text()))
+    def has_pumps(p):
+        facts = dict(p.get('facts', []))
+        if re.search(r'Pueblo|Grand Junction', facts.get('Address', ''), re.I):
+            return False
+        return (p['kind'] in ('Gas station', 'Fuel') or
+                (p['kind'] == 'Convenience store' and bool(facts.get('Fuel'))))
+    return sorted(filter(has_pumps, points), key=lambda p: (p['name'].casefold(), p['id']))

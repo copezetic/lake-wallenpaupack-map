@@ -38,7 +38,25 @@
     "ov-29496025-18d": "ov-eff97f61-5d2",
     "smitty-s-744356795": "gulf-7223154188",
     "ov-c1cb8b30-cfd": "ov-909530ea-f4a",
-    "ov-db8b4ca5-924": "northeast-firearms-14028889888"
+    "ov-db8b4ca5-924": "northeast-firearms-14028889888",
+    "napa-autocare-center-14028926805": "exxon-14028922700",
+    "ov-7b221a82-692": "lakewood-84-truck-stop-7815303217",
+    "exxon-7815303216": "lakewood-84-truck-stop-7815303217",
+    "ov-ec4b9b2d-420": "lakewood-84-truck-stop-7815303217",
+    "ov-3ec4835c-9b3": "sunoco-7815303230",
+    "ov-e101fd47-48a": "ov-8dc9f930-1e8",
+    "exxon-9743872111": "ov-6f6ae642-ed4",
+    "ov-d7bd07d8-475": "ov-2a4a4cdb-61c",
+    "ov-7f2ee6b2-d36": "ov-48f3cbfe-f04",
+    "ov-88de99ad-960": "ov-181cd2cd-aa5",
+    "ov-6cf6e3cd-506": "ov-3df7f938-84c",
+    "ov-a5aa7b72-888": "joe-s-kwik-marts-9308377993",
+    "ov-314ed8fb-6e2": "valero-7873609128",
+    "ov-d082ca02-4b1": "ov-fe08e0f3-6e5",
+    "ov-abc591a2-0f7": "joe-s-kwik-marts-9307614566",
+    "exxon-9307614565": "joe-s-kwik-marts-9307614566",
+    "ov-d699ce72-061": "ov-7da0dbdf-f47",
+    "ov-4ea2acac-7e7": "ov-e6ee0aaa-04f"
   },
   "places": {
     "ov-471d5411-9bd": {
@@ -1055,7 +1073,7 @@
         "Address": "1623 Route 590, Hawley",
         "Regular hours": "Sunday through Thursday 6:30 am to 7 pm. Friday and Saturday 6:30 am to 8 pm.",
         "Holiday hours": "Closed December 24–25, 2026. Open 6:30 am to 8 pm December 26 through January 2, then 6:30 am to 7 pm on January 3, 2027.",
-        "Fuel": "Gas station on site",
+        "Fuel": "Mobil gas station on site",
         "Serves": "Deli sandwiches and quick bites"
       },
       "checked": "2026-12-16",
@@ -1068,6 +1086,10 @@
         {
           "name": "Woodloch market hours",
           "url": "https://app.woodloch.com/folder_1558788547888_71/textpage_1590273337032_23"
+        },
+        {
+          "name": "Mobil at Woodloch Market",
+          "url": "https://www.exxonmobilfuels.com/en/find-gas-station/woodloch-market-hawley-pa-200319823"
         }
       ]
     },
@@ -1907,15 +1929,11 @@
         }
       ]
     },
-    "ov-abc591a2-0f7": {
-      "facts": {
-        "Address": "403 Belmont Street, Waymart"
-      }
-    },
     "ov-fe08e0f3-6e5": {
       "facts": {
         "Address": "1042 Main Street, Newfoundland",
-        "Fuel": "Gas station on site"
+        "Fuel": "Exxon gas station on site",
+        "Phone": "973-223-5555"
       },
       "name": "Joe’s Kwik Mart Newfoundland",
       "kind": "Convenience store",
@@ -1923,38 +1941,50 @@
       "sources": [
         {
           "name": "ExxonMobil",
-          "url": "https://www.exxon.com/en/find-station/exxon-newfoundland-pa-joekwikmartnewfoundland-200325211"
+          "url": "https://www.exxonmobilfuels.com/en/find-gas-station/exxon-newfoundland-pa-joekwikmartnewfoundland-200325211"
         }
-      ]
+      ],
+      "url": "https://www.exxonmobilfuels.com/en/find-gas-station/exxon-newfoundland-pa-joekwikmartnewfoundland-200325211",
+      "zip": "18445"
     },
     "ov-8dc9f930-1e8": {
       "facts": {
         "Address": "1201 Mount Cobb Road, Lake Ariel",
-        "Fuel": "Gas station on site"
+        "Fuel": "Mobil gas station on site",
+        "Phone": "607-753-0700"
       },
       "kind": "Convenience store",
       "checked": "2026-12-17",
       "sources": [
         {
           "name": "ExxonMobil",
-          "url": "https://www.exxon.com/en/find-station/mobil-lakeariel-pa-onvoexpresslakeariel-200328082"
+          "url": "https://www.exxonmobilfuels.com/en/exxon/exxongas/find-gas-station/mobil-lakeariel-pa-onvoexpresslakeariel-200328082"
         }
       ],
-      "name": "Onvo Express Lake Ariel"
+      "name": "Onvo Express Lake Ariel – Mount Cobb Road",
+      "url": "https://www.exxonmobilfuels.com/en/exxon/exxongas/find-gas-station/mobil-lakeariel-pa-onvoexpresslakeariel-200328082",
+      "zip": "18436"
     },
     "ov-6f6ae642-ed4": {
       "facts": {
-        "Address": "Exit 26 I-84, Tafton",
-        "Fuel": "Gas station on site"
+        "Address": "I-84 Exit 26, Tafton",
+        "Fuel": "Exxon gas station on site",
+        "Phone": "570-857-1515"
       },
       "kind": "Convenience store",
       "checked": "2026-12-17",
       "sources": [
         {
           "name": "ExxonMobil",
-          "url": "https://www.exxon.com/en/find-station/exxon-tafton-pa-onvotravelplazapromisedland-200315196"
+          "url": "https://www.exxonmobilfuels.com/en/find-gas-station/tafton-pa-onvotravelplazapromisedland-200315196"
         }
-      ]
+      ],
+      "keywords": [
+        "Promised Land Truck Stop",
+        "Route 390"
+      ],
+      "url": "https://www.exxonmobilfuels.com/en/find-gas-station/tafton-pa-onvotravelplazapromisedland-200315196",
+      "zip": "18464"
     },
     "ov-c818a082-fb7": {
       "facts": {
@@ -2392,8 +2422,24 @@
       "notice": "We could not confirm that Alley Whey still operates at this address. Please check before visiting."
     },
     "ov-ee334860-b60": {
-      "notice": "We could not confirm that this inn is still taking reservations. Check with the property before traveling.",
-      "kind": "Inn"
+      "notice": "The phone number comes from business directories. Call before traveling. We could not confirm that the motel is taking reservations.",
+      "kind": "Motel",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Better Business Bureau",
+          "url": "https://www.bbb.org/us/pa/tafton/profile/motel/pocono-pines-motor-inn-0241-235966831"
+        },
+        {
+          "name": "Yellow Pages",
+          "url": "https://www.yellowpages.com/tafton-pa/mip/pocono-pines-motor-inn-462772507"
+        }
+      ],
+      "zip": "18464",
+      "facts": {
+        "Address": "345 Route 507, Tafton",
+        "Phone": "570-226-2772"
+      }
     },
     "the-golf-course-at-paupack-hills-1570479105": {
       "facts": {
@@ -4315,9 +4361,10 @@
         }
       ],
       "facts": {
-        "Fuel": "Gas station on site"
+        "Fuel": "Shell gas station on site"
       },
-      "url": "https://find.shell.com/us/fuel/12798186-637-roosevelt-hwy/en_US"
+      "url": "https://find.shell.com/us/fuel/12798186-637-roosevelt-hwy/en_US",
+      "zip": "18472"
     },
     "ov-181cd2cd-aa5": {
       "kind": "Convenience store",
@@ -4329,9 +4376,10 @@
         }
       ],
       "facts": {
-        "Fuel": "Gas station on site"
+        "Fuel": "Sunoco gas station on site"
       },
-      "url": "https://ironhillat1940.com/"
+      "url": "https://ironhillat1940.com/",
+      "zip": "18472"
     },
     "lakewood-84-truck-stop-7815303217": {
       "kind": "Convenience store",
@@ -4340,13 +4388,29 @@
         {
           "name": "Onvo Lakewood",
           "url": "https://tryonvo.com/location/onvo-lakewood/"
+        },
+        {
+          "name": "ExxonMobil",
+          "url": "https://www.exxonmobilfuels.com/en/exxon/exxongas/find-gas-station/onvo-travel-plaza-lakewood-greentown-pa-200313612"
+        },
+        {
+          "name": "Onvo history",
+          "url": "https://tryonvo.com/about-us/"
         }
       ],
       "facts": {
-        "Fuel": "Gas station on site"
+        "Fuel": "Exxon gas station on site",
+        "Address": "1414 Route 507, Greentown",
+        "Phone": "570-676-4303"
       },
       "name": "Onvo Lakewood",
-      "url": "https://tryonvo.com/location/onvo-lakewood/"
+      "url": "https://tryonvo.com/location/onvo-lakewood/",
+      "keywords": [
+        "Liberty Petroleum",
+        "Onvo Travel Plaza Lakewood",
+        "Lakewood 84 Truck Stop"
+      ],
+      "zip": "18426"
     },
     "turkey-hill-1231457219": {
       "kind": "Convenience store",
@@ -4851,10 +4915,14 @@
         {
           "name": "NPI Profile",
           "url": "https://npiprofile.com/npi/1750470308/insurance"
+        },
+        {
+          "name": "November 2026 pharmacy registry listing",
+          "url": "https://rivvi.ai/pharmacies/pa/hawley"
         }
       ],
       "checked": "2026-12-17",
-      "notice": "Call ahead to confirm that the pharmacy counter is open and can fill your prescription.",
+      "notice": "Call ahead to confirm counter hours and prescription service. A registry listing does not confirm walk-in availability.",
       "zip": "18428",
       "facts": {
         "Address": "658 Route 739, Suite 5, Lords Valley",
@@ -4948,9 +5016,6 @@
         "Phone": "570-231-4508"
       }
     },
-    "napa-autocare-center-14028926805": {
-      "kind": "Auto repair service"
-    },
     "tom-pardi-s-garage-1222576099": {
       "kind": "Auto repair service",
       "checked": "2026-12-17",
@@ -5001,10 +5066,42 @@
       "kind": "Spa"
     },
     "dollar-general-1301636506": {
-      "kind": "Discount store"
+      "kind": "Discount store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Dollar General",
+          "url": "https://www.dollargeneral.com/store-directory/pa/honesdale"
+        }
+      ],
+      "keywords": [
+        "Rileyville"
+      ],
+      "url": "https://www.dollargeneral.com/store-directory/pa/honesdale",
+      "zip": "18431",
+      "facts": {
+        "Address": "22 Cochecton Turnpike, Honesdale",
+        "Phone": "570-616-4920"
+      }
     },
     "hooke-machine-shop-7801464039": {
-      "kind": "Machine shop"
+      "kind": "Machine shop",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "MacRae’s Blue Book",
+          "url": "https://www.macraesbluebook.com/search/company.cfm?company=400660"
+        },
+        {
+          "name": "Yellow Pages",
+          "url": "https://www.yellowpages.com/canadensis-pa/mip/hooke-machine-co-8315565"
+        }
+      ],
+      "zip": "18426",
+      "facts": {
+        "Address": "1449 Route 390, Greentown",
+        "Phone": "570-676-4562"
+      }
     },
     "pike-county-towing-tire-auto-7873685696": {
       "kind": "Towing service"
@@ -5019,7 +5116,20 @@
       "kind": "Home goods store"
     },
     "valley-barber-shop-7836352325": {
-      "kind": "Barber shop"
+      "kind": "Barber shop",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Business directory",
+          "url": "https://www.allbiz.com/business/lords-valley-barber-shop-570-775-7778"
+        }
+      ],
+      "name": "Lords Valley Barber Shop",
+      "zip": "18428",
+      "facts": {
+        "Address": "665 Route 739, Hawley",
+        "Phone": "570-775-7778"
+      }
     },
     "valley-tattoo-7837410025": {
       "kind": "Tattoo studio"
@@ -5122,10 +5232,14 @@
         {
           "name": "Loc8NearMe",
           "url": "https://www.loc8nearme.com/pennsylvania/newfoundland/growers-nursery/3199120/"
+        },
+        {
+          "name": "Nursery directory",
+          "url": "https://growers-nursery.edan.io/"
         }
       ],
       "checked": "2026-12-17",
-      "notice": "A directory reports a temporary closure. Call the nursery to check opening dates before visiting.",
+      "notice": "Directories flag a possible temporary closure. No reopening date was confirmed. Call before visiting.",
       "name": "Grower’s Nursery",
       "zip": "18445",
       "facts": {
@@ -5333,19 +5447,23 @@
       "checked": "2026-12-17",
       "sources": [
         {
-          "name": "Tripadvisor",
-          "url": "https://www.tripadvisor.com/Restaurant_Review-g2234941-d12629578-Reviews-Grandma_Goldsack_s_Bakery-Lords_Valley_Pocono_Mountains_Region_Pennsylvania.html"
+          "name": "Food inspection listing",
+          "url": "https://www.city-data.com/restaurants/PA/index143.html"
         },
         {
-          "name": "Restaurantji",
-          "url": "https://www.restaurantji.com/pa/hawley/grandma-goldsacks-bakery-/"
+          "name": "Interview with the owner",
+          "url": "https://www.broadwayworld.com/bwwfood-wine/article/chef-spotlight-yolanda-goldsack-of-grandma-goldsacks-in-lords-valley-pennsylvania-20170826"
+        },
+        {
+          "name": "Bakery contact",
+          "url": "https://www.tripadvisor.com/Restaurant_Review-g2234941-d12629578-Reviews-Grandma_Goldsack_s_Bakery-Lords_Valley_Pocono_Mountains_Region_Pennsylvania.html"
         }
       ],
       "name": "Grandma Goldsack’s Bakery",
-      "notice": "Listings give different street numbers on Hemlock Farms Road. Call the bakery to confirm the pickup location.",
       "zip": "18428",
       "facts": {
-        "Phone": "570-229-1585"
+        "Phone": "570-229-1585",
+        "Address": "110 Hemlock Farms Road, Lords Valley"
       }
     },
     "paulie-s-14028926807": {
@@ -5480,6 +5598,227 @@
         "Address": "88 River Road, Prompton",
         "Phone": "570-253-2598"
       }
+    },
+    "ov-790ff68c-632": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Woodloch Lakehouses",
+          "url": "https://www.woodloch.com/lakehouses/"
+        },
+        {
+          "name": "Woodloch reservations",
+          "url": "https://www.woodloch.com/contact-us/"
+        }
+      ],
+      "kind": "Vacation rental",
+      "name": "The Lakehouses at Woodloch",
+      "notice": "Call Woodloch and choose option 1 for reservations and check-in directions. The resort office is at 731 Welcome Lake Road, Hawley.",
+      "url": "https://www.woodloch.com/lakehouses/",
+      "zip": "18428",
+      "facts": {
+        "Phone": "570-685-8000"
+      }
+    },
+    "exxon-14028922700": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "ExxonMobil",
+          "url": "https://www.exxonmobilfuels.com/en/find-gas-station/exxon-honesdale-pa-firmstoneservicestation-200312025"
+        },
+        {
+          "name": "NAPA Auto Care",
+          "url": "https://www.napaonline.com/en/auto-repair-shops-near-me/pa/honesdale"
+        }
+      ],
+      "name": "Firmstone Service Station – Exxon",
+      "kind": "Gas station",
+      "keywords": [
+        "NAPA AutoCare Center",
+        "Firmstone Tire and Auto"
+      ],
+      "url": "https://www.exxonmobilfuels.com/en/find-gas-station/exxon-honesdale-pa-firmstoneservicestation-200312025",
+      "zip": "18431",
+      "facts": {
+        "Address": "1210 North Main Street, Honesdale",
+        "Phone": "570-253-0353",
+        "Auto service": "For repairs, confirm the service entrance with Firmstone. NAPA lists 411 High Street."
+      }
+    },
+    "sunoco-7815303230": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Sunoco",
+          "url": "https://www.sunoco.com/locations/city/greentown-pa"
+        }
+      ],
+      "kind": "Gas station",
+      "zip": "18426",
+      "facts": {
+        "Address": "1404 Route 507, Greentown",
+        "Phone": "570-676-9761"
+      }
+    },
+    "ov-2a4a4cdb-61c": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Onvo",
+          "url": "https://tryonvo.com/location/onvo-express-lake-ariel/"
+        },
+        {
+          "name": "ExxonMobil",
+          "url": "https://www.exxonmobilfuels.com/en/find-gas-station/lakeariel-pa-onvoexpresslakeariel-200313202"
+        }
+      ],
+      "name": "Onvo Express Lake Ariel – Exxon",
+      "kind": "Gas station",
+      "url": "https://tryonvo.com/location/onvo-express-lake-ariel/",
+      "zip": "18436",
+      "facts": {
+        "Address": "1389 Lake Ariel Highway, Lake Ariel",
+        "Phone": "570-698-9232"
+      },
+      "keywords": [
+        "John T Howe"
+      ]
+    },
+    "ov-d2e4640a-bc7": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Onvo",
+          "url": "https://tryonvo.com/location/onvo-lake-ariel/"
+        },
+        {
+          "name": "ExxonMobil",
+          "url": "https://www.exxonmobilfuels.com/en/find-gas-station/lakeariel-pa-onvotravelplazalakeariel-200312859"
+        }
+      ],
+      "name": "Onvo Lake Ariel – Exxon",
+      "url": "https://tryonvo.com/location/onvo-lake-ariel/",
+      "zip": "18436",
+      "facts": {
+        "Address": "151 Twin Rocks Road, Lake Ariel",
+        "Phone": "570-689-4345"
+      }
+    },
+    "joe-s-kwik-marts-9308377993": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Joe’s Kwik Mart",
+          "url": "https://joeskwikmart.com/locations/joes-kwik-mart-161"
+        },
+        {
+          "name": "ExxonMobil",
+          "url": "https://www.exxonmobilfuels.com/en/find-gas-station/exxon-hamlin-pa-joeskwikmarts161-200313178"
+        }
+      ],
+      "name": "Joe’s Kwik Mart #161",
+      "url": "https://joeskwikmart.com/locations/joes-kwik-mart-161",
+      "zip": "18436",
+      "facts": {
+        "Address": "496 Hamlin Highway, Lake Ariel",
+        "Phone": "570-689-4289",
+        "Fuel": "Exxon gas station on site"
+      }
+    },
+    "valero-7873609128": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Valero",
+          "url": "https://locations.valero.com/en-us/LocationDetails/Index/1425-ROUTE-6/0000028765"
+        }
+      ],
+      "name": "Greeley Valero",
+      "kind": "Gas station",
+      "url": "https://locations.valero.com/en-us/LocationDetails/Index/1425-ROUTE-6/0000028765",
+      "zip": "18425",
+      "facts": {
+        "Address": "1425 Route 6, Greeley"
+      }
+    },
+    "joe-s-kwik-marts-9307614566": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "ExxonMobil",
+          "url": "https://www.exxonmobilfuels.com/en/find-gas-station/exxon-waymart-pa-capwaymart-200323227"
+        }
+      ],
+      "name": "CAP Waymart",
+      "keywords": [
+        "Joe’s Kwik Marts Waymart"
+      ],
+      "url": "https://www.exxonmobilfuels.com/en/find-gas-station/exxon-waymart-pa-capwaymart-200323227",
+      "zip": "18472",
+      "facts": {
+        "Address": "403 Belmont Street, Waymart",
+        "Phone": "570-488-7136",
+        "Fuel": "Exxon gas station on site"
+      }
+    },
+    "ov-7da0dbdf-f47": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "ExxonMobil",
+          "url": "https://www.exxonmobilfuels.com/en/find-gas-station/fill-fly-llc-lake-ariel-pa-200313182"
+        }
+      ],
+      "name": "Fill & Fly",
+      "keywords": [
+        "Joe’s Kwik Mart Jefferson Township"
+      ],
+      "url": "https://www.exxonmobilfuels.com/en/find-gas-station/fill-fly-llc-lake-ariel-pa-200313182",
+      "zip": "18436",
+      "facts": {
+        "Address": "950 Line Road, Lake Ariel",
+        "Phone": "570-689-4800",
+        "Fuel": "Exxon gas station on site"
+      }
+    },
+    "ov-e6ee0aaa-04f": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Joe’s Kwik Marts",
+          "url": "https://joeskwikmart.com/locations/joes-kwik-marts-181"
+        },
+        {
+          "name": "ExxonMobil",
+          "url": "https://www.exxonmobilfuels.com/en/find-gas-station/200313185"
+        }
+      ],
+      "url": "https://joeskwikmart.com/locations/joes-kwik-marts-181",
+      "zip": "18431",
+      "facts": {
+        "Address": "1127 Texas Palmyra Highway, Honesdale",
+        "Phone": "570-253-6185",
+        "Fuel": "Exxon gas station on site. The pumps are listed at 1125 Texas Palmyra Highway."
+      }
+    },
+    "sunoco-2676262157": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Hawley station listing",
+          "url": "https://www.gaswiser.com/station/hawley-pa/54-main-ave"
+        },
+        {
+          "name": "Yellow Pages",
+          "url": "https://www.yellowpages.com/hawley-pa/sunoco-gas-station"
+        }
+      ],
+      "kind": "Gas station",
+      "zip": "18428",
+      "facts": {
+        "Address": "54 Main Avenue, Hawley"
+      }
     }
   },
   "pageAliases": {
@@ -5501,7 +5840,25 @@
     "akwaaba-bed-and-breakfast": "ov-eff97f61-5d2",
     "smittys": "gulf-7223154188",
     "wejo": "ov-909530ea-f4a",
-    "northeast-firearms-honesdale-2": "northeast-firearms-14028889888"
+    "northeast-firearms-honesdale-2": "northeast-firearms-14028889888",
+    "napa-autocare-center": "exxon-14028922700",
+    "liberty-petroleum": "lakewood-84-truck-stop-7815303217",
+    "exxon-2": "lakewood-84-truck-stop-7815303217",
+    "onvo-travel-plaza-lakewood": "lakewood-84-truck-stop-7815303217",
+    "shell-greentown": "sunoco-7815303230",
+    "mobil-lake-ariel": "ov-8dc9f930-1e8",
+    "promised-land-truck-stop": "ov-6f6ae642-ed4",
+    "john-t-howe": "ov-2a4a4cdb-61c",
+    "shell-waymart": "ov-48f3cbfe-f04",
+    "sunoco-iron-hill": "ov-181cd2cd-aa5",
+    "mobil-hawley": "ov-3df7f938-84c",
+    "exxon-salem-twp": "joe-s-kwik-marts-9308377993",
+    "exxon-greeley": "valero-7873609128",
+    "exxon-newfoundland": "ov-fe08e0f3-6e5",
+    "cap-waymart": "joe-s-kwik-marts-9307614566",
+    "exxon-waymart": "joe-s-kwik-marts-9307614566",
+    "exxon-jefferson-twp": "ov-7da0dbdf-f47",
+    "exxon-honesdale": "ov-e6ee0aaa-04f"
   },
   "retired": {
     "ov-af4fbac9-1c5": {
@@ -5625,6 +5982,34 @@
       "name": "Big Bear Camp",
       "reason": "We could not verify that this location offers public campsites or accepts reservations. Please confirm access with the property owner before visiting.",
       "slug": "big-bear-camp"
+    },
+    "shelly-s-444463290": {
+      "name": "Shelly's",
+      "reason": "Shelly’s Family Restaurant was listed at 732 Hamlin Highway. The property was sold in October 2026 as a former restaurant. We could not verify current service under this name.",
+      "slug": "shellys",
+      "source": "https://www.geldermangroup.com/property-search/detail/509/PW253489/732-hamlin-hwy-lake-ariel-pa-18436/",
+      "background": true
+    },
+    "ov-0721f4fb-eeb": {
+      "name": "Anna-capri Diner",
+      "reason": "The diner at 732 Hamlin Highway is listed as closed. The property sold in October 2026 as a former restaurant.",
+      "slug": "anna-capri-diner",
+      "source": "https://www.geldermangroup.com/property-search/detail/509/PW253489/732-hamlin-hwy-lake-ariel-pa-18436/",
+      "background": true
+    },
+    "white-rock-cafe-4512117841": {
+      "name": "White Rock Cafe",
+      "reason": "White Rock Cafe is on the Camp Towanda grounds. We could not verify public walk-in dining. Contact the camp about visitor access.",
+      "slug": "white-rock-cafe",
+      "source": "https://www.camptowanda.com/map/camp-towanda-map-large.pdf#page=1",
+      "background": true
+    },
+    "ov-7a7cc8e4-de7": {
+      "name": "Sinclair",
+      "reason": "The station listed at this address is in Grand Junction, Colorado. It was incorrectly placed near Lake Wallenpaupack.",
+      "slug": "sinclair",
+      "source": "https://stations.sinclairoil.com/co/grand-junction/2515-highway-6-and-50",
+      "background": true
     }
   },
   "additional": [

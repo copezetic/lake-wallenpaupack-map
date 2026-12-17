@@ -1,6 +1,6 @@
 {
  "api": "https://api.wallymap.com/",
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "avg": {
   "regular": {
    "price": 3.704,
@@ -22,44 +22,24 @@
  },
  "stations": [
   {
-   "poi": "exxon-9307614565",
-   "n": "Exxon",
+   "poi": "joe-s-kwik-marts-9307614566",
+   "n": "CAP Waymart",
    "a": "403 Belmont Street, Waymart"
   },
   {
-   "poi": "ov-2a4a4cdb-61c",
-   "n": "Exxon",
-   "a": "1389 Lake Ariel Highway, Lake Ariel"
+   "poi": "ov-7da0dbdf-f47",
+   "n": "Fill & Fly",
+   "a": "950 Line Road, Lake Ariel"
   },
   {
-   "poi": "ov-314ed8fb-6e2",
-   "n": "Exxon",
+   "poi": "exxon-14028922700",
+   "n": "Firmstone Service Station \u2013 Exxon",
+   "a": "1210 North Main Street, Honesdale"
+  },
+  {
+   "poi": "valero-7873609128",
+   "n": "Greeley Valero",
    "a": "1425 Route 6, Greeley"
-  },
-  {
-   "poi": "ov-4ea2acac-7e7",
-   "n": "Exxon",
-   "a": "1125 Texas Palmyra Hwy, Honesdale"
-  },
-  {
-   "poi": "ov-a5aa7b72-888",
-   "n": "Exxon",
-   "a": "496 Hamlin Hwy, Salem Twp"
-  },
-  {
-   "poi": "ov-d082ca02-4b1",
-   "n": "Exxon",
-   "a": "1042 Main Street, Newfoundland"
-  },
-  {
-   "poi": "ov-d2e4640a-bc7",
-   "n": "Exxon",
-   "a": "151 Twin Rocks Rd, Lake Ariel"
-  },
-  {
-   "poi": "ov-d699ce72-061",
-   "n": "Exxon",
-   "a": "950 Line Rd, Jefferson Twp"
   },
   {
    "poi": "shell-1372183387",
@@ -67,24 +47,34 @@
    "a": "1140 Main Street, Honesdale"
   },
   {
-   "poi": "gulf-7223154188",
-   "n": "Smitty's",
-   "a": "Church Street, Carbondale"
-  },
-  {
    "poi": "ov-f9b7a444-eb3",
    "n": "Honesdale Gulf",
    "a": "1103 Texas Palmyra Hwy, Honesdale"
   },
   {
-   "poi": "lake-wallenpaupack-gas-693341447",
-   "n": "Lake Wallenpaupack Gas",
-   "a": ""
+   "poi": "ov-181cd2cd-aa5",
+   "n": "Iron Hill at 1940",
+   "a": "228 Roosevelt Hwy, Waymart"
+  },
+  {
+   "poi": "ov-e6ee0aaa-04f",
+   "n": "Joe's Kwik Mart",
+   "a": "1127 Texas Palmyra Highway, Honesdale"
+  },
+  {
+   "poi": "joe-s-kwik-marts-9308377993",
+   "n": "Joe\u2019s Kwik Mart #161",
+   "a": "496 Hamlin Highway, Lake Ariel"
+  },
+  {
+   "poi": "ov-fe08e0f3-6e5",
+   "n": "Joe\u2019s Kwik Mart Newfoundland",
+   "a": "1042 Main Street, Newfoundland"
   },
   {
    "poi": "ov-590e3f92-d5f",
    "n": "Locklin\u2019s Valero Gas Station",
-   "a": "USPS, 1446 Lake Ariel Hwy, Lake Ariel"
+   "a": "1446 Lake Ariel Hwy, Lake Ariel"
   },
   {
    "poi": "mirabito-7836352319",
@@ -97,14 +87,29 @@
    "a": "1564 PA-507, Greentown"
   },
   {
-   "poi": "ov-6cf6e3cd-506",
-   "n": "Mobil",
-   "a": "1623 State Rt 590, Hawley"
+   "poi": "ov-2a4a4cdb-61c",
+   "n": "Onvo Express Lake Ariel \u2013 Exxon",
+   "a": "1389 Lake Ariel Highway, Lake Ariel"
   },
   {
    "poi": "ov-8dc9f930-1e8",
-   "n": "Onvo Express -Lake Ariel",
-   "a": "1201 MOUNT COBB ROAD, LAKE ARIEL"
+   "n": "Onvo Express Lake Ariel \u2013 Mount Cobb Road",
+   "a": "1201 Mount Cobb Road, Lake Ariel"
+  },
+  {
+   "poi": "ov-d2e4640a-bc7",
+   "n": "Onvo Lake Ariel \u2013 Exxon",
+   "a": "151 Twin Rocks Road, Lake Ariel"
+  },
+  {
+   "poi": "lakewood-84-truck-stop-7815303217",
+   "n": "Onvo Lakewood",
+   "a": "1414 Route 507, Greentown"
+  },
+  {
+   "poi": "ov-6f6ae642-ed4",
+   "n": "Onvo Travel Plaza - Promised Land",
+   "a": "I-84 Exit 26, Tafton"
   },
   {
    "poi": "pickerel-inn-835187172",
@@ -112,14 +117,9 @@
    "a": "1524 Route 402 Road, Dingmans Ferry"
   },
   {
-   "poi": "exxon-9743872111",
-   "n": "Promised Land Truck Stop",
-   "a": "624 Route 390"
-  },
-  {
-   "poi": "ov-3ec4835c-9b3",
-   "n": "Shell",
-   "a": "Exit 104 And I 84, Greentown"
+   "poi": "gulf-7223154188",
+   "n": "Smitty's",
+   "a": "Church Street, Carbondale"
   },
   {
    "poi": "ov-0f3e666d-436",
@@ -149,12 +149,17 @@
   {
    "poi": "sunoco-12386275841",
    "n": "Sunoco",
-   "a": ""
+   "a": "2541 Route 6, Hawley"
   },
   {
    "poi": "sunoco-2676262157",
    "n": "Sunoco",
-   "a": ""
+   "a": "54 Main Avenue, Hawley"
+  },
+  {
+   "poi": "sunoco-7815303230",
+   "n": "Sunoco",
+   "a": "1404 Route 507, Greentown"
   },
   {
    "poi": "sunoco-7837509258",
@@ -162,14 +167,24 @@
    "a": ""
   },
   {
-   "poi": "ov-0c817f27-0bc",
-   "n": "Sunoco Gas Station",
-   "a": "1174 Mount Cobb Rd, Lake Ariel"
+   "poi": "ov-3df7f938-84c",
+   "n": "The Market at Woodloch",
+   "a": "1623 Route 590, Hawley"
   },
   {
-   "poi": "ov-88de99ad-960",
-   "n": "Sunoco Iron Hill",
-   "a": "225 Roosevelt Highway, Waymart"
+   "poi": "turkey-hill-1231457219",
+   "n": "Turkey Hill",
+   "a": "1050 Main Street, Honesdale"
+  },
+  {
+   "poi": "turkey-hill-440676908",
+   "n": "Turkey Hill",
+   "a": "2551 Route 6, Hawley"
+  },
+  {
+   "poi": "ov-48f3cbfe-f04",
+   "n": "Waymart Food Mart",
+   "a": "637 Roosevelt Hwy, Waymart"
   }
  ],
  "docks": [
@@ -184,8 +199,8 @@
    "url": "https://www.1stklas.com/"
   },
   {
-   "n": "Caffrey Fuel Dock",
    "poi": "lake-wallenpaupack-gas-693341447",
+   "n": "Caffrey Fuel Dock",
    "url": "https://caffreyrecreation.com/regular-camping-rates/"
   }
  ]

@@ -1,10 +1,9 @@
-"""Essentials (fuel, EV charging, ATM/bank, public toilets) from OpenStreetMap, and
+"""Essentials (EV charging, ATM/bank, public toilets) from OpenStreetMap, and
 drive distances to the lake from nearby cities computed with the public OSRM router (OpenStreetMap roads, no traffic).
-Writes ../docs/essentials.json. Hospital and walk-in locations are reviewed in service_categories.py."""
+Writes ../docs/essentials.json. Fuel, hospital and walk-in locations are reviewed in service_categories.py."""
 import json, urllib.request, urllib.parse, datetime
 A = json.load(open('area.json')); bb = f"{A['S']},{A['W']},{A['N']},{A['E']}"
-GROUPS = [('Gas', ['nwr["amenity"="fuel"]']),
-          ('EV charging', ['nwr["amenity"="charging_station"]']), ('ATM and banks', ['nwr["amenity"="atm"]', 'nwr["amenity"="bank"]']),
+GROUPS = [('EV charging', ['nwr["amenity"="charging_station"]']), ('ATM and banks', ['nwr["amenity"="atm"]', 'nwr["amenity"="bank"]']),
           ('Public restrooms', ['nwr["amenity"="toilets"]["access"!="private"]["access"!="customers"]'])]
 import time
 def get(url, data=None, tries=5):

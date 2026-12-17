@@ -209,8 +209,14 @@ cardguide('groceries-beer-and-liquor', 'Groceries & quick stops',
 if os.path.exists('../docs/gas.json'):
     _G = json.load(open('../docs/gas.json')); _ga = _G['avg']
     _yy = lambda k: f'${_ga[k]["yearAgo"]:.2f} a year ago'
+    # Keep the fuel brand searchable when the pin uses the store's name.
+    _stations = []
+    for row in _G['stations']:
+        p = BY.get(row['poi'])
+        if not p: continue
+        _stations.append(dict(p, sub=dict(p.get('facts', [])).get('Fuel', '')))
     cardguide('gas-prices', 'Gas prices and gas stations around Lake Wallenpaupack', f'This week\'s average gas price for the region and the {len(_G["stations"])} gas stations around Lake Wallenpaupack, plus the locations with a gas dock.',
-          [('stations', 'Gas stations', [BY[x['poi']] for x in _G['stations'] if x['poi'] in BY]), ('docks', 'Fuel on the water', [BY[x['poi']] for x in _G['docks'] if x['poi'] in BY])], 'Search stations',
+          [('stations', 'Gas stations', _stations), ('docks', 'Fuel on the water', [BY[x['poi']] for x in _G['docks'] if x['poi'] in BY])], 'Search stations',
           '<p class="fine">Station list from OpenStreetMap and Overture Maps. No station\'s own price is shown here.</p>', mapq='?gas', notes={x['poi']: 'Says it has a gas dock. Docks close for the winter.' for x in _G['docks']},
           pre=f'<div class="st"><div><b>${_ga["regular"]["price"]:.2f}</b><span>Regular, regional average</span><em>{_yy("regular")}</em></div><div><b>${_ga["diesel"]["price"]:.2f}</b><span>Diesel, regional average</span><em>{_yy("diesel")}</em></div></div>'
               f'<p class="fine" style="margin-top:8px">Week of {e(_ga["regular"]["week"])}, averaged across the {e(_G["area"])}, which include Pennsylvania. Source: <a href="{e(_G["source"]["u"])}" rel="nofollow noopener">{e(_G["source"]["n"])}</a>. A regional average, not any one station\'s price.</p>')

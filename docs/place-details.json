@@ -37,7 +37,8 @@
     "ov-f20104a7-0cd": "ov-37c54f17-b49",
     "ov-29496025-18d": "ov-eff97f61-5d2",
     "smitty-s-744356795": "gulf-7223154188",
-    "ov-c1cb8b30-cfd": "ov-909530ea-f4a"
+    "ov-c1cb8b30-cfd": "ov-909530ea-f4a",
+    "ov-db8b4ca5-924": "northeast-firearms-14028889888"
   },
   "places": {
     "ov-471d5411-9bd": {
@@ -3419,11 +3420,11 @@
     },
     "ov-e92776c6-d30": {
       "facts": {
-        "Address": "Routes 507 and 390, Tafton",
+        "Address": "270 Route 507, Tafton",
         "Alternate reservations number": "570-226-4510",
         "Boat slips": "Ask about dock slips or dry docking when booking."
       },
-      "checked": "2026-12-16",
+      "checked": "2026-12-17",
       "zip": "18464",
       "sources": [
         {
@@ -3438,21 +3439,6 @@
       "dlat": 41.425588,
       "dlon": -75.185702,
       "notice": "This pin marks the junction described by the host. Confirm the check-in address with Lakeside Cabins before driving."
-    },
-    "ov-7d1fb97f-8e3": {
-      "facts": {
-        "Address": "270 Route 507, Tafton"
-      },
-      "checked": "2026-12-16",
-      "zip": "18464",
-      "sources": [
-        {
-          "name": "Pocono Mountains Visitors Bureau",
-          "url": "https://www.poconomountains.com/listing/lakeside-cabins/9552/"
-        }
-      ],
-      "notice": "The visitors bureau lists Lakeside Cabins here. We could not confirm a separate operation under the Lakeside Country Cottages name. Check your reservation before traveling.",
-      "kind": "Cottage"
     },
     "ov-7e93babb-cf7": {
       "url": "https://www.lakefrontcottage.com/",
@@ -4553,11 +4539,17 @@
       "cat": "shops",
       "sources": [
         {
-          "name": "sttikhonsmonastery.org",
-          "url": "https://sttikhonsmonastery.org/"
+          "name": "St. Tikhon’s Monastery Bookstore",
+          "url": "https://stmpress.com/pages/contact-us"
         }
       ],
-      "checked": "2026-12-17"
+      "checked": "2026-12-17",
+      "url": "https://stmpress.com/pages/contact-us",
+      "zip": "18472",
+      "facts": {
+        "Address": "175 St. Tikhon’s Road, Waymart",
+        "Phone": "570-937-4390"
+      }
     },
     "ov-2fd0f3e4-53a": {
       "kind": "Event venue"
@@ -4663,7 +4655,23 @@
       "kind": "Ice cream shop"
     },
     "gravity-ice-cream-4562170803": {
-      "kind": "Ice cream shop"
+      "kind": "Ice cream shop",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Nextdoor",
+          "url": "https://nextdoor.com/pages/gravity-ice-cream-honesdale-pa/"
+        },
+        {
+          "name": "Seasonal updates",
+          "url": "https://www.foodyas.com/US/Honesdale/111359765587639/Gravity-Ice-Cream"
+        }
+      ],
+      "zip": "18431",
+      "facts": {
+        "Address": "106 6th Street, Honesdale",
+        "Phone": "570-253-0445"
+      }
     },
     "dunkin-donuts-7837509261": {
       "kind": "Coffee shop"
@@ -4726,7 +4734,19 @@
       "kind": "Tobacco shop"
     },
     "northeast-firearms-14028889888": {
-      "kind": "Gun and ammo store"
+      "kind": "Gun and ammo store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Gun Made business directory",
+          "url": "https://www.gunmade.com/stores/pennsylvania/honesdale/northeast-firearms-7688/"
+        }
+      ],
+      "zip": "18431",
+      "facts": {
+        "Address": "670 West Park Street, Honesdale",
+        "Phone": "570-253-4735"
+      }
     },
     "84-country-store-437852103": {
       "kind": "Country store"
@@ -4825,11 +4845,21 @@
       "kind": "Pharmacy",
       "sources": [
         {
-          "name": "healthgrades.com",
+          "name": "Healthgrades",
           "url": "https://www.healthgrades.com/pharmacy/lords-valley-village-pharmacy-inc-pdyxji"
+        },
+        {
+          "name": "NPI Profile",
+          "url": "https://npiprofile.com/npi/1750470308/insurance"
         }
       ],
-      "checked": "2026-12-17"
+      "checked": "2026-12-17",
+      "notice": "Call ahead to confirm that the pharmacy counter is open and can fill your prescription.",
+      "zip": "18428",
+      "facts": {
+        "Address": "658 Route 739, Suite 5, Lords Valley",
+        "Phone": "570-775-9555"
+      }
     },
     "ov-44503c0e-e73": {
       "kind": "Wholesale door hardware",
@@ -4895,13 +4925,50 @@
       "kind": "Auto repair service"
     },
     "jack-williams-tire-and-auto-service-center-444467948": {
-      "kind": "Auto repair service"
+      "kind": "Auto repair service",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Mavis Discount Tire",
+          "url": "https://www.mavis.com/locations/hamlin-pa/"
+        },
+        {
+          "name": "PennDOT station list, former name",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bmv/bmv-publications/new%20emission%20station.pdf#page=384"
+        }
+      ],
+      "name": "Mavis Discount Tire",
+      "keywords": [
+        "Jack Williams Tire and Auto Service Center"
+      ],
+      "url": "https://www.mavis.com/locations/hamlin-pa/",
+      "zip": "18436",
+      "facts": {
+        "Address": "576 Easton Turnpike, Hamlin",
+        "Phone": "570-231-4508"
+      }
     },
     "napa-autocare-center-14028926805": {
       "kind": "Auto repair service"
     },
     "tom-pardi-s-garage-1222576099": {
-      "kind": "Auto repair service"
+      "kind": "Auto repair service",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Yellow Pages",
+          "url": "https://www.yellowpages.com/newfoundland-pa/mip/tom-pardis-garage-462780671"
+        },
+        {
+          "name": "Loc8NearMe",
+          "url": "https://www.loc8nearme.com/pennsylvania/newfoundland/auto-repair/"
+        }
+      ],
+      "zip": "18445",
+      "facts": {
+        "Address": "777 Main Street, Newfoundland",
+        "Phone": "570-676-0110"
+      }
     },
     "gregory-ameo-auto-sales-7814420136": {
       "kind": "Vehicle dealer"
@@ -5053,12 +5120,18 @@
       "kind": "Nursery and gardening store",
       "sources": [
         {
-          "name": "loc8nearme.com",
+          "name": "Loc8NearMe",
           "url": "https://www.loc8nearme.com/pennsylvania/newfoundland/growers-nursery/3199120/"
         }
       ],
       "checked": "2026-12-17",
-      "notice": "We could not verify current opening dates. Check with the nursery before visiting."
+      "notice": "A directory reports a temporary closure. Call the nursery to check opening dates before visiting.",
+      "name": "Grower’s Nursery",
+      "zip": "18445",
+      "facts": {
+        "Address": "925 Main Street, Newfoundland",
+        "Phone": "570-676-3766"
+      }
     },
     "mario-s-market-7836352343": {
       "kind": "Butcher shop",
@@ -5139,12 +5212,24 @@
       "kind": "Auto repair service",
       "sources": [
         {
-          "name": "theoilchangenearme.com",
-          "url": "https://www.theoilchangenearme.com/oil-change/pennsylvania/newfoundland/"
+          "name": "WLE Community Bulletin, page 12",
+          "url": "https://wleonline.org/site/wp-content/uploads/2022/06/Issue141.pdf#page=12"
+        },
+        {
+          "name": "Yellow Pages",
+          "url": "https://www.yellowpages.com/newfoundland-pa/mip/rogers-car-care-465579998"
         }
       ],
       "checked": "2026-12-17",
-      "notice": "Check the business name and street address before traveling. The map location is approximate."
+      "name": "Roger’s Car Care",
+      "keywords": [
+        "Rodgers care care"
+      ],
+      "zip": "18445",
+      "facts": {
+        "Address": "905A Main Street, Newfoundland",
+        "Phone": "570-676-3870"
+      }
     },
     "gulf-7223154188": {
       "kind": "Gas station",
@@ -5161,6 +5246,239 @@
       ],
       "facts": {
         "Address": "Church Street, Carbondale"
+      }
+    },
+    "clayton-park-rv-escape-935137859": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Clayton Park RV Escape",
+          "url": "https://www.claytonpark.net/contact-clayton-park-rv-escape"
+        }
+      ],
+      "url": "https://www.claytonpark.net/contact-clayton-park-rv-escape",
+      "zip": "18436",
+      "facts": {
+        "Address": "26 Eagle Eye Drive, Lake Ariel",
+        "Phone": "570-698-6080"
+      }
+    },
+    "ladore-lodge-7859476596": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Ladore Lodge front desk",
+          "url": "https://ladore.org/contact-us/"
+        }
+      ],
+      "url": "https://ladore.org/contact-us/",
+      "zip": "18472",
+      "facts": {
+        "Address": "398 South Street, Waymart",
+        "Phone": "570-488-6129"
+      }
+    },
+    "high-country-motel-7802372912": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Pocono Mountains 2026 Travel Guide",
+          "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/poconos/TravelGuide2026_095d3cf8-faea-42f2-971a-9bb2283a0438.pdf#page=29"
+        },
+        {
+          "name": "Yellow Pages",
+          "url": "https://www.yellowpages.com/greentown-pa/mip/high-country-cottages-motels-467579384"
+        }
+      ],
+      "name": "High Country Cottages Motel",
+      "zip": "18426",
+      "facts": {
+        "Address": "1065 Route 390, Greentown",
+        "Phone": "570-676-3838"
+      }
+    },
+    "leunes-tavern-14029026004": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Nextdoor",
+          "url": "https://nextdoor.com/pages/leunes-tavern-honesdale-pa/"
+        }
+      ],
+      "zip": "18431",
+      "facts": {
+        "Address": "913 Main Street, Honesdale",
+        "Phone": "570-253-9962"
+      }
+    },
+    "renegades-saloon-440644749": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Tripadvisor",
+          "url": "https://www.tripadvisor.com/Restaurant_Review-g53333-d3915610-Reviews-Renegades_Saloon-Newfoundland_Pocono_Mountains_Region_Pennsylvania.html"
+        },
+        {
+          "name": "Restaurantji",
+          "url": "https://www.restaurantji.com/pa/newfoundland/renegades-saloon-/"
+        }
+      ],
+      "zip": "18445",
+      "facts": {
+        "Address": "1058 Main Street, Newfoundland",
+        "Phone": "570-252-4299"
+      }
+    },
+    "grandma-goldsack-s-7840331058": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Tripadvisor",
+          "url": "https://www.tripadvisor.com/Restaurant_Review-g2234941-d12629578-Reviews-Grandma_Goldsack_s_Bakery-Lords_Valley_Pocono_Mountains_Region_Pennsylvania.html"
+        },
+        {
+          "name": "Restaurantji",
+          "url": "https://www.restaurantji.com/pa/hawley/grandma-goldsacks-bakery-/"
+        }
+      ],
+      "name": "Grandma Goldsack’s Bakery",
+      "notice": "Listings give different street numbers on Hemlock Farms Road. Call the bakery to confirm the pickup location.",
+      "zip": "18428",
+      "facts": {
+        "Phone": "570-229-1585"
+      }
+    },
+    "paulie-s-14028926807": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Wayne County Camp Alliance",
+          "url": "https://www.waynecountycamps.com/plan-your-visit/dining/"
+        }
+      ],
+      "name": "Paulie’s Hot Dogs",
+      "kind": "Hot dog restaurant",
+      "zip": "18431",
+      "facts": {
+        "Address": "403 Park Street, Honesdale",
+        "Phone": "570-253-1998"
+      }
+    },
+    "wayne-county-library-honesdale-branch-1681591141": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Wayne Library Alliance",
+          "url": "https://www.waynelibraries.org/location/wayne-county-public-library"
+        }
+      ],
+      "name": "Wayne County Public Library",
+      "keywords": [
+        "Wayne County Library Honesdale Branch"
+      ],
+      "url": "https://www.waynelibraries.org/location/wayne-county-public-library",
+      "zip": "18431",
+      "facts": {
+        "Address": "1406 North Main Street, Honesdale",
+        "Phone": "570-253-1220"
+      }
+    },
+    "salem-public-library-444465175": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Wayne Library Alliance",
+          "url": "https://www.waynelibraries.org/location/hamlin-community-library"
+        },
+        {
+          "name": "Hamlin Community Library",
+          "url": "https://www.libraryhamlin.org/home"
+        }
+      ],
+      "name": "Hamlin Community Library",
+      "keywords": [
+        "Salem Public Library"
+      ],
+      "url": "https://www.waynelibraries.org/location/hamlin-community-library",
+      "zip": "18436",
+      "facts": {
+        "Address": "518 Easton Turnpike, Lake Ariel",
+        "Phone": "570-689-0903"
+      }
+    },
+    "newfoundland-library-440643923": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Wayne Library Alliance",
+          "url": "https://www.waynelibraries.org/location/newfoundland-area-public-library"
+        }
+      ],
+      "name": "Newfoundland Area Public Library",
+      "url": "https://www.waynelibraries.org/location/newfoundland-area-public-library",
+      "zip": "18445",
+      "facts": {
+        "Address": "954 Main Street, Newfoundland",
+        "Phone": "570-676-4518"
+      }
+    },
+    "newfoundland-post-office-1218350854": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "USPS",
+          "url": "https://tools.usps.com/locations/details/1374984"
+        }
+      ],
+      "url": "https://tools.usps.com/locations/details/1374984",
+      "zip": "18445",
+      "facts": {
+        "Address": "8 Panther Road, Newfoundland",
+        "Phone": "570-676-3341"
+      }
+    },
+    "south-canaan-post-office-14364087549": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "USPS",
+          "url": "https://tools.usps.com/locations/home.htm?location=1382123"
+        }
+      ],
+      "url": "https://tools.usps.com/locations/home.htm?location=1382123",
+      "zip": "18459",
+      "facts": {
+        "Address": "2159 Easton Turnpike, Unit 1, South Canaan",
+        "Phone": "570-937-4450"
+      }
+    },
+    "waymart-post-office-7737596873": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "USPS",
+          "url": "https://tools.usps.com/locations/home.htm?location=1386724"
+        }
+      ],
+      "url": "https://tools.usps.com/locations/home.htm?location=1386724",
+      "zip": "18472",
+      "facts": {
+        "Address": "310 Honesdale Road, Waymart",
+        "Phone": "570-488-6510"
+      }
+    },
+    "prompton-post-office-13912982101": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Post office directory",
+          "url": "https://us-postoffice.com/pa/prompton/prompton-post-office"
+        }
+      ],
+      "zip": "18456",
+      "facts": {
+        "Address": "88 River Road, Prompton",
+        "Phone": "570-253-2598"
       }
     }
   },
@@ -5182,7 +5500,8 @@
     "pine-crest-marina": "ov-37c54f17-b49",
     "akwaaba-bed-and-breakfast": "ov-eff97f61-5d2",
     "smittys": "gulf-7223154188",
-    "wejo": "ov-909530ea-f4a"
+    "wejo": "ov-909530ea-f4a",
+    "northeast-firearms-honesdale-2": "northeast-firearms-14028889888"
   },
   "retired": {
     "ov-af4fbac9-1c5": {
@@ -5272,6 +5591,40 @@
       "slug": "stephens-pharmacy-hawley",
       "source": "https://stephenspharmacy.net/",
       "currentAtAddress": "dollar-general-417759631"
+    },
+    "ov-7d1fb97f-8e3": {
+      "name": "Lakeside Country Cottages & Boat Slip Rentals",
+      "reason": "The Pocono Mountains Visitors Bureau lists Lakeside Cabins at 270 Route 507. We could not verify a separate rental business here under the older name.",
+      "slug": "lakeside-country-cottages-and-boat-slip-rentals",
+      "source": "https://www.poconomountains.com/listing/lakeside-cabins/9552/",
+      "currentAtAddress": "ov-e92776c6-d30"
+    },
+    "ov-5ca8e1a0-e9c": {
+      "name": "Yoga International",
+      "reason": "An earlier account described a café at Yoga International in Honesdale. We could not confirm current walk-in café service.",
+      "slug": "yoga-international",
+      "source": "https://peda.org/News/4926267",
+      "background": true
+    },
+    "ov-0cd81e3e-c22": {
+      "name": "Gordon's Mountain Getaway",
+      "reason": "We could not verify that this location is a historic landmark open to visitors. Please respect private property.",
+      "slug": "gordons-mountain-getaway"
+    },
+    "ov-2e7ec87d-4a7": {
+      "name": "Midvalcre",
+      "reason": "We could not verify that this location is a historic landmark open to visitors. Please respect private property.",
+      "slug": "midvalcre"
+    },
+    "ov-5b79eb94-3f1": {
+      "name": "Grodack's Landing",
+      "reason": "We could not verify that this location is a historic landmark open to visitors. Please respect private property.",
+      "slug": "grodacks-landing"
+    },
+    "ov-ff58fbf6-eba": {
+      "name": "Big Bear Camp",
+      "reason": "We could not verify that this location offers public campsites or accepts reservations. Please confirm access with the property owner before visiting.",
+      "slug": "big-bear-camp"
     }
   },
   "additional": [

@@ -139,6 +139,7 @@ def _card(p, g=None, note='', extra=''):
             + (f'<a class="{pcl}" href="{e(href)}"{rel} tabindex="-1" aria-hidden="true">{pic}</a>' if href else f'<span class="{pcl}">{pic}</span>')
             + f'<div class="bd"><h3>' + (f'<a href="{e(href)}"{rel}>{e(p["name"])}</a>' if href else f'<span>{e(p["name"])}</span>') + f'</h3><p class="k">{e(p["kind"])}{" · " + e(tw) if tw else ""}<span class="dist"></span></p>'
             + (f'<p class="ad">{e(f["Address"])}</p>' if f.get('Address') else '') + (f'<p class="ad">{e(p["sub"])}</p>' if p.get('sub') else '') + (f'<p class="ad">Serves {e(f["Serves"])}</p>' if f.get('Serves') else '') + ('<p class="bt">Arrive by boat</p>' if p['id'] in _BOAT else '')
+            + (f'<p class="nt">{e(p["notice"])}</p>' if p.get('notice') else '')
             + (f'<p class="nt">{e(note or p.get("note", ""))}</p>' if note or p.get('note') else '') + extra + (f'<div class="ac">{acts}</div>' if acts else '') + '</div></li>')
 
 BY = {p['id']: p for p in POIS}
@@ -432,7 +433,7 @@ for old_slug, target in DETAILS.get('pageAliases', {}).items():
 for path, row in retired.items():
     if path in URLS: raise ValueError('Retired page conflict: '+path)
     current = row.get('currentAtAddress')
-    label = 'Source' if current else 'Announcement'
+    label = 'Source' if current or row.get('background') else 'Announcement'
     source = f'<p><a href="{e(row["source"])}">{label}</a></p>' if row.get('source') else ''
     if current in slugs:
         source = '<p>At this address · ' + plink(current) + '</p>' + source

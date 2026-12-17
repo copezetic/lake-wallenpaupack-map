@@ -31,7 +31,7 @@ POOL = {'eat': [], 'do': [], 'water': [], 'stay': []}
 RESTRICTED = {'Private camping community','Private community','Summer camp','Group camp','Scout camp',
               'Youth group campground','Camp and retreat center','Private ski area','Equestrian campground','Community beach'}
 for pid in PH:
-    if pid in BY and BY[pid]['kind'] in RESTRICTED: continue
+    if pid in BY and (BY[pid]['kind'] in RESTRICTED or BY[pid].get('notice')): continue
     if pid in BY and pid in SL and BY[pid]['cat'] != 'shops': POOL['do' if _sz(BY[pid]) == 'w' else {'food': 'eat', 'nature': 'do', 'water': 'water', 'stay': 'stay'}[BY[pid]['cat']]].append(item(pid))
 plans = []
 for pl in PLANS['plans'] if PLANS.get('approved') else []:

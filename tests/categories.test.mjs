@@ -83,3 +83,38 @@ test('old duplicate links redirect and no generic Shop labels remain',async()=>{
   assert.ok(!gas.stations.some(d=>d.n==='Caffrey Fuel Dock'));
   assert.ok((await group('marinas','boat-services')).includes('24-7-innovations-7815303245'));
 });
+
+test('updated storefronts keep searchable former names and a single active pin',async()=>{
+  const mavis='jack-williams-tire-and-auto-service-center-444467948';
+  assert.deepEqual(ids('jack williams'),[mavis]);
+  assert.deepEqual(ids('mavis discount tire'),[mavis]);
+  assert.deepEqual(ids('rodgers care care'),ids('roger’s car care'));
+  assert.equal(ids('paulie’s hot dogs').length,1);
+  const target='northeast-firearms-14028889888';
+  assert.deepEqual(ids('northeast firearms'),[target]);
+  assert.equal(data.redirects['ov-db8b4ca5-924'],target);
+  assert.equal(new Map(pins.get(target).facts).get('Address'),'670 West Park Street, Honesdale');
+  assert.match(await read('place/northeast-firearms-honesdale-2.html'),/url=\/place\/northeast-firearms-honesdale\.html/);
+});
+
+test('unverified visitor destinations stay out of active pages and sitemaps',async()=>{
+  const sitemaps=await read('sitemap.xml')+await read('sitemap-businesses-2026-12-16.xml');
+  const active=new Set(Object.values(profiles.slugs));
+  const retired=['big-bear-camp','yoga-international','gordons-mountain-getaway','midvalcre',
+    'grodacks-landing','lakeside-country-cottages-and-boat-slip-rentals'];
+  for (const slug of [...retired,'northeast-firearms-honesdale-2']) {
+    assert.ok(!active.has(slug),slug);
+    assert.ok(!sitemaps.includes('/place/'+slug+'.html'),slug);
+    if(retired.includes(slug)) assert.match(await read('place/'+slug+'.html'),/name="robots" content="noindex"/);
+  }
+  assert.ok(!ids('campgrounds').includes('ov-ff58fbf6-eba'));
+  assert.deepEqual(ids('lakeside cabins'),['ov-e92776c6-d30']);
+});
+
+test('guide cards show cautions before a visitor opens a listing',async()=>{
+  for(const [file,id] of [['places-to-stay','ov-ee334860-b60'],['groceries-beer-and-liquor','grandma-goldsack-s-7840331058'],
+                          ['local-businesses','lords-valley-village-pharmacy-7836352341']]){
+    const card=(await guide(file)).split('id="f-'+id+'"')[1]?.split('</li>')[0];
+    assert.ok(card?.includes(pins.get(id).notice),id);
+  }
+});

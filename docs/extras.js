@@ -770,7 +770,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   if (ES && ((ES.groups || []).some(g => g.items.length) || (ES.here || []).length)){
     const groups = (ES.groups || []).filter(g => !['Groceries','Pharmacy'].includes(g.t));
     groups.splice(1, 0, {t:'Pharmacy', items:D.pois.filter(p => ['Pharmacy','Drugstore'].includes(p.kind))
-      .map(p => ({n:p.name, a:address(p), lat:p.dlat, lon:p.dlon}))}, ...['groceries','convenience'].map(k => ({
+      .map(p => ({n:p.name, a:address(p), h:p.notice, lat:p.dlat, lon:p.dlon}))}, ...['groceries','convenience'].map(k => ({
       t: stores[k][0], items: stock[k].map(p => ({n:p.name, a:address(p), lat:p.dlat, lon:p.dlon}))
     })));
     const GOT = groups.some(g => g.items.length);

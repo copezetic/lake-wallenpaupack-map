@@ -139,8 +139,9 @@ if os.path.exists('../docs/services.json'):
     _SI = {'Emergency': '🚒', 'Plumbing': '🚿', 'Electric': '⚡', 'Septic': '💧', 'Trash': '♻️', 'Propane': '🔥', 'Property': '🧹', 'Builders': '🔨', 'Excavation': '🚜', 'Yard': '🌳', 'Pests': '🔐', 'Towing': '🛻', 'Veterinar': '🐾', 'Banks': '🏦', 'Attorneys': '⚖️'}
     def _svc(it, gi, ii, ic, kd):
         if it['n'] in service_pages: return service_pages[it['n']]
+        path=service_paths.get(service_key(it),it.get('url',''))
         return _pp(f'sv-{gi}-{ii}', it['n'], kd, it.get('lat'), it.get('lon'), facts=[v for v in (('Address', it['a']) if it.get('a') else None, ('Phone', it['ph']) if it.get('ph') else None) if v],
-                                         sub=_fph(it['ph']) if it.get('ph') else '', url=it.get('url'), href=service_paths.get(service_key(it),it.get('url','')), maph='/?services='+sl(kd), badge=f'<span class="ico">{ic}</span>')
+                                         sub=_fph(it['ph']) if it.get('ph') else '', url=it.get('url'), href=path, ph=service_photos.get(path), maph='/?services='+sl(kd), badge=f'<span class="ico">{ic}</span>')
     _sg = [(sl(g['t']), g['t'], [_svc(it, gi, ii, next((v for k, v in _SI.items() if g['t'].startswith(k)), '🔧'), g['t']) for ii, it in enumerate(g['items'])]) for gi, g in enumerate(_SV['groups'])]
     cardguide('utilities-and-services', 'Utilities and local services around Lake Wallenpaupack', 'Who to call around Lake Wallenpaupack: power outages, plumbers, electricians, septic and trash services, property managers, builders, banks, attorneys and emergency services. Search by name, filter by trade or town.',
           _sg, 'Search by name or trade, e.g. plumber', f'<p class="fine">{e(_SV["fine"])}</p>', mapq='?services', noun='listing|listings', keep=True,

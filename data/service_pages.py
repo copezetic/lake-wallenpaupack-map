@@ -3,6 +3,7 @@ Use the public directory coordinates without creating permanent visitor pins.
 Executed by build_seo.py after the map profile URLs are allocated.
 """
 import unicodedata
+service_photos = json.load(open('service_photos.json'))['photos']
 service_search = []
 service_paths = {}
 service_index = {}
@@ -49,6 +50,8 @@ def directory_profiles():
         address=', '.join(v for v in (street,city,'PA') if v)
         link='/guide/real-estate.html#agents' if office else '/guide/utilities-and-services.html#'+service_slug(kind)
         url=SITE+path
+        ph=service_photos.get(path)
+        if ph and ph['name']!=name: raise ValueError('Service photo mismatch: '+path)
         phone=re.sub('[^0-9]','',it.get('ph',''))[-10:]
         number=f'{phone[:3]}-{phone[3:6]}-{phone[6:]}' if len(phone)==10 else ''
         web=it.get('url','')
@@ -68,7 +71,7 @@ def directory_profiles():
 <div class="actions">{actions}</div>
 <p class="notice">Confirm appointments and service area before traveling. The listed address may be a private office.</p>
 <a href="{e(mapurl)}">Show on WallyMap ↗</a></div>
-<a class="locator" href="https://www.google.com/maps/search/?api=1&amp;query={dest}">{locator(p,near)}<strong>View location ↗</strong></a>
+{portrait(ph,name)}<a class="locator" href="https://www.google.com/maps/search/?api=1&amp;query={dest}">{locator(p,near)}<strong>View location ↗</strong></a>
 <section class="facts"><h2>More in this category</h2>{rows}<a href="{link}">See the directory →</a></section>
 <section class="nearby"><h2>Nearby places</h2><small>Straight-line distances from the listed location</small><div class="related">{other}</div></section>
 <p class="fine">From WallyMap’s public directory and Overture Maps. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Listings are independent of sponsorship. Credentials and availability have not been verified. <a href="mailto:info@wallymap.com?subject={urllib.parse.quote('Listing correction '+name)}">Correct this listing</a></p></article>"""
@@ -76,6 +79,7 @@ def directory_profiles():
                 '@id':url+'#place','url':url,'name':name,'geo':{'@type':'GeoCoordinates','latitude':it['lat'],'longitude':it['lon']},
                 'address':{'@type':'PostalAddress','addressLocality':city,'addressRegion':'PA','addressCountry':'US'}}
         if street: entity['address']['streetAddress']=street
+        if ph: entity['image']=ph['src']
         if web: entity['sameAs']=web
         if number: entity['telephone']=number
         desc=f'{name} · {kind} · {address}. '+(f'Call {number}. ' if number else '')+'View the location and compare nearby providers on WallyMap.'

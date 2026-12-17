@@ -1,6 +1,6 @@
 /* Lake Wallenpaupack map — the lake's own coves, islands and points: labels, search, a picture list and a card for each.
    Everything shown comes from lake-areas.json, kept by hand. © 2026 DeWitt Hutchins. All rights reserved. */
-export async function initAreas({D, M, openSheet, openPlace, flyTo, esc, panel, chips, addLabel, items, index, share}){
+export async function initAreas({D, M, openSheet, openPlace, flyTo, esc, panel, chips, addLabel, items, index, share, camera, controls}){
   let F; try { F = await (await fetch('lake-areas.json', {cache: 'no-cache'})).json(); } catch(e){ return; }
   const css = document.createElement('style');
   css.textContent = `.lb.town.cove{font:italic 600 13px var(--serif);letter-spacing:.02em;color:#2f5560}
@@ -21,7 +21,10 @@ export async function initAreas({D, M, openSheet, openPlace, flyTo, esc, panel, 
     const h = panel.querySelector('h2'), k = panel.querySelector('.kick'), im = panel.querySelector('img.ph'), cr = panel.querySelector('.cred'); if (h && k && im){ panel.insertBefore(im, k); h.after(cr); }
     panel.querySelector('[data-all]').onclick = list;
     panel.querySelector('[data-sh]').onclick = () => share(a.n, `?area=${a.id}`);
-    flyTo(X(a), Z(a), a.d);
+    // the card covers part of the screen (the bottom on a phone, the right on a computer), so aim a little past the spot to leave it in the open part
+    const phone = innerWidth <= 760, d = a.d * (phone ? 1.5 : 1), az = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
+    if (phone) flyTo(X(a) + Math.sin(az) * d * .17, Z(a) + Math.cos(az) * d * .17, d);
+    else flyTo(X(a) + Math.cos(az) * d * .1, Z(a) - Math.sin(az) * d * .1, d);
   }
   function list(){
     const groups = [['Cove', 'Coves'], ['Island', 'Islands'], ['Point', 'Points'], ['Upper end', 'The upper end']];

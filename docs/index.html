@@ -298,7 +298,7 @@ body.vg-open #vgTab{display:none}
 @media (prefers-reduced-motion:reduce){#vg{transition:none}}
 </style>
 <link rel="stylesheet" href="/theme.css">
-<link rel="stylesheet" href="/map-ui.css">
+<link rel="stylesheet" href="/map-ui.css?v=2">
 </head>
 <body class="far">
 <noscript><div style="max-width:640px;margin:40px auto;padding:0 16px;font:18px Georgia,serif"><h1>Lake Wallenpaupack map</h1><p>This 3D map of Lake Wallenpaupack needs JavaScript. The same places are listed in plain pages: <a href="/guide/">guides to the lake</a>, <a href="/guide/marinas.html">marinas</a>, <a href="/guide/public-access.html">public beaches and boat launches</a>, <a href="/guide/restaurants.html">restaurants</a>, <a href="/guide/places-to-stay.html">places to stay</a>, <a href="/guide/fishing.html">fishing</a>, <a href="/guide/real-estate.html">real estate market</a>.</p></div></noscript>
@@ -371,8 +371,8 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=12';
 import { initFishing } from './fishing.js?v=1';
 import { initAreas } from './areas.js?v=1';
-import { initExtras, openNow } from './extras.js?v=35';
-import { initVisitor } from './visitor.js?v=13';
+import { initExtras, openNow } from './extras.js?v=37';
+import { initVisitor } from './visitor.js?v=14';
 import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=4';
 import { initImmersive } from './immersive.js?v=4';
 
@@ -879,6 +879,7 @@ function addPhoto(p){
   });
 }
 function openPlace(p){
+  hooks.resumeList?.();
   hooks.navigation=(hooks.navigation||0)+1;
   hooks.endLayer?.();
   document.dispatchEvent(new Event('wm-place'));
@@ -914,7 +915,8 @@ function share(title, query){                       // hand the link to the phon
   else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => say('Link copied.'), () => say(url));
   else say(url);
 }
-function openSheet(kick, title, html){
+function openSheet(kick, title, html, guide){
+  hooks.resumeList?.();
   hooks.navigation=(hooks.navigation||0)+1;
   hooks.endLayer?.();
   for (const el of pinEls.values()) el.classList.remove('sel');
@@ -922,6 +924,7 @@ function openSheet(kick, title, html){
   panel.innerHTML = `<button class="x" aria-label="Close">×</button><div class="kick"><i></i>${esc(kick)}</div><h2>${esc(title)}</h2>${html}`;
   panel.querySelector('.x').onclick = closePanel;
   panel.classList.remove('route');
+  hooks.listGuide?.(guide);
   panel.querySelectorAll('button[data-poi]').forEach(b => b.onclick = () => openPlace(D.pois.find(p => p.id === b.dataset.poi)));
   panel.classList.add('open'); panel.scrollTop = 0;
 }
@@ -939,7 +942,7 @@ document.getElementById('bInfo').onclick = () => openSheet('About', 'The whole l
    <p class="fine">An independent map. Not an official publication of any community, association or business shown.</p>` + LEGAL);
 let back = null, placeOpen = false;      // the view you had before opening a place card
 function view(){ const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); return {x: controls.target.x, z: controls.target.z, d: s.radius, az: s.theta}; }
-function closePanel(){ hooks.navigation=(hooks.navigation||0)+1; hooks.endLayer?.(); clearRoute(); panel.classList.remove('open', 'route'); for (const el of pinEls.values()) el.classList.remove('sel'); back = null; placeOpen = false; }
+function closePanel(){ hooks.resumeList?.(); hooks.navigation=(hooks.navigation||0)+1; hooks.endLayer?.(); clearRoute(); panel.classList.remove('open', 'route'); for (const el of pinEls.values()) el.classList.remove('sel'); back = null; placeOpen = false; }
 function dismiss(){ const b = back, now = view(); closePanel(); if (b && b.d > now.d * 1.15) flyTo(b.x, b.z, b.d, b.az); }   // step back out to where you were
 addEventListener('keydown', e => { if (e.key === 'Escape'){ dismiss(); hideResults(); } });
 function zoomBy(f){ const v = view(); flyTo(v.x, v.z, Math.min(controls.maxDistance, Math.max(controls.minDistance, v.d * f))); fly.ms = 380; fly.p1 = fly.p0; }   // zooming keeps whatever tilt you chose
@@ -1279,7 +1282,7 @@ function routeTo(p, quiet){
   if (at){ const [la, lo] = at.split(',').map(Number); watchId = -1; locBtn.classList.add('on'); gotFix(la, lo); } }
 
 initFishing({D, M, openSheet, openPlace, flyTo, esc, panel, chips});
-initAreas({D, M, openSheet, openPlace, flyTo, esc, panel, chips, addLabel, items, index, share});
+initAreas({D, M, openSheet, openPlace, flyTo, esc, panel, chips, addLabel, items, index, share, camera, controls});
 initExtras({THREE, scene, D, M, Y, openSheet, openPlace, flyTo, esc, panel, chips, items, pinEls, addLabel, place, controls, camera, say, share, CATS, hooks, terrain, canvas, COMS, EMBED, stopFly: () => { fly = null; }});
 
 /* ---------------- listing links for agents ----------------
@@ -1573,14 +1576,43 @@ if (!EMBED && !LITE) initImmersive({THREE, scene, camera, controls, canvas, rend
 if(!EMBED) initVisitor({D,CATS,hooks,panel,esc,closePanel,openSheet,openPlace,flyTo,say,share,pinEls,LITE,hidden,getOrigin:()=>me || [controls.target.x,controls.target.z],hasLocation:()=>!!me,setSearchIds:ids=>{for(const [id,el] of pinEls)el.classList.toggle('search-off',!!ids&&!ids.has(id));}});
 // ---- the visitor guide panel: open on a plain visit, put away for any link that asks for something on the map
 if (!EMBED) { const vg = document.getElementById('vg'), fr = document.getElementById('vgFrame'), tab = document.getElementById('vgTab'), narrow = () => innerWidth <= 760;
-  let vgOpen = false; tab.hidden = false;
-  const shift = () => { const w = canvas.clientWidth, h = canvas.clientHeight;      // keep the lake centred in the part of the map still showing
+  const minimize = document.getElementById('vgMin'), visit = document.getElementById('bVisit');
+  let vgOpen = false, returnTo = null, listScroll = 0;
+  tab.hidden = false;
+  visit.setAttribute('aria-controls','vg');
+  visit.setAttribute('aria-expanded','false');
+  const shift = () => { if (returnTo) return; // The list owns the framing of its pins.
+    const w = canvas.clientWidth, h = canvas.clientHeight;      // keep the lake centred in the part of the map still showing
     if (!vgOpen) camera.clearViewOffset(); else if (narrow()) camera.setViewOffset(w, h, 0, Math.round(vg.offsetHeight * .12), w, h)   /* the header already covers the top on a phone, so a small lift puts the lake in the strip between */; else camera.setViewOffset(w, h, Math.round(vg.offsetWidth / 2), 0, w, h);
     camera.updateProjectionMatrix(); for (const it of items) it.w = 0; };
-  const setVg = (on, keep) => { vgOpen = on; if (on && !fr.src) fr.src = '/visit/?embed'; document.body.classList.toggle('vg-open', on); shift();
-    if (keep) try { sessionStorage.setItem('wm-vg', on ? 'open' : 'min'); } catch {} };
-  document.getElementById('vgMin').onclick = () => setVg(false, true); tab.onclick = () => setVg(true, true);
-  document.getElementById('bVisit').onclick = ev => { ev.preventDefault(); setVg(!vgOpen, true); };
+  const setVg = (on, keep) => {
+    const previous = returnTo;
+    vgOpen = on;
+    if (on && !fr.src) fr.src = '/visit/?embed';
+    // Keep the current list mounted so search, scroll, pin selection and sheet height survive.
+    returnTo = on && panel.classList.contains('open') ? panel.querySelector('.list-guide') : null;
+    if (returnTo) listScroll = panel.scrollTop;
+    panel.inert = !!returnTo;
+    document.body.classList.toggle('vg-open', on);
+    visit.setAttribute('aria-expanded',String(on));
+    minimize.textContent = returnTo ? 'Back to list' : 'Show the map';
+    minimize.title = returnTo ? 'Return to your map results' : 'Show the whole map';
+    if (returnTo) {
+      hooks.expandGuide?.();
+      minimize.focus({preventScroll:true});
+    } else if (previous) {
+      previous.focus({preventScroll:true});
+      panel.scrollTop = listScroll;
+    } else shift();
+    if (keep) try { sessionStorage.setItem('wm-vg', on ? 'open' : 'min'); } catch {}
+  };
+  hooks.resumeList = () => { if (returnTo) setVg(false); };
+  minimize.onclick = () => setVg(false, true);
+  tab.onclick = () => setVg(true, true);
+  visit.onclick = ev => { ev.preventDefault(); setVg(!vgOpen, true); };
+  document.addEventListener('keydown', ev => {
+    if (ev.key==='Escape' && returnTo) { ev.stopPropagation(); setVg(false,true); }
+  });
   addEventListener('resize', shift);
   addEventListener('message', ev => { if (ev.origin !== location.origin || ev.source !== fr.contentWindow || !ev.data) return;
     if (ev.data.wm === 'min') setVg(false, true);

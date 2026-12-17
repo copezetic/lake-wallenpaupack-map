@@ -1,0 +1,150 @@
+{
+ "_note": "Reviewed photos of providers, teams and their work, linked from the provider's website without copying files. Keys are public service page paths.",
+ "checked": "2026-12-16",
+ "photos": {
+  "/service/jamie-walsh-heating-cooling-carbondale.html": {
+   "name": "Jamie Walsh Heating & Cooling",
+   "src": "https://www.jamiewalshplumbing.com/jamie-walsh-plumbing-service-van-carbondale.jpg",
+   "page": "https://www.jamiewalshplumbing.com/",
+   "credit": "jamiewalshplumbing.com"
+  },
+  "/service/carl-s-dumpsters-hauling-lake-ariel.html": {
+   "name": "Carl's Dumpsters & Hauling",
+   "src": "https://www.carlsdumpstersandhauling.com/media/carlsdumpstersandhauling/website/images/carlsdumpstersandhauling.7CS8igT9NENV.jpg",
+   "page": "https://www.carlsdumpstersandhauling.com/",
+   "credit": "carlsdumpstersandhauling.com"
+  },
+  "/service/locklin-s-bottled-gas-inc-hamlin.html": {
+   "name": "Locklin's Bottled Gas, Inc.",
+   "src": "https://lirp.cdn-website.com/1671e808/dms3rep/multi/opt/DSC_4864-1920w.jpg",
+   "page": "https://www.locklinsbottledgas.com/",
+   "credit": "locklinsbottledgas.com"
+  },
+  "/service/stourbridge-square-associates-honesdale.html": {
+   "name": "Stourbridge Square Associates",
+   "src": "https://static.wixstatic.com/media/23d6eb_e6aadad1fcf54e01aa64aeda3de0fe21~mv2.jpg/v1/fill/w_534,h_426,q_90,enc_avif,quality_auto/23d6eb_e6aadad1fcf54e01aa64aeda3de0fe21~mv2.jpg",
+   "page": "https://www.monarchmanage.com/stourbridge-square",
+   "credit": "monarchmanage.com"
+  },
+  "/service/clemleddy-construction-hawley.html": {
+   "name": "Clemleddy Construction",
+   "src": "https://www.clemleddy.com/data/api/media/image/7703-clemleddy-construction-website-homepage-testimonial-2.jpg",
+   "page": "https://www.clemleddy.com/",
+   "credit": "clemleddy.com"
+  },
+  "/service/d-and-d-home-builders-lake-ariel.html": {
+   "name": "D and D Home Builders",
+   "src": "https://le-cdn.hibuwebsites.com/64c3c0e92a484409963bb6f991735d39/dms3rep/multi/opt/farmhouse-ranch-gallery-02-d-and-d-homes-1920w.webp",
+   "page": "https://www.danddhomesofpa.com/",
+   "credit": "danddhomesofpa.com"
+  },
+  "/service/danson-heights-mechanical-lake-ariel.html": {
+   "name": "Danson Heights Mechanical",
+   "src": "https://dansonheights.com/wp-content/uploads/2014/08/20150502_144119-1024x576.jpg",
+   "page": "https://dansonheights.com/",
+   "credit": "dansonheights.com"
+  },
+  "/service/leeward-construction-honesdale.html": {
+   "name": "Leeward Construction",
+   "src": "https://www.leewardconstruction.com/wp-content/uploads/2025/01/615A8874-scaled.jpg",
+   "page": "https://www.leewardconstruction.com/about/",
+   "credit": "leewardconstruction.com"
+  },
+  "/service/pioneer-construction-company-inc-honesdale.html": {
+   "name": "Pioneer Construction Company Inc.",
+   "src": "https://i0.wp.com/pioneerconstruction.net/wp-content/uploads/2025/04/Pioneer-Construction-Triaxle-Trucks-Pipeline-Scranton-PA.webp?fit=768%2C432&ssl=1",
+   "page": "https://pioneerconstruction.net/",
+   "credit": "pioneerconstruction.net"
+  },
+  "/service/poconos-kanga-roof-tafton.html": {
+   "name": "Poconos Kanga Roof",
+   "src": "https://cdn.prod.website-files.com/67dbbbfb224f5cad32297ff4/67f915bef2d8f06f9659e5d1_1%20(42).webp",
+   "page": "https://abrooksconstruction.com/gallery",
+   "credit": "abrooksconstruction.com"
+  },
+  "/service/rogan-custom-construction-madison-twp.html": {
+   "name": "Rogan Custom Construction",
+   "src": "https://images.squarespace-cdn.com/content/v1/5bec4cec697a983a7e4ab7ac/1548264942003-IS3FYBI3HSSWGEF4OPJO/rogan-bathroom-1-b-v3.jpg",
+   "page": "https://rogancustomconstruction.com/",
+   "credit": "rogancustomconstruction.com"
+  },
+  "/service/shingleme-lake-ariel.html": {
+   "name": "ShingleMe",
+   "src": "https://shinglemenow.com/images/projects/shingles_(5).jpg",
+   "page": "https://shinglemenow.com/",
+   "credit": "shinglemenow.com"
+  },
+  "/service/wallenpaupack-docks-lakeville.html": {
+   "name": "Wallenpaupack Docks",
+   "src": "https://images.squarespace-cdn.com/content/v1/5361158ce4b09e1f27e9da2b/1467769743367-YIZ3VXJQW2M316X4AOUM/tumblr_mn8b8sLRb61rkz363o1_1280.jpg",
+   "page": "https://www.wallenpaupackdocks.com/",
+   "credit": "wallenpaupackdocks.com"
+  },
+  "/service/pocono-paving-lords-valley.html": {
+   "name": "Pocono Paving",
+   "src": "https://www.poconopaving.com/uploads/1/2/4/9/124939378/img-0545-2_orig.jpeg",
+   "page": "https://www.poconopaving.com/",
+   "credit": "poconopaving.com"
+  },
+  "/service/apple-creek-landscaping-texas-twp.html": {
+   "name": "Apple Creek Landscaping",
+   "src": "https://www.applecreeklandscaping.org/images/xNew_Bluestone_Patio_1.jpg.pagespeed.ic.OproFqSQHr.jpg",
+   "page": "https://www.applecreeklandscaping.org/about-apple-creek.html",
+   "credit": "applecreeklandscaping.org"
+  },
+  "/service/lawn-chores-outdoor-services-waymart.html": {
+   "name": "Lawn Chores Outdoor Services",
+   "src": "https://cdn02.webit.com/api/v1/Image/029C8FA1226ACBD9B9AC422C79C03A47/029C8FA1226ACBD9B9AC422C79C03A47.jpg?size=1920x1440",
+   "page": "https://www.lawnchoresnepa.com/our-work",
+   "credit": "lawnchoresnepa.com"
+  },
+  "/service/liveagain-landscaping-llc-lakeville.html": {
+   "name": "Liveagain Landscaping Llc",
+   "src": "https://images.squarespace-cdn.com/content/v1/61ee1d788382ed5d58fcb5c3/36e4bb9f-6845-4d85-acdb-0672bf924467/20230901_133828.jpg",
+   "page": "https://www.liveagainlandscaping.com/",
+   "credit": "liveagainlandscaping.com"
+  },
+  "/service/fdr-towing-newfoundland.html": {
+   "name": "Fdr Towing",
+   "src": "https://fdrtowing.com/wp-content/uploads/2024/03/Client-Provided_FDR-Towing-15.jpg",
+   "page": "https://fdrtowing.com/",
+   "credit": "fdrtowing.com"
+  },
+  "/service/towboatus-lake-wallenpaupack-moscow.html": {
+   "name": "TowBoatUS Lake Wallenpaupack",
+   "src": "https://www.towboatusnepa.com/s/img/emotionheader961426591.jpg?1768687991.1180.531px",
+   "page": "https://www.towboatusnepa.com/",
+   "credit": "towboatusnepa.com"
+  },
+  "/service/bugaj-fischer-pc-honesdale.html": {
+   "name": "Bugaj / Fischer, PC",
+   "src": "https://bugaj-fischer-law.com/assets/images/bugaj-fischer-attorneys-at-law.jpg",
+   "page": "https://bugaj-fischer-law.com/",
+   "credit": "bugaj-fischer-law.com"
+  },
+  "/service/ellis-law-group-honesdale-honesdale.html": {
+   "name": "Ellis Law Group Honesdale",
+   "src": "https://ellislawgrouppc.com/wp-content/uploads/2022/02/615A8179_1-scaled.jpg",
+   "page": "https://ellislawgrouppc.com/",
+   "credit": "ellislawgrouppc.com"
+  },
+  "/service/rechner-law-office-honesdale.html": {
+   "name": "Rechner Law Office",
+   "src": "https://images.squarespace-cdn.com/content/v1/648217a07af29e68613b536f/60a0cddb-f71c-4571-84cc-f878ccf9cccb/Rechner_018-Edit.jpg",
+   "page": "https://www.rechnerlawoffice.com/",
+   "credit": "rechnerlawoffice.com"
+  },
+  "/service/richard-b-henry-associates-honesdale.html": {
+   "name": "Richard B. Henry & Associates",
+   "src": "https://static.wixstatic.com/media/149279_bcf242dc3f65489aa6d5ee8be613a037~mv2.jpg/v1/crop/x_0,y_0,w_2399,h_1531/fill/w_1002,h_637,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/149279_bcf242dc3f65489aa6d5ee8be613a037~mv2.jpg",
+   "page": "https://www.richardbhenry.com/",
+   "credit": "richardbhenry.com"
+  },
+  "/service/iron-valley-real-estate-innovate-hawley.html": {
+   "name": "Iron Valley Real Estate Innovate",
+   "src": "https://assets.site-static.com/userFiles/6384/image/1-Iron-Valley-Real-Estate-Innovate.jpg",
+   "page": "https://www.geldermangroup.com/",
+   "credit": "geldermangroup.com"
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-16",
  "intro": "Lake Wallenpaupack is a century old. Before 1926 this was a creek valley of farms, mills and one small village. Here is how it became a lake, with the source for each line.",
  "fine": "Compiled from the sources linked under each line. Where they disagree, both figures are given. Something wrong or missing? Write to info@wallymap.com.",
  "eras": [
@@ -403,6 +403,80 @@
      ]
     }
    ]
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "dam-overlook",
+   "n": "Lake Wallenpaupack Dam Overlook",
+   "note": "Look out over the 1,280-foot dam that turned the Wilsonville valley into a lake in 1926.",
+   "source": "https://www.waynehistorypa.com/places/id/198",
+   "poi": "ov-fbd0b712-4c7"
+  },
+  {
+   "id": "wilsonville",
+   "n": "Former village of Wilsonville",
+   "note": "The village was moved before the valley flooded. Stone walls and foundations lie underwater off Wilsonville Recreation Area.",
+   "source": "https://www.wvia.org/news/local/2026-07-26/lake-wallenpaupack-marks-100-years-of-generating-electric-economics-and-outdoor-recreation",
+   "lat": 41.450305,
+   "lon": -75.181155
+  },
+  {
+   "id": "silk-mill",
+   "n": "Hawley Silk Mill",
+   "note": "Water powered the silk mill when it opened in Hawley in 1880.",
+   "source": "https://www.hawleysilkmill.com/about",
+   "poi": "ov-f4d7c836-9d6"
+  },
+  {
+   "id": "lock-31",
+   "n": "D&H Canal Park at Lock 31",
+   "note": "Follow the towpath past a canal lock and the Daniels Farmhouse along the Lackawaxen River.",
+   "source": "https://www.waynehistorypa.com/museums/canalparklock31",
+   "poi": "ov-046e4ef5-882"
+  },
+  {
+   "id": "silver-birches",
+   "n": "Silver Birches",
+   "note": "The Singer family’s 1904 farmhouse became a lakeside inn in the late 1920s.",
+   "source": "https://www.historichotels.org/us/hotels-resorts/silver-birches",
+   "poi": "ov-3974bad8-82a"
+  },
+  {
+   "id": "lacawac",
+   "n": "Lacawac Sanctuary",
+   "note": "The Watres family donated 341 acres in 1966. Two years later Lake Lacawac became a National Natural Landmark.",
+   "source": "https://lacawac.org/history/",
+   "poi": "lacawac-sanctuary-700750343"
+  },
+  {
+   "id": "ledgedale",
+   "n": "Ledgedale tannery site",
+   "note": "Ledgedale was once called Tannerytown. Its tannery employed about 200 people before a fire in 1892.",
+   "source": "https://www.greenedreherhs.org/learn-share/local-history/history-of-ledgedale/",
+   "lat": 41.36843,
+   "lon": -75.32013
+  },
+  {
+   "id": "glass-factory",
+   "n": "Dorflinger Factory Museum",
+   "note": "Explore the former glassworks where White Mills workers made cut glass.",
+   "source": "https://dorflingerfactorymuseum.com/",
+   "poi": "ov-791a4246-4db"
+  },
+  {
+   "id": "glass-museum",
+   "n": "Dorflinger Glass Museum",
+   "note": "See the collection of Dorflinger glass on the grounds of the wildlife sanctuary in White Mills.",
+   "source": "https://dorflinger.org/dorflinger-glass-museum/",
+   "poi": "dorflinger-glass-museum-11116297709"
+  },
+  {
+   "id": "wayne-history",
+   "n": "Wayne County Historical Society",
+   "note": "The Honesdale museum houses a full-size replica of the Stourbridge Lion locomotive.",
+   "source": "https://www.waynehistorypa.com/",
+   "poi": "ov-5ae907bf-9fc"
   }
  ]
 }

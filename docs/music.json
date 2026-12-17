@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "gigs": [
   {
    "d": "2026-12-18",
@@ -204,7 +204,7 @@
    "t24": "19",
    "what": "Monthly community jam, acoustic only; listeners welcome.",
    "cover": "Free, donations at the door.",
-   "url": "https://thecooperageproject.org/events-news/acoustic-bluegrass-jam-422-433/?occurrence=2027-01-05",
+   "url": "https://thecooperageproject.org/events-news/acoustic-bluegrass-jam-422-433-454/?occurrence=2027-01-05",
    "venue": "The Cooperage",
    "where": "1030 Main St, Honesdale",
    "lat": 41.57676,
@@ -295,6 +295,31 @@
    "lon": -75.18053
   },
   {
+   "d": "2027-01-17",
+   "act": "Erin McClelland",
+   "time": "5:30–9 pm",
+   "t24": "17",
+   "what": "On guitar at Supper Club Unplugged, a three-course winter dinner; the hours are the evening’s.",
+   "cover": "$67 per person.",
+   "venue": "The Settlers Inn",
+   "where": "4 Main Ave, Hawley",
+   "lat": 41.48154,
+   "lon": -75.18317,
+   "url": "https://www.thesettlersinn.com/things-to-do-in-hawley-pa"
+  },
+  {
+   "d": "2027-01-22",
+   "act": "Leo B.",
+   "venue": "The Dock on Wallenpaupack",
+   "where": "Silver Birches, 205 Route 507, Hawley",
+   "lat": 41.43196,
+   "lon": -75.18024,
+   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+   "time": "6–9 pm",
+   "t24": "18",
+   "what": "Fireside Live: music by the fire in the pub."
+  },
+  {
    "d": "2027-01-23",
    "act": "Andre Turan",
    "time": "4 pm",
@@ -317,6 +342,18 @@
    "where": "73 Welwood Ave, Hawley",
    "lat": 41.46572,
    "lon": -75.18053
+  },
+  {
+   "d": "2027-01-29",
+   "act": "Sean O’Flynn",
+   "venue": "The Dock on Wallenpaupack",
+   "where": "Silver Birches, 205 Route 507, Hawley",
+   "lat": 41.43196,
+   "lon": -75.18024,
+   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+   "time": "6–9 pm",
+   "t24": "18",
+   "what": "Fireside Live: music by the fire in the pub."
   },
   {
    "d": "2027-01-30",
@@ -344,22 +381,6 @@
   }
  ],
  "weekly": [
-  {
-   "dow": 6,
-   "time": "7–10 pm",
-   "t24": "19",
-   "act": "Live music every Saturday",
-   "what": "The brewery does not name the acts on its page.",
-   "venue": "Runaway Train Brewery",
-   "where": "2 Chapel St, Honesdale",
-   "lat": 41.57475,
-   "lon": -75.25806,
-   "url": "https://runawaytrainbrewery.com/events",
-   "skip": [
-    "2026-12-19",
-    "2026-12-26"
-   ]
-  },
   {
    "dow": 4,
    "time": "6:30 pm",

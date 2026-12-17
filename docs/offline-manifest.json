@@ -1,6 +1,6 @@
 {
-  "version": "074ee990b03cc782",
-  "bytes": 72316042,
+  "version": "c3a921023dbbe982",
+  "bytes": 72422922,
   "files": [
     "./",
     "404.html",
@@ -1051,8 +1051,10 @@
     "event/line-dance-night-at-runaway-train-brewery.html",
     "event/luke-s-night-of-trivia-games.html",
     "event/meet-santa-at-quick-bin-liquidation.html",
+    "event/music-bingo-at-runaway-train-brewery.html",
     "event/new-year-s-eve-bash.html",
     "event/next-stop-comedy-night.html",
+    "event/open-mic-night-at-cocoon.html",
     "event/paupack-polar-plunge.html",
     "event/pet-photos-with-the-pike-county-humane-society.html",
     "event/pick-your-own-christmas-tree.html",
@@ -1072,6 +1074,7 @@
     "event/summer-concert-series-in-central-park.html",
     "event/the-lyric-consort.html",
     "event/trail-to-trail-guided-hike.html",
+    "event/vertical-library-tasting-grenache.html",
     "event/visit-with-santa.html",
     "event/wally-ice-fest.html",
     "event/wally-lake-fest.html",

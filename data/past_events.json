@@ -417,6 +417,16 @@
   "lon": -75.25726
  },
  {
+  "n": "Music Bingo at Runaway Train Brewery",
+  "d0": "2026-12-18",
+  "time": "5–8 pm",
+  "where": "Runaway Train Brewery, 2 Chapel St, Honesdale",
+  "note": "Bingo played with songs in place of numbers.",
+  "url": "https://runawaytrainbrewery.com/events",
+  "lat": 41.57475,
+  "lon": -75.25806
+ },
+ {
   "n": "Breakfast with Santa fundraiser",
   "d0": "2026-12-19",
   "time": "10 am",
@@ -562,6 +572,16 @@
   "url": "https://lacawac.org/programs-and-events/nature-programs/"
  },
  {
+  "n": "Open Mic Night at Cocoon",
+  "d0": "2027-01-01",
+  "time": "7–9 pm",
+  "where": "Cocoon Coffeehouse & Bakery, Hawley Silk Mill, Hawley",
+  "note": "Community open mic, held on the first and third Friday of the month.",
+  "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa",
+  "lat": 41.47208,
+  "lon": -75.17249
+ },
+ {
   "n": "Paupack Polar Plunge",
   "d0": "2027-01-01",
   "time": "11 am",
@@ -576,7 +596,7 @@
   "time": "7–9 pm",
   "where": "The Cooperage Project, 1030 Main St, Honesdale",
   "note": "Free first-Tuesday jam, open to acoustic players of any level and to listeners.",
-  "url": "https://thecooperageproject.org/events-news/acoustic-bluegrass-jam-422-433/?occurrence=2027-01-05",
+  "url": "https://thecooperageproject.org/events-news/acoustic-bluegrass-jam-422-433-454/?occurrence=2027-01-05",
   "lat": 41.57515,
   "lon": -75.25726
  },
@@ -601,12 +621,31 @@
   "lon": -75.29157
  },
  {
+  "n": "Open Mic Night at Cocoon",
+  "d0": "2027-01-15",
+  "time": "7–9 pm",
+  "where": "Cocoon Coffeehouse & Bakery, Hawley Silk Mill, Hawley",
+  "note": "Community open mic, held on the first and third Friday of the month.",
+  "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa",
+  "lat": 41.47208,
+  "lon": -75.17249
+ },
+ {
   "n": "ABBA Candlelight Concert",
   "d0": "2027-01-16",
   "time": "Sittings at 4, 6 and 8 pm",
   "where": "Grace Episcopal Church, 827 Church St, Honesdale",
   "note": "An ABBA tribute concert by candlelight from Lumos Experiences. Each sitting lasts an hour and needs a ticket.",
   "url": "https://www.lumos-experiences.com/event/an-abba-candlelight-experience-in-honesdale-pa-saturday-january-16th"
+ },
+ {
+  "n": "Vertical Library Tasting: Grenache",
+  "d0": "2027-01-23",
+  "where": "Three Hammers Winery, 877 Welcome Lake Rd, Hawley",
+  "note": "Several vintages of Grenache tasted side by side; $55, or $45 for members, and reservations are required.",
+  "url": "https://threehammerswinery.com/events",
+  "lat": 41.5042,
+  "lon": -75.09093
  },
  {
   "n": "Line Dance Night at Runaway Train Brewery",
@@ -644,7 +683,8 @@
   "note": "Trail race raising funds for the Browning Beaver Meadow Sanctuary.",
   "url": "https://lacawac.org/programs-and-events/",
   "lat": 41.37928,
-  "lon": -75.29157
+  "lon": -75.29157,
+  "time": "9 am start"
  },
  {
   "n": "Cocktails for Conservation",

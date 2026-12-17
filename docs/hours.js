@@ -19,13 +19,36 @@ export function parseHours(s){
 }
 export const clock = m => { m %= 1440; const h = Math.floor(m / 60), mi = m % 60; return `${h % 12 || 12}${mi ? ':' + String(mi).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
 const lakeClock = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'});
+// Express a special closing time in the same local minutes as the weekly schedule.
+// A shift that starts today can extend into tomorrow.
+function nextClosure(closures, timestamp, day) {
+  let limit = Infinity;
+  for (const c of closures || []) {
+    const start = Date.parse(c.from);
+    if (!(start > timestamp && start - timestamp <= 49 * 3600000 && start < Date.parse(c.until))) continue;
+    const parts = Object.fromEntries(lakeClock.formatToParts(start).map(x => [x.type, x.value]));
+    const days = (DAYS.indexOf(parts.weekday.slice(0, 2)) - day + 7) % 7;
+    limit = Math.min(limit, days * 1440 + Number(parts.hour) * 60 + Number(parts.minute));
+  }
+  return limit;
+}
 export function openNow(p){                    // {open, text} or null when the hours are unknown or not understood
-  const closure=(p.closures||[]).find(c=>Date.now()>=Date.parse(c.from)&&Date.now()<Date.parse(c.until));if(closure)return {open:false,text:closure.text};
-  if(p.checked && Date.now()-Date.parse(p.checked+'T12:00:00Z')>90*86400000)return null;
+  const timestamp = Date.now();
+  const closure = p.closures?.find(c => timestamp >= Date.parse(c.from) && timestamp < Date.parse(c.until));
+  if (closure) return {open:false, text:closure.text};
+  if(p.checked && timestamp-Date.parse(p.checked+'T12:00:00Z')>90*86400000)return null;
   const h = p.facts && p.facts.find(f => f[0] === 'Hours'); const week = h && parseHours(h[1]); if (!week) return null;
-  const parts = Object.fromEntries(lakeClock.formatToParts(new Date()).map(x => [x.type, x.value]));
+  const parts = Object.fromEntries(lakeClock.formatToParts(timestamp).map(x => [x.type, x.value]));
   const d = DAYS.indexOf(parts.weekday.slice(0, 2)), now = +parts.hour * 60 + +parts.minute;
-  for (const [day, t] of [[d, now], [(d + 6) % 7, now + 1440]]) for (const [a, b] of week[day] || []) if (t >= a && t < b) return {open: true, text: b - a >= 1440 ? 'Open now · 24 hours' : `Open now · until ${clock(b)}`};
-  const later = (week[d] || []).filter(([a]) => a > now).sort((x, y) => x[0] - y[0])[0];
+  const limit = p.closures?.length ? nextClosure(p.closures, timestamp, d) : Infinity;
+  for (const [day, offset] of [[d, 0], [(d + 6) % 7, 1440]]) {
+    for (const [a, b] of week[day] || []) {
+      if (now + offset < a || now + offset >= b) continue;
+      const end = b - offset;
+      if (b - a >= 1440 && limit > end) return {open:true, text:'Open now · 24 hours'};
+      return {open:true, text:`Open now · until ${clock(Math.min(end, limit))}`};
+    }
+  }
+  const later = (week[d] || []).filter(([a]) => a > now && a < limit).sort((x, y) => x[0] - y[0])[0];
   return {open: false, text: later ? `Closed now · opens ${clock(later[0])}` : 'Closed now'};
 }

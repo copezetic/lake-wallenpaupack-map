@@ -16,6 +16,24 @@ test('open now respects local time, overnight hours, exceptions and unknown sche
   assert.equal(openNow({facts:[['Hours','24/7']]}).open,true);
 });
 
+test('opening status shortens a shift for special closures in lake time', t => {
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-24T16:45:00Z')});
+  const holiday = {from:'2026-12-24T12:00:00-05:00',until:'2026-12-27T00:00:00-05:00',text:'Closed for Christmas'};
+  const place = {facts:[['Hours','Mo-Su 09:30-17:00']],closures:[holiday]};
+  assert.equal(openNow(place).text,'Open now · until 12 pm');
+  assert.equal(openNow({...place,facts:[['Hours','24/7']]}).text,'Open now · until 12 pm');
+  assert.equal(openNow({...place,facts:[['Hours','Th 13:00-17:00']]}).text,'Closed now');
+  t.mock.timers.setTime(Date.parse('2026-12-24T17:00:00Z'));
+  assert.deepEqual(openNow(place),{open:false,text:holiday.text});
+  t.mock.timers.setTime(Date.parse('2026-12-27T16:00:00Z'));
+  assert.equal(openNow(place).text,'Open now · until 5 pm');
+  const overnight = {facts:[['Hours','Su 20:00-02:00']],closures:[{from:'2026-12-28T06:30:00Z',until:'2026-12-28T08:00:00Z',text:'Closed'}]};
+  for (const instant of ['2026-12-28T04:30:00Z','2026-12-28T05:15:00Z']) {
+    t.mock.timers.setTime(Date.parse(instant));
+    assert.equal(openNow(overnight).text,'Open now · until 1:30 am');
+  }
+});
+
 test('each profile has a unique canonical URL, map, breadcrumb, badge, embed and sitemap entry',async()=>{
   const {slugs,places}=JSON.parse(await read('profiles.json'));
   const sitemap=await read('sitemap.xml');

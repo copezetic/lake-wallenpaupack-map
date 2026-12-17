@@ -34,7 +34,8 @@
     "ov-20ff96fe-0f5": "ov-b1baa4c8-66f",
     "joe-s-quickmart-440644220": "ov-fe08e0f3-6e5",
     "ov-adef63fe-00d": "ov-73ac73b2-978",
-    "ov-f20104a7-0cd": "ov-37c54f17-b49"
+    "ov-f20104a7-0cd": "ov-37c54f17-b49",
+    "ov-29496025-18d": "ov-eff97f61-5d2"
   },
   "places": {
     "ov-471d5411-9bd": {
@@ -528,16 +529,20 @@
       ]
     },
     "boat-launch-2670938738": {
-      "checked": "2026-11-27",
+      "checked": "2026-12-16",
       "checkedNote": "Description and the details listed here checked online; not a site visit. Confirm seasonal and holiday changes.",
       "sources": [
         {
-          "name": "Official source",
+          "name": "Wilsonville Recreation and Camping Area",
+          "url": "https://www.wilsonvillecampground1.com/contact/3690931"
+        },
+        {
+          "name": "PA Fish and Boat Commission",
           "url": "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack"
         }
       ],
-      "blurb": "Wilsonville launch: a launch fee applies, waived for campers. Sewage pump-out is available for a fee.",
-      "url": "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack",
+      "blurb": "Wilsonville lists boating from the first weekend in May through the second Sunday in October. Stop at the store for a vehicle pass. Call 570-226-4382 to confirm launch access.",
+      "url": "https://www.wilsonvillecampground1.com/contact/3690931",
       "facts": {},
       "keywords": [
         "boat launch",
@@ -546,76 +551,115 @@
       ]
     },
     "wilsonville-recreation-area-campground-1236537995": {
-      "checked": "2026-11-27",
+      "checked": "2026-12-16",
       "checkedNote": "Description and the details listed here checked online; not a site visit. Confirm seasonal and holiday changes.",
       "sources": [
         {
-          "name": "Official source",
+          "name": "Wilsonville Recreation Area Campground",
+          "url": "https://www.wilsonvillecampground1.com/contact/3690931"
+        },
+        {
+          "name": "PA Fish and Boat Commission",
           "url": "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack"
         }
       ],
       "blurb": "Wilsonville is a lakeside camping and launch area. Launch fees are waived for campers; pump-out costs extra.",
-      "url": "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack",
-      "facts": {},
+      "url": "https://www.wilsonvillecampground1.com/contact/3690931",
+      "facts": {
+        "Address": "113 Ammon Drive, Hawley",
+        "Phone": "570-226-4382",
+        "Camping": "Last Sunday in April through the third Sunday in October. Stop at the store for a vehicle pass.",
+        "Reservations": "Mail reservations start January 1. Phone reservations start after April 25.",
+        "Boating": "First weekend of May through the second Sunday of October."
+      },
       "keywords": [
         "boat launch",
         "camping",
         "public access"
-      ]
+      ],
+      "zip": "18428",
+      "notice": "The campground is out of season and the gas dock is closed for winter."
     },
     "ov-fffccd88-413": {
-      "checked": "2026-11-27",
+      "checked": "2026-12-16",
       "checkedNote": "Description and the details listed here checked online; not a site visit. Confirm seasonal and holiday changes.",
       "sources": [
         {
-          "name": "Official source",
+          "name": "Caffrey Recreation Area",
+          "url": "https://caffreyrecreation.com/"
+        },
+        {
+          "name": "PA Fish and Boat Commission",
           "url": "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack"
         }
       ],
-      "blurb": "Caffrey has camping and boat access. A launch fee applies, waived for campers; pump-out costs extra.",
-      "url": "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack",
-      "facts": {},
+      "blurb": "Lakeside campsites, a boat launch and a paid pump-out station are available at Caffrey.",
+      "url": "https://caffreyrecreation.com/",
+      "facts": {
+        "Address": "431 Lakeshore Drive, Lakeville",
+        "Office": "Call before visiting in poor weather. Confirm launch and trailer fees when booking."
+      },
       "keywords": [
         "boat launch",
         "camping",
         "public access"
-      ]
+      ],
+      "zip": "18438"
     },
     "ironwood-point-recreation-area-campground-1236537363": {
-      "checked": "2026-11-27",
+      "checked": "2026-12-16",
       "checkedNote": "Description and the details listed here checked online; not a site visit. Confirm seasonal and holiday changes.",
       "sources": [
         {
-          "name": "Official source",
-          "url": "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack"
+          "name": "Ironwood Point Recreation Area Campground",
+          "url": "https://ironwoodpoint.com/contact-us/"
+        },
+        {
+          "name": "Ironwood Point Marina",
+          "url": "https://ironwoodpoint.com/things-to-do/our-marina/"
         }
       ],
       "blurb": "Ironwood Point has camping, paid boat access and an accessible fishing pier. Launch fees are waived for campers.",
-      "url": "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack",
-      "facts": {},
+      "url": "https://ironwoodpoint.com/contact-us/",
+      "facts": {
+        "Address": "155 Burns Hill Road, Greentown",
+        "Marina": "Call the office about seasonal slips and ramp access.",
+        "Pets": "Pets are not permitted."
+      },
       "keywords": [
         "boat launch",
         "camping",
         "public access"
-      ]
+      ],
+      "zip": "18426",
+      "notice": "The 2026 camping season ended October 12. Check with Ironwood Point for the next opening date."
     },
     "boat-launch-1594858525": {
-      "checked": "2026-11-27",
+      "checked": "2026-12-16",
       "checkedNote": "Description and the details listed here checked online; not a site visit. Confirm seasonal and holiday changes.",
       "sources": [
         {
-          "name": "Official source",
+          "name": "Ledgedale Recreation Area",
+          "url": "https://www.ledgedalerecreationarea.com/"
+        },
+        {
+          "name": "PA Fish and Boat Commission",
           "url": "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack"
         }
       ],
       "blurb": "Ledgedale provides boat access at the upper end of the lake. A launch fee applies, waived for campers.",
-      "url": "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack",
-      "facts": {},
+      "url": "https://www.ledgedalerecreationarea.com/",
+      "facts": {
+        "Address": "263 Ledgedale Road, Greentown",
+        "Boat slips": "Seasonal slips run from May through October. Call about the waiting list.",
+        "Ramp": "The day launch fee includes trailer parking. Spaces are first come, first served. Confirm seasonal access before towing a boat."
+      },
       "keywords": [
         "boat launch",
         "camping",
         "public access"
-      ]
+      ],
+      "zip": "18426"
     },
     "ov-5e7562bd-1ce": {
       "checked": "2026-11-27",
@@ -912,7 +956,8 @@
         "Address": "1459 Mount Cobb Road, Jefferson Township"
       },
       "zip": "18436",
-      "checked": "2026-12-16"
+      "checked": "2026-12-16",
+      "notice": "The winery and cidery have closed for the 2026 season. Check the winery’s website for reopening dates."
     },
     "ov-97cd6a86-7ef": {
       "facts": {
@@ -1867,7 +1912,26 @@
       "notice": "Confirm access before visiting. This is a distribution site."
     },
     "pines-camground-199581223": {
-      "name": "Pines Campground"
+      "name": "Pines Campground at Promised Land State Park",
+      "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/stay",
+      "facts": {
+        "Phone": "570-676-3428",
+        "Park area": "Northwestern end of Promised Land Lake. The number reaches the state park office.",
+        "Season": "Memorial Day weekend through Labor Day weekend.",
+        "Facilities": "Rustic sites without electric hookups. A paved trail connects the campground to the main beach."
+      },
+      "checked": "2026-12-16",
+      "zip": "",
+      "sources": [
+        {
+          "name": "Pennsylvania DCNR camping guide",
+          "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/stay"
+        },
+        {
+          "name": "Promised Land State Park office",
+          "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park"
+        }
+      ]
     },
     "ov-3bab3e22-d09": {
       "checked": "2026-12-16",
@@ -3494,6 +3558,595 @@
           "url": "https://www.wejoarts.com/"
         }
       ]
+    },
+    "ov-eff97f61-5d2": {
+      "url": "https://www.mansionatnoblelane.com/",
+      "name": "Akwaaba at The Mansion at Noble Lane",
+      "kind": "Bed and breakfast",
+      "facts": {
+        "Address": "37 Noble Lane, Bethany"
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "The Mansion at Noble Lane",
+          "url": "https://www.mansionatnoblelane.com/"
+        },
+        {
+          "name": "Akwaaba locations",
+          "url": "https://www.akwaaba.com/directions"
+        }
+      ]
+    },
+    "lake-wallenpaupack-gas-693341447": {
+      "url": "https://caffreyrecreation.com/contact/",
+      "name": "Caffrey Fuel Dock",
+      "kind": "Marine fuel dock",
+      "facts": {
+        "Address": "431 Lakeshore Drive, Lakeville",
+        "Phone": "570-226-4608",
+        "Location": "On the water at Caffrey Recreation Area. Call the office to confirm fuel availability before heading over."
+      },
+      "checked": "2026-12-16",
+      "zip": "18438",
+      "sources": [
+        {
+          "name": "Caffrey Recreation Area",
+          "url": "https://caffreyrecreation.com/contact/"
+        },
+        {
+          "name": "Pocono Mountains 2026 travel guide",
+          "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/poconos/TravelGuide2026_095d3cf8-faea-42f2-971a-9bb2283a0438.pdf#page=44"
+        }
+      ]
+    },
+    "ov-d7e3e1f7-053": {
+      "url": "https://www.ledgedalerecreationarea.com/5mile",
+      "kind": "Youth group campground",
+      "facts": {
+        "Address": "Lacawac Road, Lake Ariel",
+        "Reservations": "Book through Ledgedale Recreation Area. Confirm arrival instructions when reserving.",
+        "Facilities": "Two primitive sites for organized youth groups and their adult leaders. No pets."
+      },
+      "checked": "2026-12-16",
+      "zip": "18436",
+      "sources": [
+        {
+          "name": "Ledgedale Recreation Area",
+          "url": "https://www.ledgedalerecreationarea.com/5mile"
+        }
+      ]
+    },
+    "secluded-acres-campground-1236540152": {
+      "url": "https://www.secludedacrescampground.com/contact.html",
+      "facts": {
+        "Address": "150 Martys Main Street, Lake Ariel",
+        "Phone": "570-226-9959",
+        "Reservations": "Call for rates and site availability."
+      },
+      "checked": "2026-12-16",
+      "zip": "18436",
+      "sources": [
+        {
+          "name": "Secluded Acres Campground",
+          "url": "https://www.secludedacrescampground.com/contact.html"
+        },
+        {
+          "name": "Opening date",
+          "url": "https://www.secludedacrescampground.com/"
+        }
+      ],
+      "notice": "Closed for winter. Secluded Acres lists April 23, 2027 as opening day."
+    },
+    "the-lodge-at-keen-lake-7859565809": {
+      "kind": "Lodge",
+      "facts": {
+        "Address": "15 Warren Rix Drive, Waymart",
+        "Phone": "570-488-9300"
+      },
+      "checked": "2026-12-16",
+      "zip": "18472",
+      "sources": [
+        {
+          "name": "The Lodge at Keen Lake",
+          "url": "https://lodgeatkeenlake.com/"
+        }
+      ]
+    },
+    "ov-f2252cfe-04a": {
+      "url": "https://pinegrovecottages.net/",
+      "facts": {
+        "Address": "25 Milanville Road, Beach Lake",
+        "Lake access": "Beach Lake cottages with swimming and rowboats."
+      },
+      "checked": "2026-12-16",
+      "zip": "18405",
+      "sources": [
+        {
+          "name": "Pine Grove Cottages",
+          "url": "https://pinegrovecottages.net/"
+        }
+      ]
+    },
+    "ov-631bdcc9-f3e": {
+      "url": "https://willowpondresort.com/",
+      "facts": {
+        "Address": "42 Niles Pond Road, Honesdale"
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "Willow Pond contact information",
+          "url": "https://willowpondresort.com/contact"
+        }
+      ]
+    },
+    "equestrian-campground-12133140845": {
+      "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/stay",
+      "name": "Hemlock Hill Equestrian Area",
+      "facts": {
+        "Phone": "570-676-3428",
+        "Park area": "Lower Lake Campground in Promised Land State Park. Call the park office for arrival instructions.",
+        "Season": "Six equestrian sites from early May to mid-October. Each site has a stall for three or four horses."
+      },
+      "checked": "2026-12-16",
+      "zip": "",
+      "sources": [
+        {
+          "name": "Pennsylvania DCNR camping guide",
+          "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park/stay"
+        },
+        {
+          "name": "Promised Land State Park office",
+          "url": "https://www.pa.gov/agencies/dcnr/recreation/where-to-go/state-parks/find-a-park/promised-land-state-park"
+        }
+      ]
+    },
+    "beyond-bagels-7817709248": {
+      "kind": "Bagel shop",
+      "facts": {
+        "Address": "163 Ledgedale Road, Greentown",
+        "Hours": "Mo-Su 07:00-15:00",
+        "Phone": "570-582-2435"
+      },
+      "checked": "2026-12-16",
+      "zip": "18426",
+      "sources": [
+        {
+          "name": "Restaurantji directory",
+          "url": "https://www.restaurantji.com/pa/greentown/beyond-bagels-/"
+        },
+        {
+          "name": "Lake Lively",
+          "url": "https://www.lakelively.com/eat-drink"
+        }
+      ]
+    },
+    "arthur-ave-italian-deli-13507245407": {
+      "url": "https://www.arthuraveitaliandeli.com/",
+      "facts": {
+        "Address": "650 Old Willow Avenue, Suite J, Honesdale",
+        "Hours": "Mo-Sa 10:00-19:00; Su off",
+        "Phone": "570-253-6095"
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "Arthur Ave Italian Deli",
+          "url": "https://www.arthuraveitaliandeli.com/"
+        },
+        {
+          "name": "Restaurantji directory",
+          "url": "https://www.restaurantji.com/pa/honesdale/arthur-ave-italian-deli-/"
+        }
+      ]
+    },
+    "bistro-1202-14028926808": {
+      "url": "https://hotelwayne.com/fine-dining.html",
+      "kind": "American restaurant",
+      "facts": {
+        "Address": "1202 Main Street, Honesdale",
+        "Phone": "570-253-3290",
+        "Location": "Inside Hotel Wayne. Call the hotel for reservations."
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "Hotel Wayne dining",
+          "url": "https://hotelwayne.com/fine-dining.html"
+        },
+        {
+          "name": "Wayne Inn dining guide",
+          "url": "https://www.thewayneinn.com/restaurants/"
+        }
+      ]
+    },
+    "hotel-wayne-14028926806": {
+      "url": "https://hotelwayne.com/",
+      "facts": {
+        "Address": "1202 Main Street, Honesdale",
+        "Phone": "570-253-3290",
+        "Dining": "Bistro 1202 is inside the hotel."
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "Hotel Wayne",
+          "url": "https://hotelwayne.com/"
+        },
+        {
+          "name": "Hotel contact information",
+          "url": "https://hotelwayne.com/contact-us.html"
+        }
+      ]
+    },
+    "ov-0b1a14cb-c19": {
+      "url": "https://johnsitalianrestaurant.com/web/",
+      "facts": {
+        "Address": "Route 590, Hamlin",
+        "Hours": "Mo off; Tu-Su 11:00-20:30"
+      },
+      "checked": "2026-12-16",
+      "zip": "18427",
+      "sources": [
+        {
+          "name": "John’s Italian Restaurant in Hamlin",
+          "url": "https://johnsitalianrestaurant.com/web/contact/"
+        },
+        {
+          "name": "Restaurantji directory",
+          "url": "https://www.restaurantji.com/pa/hamlin/johns-italian-restaurant-/"
+        }
+      ]
+    },
+    "ov-923626b6-3ff": {
+      "url": "https://www.levelgroundscafe.com/",
+      "facts": {
+        "Address": "761 Terrace Street, Honesdale",
+        "Hours": "Mo-Tu off; We-Fr 07:30-14:00; Sa 08:00-13:00; Su off",
+        "Location": "At Grace Ridge Church."
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "Level Grounds Cafe",
+          "url": "https://www.levelgroundscafe.com/"
+        },
+        {
+          "name": "Restaurantji directory",
+          "url": "https://www.restaurantji.com/pa/honesdale/level-grounds-cafe-/"
+        }
+      ]
+    },
+    "ov-664ecdf8-e2b": {
+      "name": "Rif’s Italian Deli",
+      "kind": "Italian deli",
+      "facts": {
+        "Address": "605 Hamlin Highway, Lake Ariel",
+        "Hours": "Mo-We 10:30-16:00; Th-Sa 10:30-19:00; Su off",
+        "Phone": "570-689-0700",
+        "Second line": "570-689-1415",
+        "Location": "Next to Weis Markets on Route 590."
+      },
+      "checked": "2026-12-16",
+      "zip": "18436",
+      "sources": [
+        {
+          "name": "Rif’s Italian Deli",
+          "url": "https://rifsdeli.com/"
+        },
+        {
+          "name": "Hours and directions",
+          "url": "https://rifsdeli.com/hours-%2F-directions"
+        }
+      ]
+    },
+    "ov-717f7771-3cb": {
+      "url": "https://www.ringsidefiregrill.com/",
+      "kind": "Wood-fired grill",
+      "facts": {
+        "Address": "344 Route 507, Tafton"
+      },
+      "checked": "2026-12-16",
+      "zip": "18464",
+      "sources": [
+        {
+          "name": "Ringside Fire Grill",
+          "url": "https://www.ringsidefiregrill.com/"
+        }
+      ]
+    },
+    "ov-f249b4c7-489": {
+      "url": "https://samariospizza.com/honesdale-menu",
+      "facts": {
+        "Address": "627 Main Street, Honesdale"
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "Samario’s Honesdale menu",
+          "url": "https://samariospizza.com/honesdale-menu"
+        }
+      ]
+    },
+    "ov-26cbe39a-099": {
+      "url": "https://www.thebrewpa.com/",
+      "facts": {
+        "Address": "417 Hamlin Highway, Suite 1, Lake Ariel",
+        "Hours": "Mo-Fr 07:00-14:00; Sa-Su 08:00-14:00"
+      },
+      "checked": "2026-12-16",
+      "zip": "18436",
+      "sources": [
+        {
+          "name": "The Brew",
+          "url": "https://www.thebrewpa.com/"
+        },
+        {
+          "name": "Restaurantji directory",
+          "url": "https://www.restaurantji.com/pa/lake-ariel/the-brew-/"
+        }
+      ]
+    },
+    "ov-f360a0d1-f53": {
+      "name": "KC Pepper Bar & Grille",
+      "facts": {
+        "Address": "182 Ski Run Road, Honesdale",
+        "Location": "At Lake Wanoka Resort. Confirm kitchen hours before visiting."
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/kc-pepper-bar-grille/"
+        },
+        {
+          "name": "Restaurantji directory",
+          "url": "https://www.restaurantji.com/pa/honesdale/the-kcpepper-bar-and-grille-/"
+        }
+      ]
+    },
+    "ov-2b132d31-889": {
+      "kind": "Tavern",
+      "facts": {
+        "Address": "505 Main Street, Honesdale"
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/twisted-rail-tavern/"
+        },
+        {
+          "name": "Restaurantji directory",
+          "url": "https://www.restaurantji.com/pa/honesdale/twisted-rail-tavern-/"
+        }
+      ]
+    },
+    "ov-d366d759-4b6": {
+      "url": "https://www.theridgerestaurant.org/",
+      "name": "The Ridge Italian Grille & Bar",
+      "facts": {
+        "Address": "330 Main Avenue, Hawley",
+        "Location": "Inside Hotel Belvidere.",
+        "Hours shown": "Dine-in and takeout start at 3 pm Wednesday through Sunday. Closed Monday and Tuesday.",
+        "Holidays": "Closed Christmas Eve, Christmas Day and New Year’s Day."
+      },
+      "checked": "2026-12-16",
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "The Ridge Italian Grille & Bar",
+          "url": "https://www.theridgerestaurant.org/"
+        }
+      ]
+    },
+    "ov-3a8df47e-0cd": {
+      "url": "https://www.woodloch.com/a-la-carte-dining-options/",
+      "name": "The Overlook Restaurant",
+      "facts": {
+        "Address": "732 Woodloch Drive, Hawley",
+        "Phone": "570-685-8327",
+        "Location": "At the Clubhouse at Woodloch Springs.",
+        "Takeout": "570-685-8131",
+        "Holiday hours": "Closed December 21–25, 2026. Call for special dining times through New Year’s Eve."
+      },
+      "checked": "2026-12-16",
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "Woodloch dining and reservations",
+          "url": "https://www.woodloch.com/a-la-carte-dining-options/"
+        },
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/the-overlook-restaurant/"
+        }
+      ]
+    },
+    "ov-2a9a0979-1f2": {
+      "kind": "Tie-dye clothing and gifts",
+      "facts": {
+        "Address": "1037 Main Street, Honesdale"
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "Aura Tie-Dye",
+          "url": "https://aura-tie-dye.myshopify.com/"
+        }
+      ]
+    },
+    "ov-ea56f40e-f41": {
+      "kind": "Dog bakery and boutique",
+      "facts": {
+        "Address": "817 Main Street, Honesdale"
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/my-dog-me-barkery-and-boutique/"
+        }
+      ]
+    },
+    "hawley-public-library-417449244": {
+      "url": "https://www.hawleylibrary.org/",
+      "facts": {
+        "Address": "103 Main Avenue, Hawley",
+        "Hours": "Mo off; Tu 09:30-17:00; We 09:30-15:00; Th 09:30-17:00; Fr 09:30-15:00; Sa 09:30-13:00; Su off",
+        "Phone": "570-226-4620",
+        "Holiday hours": "Closes at noon December 24 and stays closed December 25–26, 2026."
+      },
+      "checked": "2026-12-16",
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "Hawley Public Library hours",
+          "url": "https://www.hawleylibrary.org/hours.html"
+        },
+        {
+          "name": "Library contact",
+          "url": "https://www.hawleylibrary.org/contact-us.html"
+        }
+      ],
+      "closures": [
+        {
+          "from": "2026-12-24T12:00:00-05:00",
+          "until": "2026-12-27T00:00:00-05:00",
+          "text": "Closed for Christmas"
+        }
+      ]
+    },
+    "ov-4d72a5f4-ac7": {
+      "facts": {
+        "Address": "200 Willow Avenue, Honesdale",
+        "Season": "The 2026 directory lists Saturdays from May through October. Confirm dates before visiting next season."
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "National Farmers Market Directory",
+          "url": "https://nfmd.org/pa/honesdale/1019664/"
+        }
+      ]
+    },
+    "ov-b4e541da-eae": {
+      "name": "The Shoppes at Ritter’s Farm",
+      "kind": "Seasonal farm market and gift shop",
+      "facts": {
+        "Address": "1459 Mount Cobb Road, Jefferson Township"
+      },
+      "checked": "2026-12-16",
+      "zip": "18436",
+      "sources": [
+        {
+          "name": "Visit NEPA",
+          "url": "https://www.visitnepa.org/listing/the-shoppes-at-ritters-farm/3990/"
+        },
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/the-shoppes-at-ritters-farm/"
+        }
+      ]
+    },
+    "ov-a9d15435-db1": {
+      "facts": {
+        "Address": "1459 Mount Cobb Road, Jefferson Township",
+        "Phone": null
+      },
+      "checked": "2026-12-16",
+      "zip": "18436",
+      "sources": [
+        {
+          "name": "Visit NEPA",
+          "url": "https://www.visitnepa.org/listing/the-shoppes-at-ritters-farm/3990/"
+        },
+        {
+          "name": "Ritter’s Farm Market contact page",
+          "url": "https://rittersfarmmarket.com/contact-directions/"
+        }
+      ],
+      "notice": "The Shoppes at Ritter’s Farm lists this address. We could not verify a separate market here. Confirm which store you need before traveling."
+    },
+    "ov-0f3a9147-ae3": {
+      "name": "Lake Wanoka Resort",
+      "facts": {
+        "Address": "182 Ski Run Road, Honesdale",
+        "Dining": "KC Pepper Bar & Grille is on the property."
+      },
+      "checked": "2026-12-16",
+      "zip": "18431",
+      "sources": [
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/lake-wanoka-resort/"
+        }
+      ]
+    },
+    "ov-1962107f-1a5": {
+      "kind": "Farm market",
+      "facts": {
+        "Address": "1203 Roosevelt Highway, Waymart"
+      },
+      "checked": "2026-12-16",
+      "zip": "18472",
+      "sources": [
+        {
+          "name": "Loc8NearMe directory",
+          "url": "https://www.loc8nearme.com/pennsylvania/waymart/cavages-country-farm-market/5669302/"
+        }
+      ]
+    },
+    "ov-6cec518a-717": {
+      "facts": {
+        "Address": "330 Main Avenue, Hawley",
+        "Dining": "The Ridge Italian Grille & Bar is inside the hotel."
+      },
+      "checked": "2026-12-16",
+      "zip": "18428",
+      "sources": [
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/the-hotel-belvidere/"
+        },
+        {
+          "name": "The Ridge",
+          "url": "https://www.theridgerestaurant.org/"
+        }
+      ]
+    },
+    "ov-231b179f-ee3": {
+      "name": "Vinny’s II",
+      "facts": {
+        "Address": "163 Ledgedale Road, Greentown",
+        "Phone": null
+      },
+      "checked": "2026-12-16",
+      "zip": "18426",
+      "sources": [
+        {
+          "name": "Beyond Bagels location",
+          "url": "https://www.lakelively.com/eat-drink"
+        },
+        {
+          "name": "Restaurantji directory",
+          "url": "https://www.restaurantji.com/pa/greentown/beyond-bagels-/"
+        }
+      ],
+      "notice": "Beyond Bagels lists this address. We could not confirm that Vinny’s II still serves pizza here. Check before traveling."
     }
   },
   "pageAliases": {
@@ -3511,7 +4164,8 @@
     "harvest-inn-bed-and-breakfast": "ov-e94dce04-00e",
     "1st-klas-marina-tafton": "ov-d0966c87-9bc",
     "wayne-county-fair-grounds": "wayne-county-fairgrounds-1301636507",
-    "pine-crest-marina": "ov-37c54f17-b49"
+    "pine-crest-marina": "ov-37c54f17-b49",
+    "akwaaba-bed-and-breakfast": "ov-eff97f61-5d2"
   },
   "retired": {
     "ov-af4fbac9-1c5": {

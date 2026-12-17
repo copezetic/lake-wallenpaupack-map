@@ -2,37 +2,12 @@
  "_note": "More pictures for a place's own page, on top of the one in food_photos.json / place_photos.json. Each is shown from the place's own website (never copied here), credited and linked to the page it is on. Chosen by eye from build_more_photos.py candidates: no logos, flyers, stock or manufacturer pictures, no third-party listing sites, no close pictures of children or guests. Since 2026-12-10 a public place (park, launch, overlook, museum, historic district) may also show openly licensed Wikimedia Commons photographs taken at that place, marked cc, credited with author and licence and linked to the Commons page; road-sign and passing-street pictures are not used.",
  "checked": "2026-12-16",
  "photos": {
-  "ov-29496025-18d": [
-   {
-    "name": "Akwaaba Bed and Breakfast",
-    "src": "https://www.akwaaba.com/wp-content/uploads/home-layout-left-booklyn.jpg",
-    "page": "https://www.akwaaba.com",
-    "credit": "akwaaba.com"
-   },
-   {
-    "src": "https://www.akwaaba.com/wp-content/uploads/home-layout-right-pa.jpg",
-    "page": "https://www.akwaaba.com",
-    "credit": "akwaaba.com"
-   },
+  "ov-eff97f61-5d2": [
    {
     "src": "https://www.akwaaba.com/wp-content/uploads/home-layout-left-poconos.jpg",
     "page": "https://www.akwaaba.com",
-    "credit": "akwaaba.com"
-   },
-   {
-    "src": "https://www.akwaaba.com/wp-content/uploads/home-rotation-01.jpg",
-    "page": "https://www.akwaaba.com",
-    "credit": "akwaaba.com"
-   },
-   {
-    "src": "https://www.akwaaba.com/wp-content/uploads/header-brooklyn-gallery.jpg",
-    "page": "https://www.akwaaba.com/photo-gallery-ny",
-    "credit": "akwaaba.com"
-   },
-   {
-    "src": "https://www.akwaaba.com/wp-content/uploads/slider/cache/1a19b5d1ffdc97e57b99cfa35c55f463/gallery-brooklyn-01.jpg",
-    "page": "https://www.akwaaba.com/photo-gallery-ny",
-    "credit": "akwaaba.com"
+    "credit": "akwaaba.com",
+    "name": "Akwaaba at The Mansion at Noble Lane"
    }
   ],
   "ov-3619a201-087": [

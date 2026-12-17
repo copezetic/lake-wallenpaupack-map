@@ -123,7 +123,8 @@ export function initVisitor(c) {
     const P=new URLSearchParams(location.search);
     if(P.get('show')) setTimeout(()=>showCat(P.get('show')),900);
     else if(P.get('pins')) setTimeout(()=>showPins(P.get('pins').split(',').map(id=>D.redirects[id]||id)),900);
-    if(P.get('open')){ const w=P.get('open').toLowerCase(); let n=0; const t=setInterval(()=>{ const m=[...menu.querySelectorAll('button.chip')].filter(b=>!b.hidden&&b.textContent.trim().toLowerCase().startsWith(w)), b=m.find(b=>!b.id)||(n>12?m[0]:null); if(b||++n>40)clearInterval(t); if(b)b.click(); },300); }      // chips arrive as their data loads; one without an id is the working view, so wait a little for it
+    if(P.get('open')==='communities' && !P.has('c')) setTimeout(()=>G('bComs').click(), 0);
+    else if(P.get('open') && !P.has('c')){ const w=P.get('open').toLowerCase(); let n=0; const t=setInterval(()=>{ const m=[...menu.querySelectorAll('button.chip')].filter(b=>!b.hidden&&b.textContent.trim().toLowerCase().startsWith(w)), b=m.find(b=>!b.id)||(n>12?m[0]:null); if(b||++n>40)clearInterval(t); if(b)b.click(); },300); }      // chips arrive as their data loads; one without an id is the working view, so wait a little for it
   }
   button('Browse places','explore',()=>listSheet());
   button('Show all map pins','explore',showAll);

@@ -18,6 +18,11 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
     styles = weekly.STYLES if signup else ''
     alias = DETAILS.get('pageAliases',{}).get(path[6:-5]) if path.startswith('place/') else None
     canonical = f'place/{slugs[alias]}.html' if alias in slugs else path
+    share, sw, sh = SITE+'/og.jpg?v=2', 1200, 630
+    if path.startswith('community/') or path == 'guide/communities.html':
+        styles += '<link rel="stylesheet" href="/community.css">'
+    if path.startswith('community/'):
+        share, sw, sh = ld['image'], 896, 504
     if path.startswith('service/'): styles += '<link rel="stylesheet" href="/profile.css">'
     if path in retired: styles += '<meta name="robots" content="noindex">'
     elif path != canonical: styles += f'<meta http-equiv="refresh" content="0; url=/{canonical}">'
@@ -27,7 +32,7 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
     nav = ''.join(f'<a href="/guide/{s}.html">{e(t)}</a>' for s, t in NAV)
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc[:158])}"><link rel="canonical" href="{SITE}/{canonical}">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:158])}"><meta property="og:image" content="{SITE}/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="WallyMap"><meta name="twitter:image" content="{SITE}/og.jpg?v=2"><meta property="og:url" content="{SITE}/{canonical}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:158])}"><meta property="og:image" content="{share}"><meta property="og:image:width" content="{sw}"><meta property="og:image:height" content="{sh}"><meta property="og:site_name" content="WallyMap"><meta name="twitter:image" content="{share}"><meta property="og:url" content="{SITE}/{canonical}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png">{sitenav.STYLES}
 <link rel="stylesheet" href="/directory.css">{styles}{weekly.SCRIPT}{'<script type="application/ld+json">' + json.dumps(ld).replace('</', '<\\/') + '</script>' if ld else ''}</head>
 <body>{sitenav.header(maph='/' + mapb[0], mapw=mapb[1]) if mapb else sitenav.header()}<script>{sitenav.JS}</script><main>

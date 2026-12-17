@@ -621,7 +621,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       {b: 'Marinas and docks', t: 'Every marina is here, with docks traced from aerial photographs. Tap a marina and choose “See the docks” for its layout.', go: () => at(41.439944, -75.176635, 800)},
       golf && {b: 'Closer looks', t: 'Golf courses, the animal park and the marinas open into detailed layouts. This is a golf course, with fairways, greens and numbered holes.', go: () => { c.hooks.parks[golf.id](); panel.querySelector('.x')?.click(); flyTo(golf.x, golf.z, 1500); }},
       tn('Hawley') && {b: 'Towns', t: 'Each town has its own guide to eating, shopping and staying. Look under Explore, or search for a place by name at the top.', go: () => flyTo(tn('Hawley').x, tn('Hawley').z, 2600)},
-      {b: 'Lake communities', t: 'The lake communities are named along the shore. Pick one under Communities to see it on its own.', go: () => at(41.3822, -75.2492, 1500)},
+      {b: 'Lake communities', t: 'Choose Communities to see aerial photos and find a neighborhood on the map.', go: () => at(41.3822, -75.2492, 1500)},
       {b: 'Through the seasons', t: '', go: () => { const s = sc(); if (!s.setSeason) return; season0 = s.season ? s.season() : 'summer'; const k = season0 === 'fall' ? 'winter' : 'fall'; s.setSeason(k); undo = () => s.setSeason(season0);
           card.querySelector('p').textContent = `This is the lake in ${k}. Change the season and the time of day under Conditions.`; at(41.3822, -75.2492, 1100); }},
       {b: 'Day and night', t: '', go: () => { const s = sc(); if (!s.sky) return; const dark = s.sky.dark(); s.sky.setClock(dark ? 13 : 21); undo = () => s.sky.setClock(null);
@@ -941,7 +941,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       const [px_, pz_] = toXZ(41.439944, -75.176635), [sx_, sz_] = toXZ(41.3822, -75.2492), hw = town('Hawley');
       shots = [{...intro, s: 5, t: 'The whole lake in 3D'},
         {x: px_, z: pz_, d: [1500, 620], az: [-.5, .35], pol: [.95, 1.1], s: 7, b: 'Marinas and docks', t: 'Traced from aerial photographs'},
-        {x: sx_, z: sz_, d: [1500, 800], az: [2.6, 3.3], pol: [1.0, 1.12], s: 6, b: 'Every cove and community', t: '78 lake communities by name'},
+        {x: sx_, z: sz_, d: [1500, 800], az: [2.6, 3.3], pol: [1.0, 1.12], s: 6, b: 'Every cove and community', t: `${c.COMS.length} communities by name`},
         hw && {x: hw.x, z: hw.z, d: [3400, 2300], az: [-.5, .2], pol: [.95, 1.1], s: 6, b: 'The towns around it', t: `${near(hw)} places to eat, shop and stay in Hawley`}].filter(Boolean);
     } else if (Q.get('tour') === 'promo2'){                             // ?tour=promo2&season=fall&hour=14: the second half, fall colour then night
       const sc = c.hooks.scene || {}, [nx_, nz_] = toXZ(41.4760, -75.1822);

@@ -1,0 +1,33 @@
+.community-intro,.community-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(20px,3vw,48px);margin:18px 0 24px}
+.community-intro h1{font-size:clamp(36px,4.6vw,58px);text-wrap:balance;overflow-wrap:anywhere}
+.community-back{font-weight:650;text-decoration:none;font-size:15px}
+.community-back:hover{text-decoration:underline}
+.community-loc{color:var(--mut);font-weight:550;margin:12px 0}
+.community-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.community-intro figure,.community-details figure{margin:0}
+.community-intro img,.community-details img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow)}
+.community-details img{max-height:370px;object-fit:contain}
+.community-intro figcaption,.community-details figcaption{margin-top:8px;font-size:13px;color:var(--mut)}
+.community-access,.cx{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sun);border-radius:14px;padding:14px 18px;margin:14px 0}
+.community-access a{display:inline-block;font-weight:600}
+.community-details{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin-top:38px}
+.community-details h2{margin-top:0}
+.community-details:not(:has(figure)){display:block}
+.cx{overflow-wrap:anywhere}
+.evl{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.evl li{display:grid;grid-template-columns:minmax(80px,118px) 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.evl b{color:var(--sun)}.evl small{display:block;color:var(--mut);font-size:14px}.fc .ad b{font-weight:600}
+@media(max-width:800px){
+  .community-intro,.community-details{grid-template-columns:minmax(0,1fr);margin:8px 0 18px}
+  .community-details{margin-top:30px}
+  .community-actions .btn{font-size:15px;padding:10px 13px}
+}
+#community-map-toggle{display:none}
+@media(max-width:899px){
+  #community-map-toggle{display:inline-block;background:transparent;border:none;padding:6px 0;color:var(--acc);font:600 15px system-ui;text-decoration:underline;cursor:pointer}
+  #community-map-toggle[aria-expanded=false]+#fmap{display:none}
+  #fch{flex-wrap:wrap;gap:5px}
+  #fch button{font-size:14px;padding:8px 10px}
+  .fmw:has(#community-map-toggle[aria-expanded=false]) #fcount{display:inline;margin-left:10px}
+  .fs h2{margin-top:12px}
+}

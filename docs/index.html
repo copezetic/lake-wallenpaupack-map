@@ -298,7 +298,7 @@ body.vg-open #vgTab{display:none}
 @media (prefers-reduced-motion:reduce){#vg{transition:none}}
 </style>
 <link rel="stylesheet" href="/theme.css">
-<link rel="stylesheet" href="/map-ui.css?v=2">
+<link rel="stylesheet" href="/map-ui.css?v=3">
 </head>
 <body class="far">
 <noscript><div style="max-width:640px;margin:40px auto;padding:0 16px;font:18px Georgia,serif"><h1>Lake Wallenpaupack map</h1><p>This 3D map of Lake Wallenpaupack needs JavaScript. The same places are listed in plain pages: <a href="/guide/">guides to the lake</a>, <a href="/guide/marinas.html">marinas</a>, <a href="/guide/public-access.html">public beaches and boat launches</a>, <a href="/guide/restaurants.html">restaurants</a>, <a href="/guide/places-to-stay.html">places to stay</a>, <a href="/guide/fishing.html">fishing</a>, <a href="/guide/real-estate.html">real estate market</a>.</p></div></noscript>
@@ -371,8 +371,8 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=12';
 import { initFishing } from './fishing.js?v=1';
 import { initAreas } from './areas.js?v=1';
-import { initExtras, openNow } from './extras.js?v=37';
-import { initVisitor } from './visitor.js?v=14';
+import { initExtras, openNow } from './extras.js?v=38';
+import { initVisitor } from './visitor.js?v=15';
 import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=4';
 import { initImmersive } from './immersive.js?v=4';
 
@@ -402,6 +402,15 @@ if (EMBED){ document.body.classList.add('embed'); const a = document.createEleme
 // the terrain heights travel apart from the rest, packed small, and phones take the half-detail copy: together that cuts a phone's first download by more than half
 const demFile = n => fetch(n, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
 const [D, DEMF, PATCH, DOCKS, profiles] = await Promise.all([fetch('lake-data.json', { cache: 'no-cache' }).then(r => r.json()), demFile(small ? 'dem-half.json' : 'dem-full.json'), fetch('patches.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null), fetch('docks.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null), demFile('profiles.json')]);
+// A community may have several mapped sections. Keep every ring under one searchable name.
+const communityByName = new Map();
+D.towns = D.towns.filter(t => {
+  if (t.k !== 'community' && !t.a) return true;
+  const first = communityByName.get(t.n);
+  if (!first) { communityByName.set(t.n, t); return true; }
+  if (t.a) first.a = [...(first.a || []), ...t.a];
+  return false;
+});
 if (profiles) {
   const pins = new Map(D.pois.map(p=>[p.id,p]));
   for (const p of profiles.places) pins.set(p.id,p);
@@ -1048,7 +1057,7 @@ for (const r of D.roads){
 const index = [...D.pois.map(p => ({n: p.name, kind: 'Place', p})),
   ...[...streets.values()].sort((a, b) => a.n.localeCompare(b.n)).map(s => ({n: s.n, kind: 'Street', s}))];
 for (const l of D.lakes) index.push({n: l.n, kind: 'Lake', at: [l.x, l.z, Math.max(1800, Math.sqrt(l.a) * 3.2)]});
-for (const t of D.towns) index.push({n: t.n, kind: t.k === 'island' ? 'Island' : 'Community', t, at: [t.x, t.z, t.k === 'town' || t.k === 'hamlet' ? 3400 : 1900]});
+for (const t of D.towns) index.push({n: t.n, kind: t.k === 'island' ? 'Island' : t.k === 'town' || t.k === 'hamlet' ? 'Town' : 'Community', t, at: [t.x, t.z, t.k === 'town' || t.k === 'hamlet' ? 3400 : 1900]});
 const q = document.getElementById('q'), results = document.getElementById('results'); let cur = -1, shown = [];
 function hideResults(){ results.style.display = 'none'; q.setAttribute('aria-expanded','false'); q.removeAttribute('aria-activedescendant'); cur = -1; }
 function showResults(){
@@ -1091,7 +1100,7 @@ document.addEventListener('pointerdown',e=>{if(!q.closest('.find').contains(e.ta
 /* ---------------- one community on its own ---------------- */
 // Pick a community and the rest of the map fades back: only its ground, houses, trees and places stay.
 const slugOf = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const COMS = D.towns.filter(t => t.k === 'community' || t.a).sort((a, b) => a.n.localeCompare(b.n));
+const COMS = [...communityByName.values()].sort((a, b) => a.n.localeCompare(b.n));
 const MS = small ? 1024 : 2048, mc = document.createElement('canvas'); mc.width = mc.height = MS;
 const mx = mc.getContext('2d'), maskTex = new THREE.CanvasTexture(mc); maskTex.colorSpace = mapTex.colorSpace;
 const isoG = new THREE.Group(), isoLines = new THREE.Group(); isoG.visible = false; isoG.add(isoLines); scene.add(isoG);
@@ -1110,14 +1119,15 @@ function inIso(x, z, pad = 0){
   return inside || near;
 }
 const isoChip = document.createElement('button'); isoChip.className = 'chip'; isoChip.id = 'isoChip'; isoChip.onclick = () => isolate(null); chips.prepend(isoChip);
-function isolate(t, fly = true){
+const communityCredit = '<a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA NAIP 2024 via PASDA</a>';
+function isolate(t, fly = true, query = ''){
   iso = t; isoRings = t ? areaOf(t) : null;
   for (const o of [...isoLines.children]){ isoLines.remove(o); o.geometry.dispose(); }
   for (const it of items){ it.isoOut = !!t && (it.town ? it.town !== t && it.town.in !== t.n : it.poi ? !inIso(it.poi.x, it.poi.z, 150) : false);
     if (it.town) it.el.classList.toggle('only', it.town === t); it.w = 0; }
   for (const tl of tiles) if (tl.state === 2) sleepTile(tl);                   // houses and trees are rebuilt for the new view
   isoG.visible = !!t; isoChip.style.display = t ? 'inline-flex' : 'none';
-  const u = new URL(location.href); t ? u.searchParams.set('c', slugOf(t.n)) : u.searchParams.delete('c'); history.replaceState(null, '', u);
+  const u = new URL(location.href); if (t) { u.searchParams.delete('open'); u.searchParams.set('c', slugOf(t.n)); } else u.searchParams.delete('c'); history.replaceState(null, '', u);
   if (!t){ closePanel(); return; }
   isoChip.innerHTML = `Only <b></b>&nbsp; ×`; isoChip.querySelector('b').textContent = t.n;
   const PX = x => (x - M.xmin) / (M.xmax - M.xmin) * MS, PZ = z => (z - M.zmin) / (M.zmax - M.zmin) * MS;
@@ -1138,20 +1148,48 @@ function isolate(t, fly = true){
     ln.computeLineDistances(); ln.renderOrder = 3; isoLines.add(ln);
   }
   const here = D.pois.filter(p => inIso(p.x, p.z, 150)).sort((a, b) => a.name.localeCompare(b.name));
-  const note = t.src === 'census' ? 'Outline: U.S. Census Bureau.'
-    : t.src === 'streets' ? 'The dashed outline is a rough guide drawn from the streets nearest this name. It is not a surveyed boundary.'
-    : (t.in ? `Part of ${esc(t.in)}. ` : '') + 'There is no outline for this one yet, so this shows the area around its marker on the shore.';
-  openSheet('Community', t.n, `<p>Showing only ${esc(t.n)}. The rest of the map is faded back.</p><p class="fine">${note}</p>
-    ${here.length ? `<div class="sec">Places here</div><div class="plist">${here.map(p => `<button data-poi="${p.id}">${esc(p.name)}<small>${esc(p.kind || '')}</small></button>`).join('')}</div>` : ''}
-    <button class="wide" id="isoOff">Show the whole lake</button><button class="wide" id="isoShare">Share this community</button>`);
+  const note = t.src === 'census' ? 'The outline follows the U.S. Census area.'
+    : t.src === 'streets' ? 'The dashed outline is an estimate based on nearby streets.'
+    : 'The map highlights the area around an approximate marker.';
+  const slug = slugOf(t.n);
+  openSheet('Community', t.n, `<a class="community-link" href="/community/${slug}.html">
+    <img src="/img/communities/${slug}-sm.jpg" alt="" width="352" height="198">View community guide →</a>
+    <p class="fine">Area photo · ${communityCredit}</p>
+    <button class="wide" id="allComs">← Back to communities</button>
+    <p>${note} Amenities may be private. <a href="/guide/public-access.html">Public lake access</a></p>
+    ${here.length ? `<div class="sec">Nearby places</div><div class="plist">${here.map(p => `<button data-poi="${p.id}">${esc(p.name)}<small>${esc(p.kind || '')}</small></button>`).join('')}</div>` : ''}
+    <button class="wide" id="isoOff">Show the whole lake</button><button class="wide" id="isoShare">Share this community</button>`, ['Communities','communities']);
+  document.getElementById('allComs').onclick = () => communityList(query);
   document.getElementById('isoOff').onclick = () => isolate(null);
   document.getElementById('isoShare').onclick = () => share(t.n, '?c=' + slugOf(t.n));
   if (fly) flyTo((x0 + x1) / 2, (z0 + z1) / 2, Math.max(1500, Math.hypot(x1 - x0, z1 - z0) * 1.9));
 }
-document.getElementById('bComs').onclick = () => {
-  openSheet('Around the lake', 'Communities', `<p>Pick one to see it on its own.</p><div class="clist">${COMS.map((t, i) => `<button data-com="${i}">${esc(t.n)}</button>`).join('')}</div>`);
-  panel.querySelectorAll('button[data-com]').forEach(b => b.onclick = () => isolate(COMS[+b.dataset.com]));
-};
+function communityList(query = ''){
+  if (iso) isolate(null);
+  const towns = D.towns.filter(t => t.k === 'town' && ['Hawley','Honesdale','Hamlin','Greentown','Ledgedale','Blooming Grove','Newfoundland'].includes(t.n));
+  const rows = COMS.map((t,i) => {
+    const distance = p => Math.hypot(t.x-p.x, t.z-p.z);
+    const town = towns.reduce((a,b) => distance(a) < distance(b) ? a : b);
+    return `<button data-com="${i}"><img src="/img/communities/${slugOf(t.n)}-sm.jpg" alt="" width="80" height="52" loading="lazy">
+      <span>${esc(t.n)}<small>${(distance(town)/1609.34).toFixed(1)} mi from ${esc(town.n)}</small></span></button>`;
+  });
+  openSheet('Around the lake', 'Communities', `<input id="comFind" type="search" placeholder="Community or nearby town" aria-label="Search communities by name or nearby town">
+    <div id="comCount" role="status"></div><div class="clist community-list">${rows.join('')}</div>
+    <p class="fine">Straight-line distances. Area photos from ${communityCredit}.</p>`);
+  const search = panel.querySelector('#comFind'), count = panel.querySelector('#comCount');
+  const buttons = [...panel.querySelectorAll('button[data-com]')];
+  const clean = s => s.toLowerCase().replace(/['’]/g, '').trim();
+  buttons.forEach(b => b.onclick = () => isolate(COMS[+b.dataset.com], true, search.value));
+  search.value = query;
+  search.oninput = () => {
+    const q = clean(search.value);
+    let n = 0;
+    for (const b of buttons) { b.hidden = !clean(b.textContent).includes(q); if (!b.hidden) n++; }
+    count.textContent = n ? `${n} ${n === 1 ? 'community' : 'communities'}` : 'No matches. Try another town or community.';
+  };
+  search.oninput();
+}
+document.getElementById('bComs').onclick = () => communityList();
 { const id = new URLSearchParams(location.search).get('p'), p = id && D.pois.find(p => p.id === (REDIRECTS[id] || id));
   if (!p && id && DETAILS.retired?.[id] && !EMBED) {
     const old=DETAILS.retired[id];

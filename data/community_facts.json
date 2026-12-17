@@ -89,8 +89,8 @@
   ]
  },
  "The Escape": {
-  "web": "https://theescapepoa.com/",
-  "checked": "2026-12-06",
+  "web": "https://theescapepoa.com/owner-fees",
+  "checked": "2026-12-17",
   "facts": [
    [
     "Association",
@@ -133,20 +133,8 @@
      "1955, on 546 acres bought from PP&L"
     ],
     [
-     "Size",
-     "About 1,383 lots and 490 homes"
-    ],
-    [
-     "Township",
-     "Salem Township, Wayne County"
-    ],
-    [
      "Lake access",
      "Lake rights, not lakefront: two beaches, picnic grounds, association boat slips rented yearly when available"
-    ],
-    [
-     "Amenities",
-     "Heated outdoor pool, clubhouse, fitness center, tennis, pickleball, playground, fishing pond"
     ],
     [
      "Utilities",
@@ -155,13 +143,29 @@
     [
      "Short-term rentals",
      "Allowed under the association's 2026 policy, with registration and fees"
-    ],
-    [
-     "School district",
-     "Western Wayne"
     ]
    ]
-  }
+  },
+  "web": "https://www.indianrocks.com/",
+  "checked": "2026-12-17",
+  "facts": [
+   [
+    "Location",
+    "Salem Township, Wayne County"
+   ],
+   [
+    "Size",
+    "1,383 lots and about 490 homes"
+   ],
+   [
+    "Amenities",
+    "Community beaches, pool, tennis and pickleball courts, playground, gym and clubhouse"
+   ],
+   [
+    "School district",
+    "Western Wayne"
+   ]
+  ]
  },
  "The Hideout": {
   "guides": {
@@ -182,18 +186,6 @@
      "About 2,700 acres, about 3,200 homes"
     ],
     [
-     "Gated",
-     "Yes, with 24-hour public safety"
-    ],
-    [
-     "Lakes",
-     "Roamingwood Lake (powerboats), Deerfield and Brooks lakes (no motors), and smaller ponds"
-    ],
-    [
-     "Amenities",
-     "Two beaches, two heated outdoor pools, 9-hole golf course, ski hill with tubing, tennis and pickleball, campground, lodge restaurant"
-    ],
-    [
      "Utilities",
      "Central water and sewer; over 40 miles of paved roads"
     ],
@@ -206,7 +198,23 @@
      "Western Wayne"
     ]
    ]
-  }
+  },
+  "web": "https://www.hideoutassoc.com/Amenities",
+  "checked": "2026-12-17",
+  "facts": [
+   [
+    "Community",
+    "Gated development with its own lakes in the Wallenpaupack watershed"
+   ],
+   [
+    "Main lakes",
+    "Roamingwood, Deerfield and Brooks"
+   ],
+   [
+    "Amenities",
+    "Two beaches, two heated outdoor pools, a golf course and tennis courts"
+   ]
+  ]
  },
  "Laurel Lane": {
   "guides": {
@@ -548,5 +556,59 @@
    }
   ],
   "notesChecked": "2026-12-07"
+ },
+ "Lake Wallenpaupack Estates": {
+  "web": "https://www.lwepoa.org/",
+  "checked": "2026-12-17",
+  "facts": [
+   [
+    "Location",
+    "Greentown, Pike County, near the western end of Lake Wallenpaupack"
+   ],
+   [
+    "For members",
+    "Marina with lake access, clubhouse, library and tennis court"
+   ],
+   [
+    "Community services",
+    "Central water, trash collection and snow removal on main roads"
+   ]
+  ]
+ },
+ "The Forest Lake Club": {
+  "web": "https://forestlakeclub.net/about-us",
+  "checked": "2026-12-17",
+  "facts": [
+   [
+    "Community",
+    "Private, member-owned club and residential community founded in 1882"
+   ],
+   [
+    "Lakes",
+    "Corilla Lake, Wolf Lake and Forest Lake"
+   ],
+   [
+    "Activities",
+    "Members fish, hike and paddle on club grounds"
+   ]
+  ]
+ },
+ "Rockledge": {
+  "web": "https://www.rock1and2.com/info.php?pnum=2",
+  "checked": "2026-12-17",
+  "facts": [
+   [
+    "History",
+    "Summer cottages in Lakeville formed the community in the early 1950s"
+   ],
+   [
+    "On the water",
+    "Community docks, a small craft launch and a separate swimming area with a pier"
+   ],
+   [
+    "Water supply",
+    "Two community wells and a local distribution system"
+   ]
+  ]
  }
 }

@@ -119,3 +119,16 @@ body.vg-open:has(#panel.open) #credit{max-width:calc(100vw - var(--vgw) - 480px)
   #panel .list-guide svg{display:none}
   #vg .vh:has(#vgMin) b{font-size:16px}
 }
+
+/* Community directory and selected neighborhood */
+#panel #comFind{box-sizing:border-box;width:100%;padding:11px 13px;margin:8px 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:16px}
+#panel #comCount{font-size:14px;color:var(--mut)}
+#panel .clist.community-list{grid-template-columns:minmax(0,1fr)}
+#panel .clist.community-list button{display:flex;gap:12px;align-items:center;font-size:18px;line-height:1.16;overflow-wrap:anywhere;padding:10px 0}
+#panel .clist.community-list button[hidden]{display:none}
+#panel .clist.community-list img{object-fit:cover;border-radius:9px;flex:none}
+#panel .clist.community-list small{display:block;margin-top:4px;font:400 13px/1.3 system-ui;color:var(--mut)}
+#panel .clist.community-list button:focus-visible{outline:2px solid var(--action);outline-offset:1px}
+#panel .community-link{display:block;font-weight:700;margin-top:10px}
+#panel .community-link img{display:block;width:100%;height:auto;border-radius:13px;margin-bottom:10px}
+#panel #allComs{margin-top:4px}

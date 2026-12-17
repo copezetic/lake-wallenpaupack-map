@@ -102,6 +102,7 @@ def build():
 {jump}
 <main>
 {explore()}
+<a class="lake-stories" href="/guide/discover-the-lake.html"><img src="/img/history/wilsonville.jpg" alt="" loading="lazy"><span><strong>Discover the Lake</strong>Eight stories with photos and interactive maps, from Wilsonville to the islands.</span><b aria-hidden="true">→</b></a>
 <section id="events"><div class="sh"><h2 class="calendar-title">Coming up</h2><a class="more" href="/guide/events.html">Events calendar</a></div>
 <p class="sr-only" id="evn">Upcoming events around the lake.</p><div class="strip" id="sEv"></div>
 <button id="expand" class="disclose" type="button" hidden aria-expanded="false" aria-controls="sEv">More events</button></section>

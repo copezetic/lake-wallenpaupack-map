@@ -155,7 +155,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();"""
 
 def write_nav():
-    json.dump({'menu': [{'k': k, 't': t, 'sub': sub, 'items': [[l, h] for l, h, _ in items]} for k, t, ic, sub, items in MENU]}, open('../docs/nav.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    menu = [{'k': k, 't': t, 'sub': sub, 'items': [[l, h] for l, h, _ in items]} for k, t, ic, sub, items in MENU]
+    next(m['items'] for m in menu if m['k']=='do').append(['Discover the Lake', G+'discover-the-lake.html'])
+    json.dump({'menu': menu}, open('../docs/nav.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 
 def check():
     """Every menu link must land on a page, and on a heading that exists there."""

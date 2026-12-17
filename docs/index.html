@@ -370,9 +370,10 @@ import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=12';
 import { initFishing } from './fishing.js?v=1';
+import { initAreas } from './areas.js?v=1';
 import { initExtras, openNow } from './extras.js?v=35';
-import { initVisitor } from './visitor.js?v=12';
-import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=3';
+import { initVisitor } from './visitor.js?v=13';
+import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=4';
 import { initImmersive } from './immersive.js?v=4';
 
 const EX = 2.0;            // vertical exaggeration
@@ -1061,6 +1062,7 @@ function pick(e){
   hideResults(); q.blur(); q.value = e.n;
   if (e.p) return openPlace(e.p);
   closePanel();
+  if (e.open) return e.open();
   if (e.t && (e.t.k === 'community' || e.t.a)) return isolate(e.t);
   if (e.at){ markFound(e.n, e.at[0], e.at[1]); return flyTo(e.at[0], e.at[1], e.at[2]); }
   // midpoint of the longest piece, and a zoom that takes in the whole street
@@ -1277,6 +1279,7 @@ function routeTo(p, quiet){
   if (at){ const [la, lo] = at.split(',').map(Number); watchId = -1; locBtn.classList.add('on'); gotFix(la, lo); } }
 
 initFishing({D, M, openSheet, openPlace, flyTo, esc, panel, chips});
+initAreas({D, M, openSheet, openPlace, flyTo, esc, panel, chips, addLabel, items, index, share});
 initExtras({THREE, scene, D, M, Y, openSheet, openPlace, flyTo, esc, panel, chips, items, pinEls, addLabel, place, controls, camera, say, share, CATS, hooks, terrain, canvas, COMS, EMBED, stopFly: () => { fly = null; }});
 
 /* ---------------- listing links for agents ----------------

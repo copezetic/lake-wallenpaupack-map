@@ -1,5 +1,5 @@
 import {openNow} from './hours.js';
-import {cleanTrip, parseTrip, searchEntries} from './discovery.js?v=3';
+import {cleanTrip, parseTrip, searchEntries} from './discovery.js?v=4';
 export function initVisitor(c) {
   const {D,CATS,hooks,panel,esc,openSheet,openPlace,flyTo,say,share,pinEls,getOrigin,hidden,setSearchIds,LITE} = c;
   const ids = new Set(D.pois.map(p=>p.id)), byId = new Map(D.pois.map(p=>[p.id,p]));

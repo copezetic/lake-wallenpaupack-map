@@ -132,7 +132,7 @@ NAV = [('marinas', 'Marinas'), ('public-access', 'Public beaches and boat launch
        ('places-to-stay', 'Places to stay'), ('things-to-do', 'Things to do'), ('hiking-and-outdoors', 'Hiking and outdoors'), ('winter', 'Winter: ice fishing, snowmobiling, skiing'), ('fishing', 'Fishing'), ('boating-rules', 'Boating rules'),
        ('history', 'History'), ('events', 'Events'), ('beer-wine-trail', 'Beer and wine trail')]
 if os.path.exists('../docs/market.json'): NAV += [('real-estate', 'Real estate market'), ('homes-for-sale', 'Homes for sale')]
-NAV += [('local-businesses', 'Local shops and services'), ('groceries-beer-and-liquor', 'Groceries, beer and liquor'), ('gas-prices', 'Gas prices and stations'), ('utilities-and-services', 'Utilities and services'), ('boat-rentals', 'Boat rentals and tours'), ('waterfront-dining', 'By the water'), ('communities', 'Lake communities'), ('towns', 'Towns')]
+NAV += [('local-businesses', 'Local shops and services'), ('groceries-beer-and-liquor', 'Groceries, beer and liquor'), ('gas-prices', 'Gas prices and stations'), ('utilities-and-services', 'Utilities and services'), ('boat-rentals', 'Boat rentals and tours'), ('coves-and-islands', 'Coves, islands and points'), ('waterfront-dining', 'By the water'), ('communities', 'Lake communities'), ('towns', 'Towns')]
 PARKS = {p['poi']: p for p in J('parks')['parks']}
 exec(open('profiles.py').read())
 exec(open('service_pages.py').read())
@@ -259,6 +259,11 @@ def cardguide(sl, title, desc, groups, ask, fine, boat=False, mapq='', pre='', n
       + fine + f'<script>{_FJS}</script>', mapq, **gk)
 _PFINE = '<p class="fine">A photograph on a card is shown from that place\'s own website and belongs to them; the credit names the site. Run the place and want it changed or removed? Open it on the map and choose “Claim or correct it”. Other cards show a small map of where the place is. Places and their types come from OpenStreetMap and Overture Maps.</p>'
 _marina_call()
+# the lake's own coves, islands and points (docs/lake-areas.json, also used by docs/areas.js on the map)
+_LA = J('lake-areas'); _lap = [(a, _pp('a-' + a['id'], a['n'], 'Upper end of the lake' if a['k'] == 'Upper end' else a['k'], a['lat'], a['lon'], cat='water', note=a['note'], href=f'/?area={a["id"]}', maph=f'/?area={a["id"]}', badge='<span class="ico">🏝️</span>' if a['k'] == 'Island' else '<span class="ico">🌊</span>', ph={'src': f'/img/areas/{a["id"]}.jpg', 'credit': _LA['credit']})) for a in _LA['areas']]
+cardguide('coves-and-islands', 'Coves, islands and points on Lake Wallenpaupack', "Martin's Cove, Walt's Cove, Party Cove, the four islands and the points: where each one is on Lake Wallenpaupack, what it is known for, and a picture from the air.",
+    [(s_, t_, [p for a, p in _lap if a['k'] in k_]) for s_, t_, k_ in (('coves', 'Coves', ('Cove',)), ('islands', 'Islands', ('Island',)), ('points', 'Points and the upper end', ('Point', 'Upper end')))], 'Search coves and islands',
+    f'<p class="fine">{e(_LA["fine"])} Aerial photographs: US Department of Agriculture, 2022 (public domain), brightened.</p>' + srcs(_LA), mapq='?areas=1', mapw='See them on the map', noun='spot|spots', keep=True)
 _n = len(_food)
 cardguide('restaurants', 'Restaurants and bars around Lake Wallenpaupack', f'{_n} places to eat and drink around the lake, in Hawley, Honesdale, Greentown, Lake Ariel and along Route 507 and Route 6. Search by name or food, filter by type or town, and tap a dot on the map to find a place.',
       _fg, 'Search by name or food, e.g. pizza',
@@ -367,7 +372,7 @@ exec(open('seo_more.py').read())
 exec(open('seo_answers.py').read())      # one page per search question; after seo_more because it uses the lake outline
 json.dump({'guides': NAV}, open('../docs/guides.json', 'w'), indent=0)      # the Guides menu on the map reads this
 _GE = {'marinas': '⚓', 'public-access': '🏖️', 'dock-and-dine': '🚤', 'restaurants': '🍽️', 'places-to-stay': '🛏️', 'things-to-do': '🎡', 'hiking-and-outdoors': '🥾', 'winter': '❄️', 'fishing': '🎣', 'boating-rules': '🛟', 'history': '🏛️', 'events': '🎟️', 'beer-wine-trail': '🍺',
-       'real-estate': '🏡', 'homes-for-sale': '🔑', 'groceries-beer-and-liquor': '🛒', 'gas-prices': '⛽', 'utilities-and-services': '🔧', 'boat-rentals': '⛵', 'waterfront-dining': '🌅', 'communities': '🏘️', 'towns': '📍'}
+       'real-estate': '🏡', 'homes-for-sale': '🔑', 'groceries-beer-and-liquor': '🛒', 'gas-prices': '⛽', 'utilities-and-services': '🔧', 'boat-rentals': '⛵', 'coves-and-islands': '🏝️', 'waterfront-dining': '🌅', 'communities': '🏘️', 'towns': '📍'}
 _idesc = 'Guides to Lake Wallenpaupack: where to eat, what is on, things to do, marinas, public beaches and launches, places to stay, fishing, boating rules, history and the towns around the lake.'
 page('guide/index.html', 'Guides to Lake Wallenpaupack | WallyMap', _idesc,
      hero('lake-shore', 'WallyMap', 'Guides to Lake Wallenpaupack', 'Everything on the 3D map, sorted by what you came for.', '<a class="btn" href="/">Open the 3D map</a><a class="btn ghost" href="/visit/">Visitor guide</a>')
@@ -387,5 +392,5 @@ json.dump(_new, open(_lmf, 'w'), indent=0, sort_keys=True)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod></url>\n' + f'<url><loc>{SITE}/visit/</loc><lastmod>{TODAY}</lastmod></url>\n' + ''.join(f'<url><loc>{SITE}/{u.replace("guide/index.html", "guide/")}</loc><lastmod>{_new[u][1]}</lastmod></url>\n' for u in URLS) + '</urlset>\n'
 open('../docs/sitemap.xml', 'w').write(sm); open('../docs/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 json.dump(slugs, open('../docs/place/index.json', 'w'), separators=(',', ':'))
-sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups'], service_search + [(q_, 'Quick answer', f'/guide/{s_}.html', 1) for s_, q_, g_ in ANSWERS] + [(r['n'], 'Real estate' + (' · ' + r['t'] if r.get('t') else ''), '/guide/real-estate.html#agents', 2, 'realtor real estate agent') for r in (J('realtors')['items'] if os.path.exists('../docs/realtors.json') else []) if r['k']=='agent']); sitenav.check()
+sitenav.write_nav(); _ns = sitenav.write_search(POIS, slugs, _tw, URLS, NAV, J('services')['groups'], service_search + [(a['n'], 'On the water · ' + a['k'], f'/?area={a["id"]}', 2, a['n'].replace("'", '') + ' ' + a['n'].replace("'s", '') + ' ' + a['k'].lower()) for a in _LA['areas']] + [(q_, 'Quick answer', f'/guide/{s_}.html', 1) for s_, q_, g_ in ANSWERS] + [(r['n'], 'Real estate' + (' · ' + r['t'] if r.get('t') else ''), '/guide/real-estate.html#agents', 2, 'realtor real estate agent') for r in (J('realtors')['items'] if os.path.exists('../docs/realtors.json') else []) if r['k']=='agent']); sitenav.check()
 print(len(PAGED), 'place pages', len(NAV), 'guides', len(URLS), 'urls', _ns, 'search entries')

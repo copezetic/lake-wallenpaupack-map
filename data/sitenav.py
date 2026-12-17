@@ -33,6 +33,7 @@ MENU = [
   ('All things to do', G + 'things-to-do.html', 'kids family activities attractions amusement'),
  ]),
  ('water', 'On the water', '⛵', 'Boats, beaches and fishing', [
+  ('Coves, islands and points', G + 'coves-and-islands.html', 'cove island point where to anchor swim raft party cove martins martin walts mangan'),
   ('Boat rentals and tours', G + 'boat-rentals.html', 'rent a boat pontoon jet ski kayak paddle board tour cruise'),
   ('Marinas', G + 'marinas.html', 'slip dock fuel'),
   ('Public beaches and boat launches', G + 'public-access.html', 'swim swimming beach launch ramp public access'),

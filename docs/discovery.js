@@ -1,5 +1,5 @@
 // Pure helpers shared by search, the map list, and saved trips.
-export const normalize = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+export const normalize = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’‘]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 const groups = [ ['pizza','pizzeria'], ['coffee','cafe','coffeehouse'], ['beer','brewery','brewing','brewpub'], ['wine','winery'], ['food','restaurant','dining','eat'], ['stay','hotel','lodging','lodge','inn','resort','campground'], ['boat','boating','marina','launch'], ['hike','hiking','trail'], ['gas','fuel','petrol'], ['shop','shopping','store'] ];
 export function searchable(p, cats = {}) {
   const raw = normalize([p.name, p.kind, cats[p.cat]?.label, ...(p.facts || []).flat(), ...(p.tags || []), ...(p.keywords || [])].join(' '));

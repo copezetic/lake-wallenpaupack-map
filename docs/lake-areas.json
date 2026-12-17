@@ -1,0 +1,271 @@
+{
+ "_note": "Named parts of the lake itself. Names are in public use (USGS names for the islands and Spinnler Point; fishing and boating guides for the coves); outlines of coves are not official, so each position is the middle of the water or land meant. Pictures in img/areas are crops of 2022 USDA aerial photography (public domain) from The National Map, brightened.",
+ "updated": "2026-12-16",
+ "credit": "USDA aerial, 2022",
+ "fine": "Cove names are the ones people on the lake use; they have no official outline. Most of the shoreline is private, and the islands belong to the lake's owner: follow the signs before landing. Not a chart for navigation.",
+ "sources": [
+  {
+   "n": "USGS geographic names",
+   "url": "https://www.usgs.gov/tools/geographic-names-information-system-gnis"
+  },
+  {
+   "n": "Best Fishing in America",
+   "url": "https://www.bestfishinginamerica.com/pennsylvania-lake-wallenpaupack-fishing.html"
+  },
+  {
+   "n": "A boater's guide to the lake",
+   "url": "http://spewradio.shadowstorm.com/wallenpaupack.htm"
+  },
+  {
+   "n": "PA Fish and Boat Commission",
+   "url": "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack"
+  },
+  {
+   "n": "State boating rules for the lake",
+   "url": "https://www.law.cornell.edu/regulations/pennsylvania/58-Pa-Code-SS-111-52"
+  }
+ ],
+ "areas": [
+  {
+   "id": "mangan-cove",
+   "n": "Mangan Cove",
+   "k": "Cove",
+   "lat": 41.459,
+   "lon": -75.188,
+   "d": 2090,
+   "note": "The arm beside the dam at the north-east end. The Fish and Boat Commission's free launch and its accessible fishing pier are here. Local fishing guides rate it for crappie in April and May and for channel catfish from the bank. Slow, no wake within about 600 feet of the dam.",
+   "poi": [
+    "boat-launch-1594865050"
+   ]
+  },
+  {
+   "id": "walts-cove",
+   "n": "Walt's Cove",
+   "k": "Cove",
+   "lat": 41.456,
+   "lon": -75.1992,
+   "d": 2470,
+   "note": "The long, narrow arm just west of Mangan Cove, with Walt's Landing at its head. Boaters have long picked it for skiing and tubing at the dam end of the lake.",
+   "poi": [
+    "ov-4865edc7-64f"
+   ]
+  },
+  {
+   "id": "beech-house-cove",
+   "n": "Beech House Cove",
+   "k": "Cove",
+   "lat": 41.444,
+   "lon": -75.2115,
+   "d": 2280,
+   "note": "On the west side of Shuman Point, where Beech House Creek comes in. Undeveloped woods run down one side. Fishing is not allowed in the Beech House Creek Wildlife Refuge upstream.",
+   "poi": [
+    "shuman-point-natural-area-700951121",
+    "lm-ppl-beech-house-creek-wildlife-refuge"
+   ]
+  },
+  {
+   "id": "martins-cove",
+   "n": "Martin's Cove",
+   "k": "Cove",
+   "lat": 41.4225,
+   "lon": -75.2655,
+   "d": 2850,
+   "note": "The deep arm on the north shore at Lakeville, just past Cove Haven Resort and Paradise Point. Boaters like it for anchoring out of the chop and for skiing at the lower end, so expect company on summer weekends. Fishing guides name it for bass, crappie in April and May, stripers in May, trout, and perch through the ice.",
+   "poi": []
+  },
+  {
+   "id": "goose-pond-cove",
+   "n": "Goose Pond Cove",
+   "k": "Cove",
+   "lat": 41.4088,
+   "lon": -75.2585,
+   "d": 2090,
+   "note": "A small cove on the west shore, north of Oakview, with a narrow inlet at its back. Fishing guides list it with Martin's Cove as a good area.",
+   "poi": []
+  },
+  {
+   "id": "colony-cove",
+   "n": "Colony Cove",
+   "k": "Cove",
+   "lat": 41.418,
+   "lon": -75.2085,
+   "d": 2090,
+   "note": "The broad bay on the south shore off Route 507, with 1st Klas Marina on its east side.",
+   "poi": [
+    "ov-5b9fd06d-896"
+   ],
+   "labelled": 1
+  },
+  {
+   "id": "millbrook-cove",
+   "n": "Millbrook Cove",
+   "k": "Cove",
+   "lat": 41.3865,
+   "lon": -75.2425,
+   "d": 2090,
+   "note": "A pocket on the east shore beside Route 507, across the lake from Wallenpaupack Lake Estates. The docks in it belong to the homes and community around it.",
+   "poi": [],
+   "labelled": 1
+  },
+  {
+   "id": "beechwood-cove",
+   "n": "Beechwood Cove",
+   "k": "Cove",
+   "lat": 41.3635,
+   "lon": -75.2735,
+   "d": 2470,
+   "note": "The long arm that runs south behind Ironwood Point, with homes and docks down both sides.",
+   "poi": [
+    "ironwood-point-recreation-area-campground-1236537363"
+   ],
+   "labelled": 1
+  },
+  {
+   "id": "driftwood-cove",
+   "n": "Driftwood Cove",
+   "k": "Cove",
+   "lat": 41.3768,
+   "lon": -75.308,
+   "d": 1900,
+   "note": "At the upper end of the lake by New Salem, with Driftwood Cove Marina and Sterling Marina on its shore.",
+   "poi": [
+    "ov-f8a6f73c-19d",
+    "sterling-marina-4559255840"
+   ]
+  },
+  {
+   "id": "party-cove",
+   "n": "Party Cove",
+   "k": "Cove",
+   "lat": 41.365,
+   "lon": -75.298,
+   "d": 1520,
+   "note": "The local nickname for the calm water behind Cairns Island, where boats raft up in summer. It is a no-wake zone from the island to the Pike County shore.",
+   "poi": []
+  },
+  {
+   "id": "epply-island",
+   "n": "Epply Island",
+   "k": "Island",
+   "lat": 41.4343,
+   "lon": -75.2112,
+   "d": 1710,
+   "note": "The largest of the four islands, out in the widest part of the lake off Cove Point. The water between the island and the shore is a regular spot for perch, especially through the ice.",
+   "poi": [],
+   "labelled": 1
+  },
+  {
+   "id": "kipp-island",
+   "n": "Kipp Island",
+   "k": "Island",
+   "lat": 41.3807,
+   "lon": -75.2598,
+   "d": 1710,
+   "note": "The second largest island, off the Tanglewood shore. One side has a fairly sandy landing in a half-sheltered cove; most island shores here are rock. The water around it is known for walleye in spring.",
+   "poi": [],
+   "labelled": 1
+  },
+  {
+   "id": "burns-island",
+   "n": "Burns Island",
+   "k": "Island",
+   "lat": 41.3734,
+   "lon": -75.2702,
+   "d": 1710,
+   "note": "The smallest of the four, close to the Lakeland Colony shore. When the lake is full in spring there is not much of it left. The water around it is known for bass.",
+   "poi": [],
+   "labelled": 1
+  },
+  {
+   "id": "cairns-island",
+   "n": "Cairns Island",
+   "k": "Island",
+   "lat": 41.366,
+   "lon": -75.2978,
+   "d": 1710,
+   "note": "Toward the Ledgedale end of the lake. Behind it is the no-wake water boaters call Party Cove.",
+   "poi": [],
+   "labelled": 1
+  },
+  {
+   "id": "shuman-point",
+   "n": "Shuman Point",
+   "k": "Point",
+   "lat": 41.4425,
+   "lon": -75.1985,
+   "d": 3040,
+   "note": "More than 300 acres of undeveloped woods with a loop trail of 3 to 3.5 miles and about two miles of shore to fish from.",
+   "poi": [
+    "shuman-point-natural-area-700951121"
+   ]
+  },
+  {
+   "id": "spinnler-point",
+   "n": "Spinnler Point",
+   "k": "Point",
+   "lat": 41.43,
+   "lon": -75.1953,
+   "d": 2470,
+   "note": "The rounded headland on the south side of the dam end, between The Boat Shop and Seeley's Landing. Private homes.",
+   "poi": [],
+   "labelled": 1
+  },
+  {
+   "id": "paradise-point",
+   "n": "Paradise Point",
+   "k": "Point",
+   "lat": 41.4225,
+   "lon": -75.2595,
+   "d": 2470,
+   "note": "The headland between Martin's Cove and the cove at Cove Haven Resort. Private homes.",
+   "poi": [
+    "cove-haven-resort-964210110"
+   ],
+   "more": {
+    "img": "lake-dusk",
+    "credit": "Ameer Attia, CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack_-_panoramio.jpg"
+   },
+   "labelled": 1
+  },
+  {
+   "id": "calico-point",
+   "n": "Calico Point",
+   "k": "Point",
+   "lat": 41.4175,
+   "lon": -75.2262,
+   "d": 2090,
+   "note": "A narrow point on the south shore by Whispering Pines. Fishing guides name it as a place to troll for trout. Private shoreline.",
+   "poi": []
+  },
+  {
+   "id": "ironwood-point",
+   "n": "Ironwood Point",
+   "k": "Point",
+   "lat": 41.371,
+   "lon": -75.278,
+   "d": 2280,
+   "note": "The point at the mouth of Beechwood Cove, with a public launch, a campground and an accessible fishing pier.",
+   "poi": [
+    "ironwood-point-recreation-area-campground-1236537363"
+   ]
+  },
+  {
+   "id": "wallenpaupack-creek",
+   "n": "Wallenpaupack Creek",
+   "k": "Upper end",
+   "lat": 41.368,
+   "lon": -75.3175,
+   "d": 2470,
+   "note": "The quiet top of the lake, where the creek comes in under the Ledgedale Bridge. The creek, and about 1,000 feet below the bridge, are slow, no wake. A public launch is beside the bridge.",
+   "poi": [
+    "boat-launch-1594858525"
+   ],
+   "more": {
+    "img": "lake-mist",
+    "credit": "John Brighenti, CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Misty_Morning_on_the_Wallenpaupack_(50619335426).jpg"
+   }
+  }
+ ]
+}

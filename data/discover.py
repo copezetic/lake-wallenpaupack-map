@@ -13,9 +13,11 @@ SCENES = {
 }
 
 
-def write_map(data, path):
+def write_map(data, path, regional=False):
     # Include the island rings and full shoreline. The smaller guide thumbnails omit both.
     def nearby(points):
+        if regional:
+            return any(-3600 < x < 9900 and -19500 < z < -1900 for x, z in points)
         return any(-8500 < x < 14500 and -7600 < z < 10000 for x, z in points)
     water = ''.join(path(ring, 1, True) for w in data['water'] if nearby(w['o'])
                     for ring in [w['o'], *w.get('h', [])])
@@ -23,7 +25,8 @@ def write_map(data, path):
     for r in data['roads']:
         if nearby(r['p']):
             roads['street' if r['k']=='street' else 'main'].append(path(r['p'], 2))
-    with open('../docs/discover-map.svg', 'w') as f:
+    output = 'shopping-map' if regional else 'discover-map'
+    with open(f'../docs/{output}.svg', 'w') as f:
         f.write('<svg xmlns="http://www.w3.org/2000/svg"><defs>')
         for key, lines in roads.items():
             f.write(f'<path id="{key}" fill="none" vector-effect="non-scaling-stroke" d="{"".join(lines)}"/>')
@@ -34,6 +37,7 @@ def write_map(data, path):
 
 def guide_components(covers, data, places, history, areas, credits, archive, slugs, site, path_fn):
     write_map(data, path_fn)
+    write_map(data, path_fn, regional=True)
     meta = data['meta']
     old = {item['id']: item for item in archive}
     water = {a['id']: a for a in areas['areas']}
@@ -103,25 +107,27 @@ def guide_components(covers, data, places, history, areas, credits, archive, slu
         return (f'<li data-x="{round(x)}" data-z="{round(z)}"><strong>{e(title)}</strong>'
                 f'<p>{e(note)}</p><div><a href="{href}">{action} ↗</a>{details}</div></li>')
 
-    def atlas(story, ident="story-map"):
+    def atlas(story, ident="story-map", regional=False):
+        layer = 'shopping-map' if regional else 'discover-map'
+        compare = '' if regional else '''<div class="compare"><label><input type="checkbox"> Historic map</label><span>USGS · 1928 &amp; 1935</span></div>
+<label class="fade" hidden>Today <input type="range" min="0" max="100" value="80" aria-label="Historic map opacity"> Historic</label>
+'''
         stops = ''.join(stop(k, n) for k, n in story['stops'])
         return f"""<aside class="atlas" id="{ident}" aria-labelledby="{ident}-heading">
 <h2 id="{ident}-heading">{e(story['map_title'])}</h2>
 <div class="map-tools" hidden>
 <div class="canvas" role="group" aria-label="Interactive map. Choose a numbered pin or use the list below.">
 <svg aria-hidden="true" preserveAspectRatio="none">
-<use href="/discover-map.svg#street" stroke="#c4c9b7" stroke-width="0.85"/>
-<use href="/discover-map.svg#main" stroke="#b8ac90" stroke-width="1.6"/>
-<use href="/discover-map.svg#lk" fill="#6cabb8" fill-rule="evenodd"/>
+<use href="/{layer}.svg#street" stroke="#c4c9b7" stroke-width="0.85"/>
+<use href="/{layer}.svg#main" stroke="#b8ac90" stroke-width="1.6"/>
+<use href="/{layer}.svg#lk" fill="#6cabb8" fill-rule="evenodd"/>
 <image x="{left}" y="{top}" width="{right-left}" height="{bottom-top}" preserveAspectRatio="none"/>
 </svg>
 <span class="north" aria-hidden="true">↑ N</span>
 <div class="zoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button><button>Overview</button></div>
 <span class="distance"></span>
 </div>
-<div class="compare"><label><input type="checkbox"> Historic map</label><span>USGS · 1928 &amp; 1935</span></div>
-<label class="fade" hidden>Today <input type="range" min="0" max="100" value="80" aria-label="Historic map opacity"> Historic</label>
-<div class="chooser"><button aria-label="Previous stop">‹</button><select aria-label="Choose a map stop"></select><button aria-label="Next stop">›</button></div>
+{compare}<div class="chooser"><button aria-label="Previous stop">‹</button><select aria-label="Choose a map stop"></select><button aria-label="Next stop">›</button></div>
 </div>
 <ol aria-live="polite">{stops}</ol>
 <small>Approximate locations · For orientation only<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="{SOURCES['maps'][1]}">USGS maps</a> · USGS 3DEP</small>

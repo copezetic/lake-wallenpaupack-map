@@ -1,6 +1,6 @@
 {
-  "version": "479475b31016bec9",
-  "bytes": 82091019,
+  "version": "94ca50492b6a9781",
+  "bytes": 82651152,
   "files": [
     "./",
     "404.html",
@@ -2518,6 +2518,9 @@
     "service/woody-s-fireplace-honesdale.html",
     "service-index.json",
     "services.json",
+    "shopping-map.svg",
+    "shopping.css",
+    "shopping.js",
     "sky.js",
     "sponsors.json",
     "tags.json",

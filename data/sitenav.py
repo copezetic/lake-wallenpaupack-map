@@ -22,6 +22,8 @@ MENU = [
  ('do', 'Things to do', '🎟️', 'Events, golf, hikes, museums', [
   ('This weekend', G + 'this-weekend.html', 'whats on tonight today'),
   ('Events calendar', G + 'events.html', 'festival market concert live music'),
+  ('Shopping', G + 'things-to-do.html#shopping', 'shopping local shops gifts books souvenirs Hawley Honesdale boutiques'),
+  ('Antique trail', G + 'antique-shops-near-lake-wallenpaupack.html', 'antiques vintage shops Route 6 antiquing day trip Hawley Honesdale'),
   ('Golf', G + 'things-to-do.html#golf', 'golf course tee time driving range'),
   ('Hiking and outdoors', G + 'hiking-and-outdoors.html', 'hike trail walk waterfall park'),
   ('Museums and history', G + 'things-to-do.html#museums', 'museum rainy day indoors'),

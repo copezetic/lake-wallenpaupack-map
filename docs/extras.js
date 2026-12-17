@@ -809,20 +809,49 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   /* ---------- day plans: the publisher's own picks; hidden until plans.json says approved (preview with ?plans=preview) ---------- */
   const PL = await getJSON('plans.json');
   if (PL && (PL.plans || []).length && (PL.approved || Q.get('plans') === 'preview' || PL.plans.some(p => p.id === Q.get('plan') && PL.approved))){
+    // At the scale of both towns, ordinary store labels collapse into one another.
+    // Use the same numbered, collision-aware markers as the history sheet.
+    const shopPins = (rows, back) => {
+      const select = index => {
+        const p = rows[index].p;
+        c.hooks.endLayer?.();
+        c.hooks.showCollection?.([p.id], back);
+        openPlace(p);
+      };
+      layer(rows.map(({p},i)=>({x:p.x,z:p.z,label:(i+1)+'. '+p.name})),select);
+      panel.querySelectorAll('button[data-poi]').forEach((b,i)=>b.onclick=()=>select(i));
+    };
     const planSheet = id => {
       const pl = PL.plans.find(p => p.id === id) || PL.plans[0], stops = pl.stops.map(s => ({...s, p: D.pois.find(p => p.id === s.poi)})).filter(s => s.p);
       openSheet('Day plans', pl.title, `<div class="tabs">${PL.plans.map(o => `<button data-plan="${esc(o.id)}" aria-pressed="${o === pl}">${esc(o.short || o.title)}</button>`).join('')}</div>` +
         (PL.approved ? '' : '<p class="fine" style="margin:0 0 8px">Draft for review: not shown to the public yet.</p>') + (pl.intro ? `<p>${esc(pl.intro)}</p>` : '') +
         stops.map((s, i) => `<div class="gi"><h3><button data-poi="${esc(s.p.id)}">${i + 1}. ${esc(s.p.name)}</button></h3><p>${esc(s.note || s.p.kind || '')}</p></div>`).join('') +
-        `<p class="fine">${esc(PL.fine || '')}</p><button class="wide" id="planShare">Share this plan</button><button class="wide" id="planSave">Add stops to my weekend</button>`);
-      c.hooks.showCollection?.(stops.map(s=>s.p.id),()=>planSheet(pl.id));
+        `<p class="fine">${esc(PL.fine || '')}</p><button class="wide" id="planShare">Share this plan</button><button class="wide" id="planSave">Add stops to my weekend</button>`,
+        pl.id==='antiques' ? ['Antique trail','antique-shops-near-lake-wallenpaupack'] : undefined);
+      if(pl.id==='antiques') shopPins(stops,()=>planSheet(pl.id));
+      else c.hooks.showCollection?.(stops.map(s=>s.p.id),()=>planSheet(pl.id));
       panel.querySelectorAll('button[data-plan]').forEach(b => b.onclick = () => planSheet(b.dataset.plan));
       panel.querySelector('#planSave').onclick = () => c.hooks.addStops?.(stops.map(s=>s.p.id));
       panel.querySelector('#planShare').onclick = () => share(pl.title, '?plan=' + encodeURIComponent(pl.id));
-      if (stops.length){ const x = stops.reduce((a, s) => a + s.p.x, 0) / stops.length, z = stops.reduce((a, s) => a + s.p.z, 0) / stops.length;
+      if (pl.id!=='antiques' && stops.length){ const x = stops.reduce((a, s) => a + s.p.x, 0) / stops.length, z = stops.reduce((a, s) => a + s.p.z, 0) / stops.length;
         flyTo(x, z, Math.max(3500, 2.6 * Math.max(...stops.map(s => Math.hypot(s.p.x - x, s.p.z - z))))); }
     };
     addChip('Day plans', () => planSheet());
+    const trail = PL.plans.find(p=>p.id==='antiques');
+    if (trail && PL.approved) {
+      const shopping = () => {
+        const rows = [...trail.stops,...(PL.shopping||[])].map(s=>({...s,p:D.pois.find(p=>p.id===s.poi)})).filter(s=>s.p);
+        openSheet('Things to do', 'Shopping · '+rows.length,
+          '<p>Local shops in Hawley and Honesdale. Choose a name to see it on the map.</p><button class="wide" id="browseAntiques">Follow the antique trail</button>'+
+          rows.map(({p,note},i)=>`<div class="gi"><h3><button data-poi="${esc(p.id)}">${i+1}. ${esc(p.name)}</button></h3><p>${esc(note)}</p></div>`).join(''),
+          ['Shopping','things-to-do.html#shopping']);
+        shopPins(rows, shopping);
+        panel.querySelector('#browseAntiques').onclick = () => planSheet(trail.id);
+      };
+      addChip('Shopping', shopping);
+      addChip('Antique trail', () => planSheet(trail.id));
+      if (Q.has('shopping')) shopping();
+    }
     if (Q.has('plan') || Q.get('plans') === 'preview') planSheet(Q.get('plan'));
   }
 

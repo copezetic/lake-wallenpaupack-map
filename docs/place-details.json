@@ -61,6 +61,39 @@
     "sunoco-7837509258": "mirabito-7837509259"
   },
   "places": {
+    "ov-8bc6c4fe-91d": {
+      "url": "https://www.haexchange.com/",
+      "checked": "2026-12-17",
+      "checkedNote": "Store address and website checked online. Confirm hours before visiting.",
+      "sources": [
+        {
+          "name": "Hawley Antique Exchange",
+          "url": "https://www.haexchange.com/"
+        }
+      ]
+    },
+    "ov-112ce9cc-e85": {
+      "url": "https://missellysantiques.com/",
+      "checked": "2026-12-17",
+      "checkedNote": "Store address and website checked online. Confirm hours before visiting.",
+      "sources": [
+        {
+          "name": "Miss Elly’s Antiques & Such",
+          "url": "https://missellysantiques.com/"
+        }
+      ]
+    },
+    "ov-d4b68db9-e51": {
+      "url": "https://www.acrossthetracksantiques.com/",
+      "checked": "2026-12-17",
+      "checkedNote": "Store address and website checked online. Confirm hours before visiting.",
+      "sources": [
+        {
+          "name": "Across the Tracks Antiques & More",
+          "url": "https://www.acrossthetracksantiques.com/contact/"
+        }
+      ]
+    },
     "ov-471d5411-9bd": {
       "url": null
     },

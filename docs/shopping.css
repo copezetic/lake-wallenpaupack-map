@@ -1,0 +1,28 @@
+.shopping .trip{display:grid;align-items:start;grid-template-columns:minmax(0,1.15fr) minmax(380px,1fr);gap:clamp(20px,4vw,50px);margin:32px 0}
+.shopping .atlas{grid-row:1;grid-column:2}
+.shopping .chooser{margin-top:12px}
+.trail-stops{grid-column:1;grid-row:1}
+.trail-stops h2{margin:.7em 0 0;font-size:clamp(26px,3.4vw,34px)}
+.trail-stops h2:first-child{margin-top:0}
+.trail-stops ol{list-style:none;margin:0;padding:0}
+.trail-stops li{border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:18px;padding:20px 0;font-size:14px}
+.trail-stops h3{margin:0 0 5px;font-size:clamp(21px,2vw,25px)}
+.trail-stops h3 a{color:var(--lake);text-decoration:none}
+.trail-stops h3 a:hover{text-decoration:underline}
+.trail-stops small{font-size:14px;margin:0}
+.trail-stops p{font-size:16px;margin:10px 0}
+.trail-stops .find-stop{font-weight:750}
+.trail-stops .find-stop[aria-current]{background:var(--lake);color:var(--card);padding:5px 8px;border-radius:6px}
+.store-photo{width:29%;flex-shrink:0;text-align:center}
+.store-photo img{aspect-ratio:1.12;object-fit:contain;background:var(--card);border:1px solid var(--line)}
+.store-photo a{font-size:11px;color:var(--mut);overflow-wrap:anywhere}
+.trail-note{background:var(--card);border-left:4px solid var(--sun);padding:16px}
+@media(max-width:850px){
+ .shopping .trip{display:flex;flex-direction:column;align-items:stretch;margin-top:20px}
+ .shopping .atlas{position:static}
+}
+@media(max-width:540px){
+ .trail-stops li{display:flow-root}
+ .store-photo{float:right;margin:0 0 10px 14px}
+}
+.shop-location{display:block;width:100%;background:#e4e8d8;border-radius:12px}

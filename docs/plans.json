@@ -55,6 +55,56 @@
      "note": "Glass wine.bar.kitchen overlooks the falls. Check availability before travelling."
     }
    ]
+  },
+  {
+   "id": "antiques",
+   "short": "Antique trail",
+   "title": "Antiques & vintage · Hawley to Honesdale",
+   "intro": "A WallyMap day trip. Start in Hawley, then drive Route 6 toward Honesdale. Check each shop’s hours before setting out. You can also do just one town.",
+   "stops": [
+    {
+     "poi": "ov-8bc6c4fe-91d",
+     "note": "Start on Bellemonte Avenue. Look through the dealers’ displays for colored glass and old tableware."
+    },
+    {
+     "poi": "ov-112ce9cc-e85",
+     "note": "Turn onto Church Street for a room-by-room hunt for antiques and repurposed finds. Miss Elly’s is on the PA Route 6 Artisan Trail."
+    },
+    {
+     "poi": "ov-614c8a64-acd",
+     "note": "Take a coffee break on Main Avenue and browse the vintage collection inside the café."
+    },
+    {
+     "poi": "ov-d4b68db9-e51",
+     "note": "Drive to Honesdale and start on Fourth Street. Look for old postcards of the area, vintage lamps and kitchenware among the vendor booths."
+    },
+    {
+     "poi": "ov-94a1a412-1dc",
+     "note": "Finish on Main Street with curiosities and natural history objects. Leave time for the book and gift shops nearby."
+    }
+   ]
+  }
+ ],
+ "shopping": [
+  {
+   "poi": "ov-eff6b6f8-169",
+   "note": "Lake souvenirs inside East Shore Lodging."
+  },
+  {
+   "poi": "ov-f4d7c836-9d6",
+   "note": "Explore several shops inside the historic mill."
+  },
+  {
+   "poi": "ov-012130fc-822",
+   "note": "Handcrafted candles at the Silk Mill."
+  },
+  {
+   "poi": "ov-8f646d5a-600",
+   "note": "Browse the shelves on Main Street in Honesdale."
+  },
+  {
+   "poi": "ov-a42c4998-c35",
+   "note": "Gifts, kitchen finds and clothing along Maude Alley."
   }
  ]
 }

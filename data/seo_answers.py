@@ -249,10 +249,11 @@ answer('rainy-day-at-lake-wallenpaupack', 'What can you do at Lake Wallenpaupack
      ('Are there museums near Lake Wallenpaupack?', f'{len(_mus)} on the map. Nearest the lake: {_names(_mus[:3])}.')],
     [('Things to do', '/guide/things-to-do.html'), ('Winter guide', '/guide/winter.html'), ('Events', '/guide/events.html')], 'Things to do')
 
+from shopping import trail_opening
 _ant = _kind(r'^Antique store$')
 near('antique-shops-near-lake-wallenpaupack', 'Antique shops near Lake Wallenpaupack', _ant, 'antique shop is', 'antique shops are',
      (lambda t: f'Most are in {t[0][0]} ({t[0][1]})' + (f' and {t[1][0]} ({t[1][1]}).' if len(t) > 1 else '.'))(sorted(((t, sum(1 for p in _ant if _tw(p) == t)) for t in {_tw(p) for p in _ant if _tw(p)}), key=lambda kv: -kv[1])) if any(_tw(p) for p in _ant) else '',
-     rel=[('Things to do in Hawley', '/town/hawley.html'), ('Things to do in Honesdale', '/town/honesdale.html'), ('Events', '/guide/events.html')], group='Things to do')
+     rel=[('Shopping', '/guide/things-to-do.html#shopping'), ('Things to do in Hawley', '/town/hawley.html'), ('Things to do in Honesdale', '/town/honesdale.html'), ('Events', '/guide/events.html')], group='Things to do')
 
 if _mk:
     _fm = _evd['markets']
@@ -333,6 +334,8 @@ for a in ANS:
     map_link = {'grocery-stores-near-lake-wallenpaupack':'?groceries','convenience-stores-near-lake-wallenpaupack':'?convenience'}.get(a['sl'],'')
     if a['sl'] == 'what-fish-are-in-lake-wallenpaupack':
         opening = species_header(a['q'], a['short'])
+    elif a['sl'] == 'antique-shops-near-lake-wallenpaupack':
+        opening = trail_opening(_antiques, BY, slugs, _atlas, _PH)
     else:
         opening = (hero(_gimg(a['sl']), 'Quick answer', a['q'], '', f'<a class="btn" href="/{map_link}">Open the 3D map</a><a class="btn ghost" href="/guide/answers.html">More answers</a>')
                    + f'<p class="lead">{e(a["short"])}</p>')
@@ -345,7 +348,12 @@ for a in ANS:
         f_ = h[1:].split('#')[0].split('?')[0]
         assert not f_.endswith('.html') or os.path.exists('../docs/' + f_) or any(f_ == f'guide/{o["sl"]}.html' for o in ANS), (a['sl'], h)
     GDESC[a['sl']] = a['short']
-    page(f'guide/{a["sl"]}.html', f'{a["q"]} | WallyMap', a['short'], body, ld, kick='')
+    if a['sl'] == 'antique-shops-near-lake-wallenpaupack':
+        page('guide/antique-shops-near-lake-wallenpaupack.html', 'Antique shops near Lake Wallenpaupack | Hawley to Honesdale antique trail',
+             'Plan an antiques and vintage shopping trip from Hawley to Honesdale with five stops, an interactive map, directions and a directory of antique shops.', body, ld,
+             kick='', mapb=('?plan=antiques','Trail in 3D'))
+    else:
+        page(f'guide/{a["sl"]}.html', f'{a["q"]} | WallyMap', a['short'], body, ld, kick='')
 ANSWERS = [(a['sl'], a['q'], a['group']) for a in ANS]
 def answers_block(h='Quick answers'):
     return f'<h2 id="answers">{e(h)}</h2>' + ''.join(f'<p class="snl"><b style="margin-right:6px">{e(g)}</b>' + ''.join(f'<a href="/guide/{s}.html">{e(q)}</a>' for s, q, gg in ANSWERS if gg == g) + '</p>' for g in _AG if any(gg == g for s, q, gg in ANSWERS))

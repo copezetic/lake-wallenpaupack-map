@@ -85,7 +85,7 @@ export function initVisitor(c) {
   function move(b){
     if(b.dataset.grouped) return; b.dataset.grouped='true';
     const label=b.textContent.trim(); const group = b.dataset.menu || (/^(Traffic|Weather|\d+°|Conditions|Forecast)/.test(label)|| b.title==='Weather at the lake' ? 'conditions' : /^(Ride|Sound|Time & season|About)$/.test(label) ? 'experience'
-      : b.id==='bEvents'||/^(Live music|Day plans|Trails|History|Towns|Take the tour)/.test(label) ? 'do' : /^Beer & wine trail/.test(label) ? 'eat' : b.id==='bFish'||/^(Boating|Public access|Fishing)/.test(label) ? 'water' : b.id==='bComs' ? 'stay'
+      : b.id==='bEvents'||/^(Live music|Day plans|Shopping$|Antique trail|Trails|History|Towns|Take the tour)/.test(label) ? 'do' : /^Beer & wine trail/.test(label) ? 'eat' : b.id==='bFish'||/^(Boating|Public access|Fishing)/.test(label) ? 'water' : b.id==='bComs' ? 'stay'
       : /^(Grocery stores|Convenience stores|Farm & specialty|Beer, wine|Gas prices|Utilities|Essentials|Getting here)/.test(label) ? 'stock' : /^(Market|Homes for sale|Open houses)/.test(label) ? 'homes'
       : !b.classList.contains('sky')&&b.hasAttribute('aria-pressed') ? 'cats' : 'explore');
     b.classList.replace('hbtn','chip'); if(label==='Market') b.textContent='Real estate market'; if(b.id==='bEvents') b.textContent='Events calendar';

@@ -35,6 +35,10 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
         share, sw, sh = SITE+'/img/history/wilsonville.jpg', 1280, 816
     if path in ('guide/fishing.html', 'guide/what-fish-are-in-lake-wallenpaupack.html'):
         styles += '<link rel="stylesheet" href="/angler.css">'
+    if path == 'guide/things-to-do.html':
+        styles += '<script defer src="/shopping.js"></script>'
+    if path == 'guide/antique-shops-near-lake-wallenpaupack.html':
+        styles += '<link rel="stylesheet" href="/discover.css"><link rel="stylesheet" href="/shopping.css"><script defer src="/discover.js"></script>'
     if path in story_covers:
         share, sw, sh = story_covers[path]
         styles += '<link rel="stylesheet" href="/discover.css"><script defer src="/discover.js"></script>'
@@ -272,6 +276,7 @@ def cardguide(sl, title, desc, groups, ask, fine, boat=False, mapq='', pre='', n
     for i, g in enumerate(groups): _GC.setdefault(g[0], _PAL[i % len(_PAL)])
     for p in allp:
         if _tw(p): tw[_tw(p)] = tw.get(_tw(p), 0) + 1
+    shopping_tip = '<p class="snl"><a href="/guide/antique-shops-near-lake-wallenpaupack.html">Follow the antique trail →</a><a href="/?shopping">See shops in 3D</a></p>'
     guide(sl, title, desc, pre +
       f'<div class="ff"><input type="search" id="fq" placeholder="{e(ask)}" aria-label="Search"><select id="ft" aria-label="Town"{"" if len(tw) > 1 else " hidden"}><option value="">All towns</option>'
       + ''.join(f'<option value="{e(t)}">{e(t)} · {c}</option>' for t, c in sorted(tw.items(), key=lambda kv: (-kv[1], kv[0]))) + '</select><button type="button" id="fnear">Nearest to me</button></div>'
@@ -281,7 +286,7 @@ def cardguide(sl, title, desc, groups, ask, fine, boat=False, mapq='', pre='', n
       + ''.join(f'<text x="{t["x"]:.0f}" y="{t["z"] - _VW / 60:.0f}">{e(t["n"])}</text>' for t in _TL)
       + '<g id="fd">' + ''.join(f'<circle data-id="{e(p["id"])}" data-n="{e(p["name"])}" cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="{_VW / 130:.0f}" fill="{_GC[s]}"><title>{e(p["name"])}</title></circle>' for s, t, l in groups for p in l if p.get('x') is not None) + '</g></svg>'
       f'<p id="fcount" data-w="{e(noun)}" aria-live="polite"></p><small><span id="ftip"></span></small> <button type="button" id="fx" hidden style="font:inherit;font-size:15px;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:0">Clear filters</button></div><div>'
-      + ''.join(f'<section class="fs" data-g="{s}"><h2 id="{s}">{e(t)} · <span>{len(l)}</span></h2><ul class="fg">{"".join(_card(p, s, notes.get(p["id"], "")) for p in (l if keep else sorted(l, key=lambda p: p["id"] not in _PH)))}</ul></section>' for s, t, l in groups) + '</div></div>'
+      + ''.join(f'<section class="fs" data-g="{s}"><h2 id="{s}">{e(t)} · <span>{len(l)}</span></h2>{shopping_tip if sl == 'things-to-do' and s == 'shopping' else ''}<ul class="fg">{"".join(_card(p, s, notes.get(p["id"], "")) for p in (l if keep else sorted(l, key=lambda p: p["id"] not in _PH)))}</ul></section>' for s, t, l in groups) + '</div></div>'
       + fine + f'<script>{_FJS}</script>', mapq, **gk)
 _PFINE = '<p class="fine">A photograph on a card is shown from that place\'s own website and belongs to them; the credit names the site. Run the place and want it changed or removed? Open it on the map and choose “Claim or correct it”. Other cards show a small map of where the place is. Places and their types come from OpenStreetMap and Overture Maps.</p>'
 _marina_call()
@@ -312,9 +317,25 @@ _TDG += [('camps','Summer camps and group retreats',r'^(Summer camp|Scout camp|G
          ('communities','Private communities',r'^Private (camping )?community$')]
 _tdp = [p for p in cat('nature') + [p for p in POIS if p['cat'] != 'nature' and re.search(r'Ski resort', p.get('kind', ''))] if 'Tanglwood' not in p['name']]  # Tanglwood: no site of its own and not confirmed as operating
 _tdw = re.compile(r'Golf|Amusement|Zoo|Fairground|Picnic|Stable')
-cardguide('things-to-do', 'Things to do around Lake Wallenpaupack', ('Museums, galleries, music, winter sports, parks and farms around the lake, with the cold-season choices first.' if _COLDNOW else 'Parks, golf courses, museums, galleries, farms and historic sites around the lake.') + ' Search by name, filter by type or town, and tap a dot on the map.',
-    _bykind(_tdp, [(s_, t_, r_) for s_, t_, r_ in _TDG]), 'Search things to do', _PFINE, keep=False, pre='<p><a class="btn" href="/guide/winter.html">❄️ Winter: Winterfest, the Santa train, axe throwing, golf simulators, ice fishing and skiing</a></p>' if _COLDNOW else '',
-    notes={p['id']: 'Mainly a warm-weather outing. Check that it is open before going.' for p in _tdp if _COLDNOW and (_tdw.search(p.get('kind', '')) or (p.get('kind') == 'Farm' and not re.search(r'Maple|Tree', p['name'])))})
+_plans = J('plans')
+_antiques = next(p for p in _plans['plans'] if p['id']=='antiques')
+_shop_notes = {s['poi']:s['note'] for s in _antiques['stops'] + _plans['shopping']}
+_shopping = [BY[pid] for pid in _shop_notes]
+_tdp = [p for p in _tdp if p['id'] not in _shop_notes]
+_tdgroups = _bykind(_tdp, _TDG)
+# Assign the existing palette before inserting the shopping filter. The business directory
+# uses this same fragment for shopping centers and keeps its own color.
+for _i, _g in enumerate(g for g in _tdgroups if g[2]):
+    _GC.setdefault(_g[0], _PAL[_i % len(_PAL)])
+_GC['shopping'] = '#a44421'
+_tdgroups.insert(1, ('shopping', 'Shopping', _shopping))
+_shoplinks = ('<p class="snl"><a href="#shopping">Shopping</a>'
+              '<a href="/guide/antique-shops-near-lake-wallenpaupack.html">Antique trail · Hawley to Honesdale →</a>'
+              '<a href="/?shopping">Shopping in 3D</a><a href="/guide/local-businesses.html">Full business directory</a></p>')
+cardguide('things-to-do', 'Things to do around Lake Wallenpaupack', ('Shopping, antiques, museums, galleries, music, winter sports, parks and farms around the lake.' if _COLDNOW else 'Shopping, antiques, golf, parks, museums, galleries, farms and historic sites around the lake.') + ' Search by name, filter by type or town, and tap a dot on the map.',
+    _tdgroups, 'Search things to do', _PFINE, keep=False, pre=_shoplinks + ('<p><a class="btn" href="/guide/winter.html">❄️ Winter: Winterfest, the Santa train, axe throwing, golf simulators, ice fishing and skiing</a></p>' if _COLDNOW else ''),
+    notes=_shop_notes | {p['id']: 'Mainly a warm-weather outing. Check that it is open before going.' for p in _tdp if _COLDNOW and (_tdw.search(p.get('kind', '')) or (p.get('kind') == 'Farm' and not re.search(r'Maple|Tree', p['name'])))})
+del _GC['shopping']
 d = J('winter')
 def _wc(it, gi, ii, ic):
     q = BY.get(it.get('poi')); la, lo = (q['dlat'], q['dlon']) if q else (it.get('lat'), it.get('lon'))
@@ -481,7 +502,7 @@ cardguide('local-businesses','Local shops and services near Lake Wallenpaupack',
           'Search local businesses by name, town or type. Get directions, check listed hours or call ahead.',
           shop_groups,'Search shops and services',
           '<p><a href="/guide/utilities-and-services.html">More utilities and trades</a></p>')
-from discover import build_discover, guide_components
+from discover import build_discover, guide_components, masthead
 from angler import fishing_guide, survey, species_header
 _photo_html, _atlas = guide_components(story_covers, D, BY, HS, _LA, _CRD, _archive, slugs, SITE, _pth)
 GDESC['fishing'], fish_search = fishing_guide(page, J('fishing'), _photo_html, _atlas, sections, srcs, SITE)
@@ -505,7 +526,9 @@ for f in glob.glob('../docs/service/*.html') + glob.glob('../docs/place/*.html')
 # lastmod only moves when a page's own content does: a site that claims every page changed every day is not believed
 _lmf = 'lastmod.json'; _lm = json.load(open(_lmf)) if os.path.exists(_lmf) else {}; _new = {}
 for u in URLS:
-    _h = format(zlib.crc32(re.sub(r'(Page (?:built|refreshed)|checked) \d{4}-\d\d-\d\d|\?v=\d+', '', open('../docs/' + u).read()).encode()), '08x')
+    # Shared menu edits alone don't change the date of every article or business.
+    _content = re.sub(r'<header class="bar">.*?</header>|<nav class="sf".*?</nav>', '', open('../docs/' + u).read(), flags=re.S)
+    _h = format(zlib.crc32(re.sub(r'(Page (?:built|refreshed)|checked) \d{4}-\d\d-\d\d|\?v=\d+', '', _content).encode()), '08x')
     _new[u] = _lm[u] if u in _lm and _lm[u][0] == _h else [_h, TODAY]
 json.dump(_new, open(_lmf, 'w'), indent=0, sort_keys=True)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + f'<url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod></url>\n' + f'<url><loc>{SITE}/visit/</loc><lastmod>{TODAY}</lastmod></url>\n' + ''.join(f'<url><loc>{SITE}/{u.replace("guide/index.html", "guide/")}</loc><lastmod>{_new[u][1]}</lastmod></url>\n' for u in URLS) + '</urlset>\n'

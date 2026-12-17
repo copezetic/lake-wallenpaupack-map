@@ -22,7 +22,7 @@ function storyMap(atlas) {
     link.onclick = event => {
       event.preventDefault();
       choose(i);
-      atlas.scrollIntoView({block:'nearest'});
+      atlas.scrollIntoView({block:'center'});
       select.focus({preventScroll:true});
     };
   });
@@ -119,19 +119,21 @@ function storyMap(atlas) {
     render();
   };
   canvas.onlostpointercapture = () => { drag = null; };
-  historic.onerror = () => {
-    toggle.checked = false;
-    toggle.disabled = fade.hidden = true;
-    find('.compare span').textContent = 'Map unavailable';
-  };
-  opacity.oninput = () => historic.style.opacity = toggle.checked ? opacity.value / 100 : 0;
-  toggle.onchange = () => {
-    fade.hidden = !toggle.checked;
-    if (toggle.checked && !historic.hasAttribute('href')) historic.setAttribute('href','/historic.jpg');
-    opacity.oninput();
-  };
+  if (toggle) {
+    historic.onerror = () => {
+      toggle.checked = false;
+      toggle.disabled = fade.hidden = true;
+      find('.compare span').textContent = 'Map unavailable';
+    };
+    opacity.oninput = () => historic.style.opacity = toggle.checked ? opacity.value / 100 : 0;
+    toggle.onchange = () => {
+      fade.hidden = !toggle.checked;
+      if (toggle.checked && !historic.hasAttribute('href')) historic.setAttribute('href','/historic.jpg');
+      opacity.oninput();
+    };
+  }
   tools.hidden = false;
-  toggle.onchange();
+  toggle?.onchange();
   choose(0, false);
   overview();
   new ResizeObserver(overview).observe(canvas);

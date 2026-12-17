@@ -205,7 +205,7 @@ near('ice-cream-near-lake-wallenpaupack', 'Ice cream near Lake Wallenpaupack', _
      rel=[('Ice cream and sweets', '/guide/restaurants.html#sweets'), ('All restaurants and bars', '/guide/restaurants.html'), ('Things to do', '/guide/things-to-do.html')])
 
 _ws = _kind(r'^Wine and spirits store$'); _bd = _kind(r'^Beer distributor$')
-_liq = 'In Pennsylvania, liquor is sold at state Fine Wine & Good Spirits stores and cases of beer at beer distributors.'; assert _liq in GDESC['groceries-beer-and-liquor']
+_liq = 'In Pennsylvania, liquor is sold at state Fine Wine & Good Spirits stores and cases of beer at beer distributors.'
 if _ws and _bd:
     _w1 = _bysh(_ws)[0]; _b1 = _bysh(_bd)[0]
     answer('liquor-stores-near-lake-wallenpaupack', 'Liquor stores and beer distributors near Lake Wallenpaupack',
@@ -217,10 +217,12 @@ if _ws and _bd:
          ('Why can\'t you buy liquor at the grocery store?', _liq)],
         [('Groceries, beer and liquor', '/guide/groceries-beer-and-liquor.html'), ('Beer and wine trail', '/guide/beer-wine-trail.html'), ('Grocery stores', '/guide/grocery-stores-near-lake-wallenpaupack.html')], 'Stock up')
 
-_g24 = [i for g in _ess['groups'] if g['t'] == 'Groceries' for i in g['items'] if i.get('h') == 'Open 24 hours' and i.get('a')]
 near('grocery-stores-near-lake-wallenpaupack', 'Grocery stores near Lake Wallenpaupack', _kind(r'^Grocery store$'), 'grocery store is', 'grocery stores are',
-     faq=[('Is there a grocery store open 24 hours?', '; '.join(f'{i["n"]}, {i["a"]}, is listed as open 24 hours' for i in _g24) + '.')] if _g24 else [],
-     rel=[('Groceries, beer and liquor', '/guide/groceries-beer-and-liquor.html'), ('Liquor stores and beer', '/guide/liquor-stores-near-lake-wallenpaupack.html'), ('Farmers markets', '/guide/farmers-markets-near-lake-wallenpaupack.html')], group='Stock up')
+     lead='These markets carry fresh food and pantry staples for a full grocery run.',
+     rel=[('Convenience stores', '/guide/convenience-stores-near-lake-wallenpaupack.html'), ('Groceries, beer and liquor', '/guide/groceries-beer-and-liquor.html'), ('Farmers markets', '/guide/farmers-markets-near-lake-wallenpaupack.html')], group='Stock up')
+near('convenience-stores-near-lake-wallenpaupack', 'Convenience stores near Lake Wallenpaupack', _kind(r'^Convenience store$'), 'convenience store is', 'convenience stores are',
+     lead='Look here for snacks, drinks and everyday basics, including shops at gas stations.',
+     rel=[('Grocery stores', '/guide/grocery-stores-near-lake-wallenpaupack.html'), ('Gas stations and prices', '/guide/gas-prices.html'), ('All stores', '/guide/groceries-beer-and-liquor.html')], group='Stock up')
 
 _camp = [p for p in cat('stay') if re.search(r'Camp|RV', p['kind'])]
 _rec = [i['n'] for i in _ls['items'] if 'campground' in i['note'].lower()]; assert len(_rec) == 4
@@ -328,7 +330,8 @@ _ACSS = '<style>.qa{background:var(--card);border:1px solid var(--line);border-r
 for a in ANS:
     faq = [(a['q'], a['short'])] * a['q'].endswith('?') + a['faq']
     others = [o for o in ANS if o is not a and o['group'] == a['group']] + [o for o in ANS if o is not a and o['group'] != a['group']]
-    body = (_ACSS + hero(_gimg(a['sl']), 'Quick answer', a['q'], '', '<a class="btn" href="/">Open the 3D map</a><a class="btn ghost" href="/guide/answers.html">More answers</a>')
+    map_link = {'grocery-stores-near-lake-wallenpaupack':'?groceries','convenience-stores-near-lake-wallenpaupack':'?convenience'}.get(a['sl'],'')
+    body = (_ACSS + hero(_gimg(a['sl']), 'Quick answer', a['q'], '', f'<a class="btn" href="/{map_link}">Open the 3D map</a><a class="btn ghost" href="/guide/answers.html">More answers</a>')
             + f'<p class="lead">{e(a["short"])}</p>' + a['body']
             + ('<h2>Questions people ask</h2><div class="qa">' + ''.join(f'<h3>{e(q)}</h3><p>{e(t)}</p>' for q, t in a['faq']) + '</div>' if a['faq'] else '')
             + '<h2>Keep going</h2><nav class="g">' + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h in a['rel']) + '</nav>'

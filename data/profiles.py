@@ -191,6 +191,8 @@ def render_profile(p, rows, pk, ph, galh):
     if kind in ('Marina','Boat dealer','Boat service'): guide_key='marinas'
     if 'boat rental' in kind.lower(): guide_key='boat-rentals'
     category_url = '/guide/'+guide_key+'.html'
+    if kind in ('Grocery store','Convenience store'):
+        category_url = '/guide/groceries-beer-and-liquor.html#' + ('grocery-stores' if kind == 'Grocery store' else 'convenience-stores')
     city_slug = re.sub('[^a-z0-9]+','-',city.lower())
     city_link = f'<a href="/town/{city_slug}.html">{e(location)}</a>' if city_slug in ('greentown','hamlin','hawley','honesdale','lake-ariel','lakeville','newfoundland','tafton') else e(location)
     dist = lambda q: math.hypot(q['x']-p['x'],q['z']-p['z'])

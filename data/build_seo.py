@@ -440,7 +440,9 @@ if os.path.exists('../docs/market.json'):
     exec(open('seo_market.py').read())
     exec(open('seo_homes.py').read())       # homes for sale: search links per ZIP code and homes agents send in
 shop_groups = _bykind(cat("shops"), [
-    ('food-shops', 'Food and groceries', r'(?i)grocer|market|food|cider|butcher|produce|maple'),
+    ('grocery-stores', 'Grocery stores', r'^Grocery store$'),
+    ('convenience-stores', 'Convenience stores', r'^Convenience store$'),
+    ('food-shops', 'Farm & specialty shops', r'(?i)market|food|cider|butcher|produce|maple|bakery'),
     ('health-care','Pharmacies and pet care',r'(?i)pharmacy|veterinary|pet '),
     ('home-garden','Home and garden',r'(?i)furniture|lumber|hardware|garden|nursery|paint|appliance|home goods'),
     ('auto-travel','Auto and travel',r'(?i)auto|gas station|fuel|vehicle|trailer|travel|motor'),

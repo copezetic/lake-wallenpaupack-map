@@ -1,10 +1,10 @@
-"""Essentials (hospital, urgent care, pharmacy, groceries, fuel, EV charging, ATM/bank, public toilets) from OpenStreetMap, and
+"""Essentials (hospital, urgent care, pharmacy, fuel, EV charging, ATM/bank, public toilets) from OpenStreetMap, and
 drive distances to the lake from nearby cities computed with the public OSRM router (OpenStreetMap roads, no traffic).
 Writes ../docs/essentials.json. Nothing here is typed in by hand except the city centre points."""
 import json, urllib.request, urllib.parse, datetime
 A = json.load(open('area.json')); bb = f"{A['S']},{A['W']},{A['N']},{A['E']}"
 GROUPS = [('Hospital and urgent care', ['nwr["amenity"="hospital"]', 'nwr["amenity"="clinic"]', 'nwr["healthcare"="urgent_care"]']),
-          ('Pharmacy', ['nwr["amenity"="pharmacy"]']), ('Groceries', ['nwr["shop"="supermarket"]']), ('Gas', ['nwr["amenity"="fuel"]']),
+          ('Pharmacy', ['nwr["amenity"="pharmacy"]']), ('Gas', ['nwr["amenity"="fuel"]']),
           ('EV charging', ['nwr["amenity"="charging_station"]']), ('ATM and banks', ['nwr["amenity"="atm"]', 'nwr["amenity"="bank"]']),
           ('Public restrooms', ['nwr["amenity"="toilets"]["access"!="private"]["access"!="customers"]'])]
 import time

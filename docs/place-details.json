@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "_note": "Only stated fields were checked. Source links do not imply a site visit, complete verification, or permission to reproduce photography. Redirects preserve old shared place links.",
   "redirects": {
     "ov-6c5646b6-638": "ov-e63a2448-6c9",
@@ -997,12 +997,16 @@
       "kind": "Online retailer",
       "notice": "Online retailer. Confirm pickup availability before making a trip."
     },
-    "ov-f72662e3-032": {
-      "name": "Hawley Market IGA",
-      "url": null
-    },
     "507-country-store-13315298458": {
-      "name": "507 Country Store"
+      "name": "507 Country Store",
+      "kind": "Convenience store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "507 Country Store on Tripadvisor",
+          "url": "https://www.tripadvisor.com/Restaurant_Review-g53802-d855706-Reviews-507_Country_Store-Tafton_Pocono_Mountains_Region_Pennsylvania.html"
+        }
+      ]
     },
     "ov-a9d0806e-e87": {
       "name": "James Manning House",
@@ -1022,11 +1026,13 @@
     },
     "ov-3df7f938-84c": {
       "url": "https://www.woodloch.com/quick-bites-and-grocery/",
-      "kind": "Grocery store and deli",
+      "kind": "Convenience store",
       "facts": {
         "Address": "1623 Route 590, Hawley",
         "Regular hours": "Sunday through Thursday 6:30 am to 7 pm. Friday and Saturday 6:30 am to 8 pm.",
-        "Holiday hours": "Closed December 24–25, 2026. Open 6:30 am to 8 pm December 26 through January 2, then 6:30 am to 7 pm on January 3, 2027."
+        "Holiday hours": "Closed December 24–25, 2026. Open 6:30 am to 8 pm December 26 through January 2, then 6:30 am to 7 pm on January 3, 2027.",
+        "Fuel": "Gas station on site",
+        "Serves": "Deli sandwiches and quick bites"
       },
       "checked": "2026-12-16",
       "zip": "18428",
@@ -1851,19 +1857,47 @@
     },
     "ov-fe08e0f3-6e5": {
       "facts": {
-        "Address": "1042 Main Street, Newfoundland"
+        "Address": "1042 Main Street, Newfoundland",
+        "Fuel": "Gas station on site"
       },
-      "name": "Joe’s Kwik Mart Newfoundland"
+      "name": "Joe’s Kwik Mart Newfoundland",
+      "kind": "Convenience store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "ExxonMobil",
+          "url": "https://www.exxon.com/en/find-station/exxon-newfoundland-pa-joekwikmartnewfoundland-200325211"
+        }
+      ]
     },
     "ov-8dc9f930-1e8": {
       "facts": {
-        "Address": "1201 Mount Cobb Road, Lake Ariel"
-      }
+        "Address": "1201 Mount Cobb Road, Lake Ariel",
+        "Fuel": "Gas station on site"
+      },
+      "kind": "Convenience store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "ExxonMobil",
+          "url": "https://www.exxon.com/en/find-station/mobil-lakeariel-pa-onvoexpresslakeariel-200328082"
+        }
+      ],
+      "name": "Onvo Express Lake Ariel"
     },
     "ov-6f6ae642-ed4": {
       "facts": {
-        "Address": "Exit 26 I-84, Tafton"
-      }
+        "Address": "Exit 26 I-84, Tafton",
+        "Fuel": "Gas station on site"
+      },
+      "kind": "Convenience store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "ExxonMobil",
+          "url": "https://www.exxon.com/en/find-station/exxon-tafton-pa-onvotravelplazapromisedland-200315196"
+        }
+      ]
     },
     "ov-c818a082-fb7": {
       "facts": {
@@ -4147,6 +4181,184 @@
         }
       ],
       "notice": "Beyond Bagels lists this address. We could not confirm that Vinny’s II still serves pizza here. Check before traveling."
+    },
+    "dollar-general-417759631": {
+      "kind": "Discount store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Dollar General",
+          "url": "https://www.dollargeneral.com/store-directory/pa/hawley/16158"
+        }
+      ],
+      "url": "https://www.dollargeneral.com/store-directory/pa/hawley/16158",
+      "facts": {
+        "Phone": "272-336-0633"
+      }
+    },
+    "ov-01a31ec8-381": {
+      "kind": "Discount store"
+    },
+    "ov-17905178-70b": {
+      "kind": "Convenience store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Lake Store on Roadtrippers",
+          "url": "https://maps.roadtrippers.com/us/greentown-pa/shopping/lake-store-greentown"
+        }
+      ]
+    },
+    "ov-08c49a8e-520": {
+      "kind": "Specialty foods store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Scenic Wild Delaware River",
+          "url": "https://scenicwilddelawareriver.com/entries/mill-market-hawley-pa/fe7a1117-c4a7-4e54-8e9f-34c831377eb2"
+        }
+      ]
+    },
+    "ov-c2d87984-8b3": {
+      "kind": "Health food store"
+    },
+    "nature-s-grace-1681589960": {
+      "kind": "Health food store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Nature’s Grace on Loc8NearMe",
+          "url": "https://www.loc8nearme.com/pennsylvania/honesdale/natures-grace-health-foods-and-deli/2456658/"
+        }
+      ],
+      "facts": {
+        "Address": "947 Main Street, Honesdale"
+      }
+    },
+    "ov-48f3cbfe-f04": {
+      "kind": "Convenience store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Shell",
+          "url": "https://find.shell.com/us/fuel/12798186-637-roosevelt-hwy/en_US"
+        }
+      ],
+      "facts": {
+        "Fuel": "Gas station on site"
+      },
+      "url": "https://find.shell.com/us/fuel/12798186-637-roosevelt-hwy/en_US"
+    },
+    "ov-181cd2cd-aa5": {
+      "kind": "Convenience store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Iron Hill at 1940",
+          "url": "https://ironhillat1940.com/"
+        }
+      ],
+      "facts": {
+        "Fuel": "Gas station on site"
+      },
+      "url": "https://ironhillat1940.com/"
+    },
+    "lakewood-84-truck-stop-7815303217": {
+      "kind": "Convenience store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Onvo Lakewood",
+          "url": "https://tryonvo.com/location/onvo-lakewood/"
+        }
+      ],
+      "facts": {
+        "Fuel": "Gas station on site"
+      },
+      "name": "Onvo Lakewood",
+      "url": "https://tryonvo.com/location/onvo-lakewood/"
+    },
+    "turkey-hill-1231457219": {
+      "kind": "Convenience store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Turkey Hill",
+          "url": "https://www.turkeyhillcstores.com/stores-directory/pa/honesdale/1050-main-st/"
+        }
+      ],
+      "facts": {
+        "Fuel": "Gas station on site"
+      }
+    },
+    "turkey-hill-440676908": {
+      "kind": "Convenience store",
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Turkey Hill on Loc8NearMe",
+          "url": "https://www.loc8nearme.com/pennsylvania/hawley/turkey-hill/2306507/"
+        }
+      ],
+      "facts": {
+        "Address": "2551 Route 6, Hawley",
+        "Fuel": "Gas station on site"
+      }
+    },
+    "clark-s-sunrise-market-9193986169": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "The Market Report",
+          "url": "https://www.marketreportblog.com/2023/11/look-inside-clark-sunrise-market.html"
+        }
+      ],
+      "facts": {
+        "Address": "133 Sunrise Avenue, Honesdale"
+      }
+    },
+    "ov-6161764e-8d3": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Dave’s Super Duper",
+          "url": "https://www.davessuperduper.com/stores/daves-super-duper"
+        }
+      ],
+      "name": "Dave’s Super Duper",
+      "url": "https://www.davessuperduper.com/stores/daves-super-duper",
+      "facts": {
+        "Phone": "570-251-9530",
+        "Address": "200 Willow Avenue, Honesdale"
+      }
+    },
+    "walmart-supercenter-505187063": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Walmart",
+          "url": "https://www.walmart.com/store/2480-honesdale-pa"
+        }
+      ],
+      "facts": {
+        "Hours": null
+      }
+    },
+    "weis-7835181354": {
+      "name": "Weis Markets"
+    },
+    "weis-444464839": {
+      "checked": "2026-12-17",
+      "sources": [
+        {
+          "name": "Weis Markets",
+          "url": "https://jobs.weismarkets.com/job-detail/grocery-sales-associate-jr48653"
+        }
+      ],
+      "facts": {
+        "Address": "589 Hamlin Highway, Hamlin"
+      },
+      "name": "Weis Markets"
     }
   },
   "pageAliases": {
@@ -4235,6 +4447,13 @@
       "source": "https://www.thevelvetmaple.com/contact",
       "currentAtAddress": "ov-94a1a412-1dc",
       "checked": "2026-12-16"
+    },
+    "ov-f72662e3-032": {
+      "name": "Hawley Market IGA",
+      "slug": "hawley-market-iga",
+      "currentAtAddress": "dollar-general-417759631",
+      "reason": "Dollar General now lists this address at 24 Main Avenue in Hawley. Lake Region IGA is at 52 Welwood Avenue.",
+      "source": "https://www.dollargeneral.com/store-directory/pa/hawley/16158"
     }
   },
   "additional": [

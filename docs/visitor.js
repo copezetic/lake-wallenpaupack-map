@@ -1,5 +1,5 @@
 import {openNow} from './hours.js';
-import {cleanTrip, parseTrip, searchEntries} from './discovery.js?v=4';
+import {cleanTrip, parseTrip, searchEntries} from './discovery.js?v=5';
 export function initVisitor(c) {
   const {D,CATS,hooks,panel,esc,openSheet,openPlace,flyTo,say,share,pinEls,getOrigin,hidden,setSearchIds,LITE} = c;
   const ids = new Set(D.pois.map(p=>p.id)), byId = new Map(D.pois.map(p=>[p.id,p]));
@@ -86,7 +86,7 @@ export function initVisitor(c) {
     if(b.dataset.grouped) return; b.dataset.grouped='true';
     const label=b.textContent.trim(); const group = b.dataset.menu || (/^(Traffic|Weather|\d+°|Conditions|Forecast)/.test(label)|| b.title==='Weather at the lake' ? 'conditions' : /^(Ride|Sound|Time & season|About)$/.test(label) ? 'experience'
       : b.id==='bEvents'||/^(Live music|Day plans|Trails|History|Towns|Take the tour)/.test(label) ? 'do' : /^Beer & wine trail/.test(label) ? 'eat' : b.id==='bFish'||/^(Boating|Public access|Fishing)/.test(label) ? 'water' : b.id==='bComs' ? 'stay'
-      : /^(Groceries|Beer, wine|Gas prices|Utilities|Essentials|Getting here)/.test(label) ? 'stock' : /^(Market|Homes for sale|Open houses)/.test(label) ? 'homes'
+      : /^(Grocery stores|Convenience stores|Farm & specialty|Beer, wine|Gas prices|Utilities|Essentials|Getting here)/.test(label) ? 'stock' : /^(Market|Homes for sale|Open houses)/.test(label) ? 'homes'
       : !b.classList.contains('sky')&&b.hasAttribute('aria-pressed') ? 'cats' : 'explore');
     b.classList.replace('hbtn','chip'); if(label==='Market') b.textContent='Real estate market'; if(b.id==='bEvents') b.textContent='Events calendar';
     if(b.id==='bInfo') groups.experience.append(b); else groups[group].append(b);

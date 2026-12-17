@@ -121,6 +121,8 @@ body.aerial #credit,body.aerial #hint{background:color-mix(in srgb,var(--card) 9
 #panel .clist button,#panel .plist button{all:unset;display:block;cursor:pointer;padding:7px 0;border-bottom:1px solid rgba(141,154,151,.55);font:500 16.5px var(--serif);color:var(--ink)}
 #panel .clist button:hover,#panel .plist button:hover{color:var(--accent)}
 #panel .plist small{font:600 10.5px var(--sc);letter-spacing:.12em;color:var(--ink-soft);margin-left:6px}
+#panel .plist.stock-list button{display:block;width:100%;padding:10px 0}
+#panel .plist.stock-list small{display:block;margin:3px 0 0;font:500 13px/1.35 var(--sans);letter-spacing:0}
 #panel .wide{font:700 12px var(--sc);letter-spacing:.14em;color:var(--card);background:var(--ink);border:1px solid var(--ink);padding:9px 12px 8px;cursor:pointer;margin-top:14px}
 .lb.town.isl{font:italic 600 13px var(--serif);letter-spacing:.02em;color:#2f5560}
 .lake{font:italic 600 19px var(--serif);color:#3d5a63;letter-spacing:.04em;transform-origin:0 0;
@@ -371,9 +373,9 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=12';
 import { initFishing } from './fishing.js?v=1';
 import { initAreas } from './areas.js?v=1';
-import { initExtras, openNow } from './extras.js?v=38';
-import { initVisitor } from './visitor.js?v=15';
-import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=4';
+import { initExtras, openNow } from './extras.js?v=39';
+import { initVisitor } from './visitor.js?v=16';
+import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=5';
 import { initImmersive } from './immersive.js?v=4';
 
 const EX = 2.0;            // vertical exaggeration
@@ -417,11 +419,11 @@ if (profiles) {
   D.pois = [...pins.values()];
   for (const p of D.pois) if(profiles.slugs[p.id]) p.profile = '/place/'+profiles.slugs[p.id]+'.html';
 }
+const DETAILS = await fetch('place-details.json', {cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+const REDIRECTS = applyPlaceDetails(D, DETAILS);
 // shopping is the browsing kind of shop; the errand stops (fuel, groceries, pharmacy, post office and the like) get their own category
 { const EVERYDAY = /^(Septic service|Cleaning and restoration|Veterinary clinic|Self storage|Gas station|Fuel|Convenience store|Grocery store|Pharmacy|Drugstore|Post office|Library|Beer distributor|Wine and spirits store|Liquor store|Auto parts store|Hardware( store)?|Building supply store|Lumber store|Discount store|Superstore|Warehouse club store|Mobile phone store|Real estate office|Junkyard|Battery store|Safety equipment store|Paint store|Appliance store|Commercial vehicle dealer|Trailer dealer|Lawn mower store|Butcher shop|Produce store|Smoke and vape store|Tobacco shop)$/;
   for (const p of D.pois) if (p.cat === 'shops' && EVERYDAY.test(p.kind || '')) p.cat = 'everyday'; }
-const DETAILS = await fetch('place-details.json', {cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
-const REDIRECTS = applyPlaceDetails(D, DETAILS);
 const M = D.meta, XS = M.xmax - M.xmin, ZS = M.zmax - M.zmin;
 
 /* ---------------- elevation ---------------- */
@@ -1343,7 +1345,7 @@ initExtras({THREE, scene, D, M, Y, openSheet, openPlace, flyTo, esc, panel, chip
     return len;
   }
   const WANT = [['Marina', p => p.kind === 'Marina'], ['Boat launch', p => p.kind === 'Boat launch'], ['Beach', p => p.kind === 'Beach'],
-    ['Groceries', p => /grocery/i.test(p.kind || '')], ['Restaurant', p => /restaurant/i.test(p.kind || '')], ['Coffee', p => /coffee|caf/i.test(p.kind || '')],
+    ['Groceries', p => p.kind === 'Grocery store'], ['Restaurant', p => /restaurant/i.test(p.kind || '')], ['Coffee', p => /coffee|caf/i.test(p.kind || '')],
     ['Fuel', p => /fuel|gas station/i.test(p.kind || '')], ['Park or trail', p => p.cat === 'nature']];
   function show(fly = true){
     const a = nearestNode(hx, hz), len = a ? reach(a) : new Map(), off = a ? Math.hypot(a.x - hx, a.z - hz) : 0;

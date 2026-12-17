@@ -642,23 +642,41 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
     if (!c.EMBED && !Q.has('tour')){ addChip('Take the tour', startTour); const l = document.getElementById('bTour'); if (l) l.onclick = e => { e.preventDefault(); startTour(); }; if (Q.has('features')) setTimeout(startTour, 1500); }
     if (c.hooks) c.hooks.featureTour = startTour;
   }
-  /* stocking up: food shops in one list, beer distributors and the state wine and spirits stores in another, nearest the middle of the view first */
-  { const FOOD = [['Grocery store', 'Grocery stores'], ['Butcher shop', 'Butchers'], ['Bakery', 'Bakeries'], ['Produce store', 'Produce'], ['Specialty foods store', 'Specialty foods'], ['Health food store', 'Health food'], ['Farmers market', 'Farm markets'], ['Convenience store', 'Convenience stores']],
-      DRINK = [['Wine and spirits store', 'State wine and spirits stores (Fine Wine & Good Spirits)'], ['Beer distributor', 'Beer distributors']];
-    const sheet = (kick, title, intro, KS) => () => { const t = controls.target;
-        openSheet(kick, title, `<p>${intro}</p>` +
-          KS.map(([k, lab]) => { const l = D.pois.filter(p => p.kind === k).sort((a, b) => Math.hypot(a.x - t.x, a.z - t.z) - Math.hypot(b.x - t.x, b.z - t.z));
-            return l.length ? `<div class="sec">${lab} · ${l.length}</div><div class="plist">${l.map(p => `<button data-stk="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc((p.facts || []).filter(f => f[0] === 'Address').map(f => f[1])[0] || '')}</small></button>`).join('')}</div>` : ''; }).join('') +
-          `<p class="fine">From public map data; hours are not listed, so check before a late run.</p>`, ['Groceries','groceries-beer-and-liquor']);
-        c.hooks.showCollection?.(D.pois.filter(p=>KS.some(([k])=>k===p.kind)).map(p=>p.id),sheet(kick,title,intro,KS));
-        panel.querySelectorAll('button[data-stk]').forEach(b => b.onclick = () => { const p = D.pois.find(p => p.id === b.dataset.stk); if (p) openPlace(p); }); };
-    const has = KS => D.pois.some(p => KS.some(k => k[0] === p.kind));
-    if (!c.EMBED){
-      const food = sheet('Stock up', 'Groceries', 'Nearest to the middle of your view first.', FOOD),
-        drink = sheet('Stock up', 'Beer, wine and spirits', 'Nearest to the middle of your view first. In Pennsylvania, wine and liquor are sold at state-run Fine Wine & Good Spirits stores, and cases and kegs of beer at beer distributors.', DRINK);
-      if (has(FOOD)){ addChip('Groceries', food); if (Q.has('stockup') || Q.has('groceries')) setTimeout(food, 800); }
-      if (has(DRINK)){ addChip('Beer, wine & spirits', drink); if (Q.has('alcohol')) setTimeout(drink, 800); }
-    } }
+  // Use the corrected map pins for both Stock up and Essentials.
+  const address = p => (p.facts || []).find(([key]) => key === 'Address')?.[1] || '';
+  const stores = {
+    groceries: ['Grocery stores', 'grocery-stores', ['Grocery store']],
+    convenience: ['Convenience stores', 'convenience-stores', ['Convenience store']],
+    specialty: ['Farm & specialty shops', 'farm-specialty-shops', ['Butcher shop', 'Bakery', 'Produce store', 'Specialty foods store', 'Health food store', 'Farmers market', 'Farm market', 'Seasonal farm market and gift shop']],
+    beer: ['Beer distributors', 'beer-distributors', ['Beer distributor']],
+    wine: ['Wine and spirits stores', 'wine-and-spirits-stores', ['Wine and spirits store']]
+  };
+  const stock = Object.fromEntries(Object.entries(stores).map(([key, [,,kinds]]) => [key, D.pois.filter(p => kinds.includes(p.kind))]));
+  let showGas;
+  if (!c.EMBED){
+    const openStock = key => {
+      const keys = key === 'stockup' ? Object.keys(stores) : key === 'alcohol' ? ['beer','wine'] : [key];
+      const title = stores[key]?.[0] || (key === 'alcohol' ? 'Beer, wine & spirits' : 'Stock up');
+      const anchor = stores[key]?.[1], t = controls.target;
+      const distance = p => Math.hypot(p.x - t.x, p.z - t.z);
+      const intro = key === 'groceries' ? 'For a full grocery run.' : key === 'convenience' ? 'For snacks, drinks and a few basics.' : '';
+      const switches = [['groceries','Groceries'], ['convenience','Convenience'], ['gas','Gas prices']].filter(([k]) => k !== key && (k === 'gas' ? showGas : stock[k].length));
+      openSheet('Stock up', title, `<p>${intro} Closest to the center of your map first.</p>` +
+        `<div class="acts">${switches.map(([k,label]) => `<button class="btn" data-stock="${k}">${label}</button>`).join('')}</div>` +
+        keys.map(k => {
+          const rows = [...stock[k]].sort((a,b) => distance(a) - distance(b));
+          return rows.length ? `<div class="sec">${esc(stores[k][0])} · ${rows.length}</div><div class="plist stock-list">${rows.map(p =>
+            `<button data-poi="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc([k === 'specialty' ? p.kind : '', address(p)].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>` : '';
+        }).join('') + '<p class="fine">Check hours before a late run.</p>',
+        [key === 'convenience' ? 'Convenience' : key === 'groceries' ? 'Groceries' : title, 'groceries-beer-and-liquor.html' + (anchor ? '#' + anchor : '')]);
+      c.hooks.showCollection?.(keys.flatMap(k => stock[k].map(p => p.id)), () => openStock(key));
+      panel.querySelectorAll('[data-stock]').forEach(b => b.onclick = () => b.dataset.stock === 'gas' ? showGas() : openStock(b.dataset.stock));
+    };
+    for (const key of ['groceries','convenience','specialty']) if (stock[key].length) addChip(stores[key][0], () => openStock(key));
+    if (stock.beer.length || stock.wine.length) addChip('Beer, wine & spirits', () => openStock('alcohol'));
+    const start = [...Object.keys(stores),'alcohol','stockup'].find(k => Q.has(k));
+    if (start) setTimeout(() => openStock(start), 800);
+  }
   /* gas prices: the federal weekly average for the region, and every station; one station's price shows only when somebody has reported it (data/build_gas.py) */
   const GAS = await getJSON('gas.json');
   if (GAS && (GAS.stations || []).length && !c.EMBED){
@@ -698,7 +716,8 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
           if (!r.ok){ msg.textContent = j.error || 'That did not go through.'; return; }
           LIVE[body.poi] = j.report; say('Thanks. Price added.'); gasSheet(body.poi);
         } catch (err) { msg.textContent = 'Could not reach the price service. Try again in a minute.'; } }; };
-    addChip('Gas prices', () => gasSheet()); if (Q.has('gas')) setTimeout(() => gasSheet(), 800);
+    showGas = () => gasSheet();
+    addChip('Gas prices', showGas); if (Q.has('gas')) setTimeout(() => gasSheet(), 800);
   }
   /* power cuts: where to check and report them. Links only (outages.json says why) */
   const PWR = await getJSON('outages.json');
@@ -749,12 +768,16 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   }
   const ES = await getJSON('essentials.json');
   if (ES && ((ES.groups || []).some(g => g.items.length) || (ES.here || []).length)){
-    const GOT = (ES.groups || []).some(g => g.items.length);
-    const ONE = {'Hospital and urgent care': 'Clinic', 'Pharmacy': 'Pharmacy', 'Groceries': 'Supermarket', 'Gas': 'Gas station', 'EV charging': 'EV charger', 'ATM and banks': 'ATM', 'Public restrooms': 'Restroom'};
+    const groups = (ES.groups || []).filter(g => g.t !== 'Groceries');
+    groups.splice(2, 0, ...['groceries','convenience'].map(k => ({
+      t: stores[k][0], items: stock[k].map(p => ({n:p.name, a:address(p), lat:p.dlat, lon:p.dlon}))
+    })));
+    const GOT = groups.some(g => g.items.length);
+    const ONE = {'Hospital and urgent care': 'Clinic', 'Pharmacy': 'Pharmacy', 'Gas': 'Gas station', 'EV charging': 'EV charger', 'ATM and banks': 'ATM', 'Public restrooms': 'Restroom'};
     const flat = [];
     const essSheet = () => {
       flat.length = 0; const hrs = m => { m = Math.round(m / 5) * 5; return m < 60 ? m + ' min' : `${Math.floor(m / 60)} h${m % 60 ? ' ' + m % 60 + ' min' : ''}`; };
-      openSheet('Practical', GOT ? 'Essentials' : 'Getting here', (ES.groups.filter(g => g.items.length).map(g => `<div class="sec">${esc(g.t)} · ${g.items.length}</div><div class="plist">${g.items.map(it => { flat.push(it);
+      openSheet('Practical', GOT ? 'Essentials' : 'Getting here', (groups.filter(g => g.items.length).map(g => `<div class="sec">${esc(g.t)} · ${g.items.length}</div><div class="plist">${g.items.map(it => { flat.push(it);
           return `<button data-e="${flat.length - 1}">${esc(it.n || ONE[g.t] || g.t)}${it.er ? ' · emergency room' : ''}<small>${esc([it.a, it.h].filter(Boolean).join(' · '))}</small></button>`; }).join('')}</div>`).join('')) +
         (ES.here && ES.here.length ? `<div class="sec">Getting here</div>${ES.here.map(h => `<p style="margin:3px 0"><b>${esc(h.n)}</b> · ${h.mi} miles · about ${hrs(h.min)}</p>`).join('')}<p class="fine">Driving to the visitors center by the dam, worked out from OpenStreetMap roads with no traffic or stops. Allow more on summer weekends.</p>` : '') +
         (!GOT ? '' : `<p class="fine">In an emergency call 911. Places come from OpenStreetMap volunteers and may be out of date or missing: phone ahead for anything urgent.${ES.updated ? ' Gathered ' + esc(ES.updated) + '.' : ''}</p>`));

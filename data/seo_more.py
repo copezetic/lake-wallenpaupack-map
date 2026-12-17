@@ -169,9 +169,41 @@ cardguide('waterfront-dining', 'Restaurants by the water on Lake Wallenpaupack',
       [('shore', 'By the water', SHORE)], 'Search by name or food', '<p><a href="/guide/dock-and-dine.html">Dock and dine →</a></p>' + _PFINE, boat=True, notes={p['id']: f'About {_ft(p):.0f} ft from the shoreline' for p in SHORE}, keep=True)
 
 # ---- groceries, beer and liquor
-_ST = [('Grocery store', 'Grocery stores'), ('Beer distributor', 'Beer distributors'), ('Wine and spirits store', 'Wine and spirits stores')]
-cardguide('groceries-beer-and-liquor', 'Groceries, beer and liquor around Lake Wallenpaupack', 'Where to stock up around Lake Wallenpaupack: grocery stores, beer distributors, and the state wine and spirits stores. In Pennsylvania, liquor is sold at state Fine Wine & Good Spirits stores and cases of beer at beer distributors.',
-      [(sl(t), t, [p for p in sorted(POIS, key=lambda p: p['name']) if p['kind'] == k]) for k, t in _ST], 'Search stores', '<p class="fine">From OpenStreetMap and Overture Maps; hours are not listed here, so check before a late run. Some groceries and restaurants also sell beer and wine to go, which this list does not cover.</p>', mapq='?stockup')
+_ST = [
+    ('Grocery stores', ['Grocery store'], 'groceries'),
+    ('Convenience stores', ['Convenience store'], 'convenience'),
+    ('Farm & specialty shops', ['Butcher shop', 'Bakery', 'Produce store', 'Specialty foods store', 'Health food store', 'Farmers market', 'Farm market', 'Seasonal farm market and gift shop'], 'specialty'),
+    ('Beer distributors', ['Beer distributor'], 'beer'),
+    ('Wine and spirits stores', ['Wine and spirits store'], 'wine')]
+# Match both map buttons to the active store filter, including same-page menu links.
+_stock_js = """<script>(()=>{
+const routes = """ + json.dumps({sl(t):q for t,_,q in _ST}) + """;
+for(const card of document.querySelectorAll('.fc')){
+  if(card.dataset.g==='grocery-stores') card.dataset.n+=' grocery stores groceries supermarkets';
+  if(card.dataset.g==='convenience-stores') card.dataset.n+=' convenience stores minimart snacks';
+}
+const links = document.querySelectorAll('a[href="/?stockup"]'), chips = document.getElementById('fch');
+function update(group){
+  for(const a of links) a.href='/?'+(routes[group] || 'stockup');
+  if(location.hash.slice(1)!==group) history.replaceState(null,'',location.pathname+location.search+(group?'#'+group:''));
+}
+chips.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-g]');
+  if(button) update(button.dataset.g);
+});
+document.getElementById('fx').addEventListener('click',()=>update(''));
+addEventListener('hashchange',()=>{
+  const button=[...chips.querySelectorAll('button')].find(b=>b.dataset.g===location.hash.slice(1));
+  if(button) button.click();
+});
+})();</script>"""
+cardguide('groceries-beer-and-liquor', 'Groceries & quick stops',
+      'Find a grocery store for a week at the lake or a convenience store for snacks, drinks and a few basics.',
+      [(sl(t), t, [p for p in sorted(POIS, key=lambda p: p['name']) if p['kind'] in kinds]) for t, kinds, _ in _ST],
+      'Search stores', '<p class="fine">Check hours before a late run. Some groceries and restaurants also sell beer and wine to go.</p>' + _stock_js,
+      pre='<style>#fch{flex-wrap:wrap}#fch button{white-space:normal}@media(max-width:600px){#fch{display:grid;grid-template-columns:1fr 1fr}#fch button{font-size:14px;padding:6px;min-height:44px}}</style><p>Need fuel? <a href="/guide/gas-prices.html">Gas stations and prices</a></p>',
+      mapq='?stockup', ptitle='Grocery stores, convenience stores, beer and liquor near Lake Wallenpaupack | WallyMap',
+      notes={p['id']:dict(p['facts'])['Fuel'] for p in POIS if p['kind']=='Convenience store' and 'Fuel' in dict(p.get('facts', []))})
 
 # ---- gas prices
 if os.path.exists('../docs/gas.json'):

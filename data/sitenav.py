@@ -50,6 +50,7 @@ MENU = [
  ]),
  ('stock', 'Stock up', '🛒', 'Groceries, liquor, gas and help', [
   ('Grocery stores', G + 'groceries-beer-and-liquor.html#grocery-stores', 'supermarket food shopping groceries'),
+  ('Convenience stores', G + 'groceries-beer-and-liquor.html#convenience-stores', 'quick stop convenience store snacks drinks minimart'),
   ('Liquor stores', G + 'groceries-beer-and-liquor.html#wine-and-spirits-stores', 'liquor store wine and spirits alcohol state store booze'),
   ('Beer distributors', G + 'groceries-beer-and-liquor.html#beer-distributors', 'beer store case six pack alcohol'),
   ('Gas stations and prices', G + 'gas-prices.html', 'gas fuel diesel cheapest'),
@@ -168,7 +169,7 @@ def check():
     return not bad
 
 # the plain word people type for a kind of place the data files under another name
-_KW = [(r'Wine and spirits', 'liquor store'), (r'Beer distributor', 'beer store'), (r'Grocery', 'supermarket groceries'), (r'Gas station|Fuel', 'gas fuel'), (r'Real estate', 'realtor real estate agent'),
+_KW = [(r'Wine and spirits', 'liquor store'), (r'Beer distributor', 'beer store'), (r'Grocery', 'supermarkets groceries grocery stores'), (r'Convenience store', 'convenience stores snacks drinks minimart'), (r'Gas station|Fuel', 'gas fuel'), (r'Real estate', 'realtor real estate agent'),
        (r'Pharmacy', 'drugstore drug store'), (r'Bed and breakfast', 'b&b bnb'), (r'Campground', 'camping rv'), (r'Marina', 'boat slip'), (r'Boat rental', 'rent a boat pontoon')]
 def write_search(pois, slugs, town, urls, guides, services=None, more=()):
     """[title, what it is, url, rank, extra words]. Rank 0 the sections people ask for by name, 1 guides, 2 places, 3 events and the rest."""

@@ -11,12 +11,12 @@ export function initVisitor(c) {
   const menu = document.getElementById('nav');
   const M = (id, label, body) => `<details id="${id}Menu"><summary>${label}</summary><div class="navmenu">${body}</div></details>`, T = t => `<span class="menu-title">${t}</span>`, R = id => `<div class="navrow" id="${id}"></div>`;
   // the menus follow what a visitor is trying to do; the same six headings as the guide pages (data/sitenav.py), then the map's own controls
-  menu.innerHTML = M('eat', 'Eat & drink', T('Find a good place to eat: on the map') + R('eatItems') + T('Lists to read') + R('eatLinks')) +
-    M('do', 'Things to do', T('What is on, and ways to fill a day: on the map') + `<div class="navrow" id="doItems"><button class="chip" id="myWeekend">My weekend</button></div>` + T('Lists to read') + R('doLinks')) +
-    M('water', 'On the water', T('Boats, beaches and fishing: on the map') + R('waterItems') + T('Lists to read') + R('waterLinks')) +
-    M('stay', 'Stay', T('Somewhere to wake up: on the map') + R('stayItems') + T('Lists to read') + R('stayLinks')) +
-    M('stock', 'Stock up', T('Groceries, liquor, gas and help: on the map') + R('stockItems') + T('Lists to read') + R('stockLinks')) +
-    M('homes', 'Homes', T('Buying or owning at the lake: on the map') + R('homesItems') + T('Lists to read') + R('homesLinks')) +
+  menu.innerHTML = M('eat', 'Eat & drink', T('Show places to eat on the map') + R('eatItems') + T('Open the full list') + R('eatLinks')) +
+    M('do', 'Things to do', T('Show things to do on the map') + `<div class="navrow" id="doItems"><button class="chip" id="myWeekend">My weekend</button></div>` + T('Open the full list') + R('doLinks')) +
+    M('water', 'On the water', T('Show boats, beaches and fishing on the map') + R('waterItems') + T('Open the full list') + R('waterLinks')) +
+    M('stay', 'Stay', T('Show places to stay on the map') + R('stayItems') + T('Open the full list') + R('stayLinks')) +
+    M('stock', 'Stock up', T('Show shops, gas and help on the map') + R('stockItems') + T('Open the full list') + R('stockLinks')) +
+    M('homes', 'Homes', T('Show homes and agents on the map') + R('homesItems') + T('Open the full list') + R('homesLinks')) +
     M('experience', 'Map', T('Show on the map') + R('catItems') + T('Find and browse') + R('exploreItems') + T('Right now at the lake') + R('conditionItems') + T('Map settings') + R('experienceItems'));
   const G = id => document.getElementById(id), groups = {cats:G('catItems'),explore:G('exploreItems'),eat:G('eatItems'),do:G('doItems'),water:G('waterItems'),stay:G('stayItems'),stock:G('stockItems'),homes:G('homesItems'),conditions:G('conditionItems'),experience:G('experienceItems')};
   const closeMenus = () => menu.querySelectorAll('details').forEach(d=>d.open=false);

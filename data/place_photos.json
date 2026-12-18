@@ -1,5 +1,5 @@
 {
- "_note": "Pictures shown from each place's own website, credited and linked, never copied. Reviewed one by one; see build_place_photos.py.",
+ "_note": "Pictures shown from the venue or its authorized dealer profile with credit and a link. Reviewed individually. See build_place_photos.py.",
  "checked": "2026-12-17",
  "photos": {
   "ov-5214c41e-f7a": {
@@ -1105,6 +1105,30 @@
    "src": "https://www.hideoutassoc.com/getmedia/c6b8e878-c3e5-459b-bc2f-1409855e73e0/Golf_Course_1.aspx",
    "credit": "hideoutassoc.com",
    "page": "https://www.hideoutassoc.com/Amenities/Golf/Golf_Course"
+  },
+  "sterling-marina-4559255840": {
+   "name": "Sterling Marina",
+   "src": "https://published-assets.ari-build.com/Content/Published/Site/27181/img/Gallery/gallery-3.jpg",
+   "credit": "sterlingmarina.com",
+   "page": "https://www.sterlingmarina.com/"
+  },
+  "ov-5e7a6b9e-48e": {
+   "name": "Pirates Cove Marina",
+   "src": "https://cdnmedia.endeavorsuite.com/images/ThumbGenerator/Thumb.aspx?img=%2F%2Fcdnmedia.endeavorsuite.com%2Fimages%2Forganizations%2F9366758f-7590-4cfb-a463-f8c27358115c%2FAboutUs%2FIMG_2592-%281%29.jpg&v=1672427867401&w=800",
+   "credit": "pcmpa.com",
+   "page": "https://www.pcmpa.com/aboutus"
+  },
+  "ov-3a5da991-716": {
+   "name": "Seeley's Marina",
+   "src": "https://cdnmedia.endeavorsuite.com/images/organizations/8d62ae1a-7366-4e0d-87bf-ca0225a9c778/2025-01-17.jpg",
+   "credit": "seeleysmarina.com",
+   "page": "https://www.seeleysmarina.com/marina"
+  },
+  "ov-f922f4fe-c0c": {
+   "name": "Capri Marine",
+   "src": "https://www.chaparralboats.com/images/images_location/1122/1920px/caprimarina.jpg",
+   "credit": "chaparralboats.com",
+   "page": "https://www.chaparralboats.com/capri-marine-lakeville%26action%3Dabout_us"
   }
  },
  "rejected": {
@@ -1222,10 +1246,6 @@
   },
   "ov-790ff68c-632": {
    "name": "The Lakehouses, Woodloch",
-   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
-  },
-  "ov-f922f4fe-c0c": {
-   "name": "Capri Marine",
    "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
   },
   "ov-f8a6f73c-19d": {

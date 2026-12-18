@@ -1,5 +1,5 @@
 {
- "_note": "Official marks reviewed visually. Source links point to the business or Wikimedia Commons file page with origin and licensing information. Display uncropped and separate from venue photos. Dark flags light artwork.",
+ "_note": "Official marks reviewed visually. Source links point to the business, an official dealer or chamber listing, or a Wikimedia Commons file page. Curran Brewing supplied its logo directly. Display uncropped and separate from venue photos. Dark flags light artwork.",
  "checked": "2026-12-17",
  "logos": {
   "24-7-innovations-7815303245": {
@@ -299,6 +299,13 @@
    "page": "https://www.sunoco.com",
    "credit": "sunoco.com"
   },
+  "ov-0fd236bf-dfc": {
+   "name": "On the Green Bar & Grille",
+   "src": "https://golfpaupack.com/cdn-cgi/image/width=128,format=auto,quality=70/_app/immutable/assets/logo-512-white.DorT0UM8.png",
+   "credit": "golfpaupack.com",
+   "page": "https://golfpaupack.com/grill",
+   "dark": true
+  },
   "ov-114b2c37-7cb": {
    "name": "Sunoco",
    "src": "https://www.sunoco.com/img/sunoco-logo.svg",
@@ -553,6 +560,12 @@
    "page": "https://locations.dunkindonuts.com/en/pa/hawley/2527-route-6/348650?utm_source=facebook&utm_medium=local&utm_campaign=localmaps&utm_content=348650&y_source=1_MTIxMTI0MDAtNTU5LWxvY2F0aW9uLndlYnNpdGU%3D",
    "credit": "locations.dunkindonuts.com"
   },
+  "ov-5fa5ffab-507": {
+   "name": "Bakker Marine",
+   "src": "https://res.cloudinary.com/micronetonline/image/upload/f_auto/c_crop%2Ch_2374%2Cw_2398%2Cx_0%2Cy_0/q_auto/v1779716451/tenants/9aa27269-716c-4536-b44d-e5156c1da8a6/fd361399274e44ec84848493580581ee/Bakker-Marine-LOGO-official.jpg",
+   "credit": "business.northernpoconoschamber.com",
+   "page": "https://business.northernpoconoschamber.com/membershipdirectory/Details/bakker-marine-4329394"
+  },
   "ov-60ccb59a-ebb": {
    "name": "Hobby Lobby",
    "src": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Hobby_Lobby_logo.svg",
@@ -651,6 +664,12 @@
    "credit": "Wikimedia Commons",
    "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
   },
+  "ov-7dfc584f-49c": {
+   "name": "Gretchen's Grotto",
+   "src": "https://storage.googleapis.com/images_neast2/PrecisionPOSOnline_CustData/231/AI_logo_1777393819748.png",
+   "credit": "gretchensgrotto.com",
+   "page": "https://www.gretchensgrotto.com/homeCustomMenu"
+  },
   "ov-7e3956d4-8d3": {
    "name": "Country Cafe Hamlin Pennsylvania",
    "src": "https://countrycafehamlin.com/wp-content/uploads/2022/07/logo-15ac18b6-324w.webp",
@@ -729,6 +748,12 @@
    "src": "https://www.harborfreight.com/public/images/apple-touch-icon.882ab3e7..png",
    "page": "https://www.harborfreight.com/storelocator/650-old-willow-avenue-suite-f-honesdale-18431?number=3241",
    "credit": "harborfreight.com"
+  },
+  "ov-91c4cddc-779": {
+   "name": "Curran Brewing Company",
+   "src": "https://wallymap.com/img/business-logos/curran-brewing.png",
+   "page": "https://www.curranbrewing.com/",
+   "credit": "Curran Brewing Company"
   },
   "ov-923626b6-3ff": {
    "name": "Level Grounds Cafe",
@@ -881,6 +906,12 @@
    "src": "https://www.krehelauctions.com/wp-content/uploads/2022/05/cropped-logo-1.png",
    "page": "https://www.krehelauctions.com/",
    "credit": "krehelauctions.com"
+  },
+  "ov-b610635f-e20": {
+   "name": "Auntie Anne's",
+   "src": "https://www.auntieannes.com/_next/image?q=75&url=https%3A%2F%2Fimages.ctfassets.net%2Fzqt8tllj2cy0%2F1B822MZTM5jOy6UOs2aIuW%2F241057456b46c9d621efa60e91cea9b7%2FAA_Desktop_Logo_.png&w=1920",
+   "credit": "auntieannes.com",
+   "page": "https://www.auntieannes.com/"
   },
   "ov-b6fa1624-ed6": {
    "name": "The Hideout Tiki Bar",
@@ -1187,6 +1218,12 @@
    "src": "https://cdn11.bigcommerce.com/s-kp97pt369w/images/stencil/original/kfg-logo3_1612200288__21283.original.png",
    "credit": "shopkahrfirearmsgroup.com",
    "page": "https://www.shopkahrfirearmsgroup.com/"
+  },
+  "ov-f5d6dd76-b04": {
+   "name": "Lori's Corner Kitchen",
+   "src": "https://loriscornerkitchen.com/wp-content/uploads/2022/03/Artboard-1%402x.png",
+   "credit": "loriscornerkitchen.com",
+   "page": "https://loriscornerkitchen.com/"
   },
   "ov-f6ec1159-0d1": {
    "name": "Three Hammers Winery",

@@ -25,3 +25,6 @@
 .art.nature,.art.do{background-position:0 100%}
 .art.stay,.art.homes{background-position:50% 100%}
 .art.shops,.art.stock{background-position:100% 100%}
+
+/* Keep Seeley’s entrance sign centered in landscape cards and map panels. */
+img[src$="/8d62ae1a-7366-4e0d-87bf-ca0225a9c778/2025-01-17.jpg"]{object-position:50% 60%}

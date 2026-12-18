@@ -69,3 +69,25 @@ test('aerial previews are tied to reviewed pins and kept out of business photos 
    if(slugs[id] && !photos[id]) assert.ok(ids.includes(id),'Missing preview, check for moved pin '+id);
  }
 });
+
+test('photo invitations identify the correct location, including names with ampersands',async()=>{
+ const {contact}=await json('docs/business');
+ const areas=new Set((await json('docs/place-areas')).ids);
+ const logos=await json('docs/business-logos');
+ const offline=new Set((await json('docs/offline-manifest')).files);
+ for(const [id,slug] of Object.entries(slugs)){
+   const page=await read('docs/place/'+slug+'.html');
+   const mark=logos[id]?.[0];
+   if(mark?.startsWith('https://wallymap.com/')){
+     assert.ok(offline.has(new URL(mark).pathname.slice(1)),id);
+   }
+   if(!page.includes('class="send-images"')) continue;
+   assert.ok(areas.has(id) && !photos[id] && !mark,slug);
+   const email=new URL(page.match(/class="send-images".*?href="(mailto:[^"]+)"/)[1].replaceAll('&amp;','&'));
+   assert.equal(email.pathname,contact.email);
+   const title=page.match(/<h1>(.*?)<\/h1>/)[1].replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&quot;','"');
+   assert.ok(email.searchParams.get('subject').endsWith(title),slug);
+   assert.ok(email.searchParams.get('body').includes('https://wallymap.com/place/'+slug+'.html'),slug);
+   assert.ok(email.searchParams.get('body').includes('Permission to display'),slug);
+ }
+});

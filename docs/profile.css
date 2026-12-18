@@ -114,3 +114,6 @@ main{max-width:1240px;width:92%;padding:0 0 48px}
 /* Keep the full aerial frame visible at its native aspect ratio. */
 .profile .area-portrait{width:100%;height:auto;min-height:0;aspect-ratio:16/9}
 .profile .area-portrait .pc{background:#082620dc}
+.send-images{margin-bottom:18px;padding:2px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:16px}
+.send-images p{max-width:65ch}
+.send-images a{display:inline-block;padding:10px 0 14px;color:var(--lake);font-weight:650}

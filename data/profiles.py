@@ -154,6 +154,24 @@ def schedule(raw):
             periods.extend((match[1] or 'Mo-Su')+' '+t.strip() for t in match[2].split(','))
     return periods
 
+_image_contact = J('business').get('contact',{}).get('email')
+
+def request_images(p, url):
+    # Invite owners only on food and marine business listings without imagery.
+    if (not _image_contact or p['id'] not in _AREA_VIEWS or p['id'] in _LOGOS
+            or p.get('notice') or p['cat'] not in ('food','water') or p['kind']=='Beach'):
+        return ''
+    query = urllib.parse.urlencode({
+        'subject': f"WallyMap photos and logo for {p['name']}",
+        'body': f"{p['name']}\r\n{url}\r\n\r\nMy name and role — \r\nPhoto credit — \r\n"
+                "Permission to display the attached files on WallyMap — "
+    }, quote_via=urllib.parse.quote)
+    return (f'<details class="send-images"><summary>Run this business? Share a photo or logo</summary>'
+            '<p>Attach a recent landscape photo of this location or your official logo. '
+            'Include your role, any photo credit and permission to display the files on WallyMap. '
+            'We review each submission before publishing.</p>'
+            f'<a href="mailto:{e(_image_contact)}?{e(query)}">Email {e(_image_contact)}</a></details>')
+
 def owner(p,key,url):
     name = e(p['name'])
     mark = f'{SITE}/badges/{key}.svg'
@@ -257,6 +275,9 @@ def render_profile(p, rows, pk, ph, galh):
     brand = (f'<a class="brand" href="{e(mark["page"])}" rel="nofollow noopener">{business_logo(p["id"], name, "eager")}</a>' if mark else '')
     park = ''.join(f'<p>{e(l)}</p>' for l in (pk or {}).get('lines', []))
     if pk: park += f'<a href="/?park={e(pk["id"])}">{e(pk.get("button","A closer look"))}</a>'
+    fine = f'<p class="fine">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and Overture Maps. <a href="{pin}&amp;claim">Claim or correct this listing</a></p>'
+    invite = request_images(p, url)
+    if invite: fine = f'<div class="fine">{invite}{fine}</div>'
     body = f'''<article class="profile" data-id="{e(p['id'])}" data-previous-ids="{e(json.dumps([k for k,v in DETAILS['redirects'].items() if v==p['id']]))}">
 <div class="intro">
 <div class="eyebrow">{brand}<i aria-hidden="true" class="art {p['cat']}"></i><span>{city_link} &nbsp; / &nbsp; <a href="{category_url}">{e(kind)}</a></span></div>
@@ -271,7 +292,7 @@ def render_profile(p, rows, pk, ph, galh):
 <div class="facts"><section><h2>Plan your visit</h2>
 {f'<p>{e(p["blurb"])}</p>' if p.get('blurb') else ''}<dl>{rows}</dl>{park}{galh}</section>{events}</div>
 <section class="nearby"><h2>Nearby</h2><small>Straight-line distances from {e(name)}</small><div class="related">{related}</div></section>
-<p class="fine">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and Overture Maps. <a href="{pin}&amp;claim">Claim or correct this listing</a></p>
+{fine}
 {owner(p,key,url)}</article>'''
     place = {'@context':'https://schema.org','@type':schema_type(p),'@id':url+'#place','url':url,'name':name,'description':p.get('blurb') or desc,
              'geo':{'@type':'GeoCoordinates','latitude':p['dlat'],'longitude':p['dlon']},'hasMap':SITE+pin}

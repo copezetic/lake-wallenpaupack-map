@@ -106,7 +106,7 @@ addEventListener('scroll', markSection, { passive: true });
 markSection();
 // outing ideas
 const pb=$('#planbox'),pbs=[...document.querySelectorAll('.plan button')];
-function plan(i){const p=V.plans[i];pbs.forEach((b,j)=>b.setAttribute('aria-pressed',j==i));pb.innerHTML=`<h3>${esc(p.title)}</h3><p>${esc(p.intro)}</p><ol>${p.stops.map(s=>`<li><a href="${esc(s.h)}"><b>${esc(s.n)}</b></a><small>${esc(s.note)}</small></li>`).join('')}</ol><p class="mt" style="color:var(--mut);font-size:14px;margin:12px 0 0">${esc(V.fine)}</p>`}
+function plan(i){const p=V.plans[i];pbs.forEach((b,j)=>b.setAttribute('aria-pressed',j==i));pb.innerHTML=`<h3>${esc(p.title)}</h3><p>${esc(p.intro)}</p>${p.guide?`<p><a href="${esc(p.guide)}">View photos and interactive map →</a></p>`:''}<ol>${p.stops.map(s=>`<li><a href="${esc(s.h)}"><b>${esc(s.n)}</b></a><small>${esc(s.note)}</small></li>`).join('')}</ol><p class="mt" style="color:var(--mut);font-size:14px;margin:12px 0 0">${esc(V.fine)}</p>`}
 pbs.forEach((b,i)=>{b.onclick=()=>plan(i);if(!inS(V.plans[i]))b.hidden=true});{const ok=V.plans.map((p,i)=>i).filter(i=>inS(V.plans[i]));if(ok.length)plan(ok[Math.random()*ok.length|0]);else{const s=$('#ideas');if(s)s.hidden=true}}
 // pop-up sponsor space: paid messages from popups.json, always labelled; with none running, nothing pops up
 const pop=$('#pop');let seen=false;try{seen=sessionStorage.getItem('wm-pop')=='1'}catch{}

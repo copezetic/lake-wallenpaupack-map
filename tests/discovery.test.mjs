@@ -19,7 +19,11 @@ test('curation redirects stale listings and does not retain explicitly removed h
  assert.deepEqual(D.pois.map(p=>p.id),['current']);assert.deepEqual(D.pois[0].facts,[['Address','Here'],['Phone','555']]);
 });
 test('all trail and itinerary stops resolve to maintained map entries with sources',async()=>{
- const D=await read('lake-data.json'),details=await read('place-details.json');applyPlaceDetails(D,details);const ids=new Set(D.pois.map(p=>p.id));
+ const D=await read('lake-data.json'),details=await read('place-details.json');
+ // The map also loads independently curated places from the published profiles.
+ const profiles=await read('profiles.json');
+ D.pois.push(...profiles.places);
+ applyPlaceDetails(D,details);const ids=new Set(D.pois.map(p=>p.id));
  for(const f of ['beer-wine.json','plans.json']){const d=await read(f);const stops=d.stops||d.plans.flatMap(p=>p.stops);for(const s of stops){assert.ok(ids.has(s.poi),s.poi);assert.ok(details.places[s.poi]?.sources?.length,s.poi);}}
  for(const [old,current] of Object.entries(details.redirects)){assert.ok(!ids.has(old));assert.ok(ids.has(current));}
 });

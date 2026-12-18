@@ -26,3 +26,16 @@
  .store-photo{float:right;margin:0 0 10px 14px}
 }
 .shop-location{display:block;width:100%;background:#e4e8d8;border-radius:12px}
+.artisan .store-photo{width:39%}
+.artisan .store-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.artisan .store-photo a{display:inline-block;padding:5px 0}
+.artisan .trail-stops li:has([aria-current]) h3 a{color:var(--ink)}
+@media(max-width:540px){
+ .artisan .store-photo{float:none;width:100%;margin:0 0 6px}
+ .artisan .store-photo img{aspect-ratio:16/9}
+}
+.artisan .trail-stops li{scroll-margin-top:76px}
+.artisan .atlas li{display:flow-root}
+.artisan .atlas li[hidden]{display:none}
+.artisan .atlas .stop-preview{float:right;width:30%;margin:0 0 8px 12px}
+.artisan .stop-preview img{aspect-ratio:1.1;object-fit:cover;border-radius:10px}

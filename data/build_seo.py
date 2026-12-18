@@ -37,7 +37,7 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
         styles += '<link rel="stylesheet" href="/angler.css">'
     if path == 'guide/things-to-do.html':
         styles += '<script defer src="/shopping.js"></script>'
-    if path == 'guide/antique-shops-near-lake-wallenpaupack.html':
+    if path in ('guide/antique-shops-near-lake-wallenpaupack.html', 'guide/route-6-artisan-trail.html'):
         styles += '<link rel="stylesheet" href="/discover.css"><link rel="stylesheet" href="/shopping.css"><script defer src="/discover.js"></script>'
     if path in story_covers:
         share, sw, sh = story_covers[path]
@@ -276,7 +276,7 @@ def cardguide(sl, title, desc, groups, ask, fine, boat=False, mapq='', pre='', n
     for i, g in enumerate(groups): _GC.setdefault(g[0], _PAL[i % len(_PAL)])
     for p in allp:
         if _tw(p): tw[_tw(p)] = tw.get(_tw(p), 0) + 1
-    shopping_tip = '<p class="snl"><a href="/guide/antique-shops-near-lake-wallenpaupack.html">Follow the antique trail →</a><a href="/?shopping">See shops in 3D</a></p>'
+    shopping_tip = '<p class="snl"><a href="/guide/antique-shops-near-lake-wallenpaupack.html">Follow the antique trail →</a><a href="/guide/route-6-artisan-trail.html">Route 6 Artisan Trail →</a><a href="/?shopping">See shops in 3D</a></p>'
     guide(sl, title, desc, pre +
       f'<div class="ff"><input type="search" id="fq" placeholder="{e(ask)}" aria-label="Search"><select id="ft" aria-label="Town"{"" if len(tw) > 1 else " hidden"}><option value="">All towns</option>'
       + ''.join(f'<option value="{e(t)}">{e(t)} · {c}</option>' for t, c in sorted(tw.items(), key=lambda kv: (-kv[1], kv[0]))) + '</select><button type="button" id="fnear">Nearest to me</button></div>'
@@ -331,7 +331,7 @@ _GC['shopping'] = '#a44421'
 _tdgroups.insert(1, ('shopping', 'Shopping', _shopping))
 _shoplinks = ('<p class="snl"><a href="#shopping">Shopping</a>'
               '<a href="/guide/antique-shops-near-lake-wallenpaupack.html">Antique trail · Hawley to Honesdale →</a>'
-              '<a href="/?shopping">Shopping in 3D</a><a href="/guide/local-businesses.html">Full business directory</a></p>')
+              '<a href="/guide/route-6-artisan-trail.html">Route 6 Artisan Trail →</a><a href="/?shopping">Shopping in 3D</a><a href="/guide/local-businesses.html">Full business directory</a></p>')
 cardguide('things-to-do', 'Things to do around Lake Wallenpaupack', ('Shopping, antiques, museums, galleries, music, winter sports, parks and farms around the lake.' if _COLDNOW else 'Shopping, antiques, golf, parks, museums, galleries, farms and historic sites around the lake.') + ' Search by name, filter by type or town, and tap a dot on the map.',
     _tdgroups, 'Search things to do', _PFINE, keep=False, pre=_shoplinks + ('<p><a class="btn" href="/guide/winter.html">❄️ Winter: Winterfest, the Santa train, axe throwing, golf simulators, ice fishing and skiing</a></p>' if _COLDNOW else ''),
     notes=_shop_notes | {p['id']: 'Mainly a warm-weather outing. Check that it is open before going.' for p in _tdp if _COLDNOW and (_tdw.search(p.get('kind', '')) or (p.get('kind') == 'Farm' and not re.search(r'Maple|Tree', p['name'])))})
@@ -505,6 +505,9 @@ cardguide('local-businesses','Local shops and services near Lake Wallenpaupack',
 from discover import build_discover, guide_components, masthead
 from angler import fishing_guide, survey, species_header
 _photo_html, _atlas = guide_components(story_covers, D, BY, HS, _LA, _CRD, _archive, slugs, SITE, _pth)
+from shopping import artisan_guide
+GDESC['route-6-artisan-trail'] = artisan_guide(page, next(p for p in _plans['plans'] if p['id']=='artisan'), BY, slugs, _atlas, _PH, SITE)
+NAV.append(('route-6-artisan-trail', 'Route 6 Artisan Trail'))
 GDESC['fishing'], fish_search = fishing_guide(page, J('fishing'), _photo_html, _atlas, sections, srcs, SITE)
 exec(open('seo_more.py').read())
 exec(open('seo_answers.py').read())      # one page per search question; after seo_more because it uses the lake outline

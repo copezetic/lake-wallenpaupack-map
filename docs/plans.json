@@ -83,6 +83,47 @@
      "note": "Finish on Main Street with curiosities and natural history objects. Leave time for the book and gift shops nearby."
     }
    ]
+  },
+  {
+   "id": "artisan",
+   "short": "Route 6 Artisan Trail",
+   "title": "PA Route 6 Artisan Trail · Hawley to Honesdale",
+   "intro": "Start with hand-dyed yarn at the Hawley Silk Mill and finish with outdoor art in Honesdale. The first two stops share a building. From there, drive west through White Mills.",
+   "stops": [
+    {
+     "poi": "ov-f4d7c836-9d6",
+     "note": "Start inside the old silk mill. Browse the shops and galleries, then stay in the building for the yarn shop.",
+     "alt": "Sunlit shop inside the Hawley Silk Mill",
+     "photo": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-homepage-inhouseexperiences-work-680f8f53572b3.jpg"
+    },
+    {
+     "poi": "ov-7546686a-fe9",
+     "note": "Look for Art on the Edge on the first floor, in unit 106-B. Pick out a skein of hand-dyed yarn for your next project.",
+     "alt": "Blue knitwear in front of shelves of colorful yarn"
+    },
+    {
+     "poi": "ov-112ce9cc-e85",
+     "note": "Head into downtown Hawley for antiques and repurposed pieces. If you like the hunt, this shop is also on WallyMap’s antique trail.",
+     "alt": "The front porch and flower garden at Miss Elly’s"
+    },
+    {
+     "poi": "dorflinger-glass-museum-11116297709",
+     "address": "55 Suydam Drive, Honesdale",
+     "note": "In White Mills, follow the hill up to Dorflinger-Suydam Wildlife Sanctuary for the cut glass collection. Use the Suydam Drive entrance for GPS. The museum closes for winter. Check the season dates before you go.",
+     "alt": "White hydrangeas beside the Dorflinger Glass Museum"
+    },
+    {
+     "poi": "ov-ce7e7d19-b84",
+     "address": "4th Street & Main Street, Honesdale",
+     "note": "Stand back at Fourth and Main to see the whole wall, then move closer to pick out the details. The Arts Alliance changes the selection each year.",
+     "alt": "Large artworks displayed along the Great Wall of Honesdale"
+    },
+    {
+     "poi": "wayne-county-arts-alliance-gallery",
+     "note": "Follow Main Street to the Arts Alliance gallery. See the current exhibition, then browse the artisan shop for a smaller piece to take home.",
+     "alt": "A series of blue figures in a Wayne County Arts Alliance exhibition"
+    }
+   ]
   }
  ],
  "shopping": [

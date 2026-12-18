@@ -51,3 +51,24 @@ test('the numbered antique trail, day plan and driving directions use the same f
  const {files}=await json('offline-manifest');
  for(const asset of ['shopping.js','shopping-map.svg','shopping.css','plans.json']) assert.ok(files.includes(asset));
 });
+
+test('the local Route 6 Artisan Trail has six illustrated map stops and five driving destinations',async()=>{
+ const path='guide/route-6-artisan-trail.html';
+ const html=await read(path),slugs=await json('place/index');
+ const ids=plans.plans.find(p=>p.id==='artisan').stops.map(s=>s.poi);
+ assert.equal(new Set(ids).size,6);
+ assert.deepEqual([...html.matchAll(/class="find-stop" data-stop="\d+".*?href="\/\?p=([^"]+)"/g)].map(m=>m[1]),ids);
+ assert.deepEqual([...html.matchAll(/<li data-x="[^"]+" data-z="[^"]+">.*?href="\/\?p=([^"]+)"/g)].map(m=>m[1]),ids);
+ assert.equal((html.match(/class="store-photo"><img [^>]*alt="[^"]+"[^>]*><a href="https:[^>]*>Photo · /g)||[]).length,6);
+ for(const id of ids) assert.ok(html.includes('href="/place/'+slugs[id]+'.html"'),id);
+ const params=new URL(html.match(/href="(https:\/\/www.google.com\/maps\/dir\/[^"]+)"/)[1].replaceAll('&amp;','&')).searchParams;
+ const drive=[params.get('origin'),...params.get('waypoints').split('|'),params.get('destination')];
+ assert.equal(drive.length,5);
+ assert.equal(drive.filter(a=>a.includes('Silk Mill')).length,1);
+ assert.match(drive[2],/55 Suydam Drive/);
+ assert.match(drive[4],/959 Main Street/);
+ assert.ok(html.includes('href="/?plan=artisan"'));
+ for(const file of [shoppingPath,trailPath,'visit/index.html','nav.json','search.json','sitemap.xml','offline-manifest.json']){
+   assert.ok((await read(file)).includes(path),file);
+ }
+});

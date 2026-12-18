@@ -6064,6 +6064,48 @@
         "Fuel": "Gas station on site with gasoline and diesel",
         "Location": "Off I-84 in Lords Valley. Dunkin’ and Subway are at this stop."
       }
+    },
+    "wayne-county-arts-alliance-gallery": {
+      "checked": "2026-12-17",
+      "checkedNote": "Main Street gallery and shop address from the Arts Alliance. Map location from DiscoverNEPA.",
+      "blurb": "Explore rotating exhibitions and shop for work by local artists on Main Street in Honesdale.",
+      "url": "https://waynecountyartsalliance.org/galleries-art-walk/wcaa-gallery/",
+      "keywords": [
+        "WCAA",
+        "Route 6 Artisan Trail",
+        "Honesdale"
+      ],
+      "sources": [
+        {
+          "name": "Wayne County Arts Alliance",
+          "url": "https://waynecountyartsalliance.org/galleries-art-walk/wcaa-gallery/"
+        },
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/listing/wcaa-gallery/"
+        }
+      ]
+    },
+    "ov-ce7e7d19-b84": {
+      "checked": "2026-12-17",
+      "checkedNote": "Outdoor installation at Fourth and Main, curated by the Wayne County Arts Alliance.",
+      "blurb": "Look up at the large reproductions of artwork on the wall at Fourth and Main. The selection changes each year.",
+      "url": "https://waynecountyartsalliance.org/the-great-wall-of-honesdale/",
+      "keywords": [
+        "WCAA",
+        "Route 6 Artisan Trail",
+        "Honesdale"
+      ],
+      "sources": [
+        {
+          "name": "Wayne County Arts Alliance",
+          "url": "https://waynecountyartsalliance.org/the-great-wall-of-honesdale/"
+        },
+        {
+          "name": "DiscoverNEPA",
+          "url": "https://discovernepa.com/things-to-do/arts-and-culture/tour-nepas-iconic-murals/"
+        }
+      ]
     }
   },
   "pageAliases": {
@@ -6341,6 +6383,22 @@
           "url": "https://thecooperageproject.org/connect/rent-the-cooperage/"
         }
       ]
+    },
+    {
+      "id": "wayne-county-arts-alliance-gallery",
+      "name": "Wayne County Arts Alliance Gallery & Artisan Shop",
+      "cat": "nature",
+      "kind": "Art gallery",
+      "dlat": 41.5745224,
+      "dlon": -75.2566223,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "959 Main Street, Honesdale"
+        ]
+      ],
+      "url": "https://waynecountyartsalliance.org/galleries-art-walk/wcaa-gallery/"
     }
   ]
 }

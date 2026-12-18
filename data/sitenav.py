@@ -24,6 +24,7 @@ MENU = [
   ('Events calendar', G + 'events.html', 'festival market concert live music'),
   ('Shopping', G + 'things-to-do.html#shopping', 'shopping local shops gifts books souvenirs Hawley Honesdale boutiques'),
   ('Antique trail', G + 'antique-shops-near-lake-wallenpaupack.html', 'antiques vintage shops Route 6 antiquing day trip Hawley Honesdale'),
+  ('Route 6 Artisan Trail', G + 'route-6-artisan-trail.html', 'PA Route 6 artisan trail galleries crafts shopping art glass White Mills Hawley Honesdale'),
   ('Golf', G + 'things-to-do.html#golf', 'golf course tee time driving range'),
   ('Hiking and outdoors', G + 'hiking-and-outdoors.html', 'hike trail walk waterfall park'),
   ('Museums and history', G + 'things-to-do.html#museums', 'museum rainy day indoors'),

@@ -19,6 +19,20 @@ function storyMap(atlas) {
 
   const entries = [...(atlas.closest('.trip')?.querySelectorAll('[data-stop]') || [])];
   entries.forEach((link, i) => {
+    // A pin also leads back to its full photo, address and source in the itinerary.
+    const card = link.closest('li');
+    const photo = card?.querySelector('.store-photo img');
+    if (card?.closest('.artisan') && photo && stops[i]) {
+      card.id = 'stop-' + (i + 1);
+      const preview = document.createElement('a');
+      preview.href = '#' + card.id;
+      preview.className = 'stop-preview';
+      preview.setAttribute('aria-label', 'See photo and address for ' + stops[i].item.querySelector('strong').textContent);
+      const image = photo.cloneNode();
+      image.alt = '';
+      preview.append(image);
+      stops[i].item.prepend(preview);
+    }
     link.onclick = event => {
       event.preventDefault();
       choose(i);

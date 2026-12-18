@@ -1,6 +1,6 @@
 {
-  "version": "94ca50492b6a9781",
-  "bytes": 82651152,
+  "version": "051ee7b874398173",
+  "bytes": 82922415,
   "files": [
     "./",
     "404.html",
@@ -918,6 +918,7 @@
     "badges/waymart-food-mart.svg",
     "badges/waymart-hotel-restaurant-and-saloon.svg",
     "badges/waymart-post-office.svg",
+    "badges/wayne-county-arts-alliance-gallery-and-artisan-shop.svg",
     "badges/wayne-county-fair-grounds.svg",
     "badges/wayne-county-fairgrounds.svg",
     "badges/wayne-county-farmers-market.svg",
@@ -1160,6 +1161,7 @@
     "guide/rainy-day-at-lake-wallenpaupack.html",
     "guide/real-estate.html",
     "guide/restaurants.html",
+    "guide/route-6-artisan-trail.html",
     "guide/skiing-near-lake-wallenpaupack.html",
     "guide/snow-tubing-and-sledding-near-lake-wallenpaupack.html",
     "guide/snowmobiling-near-lake-wallenpaupack.html",
@@ -2224,6 +2226,7 @@
     "place/waymart-food-mart.html",
     "place/waymart-hotel-restaurant-and-saloon.html",
     "place/waymart-post-office.html",
+    "place/wayne-county-arts-alliance-gallery-and-artisan-shop.html",
     "place/wayne-county-fair-grounds.html",
     "place/wayne-county-fairgrounds.html",
     "place/wayne-county-farmers-market.html",

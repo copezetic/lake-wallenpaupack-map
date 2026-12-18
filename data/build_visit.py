@@ -36,7 +36,7 @@ for pid in PH:
 plans = []
 for pl in PLANS['plans'] if PLANS.get('approved') else []:
     st = [{'n': BY[s['poi']]['name'], 'h': f'/place/{SL[s["poi"]]}.html', 'note': s.get('note', '')} for s in pl['stops'] if s['poi'] in BY and s['poi'] in SL]
-    if st: plans.append({'id': pl['id'], 'short': pl['short'], 'title': pl['title'], 'intro': pl['intro'], 'stops': st, **({'z': 's'} if pl.get('season') == 'warm' else {'z': 'w'} if pl.get('season') == 'cold' else {})})
+    if st: plans.append({'id': pl['id'], 'short': pl['short'], 'title': pl['title'], 'intro': pl['intro'], 'stops': st, **({'guide': '/guide/route-6-artisan-trail.html'} if pl['id']=='artisan' else {}), **({'z': 's'} if pl.get('season') == 'warm' else {'z': 'w'} if pl.get('season') == 'cold' else {})})
 import os
 _sl = lambda n: re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
 from event_images import EVENT_PHOTO_SCRIPT, event_photos

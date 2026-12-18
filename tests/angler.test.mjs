@@ -38,7 +38,7 @@ test('species guide distinguishes experimental net counts from other catches', (
 test('journal and angler features retain the lake outline, photo credits and licensed source links', async () => {
   const hub = await read('guide/discover-the-lake.html');
   const pages = [...hub.matchAll(/<div><a href="\/(guide\/[^"]+\.html)"><img/g)].map(m=>m[1]);
-  assert.equal(pages.length,8);
+  assert.equal(pages.length,16);
   for(const page of [hub,fishing,species,...await Promise.all(pages.map(read))]) {
     assert.ok(page.includes('/discover-map.svg#outline'));
     assert.equal(page.match(/<h1>/g).length,1);

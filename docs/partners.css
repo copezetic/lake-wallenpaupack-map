@@ -1,0 +1,12 @@
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(14px,3vw,38px);align-items:start}
+.resources>div,.sample-picks li{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2vw,26px)}
+.resources h2{margin-top:0;font-size:26px}
+.resources label{display:block;margin:15px 0;font-weight:650}
+.resources select,.resources textarea{box-sizing:border-box;width:100%;display:block;max-width:100%;padding:10px;margin-top:6px;background:white;color:#163b37;font:16px/1.45 system-ui;border:1px solid #93aca6;border-radius:8px}
+.resources textarea{font:13px/1.5 monospace}
+.resources button{cursor:pointer}
+.resources iframe{border-radius:12px}
+.sample-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:14px;padding:0;list-style:none}
+.sample-picks a,.sample-picks small{display:block}
+.sample-picks a{font:600 23px/1.15 var(--serif);margin:8px 0}
+.sample-picks small{font-weight:700;color:var(--sun)}

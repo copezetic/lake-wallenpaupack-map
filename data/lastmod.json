@@ -519,6 +519,10 @@
 "0b05156a",
 "2026-12-17"
 ],
+"guide/before-lake-wallenpaupack.html": [
+"0e480685",
+"2026-12-18"
+],
 "guide/boat-gas-on-lake-wallenpaupack.html": [
 "9b1358f0",
 "2026-12-17"
@@ -528,8 +532,8 @@
 "2026-12-16"
 ],
 "guide/boat-rentals.html": [
-"acbdf9ce",
-"2026-12-17"
+"420b397a",
+"2026-12-18"
 ],
 "guide/boating-rules.html": [
 "d7366003",
@@ -547,33 +551,37 @@
 "5a5f9474",
 "2026-12-17"
 ],
+"guide/choosing-a-lake-wallenpaupack-community.html": [
+"4a2f5f1c",
+"2026-12-18"
+],
 "guide/christmas-at-lake-wallenpaupack.html": [
 "3df9718f",
 "2026-12-17"
 ],
 "guide/communities.html": [
-"05eafa23",
-"2026-12-17"
+"727c9cbb",
+"2026-12-18"
 ],
 "guide/convenience-stores-near-lake-wallenpaupack.html": [
 "aff352de",
 "2026-12-17"
 ],
 "guide/coves-and-islands.html": [
-"d3bad591",
-"2026-12-16"
+"b57e50a9",
+"2026-12-18"
 ],
 "guide/cross-country-skiing-and-snowshoeing-near-lake-wallenpaupack.html": [
 "b32bb077",
 "2026-12-16"
 ],
 "guide/discover-the-lake.html": [
-"19ca6e92",
-"2026-12-17"
+"9ce315ea",
+"2026-12-18"
 ],
 "guide/dock-and-dine.html": [
-"33c133df",
-"2026-12-17"
+"248acac9",
+"2026-12-18"
 ],
 "guide/events.html": [
 "17e34d72",
@@ -584,8 +592,8 @@
 "2026-12-17"
 ],
 "guide/fishing.html": [
-"c5748f75",
-"2026-12-17"
+"0892beb6",
+"2026-12-18"
 ],
 "guide/gas-prices.html": [
 "a985f933",
@@ -604,16 +612,16 @@
 "2026-12-17"
 ],
 "guide/hidden-coves-lake-wallenpaupack.html": [
-"c2189610",
-"2026-12-17"
+"584638be",
+"2026-12-18"
 ],
 "guide/hiking-and-outdoors.html": [
 "d6dca799",
 "2026-12-17"
 ],
 "guide/history.html": [
-"a2ccea36",
-"2026-12-17"
+"51ab3810",
+"2026-12-18"
 ],
 "guide/homes-for-sale.html": [
 "1e56c4cf",
@@ -632,8 +640,8 @@
 "2026-12-16"
 ],
 "guide/how-lake-wallenpaupack-was-built.html": [
-"37d61ff9",
-"2026-12-17"
+"3f5db396",
+"2026-12-18"
 ],
 "guide/ice-cream-near-lake-wallenpaupack.html": [
 "11fcef99",
@@ -644,8 +652,8 @@
 "2026-12-16"
 ],
 "guide/index.html": [
-"1efbc47e",
-"2026-12-17"
+"a41ac0fc",
+"2026-12-18"
 ],
 "guide/is-lake-wallenpaupack-man-made.html": [
 "858757e8",
@@ -656,24 +664,40 @@
 "2026-12-16"
 ],
 "guide/lake-wallenpaupack-centennial.html": [
-"b49e1351",
-"2026-12-17"
+"a7f76f5a",
+"2026-12-18"
+],
+"guide/lake-wallenpaupack-hoa-fees.html": [
+"7c996eb4",
+"2026-12-18"
+],
+"guide/lake-wallenpaupack-islands-and-coves.html": [
+"153fcf72",
+"2026-12-18"
 ],
 "guide/lake-wallenpaupack-islands.html": [
-"c5558231",
-"2026-12-17"
+"74b5885d",
+"2026-12-18"
+],
+"guide/lake-wallenpaupack-luxury-homes.html": [
+"c0822d07",
+"2026-12-18"
+],
+"guide/lake-wallenpaupack-restaurants-by-boat.html": [
+"039e378f",
+"2026-12-18"
 ],
 "guide/lake-wallenpaupack-speed-limit.html": [
 "47570cf5",
 "2026-12-16"
 ],
 "guide/lake-wallenpaupack-sunset-spots.html": [
-"aca693a0",
-"2026-12-17"
+"f4472c16",
+"2026-12-18"
 ],
 "guide/lake-wallenpaupack-then-and-now.html": [
-"5c4ff79b",
-"2026-12-17"
+"bc553b9d",
+"2026-12-18"
 ],
 "guide/liquor-stores-near-lake-wallenpaupack.html": [
 "d8103160",
@@ -688,12 +712,12 @@
 "2026-12-17"
 ],
 "guide/lost-town-of-wilsonville.html": [
-"5af1c0ab",
-"2026-12-17"
+"def23077",
+"2026-12-18"
 ],
 "guide/marinas.html": [
-"1e9e70a5",
-"2026-12-17"
+"28024a1a",
+"2026-12-18"
 ],
 "guide/new-years-eve-at-lake-wallenpaupack.html": [
 "7fa984e8",
@@ -716,16 +740,20 @@
 "2026-12-17"
 ],
 "guide/real-estate.html": [
-"c19cf03e",
-"2026-12-16"
+"b3b00d06",
+"2026-12-18"
 ],
 "guide/restaurants.html": [
-"693ecdf8",
-"2026-12-17"
+"cf231c82",
+"2026-12-18"
 ],
 "guide/route-6-artisan-trail.html": [
 "612d111c",
 "2026-12-17"
+],
+"guide/share-wallymap.html": [
+"46f79d14",
+"2026-12-18"
 ],
 "guide/skiing-near-lake-wallenpaupack.html": [
 "01796c5e",
@@ -738,6 +766,10 @@
 "guide/snowmobiling-near-lake-wallenpaupack.html": [
 "c784a5bd",
 "2026-12-16"
+],
+"guide/ten-lake-wallenpaupack-facts.html": [
+"780e39da",
+"2026-12-18"
 ],
 "guide/things-to-do.html": [
 "99353b1a",
@@ -756,20 +788,28 @@
 "2026-12-17"
 ],
 "guide/waterfront-dining.html": [
-"153d8270",
-"2026-12-17"
+"11f2fbe3",
+"2026-12-18"
+],
+"guide/weekend-report.html": [
+"cf80d7c9",
+"2026-12-18"
 ],
 "guide/what-fish-are-in-lake-wallenpaupack.html": [
-"9ffe8127",
-"2026-12-17"
+"e142bd9d",
+"2026-12-18"
 ],
 "guide/what-is-under-lake-wallenpaupack.html": [
-"cf258890",
-"2026-12-17"
+"8840ccb9",
+"2026-12-18"
+],
+"guide/winter-day-hawley.html": [
+"5414f740",
+"2026-12-18"
 ],
 "guide/winter.html": [
-"93100bd8",
-"2026-12-16"
+"ad6f4267",
+"2026-12-18"
 ],
 "place/1st-klas-marina.html": [
 "ed896b33",

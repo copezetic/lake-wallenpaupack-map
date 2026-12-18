@@ -111,11 +111,12 @@ def build():
 {jump}
 <main>
 {explore()}
-<a class="lake-stories" href="/guide/discover-the-lake.html"><img src="/img/history/wilsonville.jpg" alt="" loading="lazy"><span><strong>Discover the Lake</strong>Eight stories with photos and interactive maps, from Wilsonville to the islands.</span><b aria-hidden="true">→</b></a>
+<a class="lake-stories" href="/guide/discover-the-lake.html"><img src="/img/history/wilsonville.jpg" alt="" loading="lazy"><span><strong>Discover the Lake</strong>16 photo stories and interactive maps, with fresh picks for each season.</span><b aria-hidden="true">→</b></a>
 <section id="events"><div class="sh"><h2 class="calendar-title">Coming up</h2><a class="more" href="/guide/events.html">Events calendar</a></div>
 <p class="sr-only" id="evn">Upcoming events around the lake.</p><div class="strip" id="sEv"></div>
 <button id="expand" class="disclose" type="button" hidden aria-expanded="false" aria-controls="sEv">More events</button></section>
 {weekly.FORM}
+<p class="lead"><a href="/guide/weekend-report.html">Preview the Weekend Report</a> · <a href="/guide/share-wallymap.html">Share the map with guests</a></p>
 <section id="picks"><div class="sh"><h2>Three local picks</h2><button class="btn sm" id="more" type="button">Show three more</button></div><p class="lead">Find a bite, an activity and an event for your visit.</p><div class="strip three" id="pk" aria-live="polite"></div></section>
 {sec('eat', 'Where to eat', 'Explore restaurants by town or cuisine.', 'sEat', '/guide/restaurants.html', 'All restaurants', 'eat')}
 {sec('do', 'Things to do', 'Museums, farms, trails, music and more.', 'sDo', '/guide/things-to-do.html', 'All things to do', 'do')}

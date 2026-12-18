@@ -195,8 +195,8 @@ cardguide('communities', 'Communities around Lake Wallenpaupack',
           f'Compare {len(COMS_)} communities by nearby towns, size, amenities and published HOA dues. Explore each neighborhood on the map.',
           [('communities', 'Near the lake', _near), ('inland', 'Inland', _inland)], 'Name, town or amenity',
           f'<p class="fine">Community logos belong to the associations linked above. Aerial views from {_NAIP} show the surrounding area. They do not mark property boundaries.</p>'+_LOCATIONS+_COMMUNITY_TOOLS,
-          pre=_featured_communities() + _comparison() + '<p class="fine">Published dues come from associations. Listing examples show charges for individual properties. Distances are straight lines. Near the lake means within two miles of shore. Many docks and beaches are private. <a href="/guide/public-access.html">Find public access →</a></p>',
-          mapq='?open=communities', mapw='Map communities', noun='community|communities', keep=True)
+          pre='<p class="snl"><a href="/guide/lake-wallenpaupack-hoa-fees.html">Compare HOA costs</a><a href="/guide/choosing-a-lake-wallenpaupack-community.html">Which community fits?</a><a href="/guide/lake-wallenpaupack-luxury-homes.html">Lakefront sales</a></p>' + _featured_communities() + _comparison() + '<p class="fine">Published dues come from associations. Listing examples show charges for individual properties. Distances are straight lines. Near the lake means within two miles of shore. Many docks and beaches are private. <a href="/guide/public-access.html">Find public access →</a></p>',
+          ptitle='Lake Wallenpaupack Communities Compared – HOA Fees, Amenities & Interactive Map', mapq='?open=communities', mapw='Map communities', noun='community|communities', keep=True)
 # ---- towns
 def intown(n): return [p for p in sorted(POIS, key=lambda p: p['name']) if town(p) == n]
 _TG = [('food', 't-food', 'Eat and drink'), ('nature', 't-do', 'Things to do'), ('stay', 't-stay', 'Places to stay'), ('water', 't-water', 'On the water'), ('shops', 't-shops', 'Shops and services')]

@@ -15,8 +15,19 @@ import weekly
 from event_images import EVENT_PHOTO_SCRIPT, LAKE_PHOTO, event_photos
 import sitenav
 story_covers = {}
+GUIDE_TITLES = {
+    'guide/history.html': 'Lake Wallenpaupack History | Wilsonville Photos & Landmark Map',
+    'guide/restaurants.html': 'Lake Wallenpaupack Restaurants & Bars | Search by Town and Food',
+    'guide/dock-and-dine.html': 'Lake Wallenpaupack Dock and Dine | Restaurants by Boat',
+    'guide/waterfront-dining.html': 'Lake Wallenpaupack Waterfront Dining | Restaurants Near the Shore',
+    'guide/marinas.html': 'Lake Wallenpaupack Marinas | Dock Layouts, Locations & Contacts',
+    'guide/boat-rentals.html': 'Lake Wallenpaupack Boat Rentals & Scenic Tours | Map and Contacts',
+    'guide/real-estate.html': 'Lake Wallenpaupack Real Estate | Prices, Market Trends & Agents',
+}
+
 def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None):
-    signup = path.startswith('event/') or path in ('guide/events.html','guide/this-weekend.html','guide/live-music-near-lake-wallenpaupack.html','guide/index.html')
+    title = GUIDE_TITLES.get(path, title)
+    signup = path in story_covers or path == 'guide/weekend-report.html' or path.startswith('event/') or path in ('guide/events.html','guide/this-weekend.html','guide/live-music-near-lake-wallenpaupack.html','guide/index.html')
     styles = weekly.STYLES if signup else ''
     alias = DETAILS.get('pageAliases',{}).get(path[6:-5]) if path.startswith('place/') else None
     canonical = f'place/{slugs[alias]}.html' if alias in slugs else path
@@ -30,6 +41,10 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
     elif path != canonical: styles += f'<meta http-equiv="refresh" content="0; url=/{canonical}">'
     elif path.startswith('place/'): styles += '<link rel="stylesheet" href="/profile.css"><script type="module" src="/profile.js"></script>'
     if path == '404.html': styles += '<meta name="robots" content="noindex"><script src="/recover.js"></script>'
+    if path in ('guide/weekend-report.html','guide/share-wallymap.html'):
+        styles += '<link rel="stylesheet" href="/partners.css">'
+    if path == 'guide/share-wallymap.html':
+        styles += '<script defer src="/partners.js"></script>'
     if path == 'guide/history.html':
         styles += '<link rel="stylesheet" href="/history.css"><script defer src="/history.js"></script>'
         share, sw, sh = SITE+'/img/history/wilsonville.jpg', 1280, 816
@@ -45,6 +60,17 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
     if path == 'guide/this-weekend.html': styles += '<link rel="stylesheet" href="/weekend.css">'
     if 'eventPhotoFallback(this)' in body:
         styles += EVENT_PHOTO_SCRIPT
+    related = {
+        'guide/history.html': ('before-lake-wallenpaupack', 'View the valley before the lake filled'),
+        'guide/dock-and-dine.html': ('lake-wallenpaupack-restaurants-by-boat', 'Explore the dock and dine map'),
+        'guide/waterfront-dining.html': ('lake-wallenpaupack-restaurants-by-boat', 'Which restaurants welcome boats?'),
+        'guide/real-estate.html': ('lake-wallenpaupack-hoa-fees', 'Compare three association budgets'),
+        'guide/winter.html': ('winter-day-hawley', 'Plan a winter day in Hawley'),
+        'guide/coves-and-islands.html': ('lake-wallenpaupack-islands-and-coves', 'Explore the 14-stop shoreline atlas'),
+    }
+    if path in related:
+        slug, label = related[path]
+        body += f'<p><a class="btn" href="/guide/{slug}.html">{label} →</a></p>'
     nav = ''.join(f'<a href="/guide/{s}.html">{e(t)}</a>' for s, t in NAV)
     doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc[:158])}"><link rel="canonical" href="{SITE}/{canonical}">
@@ -537,7 +563,7 @@ cardguide('local-businesses','Local shops and services near Lake Wallenpaupack',
           'Search local businesses by name, town or type. Get directions, check listed hours or call ahead.',
           shop_groups,'Search shops and services',
           '<p><a href="/guide/utilities-and-services.html">More utilities and trades</a></p>')
-from discover import build_discover, guide_components, masthead
+from discover import build_discover, guide_components, masthead, season_links, STORIES
 from angler import fishing_guide, survey, species_header
 _photo_html, _atlas = guide_components(story_covers, D, BY, HS, _LA, _CRD, _archive, slugs, SITE, _pth)
 from shopping import artisan_guide
@@ -547,6 +573,8 @@ GDESC['fishing'], fish_search = fishing_guide(page, J('fishing'), _photo_html, _
 exec(open('seo_more.py').read())
 exec(open('seo_answers.py').read())      # one page per search question; after seo_more because it uses the lake outline
 story_search, GDESC['discover-the-lake'] = build_discover(page, story_covers, SITE, _photo_html, _atlas)
+from partners import resources
+story_search.extend(resources(page, hero, J('outings')))
 NAV.append(('discover-the-lake', 'Discover the Lake'))
 json.dump({'guides': NAV}, open('../docs/guides.json', 'w'), indent=0)      # the Guides menu on the map reads this
 _GE = {'marinas': '⚓', 'public-access': '🏖️', 'dock-and-dine': '🚤', 'restaurants': '🍽️', 'places-to-stay': '🛏️', 'things-to-do': '🎡', 'hiking-and-outdoors': '🥾', 'winter': '❄️', 'fishing': '🎣', 'boating-rules': '🛟', 'history': '🏛️', 'events': '🎟️', 'beer-wine-trail': '🍺',
@@ -554,7 +582,7 @@ _GE = {'marinas': '⚓', 'public-access': '🏖️', 'dock-and-dine': '🚤', 'r
 _idesc = 'Guides to Lake Wallenpaupack: where to eat, what is on, things to do, marinas, public beaches and launches, places to stay, fishing, boating rules, history and the towns around the lake.'
 page('guide/index.html', 'Guides to Lake Wallenpaupack | WallyMap', _idesc,
      hero('lake-shore', 'WallyMap', 'Guides to Lake Wallenpaupack', 'Everything on the 3D map, sorted by what you came for.', '<a class="btn" href="/">Open the 3D map</a><a class="btn ghost" href="/visit/">Visitor guide</a>')
-     + sitenav.tiles() + '<p><a class="btn" href="/guide/discover-the-lake.html">Discover the Lake · 8 illustrated stories and maps →</a></p>' + ''.join(f'<h2 id="guide-{k}">{e(t)}</h2><p class="snl">' + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h, _ in items) + '</p>' for k, t, ic, sub, items in sitenav.MENU) + answers_block() + '<h2>Every guide</h2>'
+     + sitenav.tiles() + season_links() + f'<p><a class="btn" href="/guide/discover-the-lake.html">Discover the Lake · {len(STORIES)} illustrated stories and maps →</a></p><p class="snl"><a href="/guide/share-wallymap.html">Free map widget and badge</a><a href="/guide/weekend-report.html">Weekend Report newsletter</a></p>' + ''.join(f'<h2 id="guide-{k}">{e(t)}</h2><p class="snl">' + ''.join(f'<a href="{e(h)}">{e(l)}</a>' for l, h, _ in items) + '</p>' for k, t, ic, sub, items in sitenav.MENU) + answers_block() + '<h2>Every guide</h2>'
      + '<ul class="fg">' + ''.join(f'<li class="fc"><a class="pic" href="/guide/{s}.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/{_HIMG[i % len(_HIMG)]}.jpg" alt=""><span class="ico">{_GE.get(s, "🗺️")}</span></a><div class="bd"><h3><a href="/guide/{s}.html">{e(t)}</a></h3><p class="k">{e(GDESC.get(s, ""))}</p></div></li>' for i, (s, t) in enumerate(NAV)) + '</ul>'
      + '<p class="fine">Lake photographs: ' + '; '.join(f'<a href="{e(c["source"])}" rel="noopener">{e(c["title"])}</a> by {e(c["artist"].split(" from ")[0])}, {e(c["licence"])}' for k, c in _CRD.items() if k in _HIMG) + '.</p>', kick='')
 # drop pages for places that no longer exist

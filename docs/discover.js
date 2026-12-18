@@ -177,3 +177,11 @@ if (methods) {
   window.addEventListener('hashchange', () => openMethod(location.hash));
 }
 document.querySelectorAll('.atlas').forEach(storyMap);
+
+for (const comparison of document.querySelectorAll('.rephoto')) {
+  const slider = comparison.querySelector('input');
+  slider.parentElement.hidden = false;
+  const update = () => comparison.style.setProperty('--split', slider.value + '%');
+  slider.addEventListener('input', update);
+  update();
+}

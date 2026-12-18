@@ -2,7 +2,35 @@
 import json
 from html import escape as e
 from PIL import Image
-from lake_stories import STORIES, SOURCES, PINS
+from lake_stories import STORIES as ARCHIVE, SOURCES, PINS
+from field_notes import FEATURES, WINTER, BEFORE, DUES, DINING, ISLANDS, THEN, CHOOSE, FACTS
+from datetime import date
+
+# Use stable story order so a season change never renumbers the collection.
+STORIES = FEATURES + ARCHIVE
+SEASON = {12:'Winter', 1:'Winter', 2:'Winter', 3:'Spring', 4:'Spring', 5:'Spring',
+          6:'Summer', 7:'Summer', 8:'Summer', 9:'Fall', 10:'Fall', 11:'Fall'}[date.today().month]
+LEADS = {'Winter': (WINTER, BEFORE, DUES), 'Spring': (CHOOSE, THEN, DINING),
+         'Summer': (DINING, ISLANDS, 'lake-wallenpaupack-sunset-spots'),
+         'Fall': (THEN, FACTS, 'hidden-coves-lake-wallenpaupack')}
+COMMONS = {
+ 'silkmill': ('Hawley_PA_Silk_MIll_1.jpg', 'Rows of tall windows at the Hawley Silk Mill', 'Smallbones', 'CC0'),
+ 'cocoon': ('Cocoon_Hawley_Silk_Mill_PA.jpg', 'The low stone building in front of the Hawley Silk Mill', 'Smallbones', 'CC0'),
+ 'dam-november': ('Lake_Wallenpaupack_Dam_from_PA_590,_Nov._2026.jpg', 'Wallenpaupack Dam from Route 590, November 2026', 'Mr. Matté', 'CC BY-SA 4.0')
+}
+
+def season_links():
+    group = LEADS[SEASON]
+    labels = {s['slug']:s['title'] for s in STORIES}
+    return f'<h2>{SEASON} reads</h2><p class="snl">' + ''.join(f'<a href="/guide/{k}.html">{e(labels[k])}</a>' for k in group) + '</p>'
+
+def air_compare():
+    return """<section class="rephoto"><h2>Slide between 2008 and 2024</h2>
+<p>Look for changes along the roads and water at Spinnler Point. Drag the divider to compare the same area in two USDA surveys. Tree cover, shadows and the waterline can change with the season.</p>
+<div class="pair"><img src="/img/communities/spinnler-point.jpg" alt="Spinnler Point in 2024" loading="lazy">
+<img src="/img/communities/spinnler-point-2008.jpg" alt="Spinnler Point in 2008" loading="lazy">
+<b>2008</b><b>2024</b></div><label hidden>Reveal the 2008 aerial <input type="range" value="50" min="0" max="100"></label>
+<small>USDA FSA via PASDA · <a href="https://pasda.psu.edu/uci/DataSummary.aspx?dataset=119">2008</a> and <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">2024</a> · <a href="/community/spinnler-point.html">See the neighborhood</a></small></section>"""
 
 HUB = 'guide/discover-the-lake.html'
 SCENES = {
@@ -46,7 +74,18 @@ def guide_components(covers, data, places, history, areas, credits, archive, slu
         bounds = json.load(f)
 
     def photo(key, cover=None, thumbnail=False):
-        if key in old:
+        if key in COMMONS:
+            filename, alt, author, licence = COMMONS[key]
+            src, caption = '/img/' + key + '.jpg', alt
+            source = 'https://commons.wikimedia.org/wiki/File:' + filename
+            credit = author + ' · ' + licence
+        elif key.startswith('community:'):
+            name = key.split(':')[1]
+            src = '/img/communities/' + name.lower().replace(' ', '-') + '.jpg'
+            alt = caption = name + ' area from above'
+            source = 'https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml'
+            credit = 'USDA FSA NAIP 2024 via PASDA'
+        elif key in old:
             a = old[key]
             src, alt = f'/img/history/{key}.jpg', a['alt']
             caption, source, credit = a['title'] + ' · ' + a['date'], a['source'], 'Public domain · Wikimedia Commons'
@@ -66,6 +105,8 @@ def guide_components(covers, data, places, history, areas, credits, archive, slu
         load = 'fetchpriority="high"' if cover else 'loading="lazy"'
         img = f'<img src="{src}" width="{w}" height="{h}" alt="{e(alt)}" {load}>'
         label = f'<a href="{e(source)}">{e(credit)}</a>'
+        if key == 'dam-november':
+            label += ' · <a href="https://creativecommons.org/licenses/by-sa/4.0/">License</a> · resized' + (' and cropped' if thumbnail else '')
         if key in SCENES:
             licence = a['licence']
             url = 'https://creativecommons.org/licenses/by/' + licence.split()[-1] + '/'
@@ -87,6 +128,10 @@ def guide_components(covers, data, places, history, areas, credits, archive, slu
         if isinstance(key, tuple) or key in PINS:
             pid, title = key if isinstance(key, tuple) else PINS[key]
             record, href = places[pid], '/?p=' + pid
+        elif key.startswith('community:'):
+            title = key.split(':')[1]
+            record = next(t for t in data['towns'] if t['n'] == title)
+            href = '/?c=' + title.lower().replace(' ', '-')
         elif key == 'kimbles':
             record = next(i for era in history['eras'] for i in era['items'] if i['y'] == 'June 1926')
             title, href = 'Kimbles power station', '/guide/history.html#era-1'
@@ -101,7 +146,9 @@ def guide_components(covers, data, places, history, areas, credits, archive, slu
         x, z = (record['x'], record['z']) if 'x' in record else xy(record['lon'], record['lat'])
         details = ''
         pid = record.get('id')
-        if pid in slugs:
+        if href.startswith('/?c='):
+            details = f'<a href="/community/{href[4:]}.html">Neighborhood guide</a>'
+        elif pid in slugs:
             details = f'<a href="/place/{slugs[pid]}.html">Place details</a>'
         action = 'Open timeline' if key == 'kimbles' else 'Open in 3D'
         return (f'<li data-x="{round(x)}" data-z="{round(z)}"><strong>{e(title)}</strong>'
@@ -155,6 +202,8 @@ def build_discover(page, covers, site, photo, atlas):
         search.append((title, 'Discover the Lake', '/'+path, 1, topic+' '+deck))
         sections = ''.join(f'<section><h2>{e(heading)}</h2><p>{e(p1)}</p><p>{e(p2)}</p>{photo(key) if key else ""}</section>'
                            for heading, p1, p2, key in story['sections'])
+        if story['slug'] == THEN:
+            sections = air_compare() + sections
         sources = ''.join(f'<li><a href="{e(SOURCES[s][1])}">{e(SOURCES[s][0])}</a></li>' for s in story['sources'])
         slug, label, fragment = story['related']
         nxt = STORIES[(i+1) % len(STORIES)]
@@ -166,21 +215,25 @@ def build_discover(page, covers, site, photo, atlas):
 <div class="story-layout">{atlas(story)}<div id="read">{lead}<div id="story-text">{sections}</div>
 <p><a class="btn" href="/guide/{slug}.html{fragment}">{e(label)} →</a></p>
 <div class="references"><h2>Sources</h2><ul>{sources}</ul></div></div></div>
-<nav class="next-story"><a href="/{HUB}">All eight stories</a><a href="/guide/{nxt['slug']}.html">Next · {e(nxt['title'])} →</a></nav></article>"""
+<nav class="next-story"><a href="/{HUB}">All stories</a><a href="/guide/{nxt['slug']}.html">Next · {e(nxt['title'])} →</a></nav></article>"""
         ld = {'@context':'https://schema.org', '@type':'Article', 'headline':title, 'description':deck,
               'url':site+'/'+path, 'image':covers[path][0], 'author':{'@type':'Organization','name':'WallyMap','url':site+'/'},
-              'datePublished':'2026-12-17', 'isPartOf':{'@type':'CollectionPage','url':site+'/'+HUB}}
+              'datePublished':'2026-12-18' if story in FEATURES else '2026-12-17', 'isPartOf':{'@type':'CollectionPage','url':site+'/'+HUB}}
         suffix = ' | WallyMap' if 'Wallenpaupack' in title else ' | Lake Wallenpaupack · WallyMap'
         page(path, title + suffix, deck, body, ld, kick='')
 
-    desc = 'Eight illustrated stories and interactive maps of Lake Wallenpaupack, from the lost village of Wilsonville to the best places to catch the sunset.'
-    banner = photo('lake-dawn', HUB)
+    desc = f'{len(STORIES)} photo stories and interactive maps. Explore the old valley, compare community fees and plan a day on the shore of Lake Wallenpaupack.'
+    order = list(LEADS[SEASON]) + [s['slug'] for s in STORIES if s['slug'] not in LEADS[SEASON]]
+    cards = [cards[next(i for i,s in enumerate(STORIES) if s['slug']==key)] for key in order]
+    entries = [dict(next(x for x in entries if x['url'].endswith('/'+key+'.html')),position=i+1) for i,key in enumerate(order)]
+    banner = photo({'Winter':'lake-dawn','Spring':'lake-mist','Summer':'lake-shore','Fall':'lake-dusk'}[SEASON], HUB)
     body = f"""<div class="discover">
 <nav class="crumb"><a href="/guide/">Guides</a> / Discover the Lake</nav>
 {masthead('WallyMap · Lake journal', 'Discover the Lake', desc, '<a href="#stories">Browse the collection ↓</a>')}
 <div class="panorama">{banner}</div>
-<p class="fish-link"><a href="/guide/fishing.html">Going fishing? Find a pier, launch or tackle shop →</a></p>
-<div id="stories">{''.join(cards)}</div></div>"""
+<p class="fish-link"><a href="/guide/fishing.html">Fishing guide</a> · <a href="/guide/weekend-report.html">Get the Weekend Report</a> · <a href="/guide/share-wallymap.html">Share the map</a></p>
+<h2>{SEASON} picks</h2>
+<div id="stories">{''.join(cards[:3])}</div><h2>More from the lake</h2><div class="more-stories">{''.join(cards[3:])}</div></div>"""
     ld = {'@context':'https://schema.org','@type':'ItemList','name':'Discover the Lake','itemListElement':entries}
     page(HUB, 'Discover the Lake | Lake Wallenpaupack stories and maps · WallyMap', desc, body, ld, kick='')
     return search, desc

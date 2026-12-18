@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="72" viewBox="0 0 248 72" role="img" aria-label="Explore Lake Wallenpaupack with WallyMap">
+<rect x="1" y="1" width="246" height="70" rx="13" fill="#103c3b" stroke="#c8ddce"/>
+<circle cx="34" cy="34" r="21" fill="#ffefc9"/>
+<path fill="#bb4c22" d="M34 16l-12 23h12zM37 23v16h9z"/>
+<path fill="#103c3b" d="M14 42h40l-7 7H22z"/>
+<path d="M16 52q5 -4 10 0t10 0t10 0t8 0" fill="none" stroke="#8ed2cc" stroke-width="2"/>
+<text x="65" y="28" font-family="Arial,sans-serif" letter-spacing="1.8" font-size="10" fill="#ffe5b3">EXPLORE WITH WALLYMAP</text>
+<text x="65" y="49" font-family="Georgia,serif" font-size="17" fill="white">Lake Wallenpaupack ↗</text></svg>

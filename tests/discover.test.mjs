@@ -11,8 +11,8 @@ const index = await read(hub);
 const urls = schema(index).itemListElement.map(entry => entry.url);
 const paths = urls.map(url => new URL(url).pathname.slice(1));
 
-test('all eight illustrated stories are reachable, searchable, indexable and packaged offline', async () => {
-  assert.equal(new Set(paths).size, 8);
+test('all sixteen illustrated stories are reachable, searchable, indexable and packaged offline', async () => {
+  assert.equal(new Set(paths).size, 16);
   for (const source of ['guide/index.html','guide/history.html','visit/index.html','nav.json']) {
     assert.ok((await read(source)).includes('/' + hub), source);
   }
@@ -44,6 +44,7 @@ test('all eight illustrated stories are reachable, searchable, indexable and pac
 
 test('each story has distinct stops with permanent links to the mapped places or timeline', async () => {
   const ids = {
+    c: (await json('lake-data')).towns.filter(t=>t.k==='community'||t.a).map(t=>t.n.toLowerCase().replaceAll(' ','-')),
     area: (await json('lake-areas')).areas.map(a=>a.id),
     history: (await json('history')).landmarks.map(l=>l.id),
     p: (await json('lake-data')).pois.map(p=>p.id)
@@ -63,3 +64,27 @@ test('each story has distinct stops with permanent links to the mapped places or
     }
   }
 });
+
+test('community comparisons, sharing tools and seasonal newsletter are connected', async () => {
+  const compare = await read('guide/lake-wallenpaupack-then-and-now.html');
+  assert.match(compare,/spinnler-point-2008\.jpg/);
+  assert.match(compare,/Reveal the 2008 aerial/);
+  assert.match(await read('guide/communities.html'),/<title>Lake Wallenpaupack Communities Compared/);
+  const kit = await read('guide/share-wallymap.html');
+  assert.match(kit,/explore-lake\.svg/);
+  assert.match(kit,/partners\.js/);
+  const report = await read('guide/weekend-report.html');
+  const weekend = await read('guide/this-weekend.html');
+  for(const [,anchor] of report.matchAll(/this-weekend\.html#(f-wk-[\w-]+)/g)) {
+    assert.ok(weekend.includes('id="'+anchor+'"'),anchor);
+  }
+  for(const doc of [report,index,...await Promise.all(paths.map(read))]){
+    assert.equal(doc.split('id="weekly-email"').length,2);
+    assert.match(doc,/workers\.dev\/subscribe/);
+  }
+  for(const path of ['guide/weekend-report.html','guide/share-wallymap.html']){
+    assert.ok((await read('visit/index.html')).includes('/'+path));
+    assert.ok((await json('search')).some(r=>r[2]==='/'+path));
+    assert.ok((await read('sitemap.xml')).includes('https://wallymap.com/'+path+'<'));
+  }
+})

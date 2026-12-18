@@ -298,12 +298,14 @@ if _gigs or _wk:
 
 _y = datetime.date.today().year if datetime.date.today().month > 6 else datetime.date.today().year - 1; _eve, _day = f'{_y}-12-31', f'{_y + 1}-01-01'
 _nye = [g for g in _gigs if g['d'] == _eve]; _nyd = [x for x in _evd['events'] if x.get('d0') == _day and not x.get('d1')] ; _nyg = [g for g in _gigs if g['d'] == _day]
-if TODAY <= _day and (_nye or _nyd):
+_eve_events = [x for x in _evd['events'] if x.get('d0') == _eve and TODAY <= _eve]
+if TODAY <= _day and (_nye or _nyd or _eve_events):
     _evp = lambda x, i: _pp(f'ny-{i}', x['n'], 'New Year’s Day' + (' · ' + x['time'] if x.get('time') else ''), x.get('lat'), x.get('lon'), cat='nature', sub=x.get('where', ''), note=x.get('note', ''), href=x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page',
                             badge='<span class="dtb"><i>Jan</i><b>1</b><u>New Year</u></span>', ph=_EPH.get(x['n']))
+    _eve_cards = ''.join(_card(_evc(x, 800 + i, '<span class="dtb"><i>Dec</i><b>31</b><u>NYE</u></span>', _when(x), ' · '.join(filter(None, [x.get('time'), x.get('where')])))) for i, x in enumerate(_eve_events))
     answer('new-years-eve-at-lake-wallenpaupack', f'New Year’s Eve at Lake Wallenpaupack, {_y}–{str(_y + 1)[2:]}',
         (f'New Year’s Eve: live music from {" and ".join(g["act"] + " at " + g["venue"] for g in _nye)}. ' if _nye else '') + (f'New Year’s Day: {" and the ".join(x["n"] + (" at " + x["where"].split(",")[0] if x.get("where") else "") for x in _nyd)}.' if _nyd else ''),
-        (f'<h2>New Year’s Eve, December 31</h2><ul class="fg">' + ''.join(_card(_gc(g, 900 + i)) for i, g in enumerate(_nye)) + '</ul><p>These are the performances the venues list for the night. Ask the venue about dinner bookings.</p>' if _nye else '')
+        (f'<h2>New Year’s Eve, December 31</h2><ul class="fg">' + _eve_cards + ''.join(_card(_gc(g, 900 + i)) for i, g in enumerate(_nye)) + '</ul><p>Check with each venue for dinner reservations and tickets.</p>' if _nye or _eve_cards else '')
         + (f'<h2>New Year’s Day, January 1</h2><ul class="fg">' + ''.join(_card(_evp(x, i)) for i, x in enumerate(_nyd)) + ''.join(_card(_gc(g, 950 + i)) for i, g in enumerate(_nyg)) + '</ul>' if _nyd or _nyg else '')
         + f'<p class="fine">From the venues\' and organisers\' own listings, checked {e(_mu["updated"])} and {e(_evd["updated"])}. Nothing here says a restaurant is open or has a table: confirm before you travel.</p>',
         [(f'What is there to do on New Year’s Eve at Lake Wallenpaupack?', 'Listed so far: ' + '; '.join(f'{g["act"]} at {g["venue"]}, {g["where"]}{", " + g["time"] if g.get("time") else ""}' for g in _nye) + '.')] * bool(_nye)

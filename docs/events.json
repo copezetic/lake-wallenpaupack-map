@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "fireworks": {
   "lat": 41.4525,
   "lon": -75.187,
@@ -564,6 +564,136 @@
    "url": "https://threehammerswinery.com/events",
    "lat": 41.5042,
    "lon": -75.09093
+  },
+  {
+   "n": "Deck the Lanes at Pocono Axe Works",
+   "d0": "2026-12-18",
+   "time": "5–9 pm",
+   "where": "Pocono Axe Works, 8 Silk Mill Drive, Hawley",
+   "note": "Hannah Noel plays live during an evening of holiday axe throwing at the Hawley Silk Mill.",
+   "url": "https://www.facebook.com/events/1618696806611623/",
+   "lat": 41.47191,
+   "lon": -75.172142
+  },
+  {
+   "n": "Pictures with Santa and Mrs. Claus",
+   "d0": "2026-12-19",
+   "time": "10:30 am–2:30 pm",
+   "where": "Kim & Andrew’s Farm Market, 884 Hamlin Hwy, Lake Ariel",
+   "note": "Reserve a photo time with Santa and Mrs. Claus. Each reservation includes a 3D-printed ornament featuring your photo.",
+   "url": "https://www.facebook.com/events/1435213064808697/",
+   "lat": 41.400182,
+   "lon": -75.377928
+  },
+  {
+   "n": "Christmas Carols with Kyleigh",
+   "d0": "2026-12-19",
+   "time": "11 am–1 pm",
+   "where": "Honesdale Greenhouse and Flower Shop, 1043 Main St, Honesdale",
+   "note": "Stop by the flower shop for a free outdoor set of traditional carols and jazzy holiday songs.",
+   "url": "https://www.facebook.com/events/1499685865704061/",
+   "lat": 41.575484,
+   "lon": -75.2572
+  },
+  {
+   "n": "Cousins Maine Lobster at The Alpine",
+   "d0": "2026-12-19",
+   "time": "Noon–6 pm",
+   "where": "The Alpine Wurst and Meat House, 1106 Texas Palmyra Hwy, Honesdale",
+   "note": "The lobster truck returns to The Alpine. Order at the truck or use the Trenton and Philadelphia location in the Cousins Maine Lobster app starting at noon.",
+   "url": "https://www.facebook.com/events/1444768833747196/",
+   "lat": 41.551528,
+   "lon": -75.21835
+  },
+  {
+   "n": "Elf Training Academy",
+   "d0": "2026-12-19",
+   "time": "4–7 pm",
+   "where": "Balance Gymnastics & Wellness, 785 Texas Palmyra Hwy, White Mills",
+   "note": "Kids ages 5 and up tackle an obstacle course, decorate cookies and share pizza. Admission is $35 for members and $40 for nonmembers. Register with Balance Gymnastics.",
+   "url": "https://www.facebook.com/events/2210930892825800/",
+   "lat": 41.53096,
+   "lon": -75.21341
+  },
+  {
+   "n": "Karaoke and Ugly Sweater Party",
+   "d0": "2026-12-19",
+   "time": "8 pm–midnight",
+   "where": "Crazy Country Club, 215 Main Ave, Hawley",
+   "note": "Wear your ugliest holiday sweater and pick a song. Pink Jennifer hosts karaoke until midnight.",
+   "url": "https://www.facebook.com/events/1191491176915158/",
+   "lat": 41.476807,
+   "lon": -75.18353
+  },
+  {
+   "n": "Q Ball at Drafts Bar & Grill",
+   "d0": "2026-12-19",
+   "time": "8–11 pm",
+   "where": "Drafts Bar & Grill, 1256 Hamlin Hwy, Lake Ariel",
+   "note": "Drafts hosts Q Ball on Saturday night. Check the venue’s listing for admission details.",
+   "url": "https://www.facebook.com/events/1159220560034841/",
+   "lat": 41.412121,
+   "lon": -75.344568
+  },
+  {
+   "n": "Sunday Music Bingo at Crazy Country Club",
+   "d0": "2026-12-20",
+   "time": "3–5 pm",
+   "where": "Crazy Country Club, 215 Main Ave, Hawley",
+   "note": "Pink Jennifer hosts Sunday music bingo during winter afternoon hours. Listen for the songs on your card and play for prizes.",
+   "url": "https://www.facebook.com/events/1124283607227274/",
+   "lat": 41.476807,
+   "lon": -75.18353
+  },
+  {
+   "n": "Sunday Music Bingo at Crazy Country Club",
+   "d0": "2026-12-27",
+   "time": "3–5 pm",
+   "where": "Crazy Country Club, 215 Main Ave, Hawley",
+   "note": "Pink Jennifer hosts Sunday music bingo during winter afternoon hours. Listen for the songs on your card and play for prizes.",
+   "url": "https://www.facebook.com/events/1124283607227274/",
+   "lat": 41.476807,
+   "lon": -75.18353
+  },
+  {
+   "n": "Open Mic with Scott Palermo",
+   "d0": "2026-12-21",
+   "time": "5:30–8:30 pm",
+   "where": "Palermo’s Pizza, 1315 Hamlin Hwy, Lake Ariel",
+   "note": "Sign up to perform starting at 4:30 pm or come for the music. Scott Palermo hosts the weekly open mic.",
+   "url": "https://www.facebook.com/events/1112694591808733/",
+   "lat": 41.413231,
+   "lon": -75.339482
+  },
+  {
+   "n": "Christmas Candlelight Services",
+   "d0": "2026-12-23",
+   "time": "6 pm",
+   "where": "Wallenpaupack Church, 1237 Purdytown Turnpike, Lakeville",
+   "note": "Choose either evening for an hour of candlelight and Christmas music. Children can join the service or attend WallyKids. First-time WallyKids families register at check-in.",
+   "url": "https://www.facebook.com/events/2208684866388174/",
+   "lat": 41.452878,
+   "lon": -75.2041924
+  },
+  {
+   "n": "Christmas Candlelight Services",
+   "d0": "2026-12-24",
+   "time": "6 pm",
+   "where": "Wallenpaupack Church, 1237 Purdytown Turnpike, Lakeville",
+   "note": "Choose either evening for an hour of candlelight and Christmas music. Children can join the service or attend WallyKids. First-time WallyKids families register at check-in.",
+   "url": "https://www.facebook.com/events/2208684866388174/",
+   "lat": 41.452878,
+   "lon": -75.2041924
+  },
+  {
+   "n": "New Year’s Eve Specials at The Dock",
+   "d0": "2026-12-31",
+   "time": "11:30 am–8 pm",
+   "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+   "note": "The lakeside restaurant serves its regular menu alongside holiday specials including lobster tail with filet mignon and lemon blueberry tiramisu. Check with The Dock for reservations.",
+   "url": "https://www.facebook.com/events/2958480997847233/",
+   "lat": 41.43196,
+   "lon": -75.180243
   }
  ],
  "markets": [

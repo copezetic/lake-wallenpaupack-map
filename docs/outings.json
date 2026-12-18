@@ -27,6 +27,18 @@
       "map": "/?outing=730b39af3372903a"
     },
     {
+      "key": "011c4eced5fd9d9e",
+      "day": "Friday, December 18",
+      "time": "5–9 pm",
+      "name": "Deck the Lanes at Pocono Axe Works",
+      "where": "Pocono Axe Works, 8 Silk Mill Drive, Hawley",
+      "x": 7333.245523759655,
+      "z": -4910.591339999908,
+      "url": "https://www.facebook.com/events/1618696806611623/",
+      "note": "Hannah Noel plays live during an evening of holiday axe throwing at the Hawley Silk Mill.",
+      "map": "/?outing=011c4eced5fd9d9e"
+    },
+    {
       "key": "4bc56d1e9dcaafda",
       "day": "Friday, December 18",
       "time": "6–9 pm",
@@ -75,6 +87,18 @@
       "map": "https://www.google.com/maps/search/?api=1&query=Stourbridge%20Line%2C%20Honesdale%20Station%2C%20PA"
     },
     {
+      "key": "6c6be256a4b310e5",
+      "day": "Saturday, December 19",
+      "time": "10:30 am–2:30 pm",
+      "name": "Pictures with Santa and Mrs. Claus",
+      "where": "Kim & Andrew’s Farm Market, 884 Hamlin Hwy, Lake Ariel",
+      "x": -9843.098842743504,
+      "z": 3020.6605320001177,
+      "url": "https://www.facebook.com/events/1435213064808697/",
+      "note": "Reserve a photo time with Santa and Mrs. Claus. Each reservation includes a 3D-printed ornament featuring your photo.",
+      "map": "/?outing=6c6be256a4b310e5"
+    },
+    {
       "key": "89c22310c92f436a",
       "day": "Saturday, December 19",
       "time": "11 am–2 pm",
@@ -85,6 +109,18 @@
       "url": "https://www.facebook.com/events/1186909737022720",
       "note": "Homemade cookies by the pound, free crafts, and photos with Santa from 11:30 am to 1:30 pm.",
       "map": "https://www.google.com/maps/search/?api=1&query=Whispering%20Pines%20Community%20Church%2C%207%20Milanville%20Rd%2C%20Beach%20Lake%2C%20PA"
+    },
+    {
+      "key": "cd8779072a35d7d3",
+      "day": "Saturday, December 19",
+      "time": "11 am–1 pm",
+      "name": "Christmas Carols with Kyleigh",
+      "where": "Honesdale Greenhouse and Flower Shop, 1043 Main St, Honesdale",
+      "x": 233.70765856929074,
+      "z": -16363.182816000111,
+      "url": "https://www.facebook.com/events/1499685865704061/",
+      "note": "Stop by the flower shop for a free outdoor set of traditional carols and jazzy holiday songs.",
+      "map": "/?outing=cd8779072a35d7d3"
     },
     {
       "key": "da25d7c20956f89f",
@@ -99,6 +135,18 @@
       "map": "/?outing=da25d7c20956f89f"
     },
     {
+      "key": "4142c4868f273134",
+      "day": "Saturday, December 19",
+      "time": "Noon–6 pm",
+      "name": "Cousins Maine Lobster at The Alpine",
+      "where": "The Alpine Wurst and Meat House, 1106 Texas Palmyra Hwy, Honesdale",
+      "x": 3476.4014212090074,
+      "z": -13714.272071999512,
+      "url": "https://www.facebook.com/events/1444768833747196/",
+      "note": "The lobster truck returns to The Alpine. Order at the truck or use the Trenton and Philadelphia location in the Cousins Maine Lobster app starting at noon.",
+      "map": "/?outing=4142c4868f273134"
+    },
+    {
       "key": "320a0a69f74a0060",
       "day": "Saturday, December 19",
       "time": "1–4 pm",
@@ -109,6 +157,18 @@
       "url": "https://threehammerswinery.com/events",
       "note": "Harvest Harmonies: acoustic set in the enclosed, fire-table pavilion; dress warmly.",
       "map": "/?outing=320a0a69f74a0060"
+    },
+    {
+      "key": "ce4e33c25cf26b5b",
+      "day": "Saturday, December 19",
+      "time": "4–7 pm",
+      "name": "Elf Training Academy",
+      "where": "Balance Gymnastics & Wellness, 785 Texas Palmyra Hwy, White Mills",
+      "x": 3888.7285045412414,
+      "z": -11439.986039999816,
+      "url": "https://www.facebook.com/events/2210930892825800/",
+      "note": "Kids ages 5 and up tackle an obstacle course, decorate cookies and share pizza. Admission is $35 for members and $40 for nonmembers. Register with Balance Gymnastics.",
+      "map": "/?outing=ce4e33c25cf26b5b"
     },
     {
       "key": "92cc71ecf012fe8e",
@@ -171,6 +231,30 @@
       "map": "/?outing=48d703ca4c7e302e"
     },
     {
+      "key": "422c577893d3396d",
+      "day": "Saturday, December 19",
+      "time": "8 pm–midnight",
+      "name": "Karaoke and Ugly Sweater Party",
+      "where": "Crazy Country Club, 215 Main Ave, Hawley",
+      "x": 6382.723089551687,
+      "z": -5452.072217999876,
+      "url": "https://www.facebook.com/events/1191491176915158/",
+      "note": "Wear your ugliest holiday sweater and pick a song. Pink Jennifer hosts karaoke until midnight.",
+      "map": "/?outing=422c577893d3396d"
+    },
+    {
+      "key": "9cc63b3048bda327",
+      "day": "Saturday, December 19",
+      "time": "8–11 pm",
+      "name": "Q Ball at Drafts Bar & Grill",
+      "where": "Drafts Bar & Grill, 1256 Hamlin Hwy, Lake Ariel",
+      "x": -7058.63902493973,
+      "z": 1700.5175460003227,
+      "url": "https://www.facebook.com/events/1159220560034841/",
+      "note": "Drafts hosts Q Ball on Saturday night. Check the venue’s listing for admission details.",
+      "map": "/?outing=9cc63b3048bda327"
+    },
+    {
       "key": "043884eb33b3c181",
       "day": "Saturday, December 19",
       "time": "8 pm",
@@ -229,6 +313,18 @@
       "url": "https://www.facebook.com/events/1814085509887514",
       "note": "Live music at the brewery.",
       "map": "/?outing=3ea3080911b37a17"
+    },
+    {
+      "key": "7df7ef1161d7c6df",
+      "day": "Sunday, December 20",
+      "time": "3–5 pm",
+      "name": "Sunday Music Bingo at Crazy Country Club",
+      "where": "Crazy Country Club, 215 Main Ave, Hawley",
+      "x": 6382.723089551687,
+      "z": -5452.072217999876,
+      "url": "https://www.facebook.com/events/1124283607227274/",
+      "note": "Pink Jennifer hosts Sunday music bingo during winter afternoon hours. Listen for the songs on your card and play for prizes.",
+      "map": "/?outing=7df7ef1161d7c6df"
     },
     {
       "key": "984508a5946ab0ab",

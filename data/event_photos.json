@@ -1,6 +1,6 @@
 {
  "_note": "Event and venue photos are shown from their source with credit. Use the organizer, venue or a licensed local photo first. Unsplash images illustrate an activity, not a specific performance. No flyers, logos alone or identifiable people. Keep source pages and credits with each image.",
- "checked": "2026-12-17",
+ "checked": "2026-12-18",
  "photos": {
   "Santa Christmas Tree Express": {
    "src": "https://img1.wsimg.com/isteam/ip/b62fb450-2aba-4138-8b70-48c94085a058/Website%20cover%20christmas-d348bc9.jpg",
@@ -433,6 +433,72 @@
    "page": "https://unsplash.com/photos/fresh-tomatoes-and-dill-at-a-market-stall-KGBBdP2Wgjw",
    "credit": "Lauren Smith · Unsplash",
    "alt": "Fresh tomatoes at a farm stand"
+  },
+  "Deck the Lanes at Pocono Axe Works": {
+   "src": "https://images.unsplash.com/photo-1562894252-7b102e5d10a5?auto=format&fit=crop&w=1100&h=720&q=78&crop=top",
+   "page": "https://unsplash.com/photos/axe-on-wood-RNyedi-kMRc",
+   "credit": "Classy · Unsplash",
+   "alt": "Two axes in cut wood"
+  },
+  "Pictures with Santa and Mrs. Claus": {
+   "src": "https://images.unsplash.com/photo-1670679189924-c730f000a3a6?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/a-christmas-decoration-of-a-santa-clause-holding-a-pine-branch-zy9sfHSzjyk",
+   "credit": "Edo · Unsplash",
+   "alt": "Santa decoration with a pine branch"
+  },
+  "Christmas Carols with Kyleigh": {
+   "src": "https://images.unsplash.com/photo-1576325879310-f8d3ad9fa9dc?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/selective-focus-photo-of-music-note-UPZ3PpDzk2Y",
+   "credit": "Annie Spratt · Unsplash",
+   "alt": "Sheet music on a piano stand"
+  },
+  "Cousins Maine Lobster at The Alpine": {
+   "src": "https://images.ctfassets.net/fqko45mtq61h/7gK6HxWPNlpnmG95aQ2GuC/5e5b8a1459a7e70ac625bdc24ad401cc/NEW_MaineRoll_resize.png?w=1100&fm=jpg&q=80",
+   "page": "https://www.cousinsmainelobster.com/",
+   "credit": "Cousins Maine Lobster",
+   "alt": "Maine lobster roll from Cousins Maine Lobster"
+  },
+  "Elf Training Academy": {
+   "src": "https://images.unsplash.com/photo-1766967991916-f94c4aeff786?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/decorating-gingerbread-cookies-with-white-icing-x-DlyZ-Sr4A",
+   "credit": "Julia Vivcharyk · Unsplash",
+   "alt": "Decorating gingerbread cookies with white icing"
+  },
+  "Karaoke and Ugly Sweater Party": {
+   "src": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/silver-corded-microphone-in-shallow-focus-photography-LETdkk7wHQk",
+   "credit": "Kane Reinholdtsen · Unsplash",
+   "alt": "Karaoke microphone"
+  },
+  "Q Ball at Drafts Bar & Grill": {
+   "src": "https://images.unsplash.com/photo-1756853049737-a8fca9b0dfec?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/glass-of-dark-beer-on-a-bar-counter-SKzX2u94aJ8",
+   "credit": "Vitalii Onyshchuk · Unsplash",
+   "alt": "A glass of dark beer on a bar counter"
+  },
+  "Sunday Music Bingo at Crazy Country Club": {
+   "src": "https://images.unsplash.com/photo-1773425350120-c1ca2bc04c2b?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/vintage-bingo-cards-and-numbered-wooden-tokens-EfMYDKbp6Bc",
+   "credit": "Susan Holt Simpson · Unsplash",
+   "alt": "Vintage bingo cards and wooden number tokens"
+  },
+  "Open Mic with Scott Palermo": {
+   "src": "https://images.unsplash.com/photo-1793105175574-0bde44eb1f70?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/person-playing-acoustic-guitar-on-stage-ytglo0A_fZ8",
+   "credit": "Sasha Lerkhbaum · Unsplash",
+   "alt": "Acoustic guitar on stage"
+  },
+  "Christmas Candlelight Services": {
+   "src": "https://images.unsplash.com/photo-1776717240605-c1ea706f2e39?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/rows-of-lit-candles-in-a-church-sanctuary-VnqRCsA4fl0",
+   "credit": "Tomás Robertson · Unsplash",
+   "alt": "Rows of candles in a church"
+  },
+  "New Year’s Eve Specials at The Dock": {
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-heros-dining-winter-67f6da4103817.jpg",
+   "page": "https://www.silverbirchesresortpa.com/restaurants-in-hawley-pa",
+   "credit": "Silver Birches Resort",
+   "alt": "Salmon at The Dock on Wallenpaupack"
   }
  },
  "venues": {

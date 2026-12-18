@@ -7,6 +7,12 @@ from shapely.strtree import STRtree
 # Match the venue that the organiser names. Nearby venues and event sponsors
 # do not imply a location. Values are the stable profile URLs.
 venues = {
+    'Crazy Country Club':'crazy-country-club',
+    'Drafts Bar & Grill':'drafts-bar-and-grill',
+    'Honesdale Greenhouse and Flower Shop':'honesdale-greenhouse-and-flower-shop',
+    'Kim & Andrew’s Farm Market':'kim-and-andrews-farm-market',
+    'Palermo’s Pizza':'palermos-pizza-restaurant-and-bar',
+    'The Alpine Wurst and Meat House':'the-alpine-wurst-and-meat-house',
     'Wallenpaupack Brewing Co.':'wallenpaupack-brewing-company',
     'Wallenpaupack Brewing Company':'wallenpaupack-brewing-company',
     'The Dock on Wallenpaupack':'the-dock',

@@ -33,9 +33,18 @@ RESTRICTED = {'Private camping community','Private community','Summer camp','Gro
 for pid in PH:
     if pid in BY and (BY[pid]['kind'] in RESTRICTED or BY[pid].get('notice')): continue
     if pid in BY and pid in SL and BY[pid]['cat'] != 'shops': POOL['do' if _sz(BY[pid]) == 'w' else {'food': 'eat', 'nature': 'do', 'water': 'water', 'stay': 'stay'}[BY[pid]['cat']]].append(item(pid))
+# Use the same reviewed photos as the guide cards, including credited gallery leads.
+plan_photos = json.load(open('../docs/photos.json'))
+def plan_stop(s):
+    pid = s['poi']
+    stop = {'n': BY[pid]['name'], 'h': f'/place/{SL[pid]}.html', 'note': s.get('note','')}
+    if pid in plan_photos:
+        image, source, credit = plan_photos[pid]
+        stop.update(image=s.get('photo',image), source=source, credit=credit)
+    return stop
 plans = []
 for pl in PLANS['plans'] if PLANS.get('approved') else []:
-    st = [{'n': BY[s['poi']]['name'], 'h': f'/place/{SL[s["poi"]]}.html', 'note': s.get('note', '')} for s in pl['stops'] if s['poi'] in BY and s['poi'] in SL]
+    st = [plan_stop(s) for s in pl['stops'] if s['poi'] in BY and s['poi'] in SL]
     if st: plans.append({'id': pl['id'], 'short': pl['short'], 'title': pl['title'], 'intro': pl['intro'], 'stops': st, **({'guide': '/guide/route-6-artisan-trail.html'} if pl['id']=='artisan' else {}), **({'z': 's'} if pl.get('season') == 'warm' else {'z': 'w'} if pl.get('season') == 'cold' else {})})
 import os
 _sl = lambda n: re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')

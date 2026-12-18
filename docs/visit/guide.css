@@ -147,3 +147,22 @@ footer{color:var(--mut);font-size:13.5px;padding:34px 0 90px}footer a{color:inhe
 .lake-stories b{margin-left:auto;font-size:24px}
 .lake-stories:hover strong{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:520px){.lake-stories b{display:none}.lake-stories img{width:28%}.lake-stories{padding:10px}}
+
+.planbox ol{list-style:none;counter-reset:stop;padding:0}
+.planbox li{position:relative;counter-increment:stop;padding:14px 0 14px 36px;margin:0;border-top:1px solid var(--line)}
+.planbox li::before{content:counter(stop);position:absolute;left:0;top:14px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lake);color:var(--card);font:700 14px/1 system-ui}
+.planbox .stop{display:flex;align-items:flex-start;gap:clamp(12px,2vw,24px)}
+.planbox .stop>div{min-width:0}
+.planbox .stop b{font-size:1.08em}
+.planbox .stop small{margin-top:5px}
+.planbox .stop figure{flex:0 0 clamp(108px,20%,180px);margin:0;text-align:center}
+.planbox .stop img{display:block;width:100%;aspect-ratio:1.52;height:auto;border-radius:12px;object-fit:cover}
+.planbox .stop figcaption a{font-size:11px;color:var(--mut);overflow-wrap:anywhere}
+@media(max-width:560px){
+ .planbox li{padding-left:0}
+ .planbox li:has(figure)::before{left:8px;top:22px;box-shadow:0 0 0 2px white}
+ .planbox li:not(:has(figure)){padding-left:34px}
+ .planbox .stop{display:block}
+ .planbox .stop figure{margin-bottom:6px}
+ .planbox .stop img{aspect-ratio:1.85}
+}

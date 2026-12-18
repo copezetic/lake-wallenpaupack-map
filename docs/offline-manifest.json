@@ -1,6 +1,6 @@
 {
-  "version": "051ee7b874398173",
-  "bytes": 82922415,
+  "version": "0e18d1d8be07e05e",
+  "bytes": 83282918,
   "files": [
     "./",
     "404.html",
@@ -957,6 +957,7 @@
     "badges/zensory-zone.svg",
     "beer-wine.json",
     "boating.json",
+    "business-logos.json",
     "business.json",
     "card.html",
     "community/bear-ridge-2.html",

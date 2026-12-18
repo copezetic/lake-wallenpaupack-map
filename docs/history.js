@@ -1,5 +1,5 @@
 // Show each credit once its picture has replaced the map placeholder.
-for (const img of document.querySelectorAll('.pic.ph img')) {
+for (const img of document.querySelectorAll('.pic.ph img:not(.business-logo)')) {
   if (img.complete) continue;
   const credit = img.nextElementSibling;
   credit.hidden = true;

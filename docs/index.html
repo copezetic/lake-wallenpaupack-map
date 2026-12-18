@@ -185,6 +185,11 @@ body.embed header .tools,body.embed #chips,body.embed #hint,body.embed #locate,b
 #locate svg{width:24px;height:24px}
 .me{width:18px;height:18px;border-radius:50%;background:#2f6fd0;border:3px solid #fff;box-shadow:0 0 0 1px rgba(20,40,80,.5),0 2px 6px rgba(0,0,0,.35);position:relative}
 .me::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid #2f6fd0;animation:pulse 2s ease-out infinite}
+#panel .business-logo{display:block;width:118px;max-width:65%;border-radius:10px;padding:6px 9px;border:1px solid #deded5;background:white;margin:0 0 12px}
+#panel .business-logo.square{width:64px;padding:6px}
+#panel img.ph + .business-logo{position:relative;margin-top:-90px;margin-bottom:26px;box-shadow:0 1px 7px #12312630}
+#panel .business-logo.dark{background:#103c35}
+#panel .business-logo img{display:block;object-fit:contain;width:100%;height:50px}
 #panel img.ph{display:block;width:calc(100% + 40px);margin:-18px -20px 14px;height:170px;object-fit:cover;border-bottom:1px solid var(--ink)}
 #panel .cred{font:italic 500 12.5px var(--serif);color:var(--ink-soft);margin:-8px 0 10px}
 #panel .steps{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
@@ -878,8 +883,24 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const hooks = {frameEvents, leaveCommunity:()=>{if(iso)isolate(null);}, flying: () => !!fly, frame: pts => frameOn(pts)};                                    // filled in by extras.js: the claim form and the business page
 // place pictures (data/build_seo.py writes photos.json): shown from the place's own site or Wikimedia Commons, credited and linked; one that fails to load takes its credit with it
 const PHOTOS = fetch('photos.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+let brandImages;
 function addPhoto(p){
   const nav = hooks.navigation;
+  brandImages ??= fetch('business-logos.json', {cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+  brandImages.then(all=>{
+    const mark=all[p.id], heading=panel.querySelector('.kick');
+    if (!mark || !heading || hooks.navigation!==nav) return;
+    const link=document.createElement('a'), logo=new Image();
+    link.className='business-logo'+(mark[2]?' dark':'');
+    link.href=mark[1]; link.rel='nofollow noopener'; link.target='_blank';
+    logo.alt=p.name+' logo'; logo.referrerPolicy='no-referrer'; logo.decoding='async';
+    logo.onload=()=>{
+      if (hooks.navigation!==nav || !heading.isConnected) return;
+      if (logo.naturalWidth < 1.25 * logo.naturalHeight) link.classList.add('square');
+      heading.before(link);
+    };
+    link.append(logo); logo.src=mark[0];
+  });
   if (!p.photo) PHOTOS.then(all => {
     const ph = all[p.id], h2 = panel.querySelector('h2'); if (!ph || !h2 || hooks.navigation !== nav) return;
     const im = new Image(), cr = document.createElement('div');

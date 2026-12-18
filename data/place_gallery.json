@@ -1,6 +1,6 @@
 {
  "_note": "More pictures for a place's own page, on top of the one in food_photos.json / place_photos.json. Each is shown from the place's own website (never copied here), credited and linked to the page it is on. Chosen by eye from build_more_photos.py candidates: no logos, flyers, stock or manufacturer pictures, no third-party listing sites, no close pictures of children or guests. Since 2026-12-10 a public place (park, launch, overlook, museum, historic district) may also show openly licensed Wikimedia Commons photographs taken at that place, marked cc, credited with author and licence and linked to the Commons page; road-sign and passing-street pictures are not used.",
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "photos": {
   "ov-eff97f61-5d2": [
    {
@@ -2124,6 +2124,126 @@
     "page": "https://commons.wikimedia.org/wiki/File:Honesdale,_Pennsylvania_(4095370492).jpg",
     "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons",
     "cc": 1
+   }
+  ],
+  "ov-fe648d55-768": [
+   {
+    "src": "https://dougschmittantiques.com/wp-content/uploads/2026/11/IMG_8625-556x1024.jpeg",
+    "page": "https://dougschmittantiques.com/",
+    "credit": "dougschmittantiques.com"
+   }
+  ],
+  "ov-cd72d0d6-561": [
+   {
+    "src": "https://www.ekelloggbandb.com/images/slider/img12_big.jpg",
+    "page": "https://www.ekelloggbandb.com/",
+    "credit": "ekelloggbandb.com"
+   }
+  ],
+  "ov-8f646d5a-600": [
+   {
+    "src": "https://i0.wp.com/knowngrove.com/wp-content/uploads/2023/06/fabledollar-scaled.jpg?fit=1920%2C2560&ssl=1",
+    "page": "https://knowngrove.com/?page_id=16",
+    "credit": "knowngrove.com"
+   }
+  ],
+  "ov-94a1a412-1dc": [
+   {
+    "src": "https://www.theoldewunderkammer.com/cdn/shop/files/biz2.jpg?v=1789080816&width=3840",
+    "page": "https://www.theoldewunderkammer.com/",
+    "credit": "theoldewunderkammer.com"
+   },
+   {
+    "src": "https://www.theoldewunderkammer.com/cdn/shop/files/7ECB63E5-E1EC-4EAF-9850-2481BE9CC6EA.jpg?v=1790200721&width=800",
+    "page": "https://www.theoldewunderkammer.com/",
+    "credit": "theoldewunderkammer.com"
+   }
+  ],
+  "ov-7546686a-fe9": [
+   {
+    "src": "https://yarnoverthefalls.com/cdn/shop/files/silk_mill_loom_vert_600x.jpg?v=1752746800",
+    "page": "https://yarnoverthefalls.com/pages/location",
+    "credit": "yarnoverthefalls.com"
+   }
+  ],
+  "ov-23002623-d95": [
+   {
+    "src": "https://www.aashoppe.com/uploads/b/df51a84c61cfa0200ce817227f1a09301da9734a0a4d395641f54a950919eb8a/2026-04-08_13-06-29_1775667999.jpg?width=800",
+    "page": "https://www.aashoppe.com/",
+    "credit": "aashoppe.com"
+   }
+  ],
+  "ov-a42c4998-c35": [
+   {
+    "src": "https://www.visitgather.com/uploads/b/5ffa2be0ba6f69f63d5500305323776bb37db55b943b8f524ca9473537cebdf6/gatherhonesdaleshopping_1590625990.JPG?width=800",
+    "page": "https://www.visitgather.com/",
+    "credit": "visitgather.com"
+   },
+   {
+    "src": "https://www.visitgather.com/uploads/b/5ffa2be0ba6f69f63d5500305323776bb37db55b943b8f524ca9473537cebdf6/_DSC9112_1725375862.jpg?width=800",
+    "page": "https://www.visitgather.com/",
+    "credit": "visitgather.com"
+   },
+   {
+    "src": "https://www.visitgather.com/uploads/b/5ffa2be0ba6f69f63d5500305323776bb37db55b943b8f524ca9473537cebdf6/_DSC9125_1725375862.jpg?width=800",
+    "page": "https://www.visitgather.com/",
+    "credit": "visitgather.com"
+   }
+  ],
+  "ov-c3f860dd-e52": [
+   {
+    "src": "https://static.hungerrush.com/menufy/width=1024,height=700,fit=scale-down,format=auto/637889254427268240+817220.png",
+    "page": "https://www.orderjoeandlorenzo.com/",
+    "credit": "orderjoeandlorenzo.com"
+   }
+  ],
+  "ov-012130fc-822": [
+   {
+    "src": "https://www.lakelightscandles.com/uploads/b/cf639e5472987698cf51ed28033e5cfb5a4f4ab5f1829871c6dc04a008a0aa75/126061795_213212700332638_1423720136766996226_n_1607616718.jpg?width=800",
+    "page": "https://www.lakelightscandles.com/",
+    "credit": "lakelightscandles.com"
+   }
+  ],
+  "promised-land-inn-7802372923": [
+   {
+    "src": "https://img1.wsimg.com/isteam/ip/43859914-fdb0-4cbb-b1e8-64adf3d9879e/5924db69-a99f-464e-b15e-abed5b8aa08d.jpg",
+    "page": "https://thepromisedlandinn.com",
+    "credit": "thepromisedlandinn.com"
+   }
+  ],
+  "ov-854f97f3-c65": [
+   {
+    "src": "https://irp.cdn-website.com//82b7011e/dms3rep/multi/opt/ski-boat-rental-1920w.jpeg",
+    "page": "https://www.rubberduckieboatrentals.com/boats",
+    "credit": "rubberduckieboatrentals.com"
+   }
+  ],
+  "wilsonville-recreation-area-campground-1236537995": [
+   {
+    "src": "https://le-cdn.hibuwebsites.com/0f3d1510a53b490093e9892f05c642cc/dms3rep/multi/opt/10586592-1920w.jpg",
+    "page": "https://www.wilsonvillecampground1.com/",
+    "credit": "wilsonvillecampground1.com"
+   }
+  ],
+  "ov-f8a6f73c-19d": [
+   {
+    "src": "https://driftwoodcovemarina.com/site/wp-content/uploads/2024/07/20240615_131512-copy.jpg",
+    "page": "https://driftwoodcovemarina.com/site/",
+    "credit": "driftwoodcovemarina.com"
+   }
+  ],
+  "ov-907c2bfc-335": [
+   {
+    "src": "https://cdn.shoplightspeed.com/shops/642158/files/31157352/240x240x1/bird-department.jpg",
+    "page": "https://www.finsandfeatherspa.com/",
+    "credit": "finsandfeatherspa.com"
+   }
+  ],
+  "ov-d458a5fd-32e": [
+   {
+    "src": "https://lakevillesupply.com/img_2141.jpg",
+    "page": "https://lakevillesupply.com/",
+    "credit": "lakevillesupply.com"
    }
   ]
  }

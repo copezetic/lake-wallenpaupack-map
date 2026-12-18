@@ -1,6 +1,6 @@
 {
  "_note": "Pictures shown from each place's own website, credited and linked, never copied. Reviewed one by one; see build_place_photos.py.",
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "photos": {
   "ov-5214c41e-f7a": {
    "name": "Art on the Edge",
@@ -952,7 +952,7 @@
   },
   "ov-94a1a412-1dc": {
    "name": "The Wunderkammer Olde Curiosities Shoppe",
-   "src": "https://www.theoldewunderkammer.com/cdn/shop/files/original_66.jpg?v=1789335591&width=3840",
+   "src": "https://www.theoldewunderkammer.com/cdn/shop/files/IMG_8646.jpg?v=1796238105&width=800",
    "page": "https://www.theoldewunderkammer.com/",
    "credit": "theoldewunderkammer.com"
   },
@@ -973,6 +973,108 @@
    "src": "https://discovernepa.com/wp-content/uploads/2025/06/DN-TTD-WAY-TheGreatWallofHonesdaleMural-500x0-c-default.jpg",
    "page": "https://discovernepa.com/things-to-do/arts-and-culture/tour-nepas-iconic-murals/",
    "credit": "DiscoverNEPA"
+  },
+  "ov-3c1d33a5-b67": {
+   "name": "Ambeez Toy Box",
+   "src": "https://ambeeztoybox.com/wp-content/uploads/2018/03/ambeez-toys-banner.jpg",
+   "page": "https://ambeeztoybox.com/",
+   "credit": "ambeeztoybox.com"
+  },
+  "ov-30b2590e-a22": {
+   "name": "Black Bear Conservatory of Music",
+   "src": "https://blackbearmusic.net/wp-content/uploads/2023/12/305995664_478204054318287_3693991215257876500_n-1.jpg",
+   "page": "https://blackbearmusic.net/",
+   "credit": "blackbearmusic.net"
+  },
+  "ov-cd72d0d6-561": {
+   "name": "E. Kellogg Bed & Breakfast",
+   "src": "https://www.ekelloggbandb.com/images/slider/img1_big.jpg",
+   "page": "https://www.ekelloggbandb.com/",
+   "credit": "ekelloggbandb.com"
+  },
+  "panther-lodging-7808747786": {
+   "name": "Panther Lodging",
+   "src": "https://img1.wsimg.com/isteam/ip/16e1618a-522a-47b3-b391-8ff720f745f0/98796acf-cf52-45bc-9f96-94d2ca82a162.jpg",
+   "page": "https://poconospantherlodging.com/",
+   "credit": "poconospantherlodging.com"
+  },
+  "ov-23002623-d95": {
+   "name": "Allen's Amish Shoppe",
+   "src": "https://www.aashoppe.com/uploads/b/df51a84c61cfa0200ce817227f1a09301da9734a0a4d395641f54a950919eb8a/Website%20photo_1775667911.jpg?width=800",
+   "page": "https://www.aashoppe.com/",
+   "credit": "aashoppe.com"
+  },
+  "ov-a42c4998-c35": {
+   "name": "Gather",
+   "src": "https://www.visitgather.com/uploads/b/5ffa2be0ba6f69f63d5500305323776bb37db55b943b8f524ca9473537cebdf6/_DSC1098_1752499727.jpg?width=800",
+   "page": "https://www.visitgather.com/",
+   "credit": "visitgather.com"
+  },
+  "ov-012130fc-822": {
+   "name": "Lake Lights Candles",
+   "src": "https://www.lakelightscandles.com/uploads/b/cf639e5472987698cf51ed28033e5cfb5a4f4ab5f1829871c6dc04a008a0aa75/2022-02-09_12-21-05_1644427285.jpg?width=800",
+   "page": "https://www.lakelightscandles.com/",
+   "credit": "lakelightscandles.com"
+  },
+  "ov-854f97f3-c65": {
+   "name": "Rubber Duckie Boat Rental",
+   "src": "https://irp.cdn-website.com/82b7011e/dms3rep/multi/opt/pontoon-edited-1920w.jpg",
+   "page": "https://www.rubberduckieboatrentals.com/boats",
+   "credit": "rubberduckieboatrentals.com"
+  },
+  "wilsonville-recreation-area-campground-1236537995": {
+   "name": "Wilsonville Recreation Area Campground",
+   "src": "https://le-cdn.hibuwebsites.com/0f3d1510a53b490093e9892f05c642cc/dms3rep/multi/opt/10586595-1920w.jpg",
+   "page": "https://www.wilsonvillecampground1.com/",
+   "credit": "wilsonvillecampground1.com"
+  },
+  "ov-bdfed930-c18": {
+   "name": "Brundage's Waymart Pharmacy",
+   "src": "https://static.wixstatic.com/media/0d968f_2fe999fb025c4ddc83e01d0f59a47ea0~mv2.png/v1/fill/w_760,h_457,al_c,q_80,enc_auto/0d968f_2fe999fb025c4ddc83e01d0f59a47ea0~mv2.png",
+   "page": "https://www.brundagesrx.com/",
+   "credit": "brundagesrx.com"
+  },
+  "dean-fowler-service-station-1372183388": {
+   "name": "Dean Fowler Service Station",
+   "src": "https://i0.wp.com/deanfowlerservicestation.com/wp-content/uploads/2021/06/service-station.jpg?resize=750%2C422&ssl=1",
+   "page": "https://deanfowlerservicestation.com/",
+   "credit": "deanfowlerservicestation.com"
+  },
+  "ov-907c2bfc-335": {
+   "name": "Fins and Feathers",
+   "src": "https://cdn.shoplightspeed.com/shops/642158/files/31157330/240x240x1/fish-department.jpg",
+   "page": "https://www.finsandfeatherspa.com/",
+   "credit": "finsandfeatherspa.com"
+  },
+  "ov-d35d415b-ae9": {
+   "name": "JoRob's Naturals",
+   "src": "https://images.squarespace-cdn.com/content/v1/59fdc7058fd4d2e10f7e4a0c/1514048281960-9FPAEVULYBPDSQLHSVNY/Untitled+design+%284%29.png?format=750w",
+   "page": "https://jorobsnaturals.com/about-us",
+   "credit": "jorobsnaturals.com"
+  },
+  "ov-d458a5fd-32e": {
+   "name": "Lakeville Supply",
+   "src": "https://lakevillesupply.com/img_2158.jpg",
+   "page": "https://lakevillesupply.com/",
+   "credit": "lakevillesupply.com"
+  },
+  "ov-4527cab7-6ed": {
+   "name": "Shemanski Maple",
+   "src": "https://www.shemanskimaple.com/application/files/2315/3633/5329/hdr_6-min.jpg",
+   "page": "https://www.shemanskimaple.com/",
+   "credit": "shemanskimaple.com"
+  },
+  "ov-e98d19d0-23a": {
+   "name": "The Craft Room",
+   "src": "https://the-craft-room-2015.square.site/uploads/b/116d00d4185cbf31d6e2d589ba1393500a244312b7c831b4d74bf7ee7ff42477/IMG_5239_1789920670.jpeg?width=800",
+   "page": "https://the-craft-room-2015.square.site/",
+   "credit": "the-craft-room-2015.square.site"
+  },
+  "ov-1b439625-5e7": {
+   "name": "White Mills Pet Shop",
+   "src": "https://whitemillspetshop.com/wp-content/uploads/2015/05/tropical03.jpg?w=300&h=237",
+   "page": "https://whitemillspetshop.com/",
+   "credit": "whitemillspetshop.com"
   }
  },
  "rejected": {
@@ -1120,10 +1222,6 @@
    "name": "Promised Land Boat Rental",
    "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
   },
-  "ov-854f97f3-c65": {
-   "name": "Rubber Duckie Boat Rental",
-   "why": "logo, advert, stock-looking, people shown, duplicate or unclear"
-  },
   "lacawac-sanctuary-700750343": {
    "name": "Lacawac Sanctuary",
    "why": "picture comes from Wikipedia, not the place's own site, and needs its own author credit"
@@ -1207,10 +1305,6 @@
   "ov-267bf441-823": {
    "name": "JAM Boutique & Salon",
    "why": "logo, chain artwork, stock-looking, people shown or text on picture"
-  },
-  "ov-d35d415b-ae9": {
-   "name": "JoRob's Naturals",
-   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
   },
   "ov-a6cdb177-fbb": {
    "name": "John Deere",
@@ -1410,10 +1504,6 @@
   },
   "ov-45856294-ce5": {
    "name": "Argyle Floral",
-   "why": "logo, chain artwork, stock-looking, people shown or text on picture"
-  },
-  "ov-907c2bfc-335": {
-   "name": "Fins and Feathers",
    "why": "logo, chain artwork, stock-looking, people shown or text on picture"
   },
   "ov-20ff96fe-0f5": {

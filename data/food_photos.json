@@ -1,6 +1,6 @@
 {
  "_note": "Pictures on the restaurants guide. Each is shown from the restaurant's own website address (never copied here), credited and linked to that site, after a look by eye on the date below. Logos, chain artwork, stock-looking pictures and pictures of staff are left out. Rebuild the candidates with build_food_photos.py fetch, then review before adding.",
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "photos": {
   "carini-brick-oven-cafe-7836352315": {
    "name": "Carini Brick Oven Cafe",
@@ -235,6 +235,48 @@
    "src": "https://storage.googleapis.com/images_neast3/PrecisionPOSOnline_CustData/61/img_0235_1769970132564.jpeg",
    "page": "https://www.waymarthotel.com/homeCustom",
    "credit": "waymarthotel.com"
+  },
+  "ov-614c8a64-acd": {
+   "name": "Queen of Cups Coffee & Vintage",
+   "src": "https://images.squarespace-cdn.com/content/v1/68481989011bc4056d32c5d6/d272e7be-05d7-45ee-8292-74c4d8e62714/QOC+vintage+dog.png",
+   "page": "https://www.queenofcupshawley.com/",
+   "credit": "queenofcupshawley.com"
+  },
+  "the-newfoundland-hotel-6139566574": {
+   "name": "The Newfoundland Hotel",
+   "src": "https://static.wixstatic.com/media/50e4c1_7a9f0dc44eee4d74a3de4a32b817242c~mv2_d_5607_2738_s_4_2.jpg/v1/fill/w_272,h_129,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/50e4c1_7a9f0dc44eee4d74a3de4a32b817242c~mv2_d_5607_2738_s_4_2.jpg",
+   "page": "https://www.thenewfoundlandhotel.com/",
+   "credit": "thenewfoundlandhotel.com"
+  },
+  "ov-58d25744-0dd": {
+   "name": "Be Kind Bake House",
+   "src": "https://bekindbakehouse.square.site/uploads/b/cc600e2aa0f47facb1b0bdf3c76c56c982212a0778faa0acc3619eac49bd5dc3/pie-case_1700244358.jpg?width=800",
+   "page": "https://bekindbakehouse.square.site/",
+   "credit": "bekindbakehouse.square.site"
+  },
+  "ov-c3f860dd-e52": {
+   "name": "Joe & Lorenzo's Restaurant",
+   "src": "https://static.hungerrush.com/menufy/width=1024,height=700,fit=scale-down,format=auto/637889254425468223+817219.png",
+   "page": "https://www.orderjoeandlorenzo.com/",
+   "credit": "orderjoeandlorenzo.com"
+  },
+  "ov-0b1a14cb-c19": {
+   "name": "John's Italian Restaurant",
+   "src": "https://johnsitalianrestaurant.com/web/wp-content/uploads/2025/10/480162030_9177218245702205_4839291500740395137_n.jpg",
+   "page": "https://johnsitalianrestaurant.com/web/",
+   "credit": "johnsitalianrestaurant.com"
+  },
+  "promised-land-inn-7802372923": {
+   "name": "Promised Land Inn",
+   "src": "https://img1.wsimg.com/isteam/ip/43859914-fdb0-4cbb-b1e8-64adf3d9879e/517b01fc-6337-4ddc-a3ef-e03c0e9778fe.jpg",
+   "page": "https://thepromisedlandinn.com",
+   "credit": "thepromisedlandinn.com"
+  },
+  "ov-2b132d31-889": {
+   "name": "Twisted Rail Tavern",
+   "src": "https://my-site-100876-107958.square.site/uploads/b/80b7af7d563e310fb8daffcd55c72547618f6f007e1449513f67ef79f7634b3e/Twisted Rail Front_1590627084.jpg?width=800",
+   "page": "https://my-site-100876-107958.square.site/s/order",
+   "credit": "my-site-100876-107958.square.site"
   }
  },
  "rejected": {
@@ -308,10 +350,6 @@
   },
   "ov-77b59afc-570": {
    "name": "Papa John's",
-   "why": "logo or chain artwork"
-  },
-  "ov-614c8a64-acd": {
-   "name": "Queen of Cups Coffee & Vintage",
    "why": "logo or chain artwork"
   },
   "ov-8a336fb8-704": {

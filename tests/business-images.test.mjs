@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+
+const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
+const json=async path=>JSON.parse(await read(path+'.json'));
+const slugs=await json('docs/place/index');
+const photos=await json('docs/photos');
+
+test('reviewed business logos agree across listing pages, map panels and search markup',async()=>{
+ const {logos}=await json('data/business_logos');
+ const pins=await json('docs/business-logos');
+ assert.deepEqual(Object.keys(pins).sort(),Object.keys(logos).sort());
+ for(const [id,{src,page,dark}] of Object.entries(logos)){
+   assert.ok(slugs[id],id);
+   assert.equal(new URL(src).protocol,'https:');
+   assert.equal(new URL(page).protocol,'https:');
+   assert.notEqual(photos[id]?.[0],src);
+   assert.deepEqual(pins[id],[src,page,!!dark]);
+   const html=await read('docs/place/'+slugs[id]+'.html');
+   const brand=html.match(/<a class="brand".*?<\/a>/)?.[0].replaceAll('&amp;','&');
+   assert.ok(brand?.includes('href="'+page+'"') && brand.includes('src="'+src+'"'),id);
+   assert.ok(brand.includes('onerror="this.remove()"') && brand.includes('referrerpolicy="no-referrer"'));
+   assert.ok(html.includes('"logo": "'+src+'"'),id);
+ }
+ assert.ok((await json('docs/offline-manifest')).files.includes('business-logos.json'));
+});
+
+test('all current shopping picks and day plan stops have credited pictures',async()=>{
+ const {plans,shopping}=await json('docs/plans');
+ for(const {poi} of [...shopping,...plans.flatMap(p=>p.stops)]){
+   const [src,source,credit]=photos[poi]??[];
+   assert.ok(src && source && credit,poi);
+   assert.ok(slugs[poi],poi);
+ }
+ const visitor=await read('docs/visit/index.html');
+ const published=JSON.parse(visitor.match(/<script type="application\/json" id="vd">(.*?)<\/script>/)[1]);
+ for(const plan of published.plans){
+   const stops=plans.find(p=>p.id===plan.id).stops;
+   assert.equal(stops.length,plan.stops.length);
+   plan.stops.forEach(({image,source,credit},i)=>{
+     const s=stops[i];
+     assert.deepEqual([image,source,credit],[s.photo||photos[s.poi][0],...photos[s.poi].slice(1)]);
+   });
+ }
+});

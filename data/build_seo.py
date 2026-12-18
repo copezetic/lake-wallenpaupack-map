@@ -109,6 +109,18 @@ _PH = {**json.load(open('food_photos.json'))['photos'], **(json.load(open('place
 _GAL = json.load(open('place_gallery.json'))['photos'] if os.path.exists('place_gallery.json') else {}
 for _k in list(_GAL):                       # a place with no lead picture of its own takes the first of its gallery, on its page and on cards
     if _k not in _PH and _GAL[_k]: _PH[_k] = _GAL[_k][0]; _GAL[_k] = _GAL[_k][1:]
+# Keep marks separate so a logo is never presented as a venue photo.
+_LOGOS = json.load(open('business_logos.json'))['logos']
+with open('../docs/business-logos.json','w') as out:
+    json.dump({k:[v['src'],v['page'],bool(v.get('dark'))] for k,v in _LOGOS.items() if k in slugs},out,separators=(',',':'))
+
+def business_logo(pid, name, loading='lazy'):
+    mark = _LOGOS.get(pid)
+    if not mark: return ''
+    tone = ' dark' if mark.get('dark') else ''
+    return (f'<img class="business-logo{tone}" src="{e(mark["src"])}" loading="{loading}" decoding="async" '
+            f'referrerpolicy="no-referrer" alt="{e(name)} logo" onload="this.classList.add(&quot;ready&quot;);if(this.naturalWidth&lt;1.25*this.naturalHeight)this.classList.add(&quot;square&quot;)" onerror="this.remove()">')
+
 # the same lead pictures for the map's place cards: id -> [picture, page it is on, credit]
 json.dump({k: [v['src'], v['page'], v['credit']] for k, v in sorted(_PH.items()) if k in {p['id'] for p in POIS}}, open('../docs/photos.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 _CC = {'water': '#2f6f8f', 'food': '#8c4a3a', 'stay': '#7a5a9a', 'nature': '#3f6b4f', 'shops': '#9a7a1c'}
@@ -147,6 +159,7 @@ def _card(p, g=None, note='', extra=''):
             theme = ' dark' if logo.get('dark') else ' compact' if logo.get('compact') else ''
             pic += (f'<img class="community-logo{theme}" loading="lazy" referrerpolicy="no-referrer" src="{e(logo["src"])}" '
                     f'alt="{e(p["name"])} logo" onload="this.classList.add(\'ready\')" onerror="this.remove()">')
+    pic += business_logo(p['id'], p['name'])
     acts = (f'<a href="{e(maph)}">3D map</a>' if maph else '') + (f'<a href="tel:{e(re.sub(r"[^+0-9]", "", f["Phone"]))}">Call</a>' if f.get('Phone') else '') + (f'<a href="{e(p["url"])}" rel="nofollow noopener">{e(p.get("urlLabel") or p.get("urlw", "Website"))}</a>' if p.get('url') else '')
     geo = f' data-la="{p["dlat"]}" data-lo="{p["dlon"]}" data-x="{p["x"]:.0f}" data-z="{p["z"]:.0f}"' if has else ''
     pcl = 'pic' + (' ph' if ph else '') + ('' if has else ' np')

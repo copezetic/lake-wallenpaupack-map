@@ -248,11 +248,13 @@ def render_profile(p, rows, pk, ph, galh):
         raw = e(f['Hours'])
         hours = f'''<details class="hours" data-hours="{raw}" data-checked="{e(p.get('checked',''))}" data-closures="{e(json.dumps(p.get('closures',[])))}"><summary><b>Opening hours</b><span>All hours ⌄</span></summary><p>{raw}</p><small>Local time. Confirm seasonal and holiday hours before visiting.</small></details>'''
     art = portrait(ph,name)
+    mark = _LOGOS.get(p['id'])
+    brand = (f'<a class="brand" href="{e(mark["page"])}" rel="nofollow noopener">{business_logo(p["id"], name, "eager")}</a>' if mark else '')
     park = ''.join(f'<p>{e(l)}</p>' for l in (pk or {}).get('lines', []))
     if pk: park += f'<a href="/?park={e(pk["id"])}">{e(pk.get("button","A closer look"))}</a>'
     body = f'''<article class="profile" data-id="{e(p['id'])}" data-previous-ids="{e(json.dumps([k for k,v in DETAILS['redirects'].items() if v==p['id']]))}">
 <div class="intro">
-<div class="eyebrow"><i aria-hidden="true" class="art {p['cat']}"></i><span>{city_link} &nbsp; / &nbsp; <a href="{category_url}">{e(kind)}</a></span></div>
+<div class="eyebrow">{brand}<i aria-hidden="true" class="art {p['cat']}"></i><span>{city_link} &nbsp; / &nbsp; <a href="{category_url}">{e(kind)}</a></span></div>
 <h1>{e(name)}</h1>{f'<p class="address">{e(line)}</p>' if line else ''}
 {f'<p class="notice"><strong>{e(p["notice"])}</strong></p>' if p.get("notice") else ''}
 <div class="actions">{actions}</div>{hours}
@@ -275,6 +277,7 @@ def render_profile(p, rows, pk, ph, galh):
     if f.get('Phone'): place['telephone']=f['Phone']
     if key=='wallenpaupack-brewing-company': place['@type']='Brewery'
     if p.get('url') and not partner: place['sameAs']=p['url']
+    if mark: place['logo']=mark['src']
     if ph: place['image']=urllib.parse.urljoin(SITE+'/',ph['src'])
     periods = schedule(f.get('Hours',''))
     if periods: place['openingHours']=periods

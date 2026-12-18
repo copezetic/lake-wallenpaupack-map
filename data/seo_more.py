@@ -67,11 +67,17 @@ _NAIP = '<a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NA
 _LOCATIONS = ('<p class="fine">Locations are approximate. Sources include the <a href="https://wallenpaupackwatershed.org/wp-content/uploads/2024/04/Wallenpaupack-Landmarks-and-Place-Names.pdf">2012 lake landmarks map</a>, the U.S. Census Bureau and OpenStreetMap contributors. '
               'WallyMap is independent of the communities and their associations.</p>')
 _refs = [t for t in TOWNPTS if t['n'] in ('Hawley','Honesdale','Hamlin','Greentown','Ledgedale','Blooming Grove','Newfoundland')]
+TOWNS_ = ['Hawley', 'Honesdale', 'Greentown', 'Lake Ariel', 'Hamlin', 'Tafton', 'Lakeville', 'Newfoundland']
+exec(open('community_overviews.py').read())
 _near, _inland = [], []
 for t in COMS_:
     n = t['n']
     slug = sl(n)
-    tn = nearest(t, _refs)[0]
+    info = _OV['profiles'][n]
+    nearby = nearest(t, _refs, 2)
+    towns = [f'{q["n"]} {mi(t, q):.1f} mi' for q in nearby]
+    overview = _snapshot(t, slug, info, towns)
+    tn = nearby[0]
     ref = f'{mi(t, tn):.1f} mi from {tn["n"]}'
     shore = _LAKE.distance(_Pt(t['x'], t['z'])) / 1609.34
     lake = f'{shore:.1f} mi from Lake Wallenpaupack' if shore > 2 else 'Near Lake Wallenpaupack'
@@ -87,8 +93,8 @@ for t in COMS_:
     if full: detail += _full(t, full)
     src = '/img/communities/' + slug
     photo = f'<figure><img src="{src}.jpg" width="896" height="504" alt="Aerial view of the area around {e(n)}, Pennsylvania"><figcaption>Area view · {_NAIP}</figcaption></figure>'
-    lead = full['lead'] if full else ('A private community in Greentown, separate from Wallenpaupack Lake Estates on the west shore.' if n == 'Lake Wallenpaupack Estates' else '')
-    desc = f'{n}, PA · {ref}. See an aerial view, public lake access and nearby places to eat.'
+    lead = info["lead"]
+    desc = f'{n}, PA · {ref}. {lead.split(". ")[0].rstrip(".")}.'
     body = f"""
 <div class="community-intro">
 <div><a class="community-back" href="/guide/communities.html">← All communities</a>
@@ -96,6 +102,7 @@ for t in COMS_:
 {f'<p>{e(lead)}</p>' if lead else ''}
 <div class="community-actions"><a class="btn" href="/?c={slug}">Show on 3D map</a>{site_link}</div></div>
 {photo}</div>
+{overview}
 <p class="community-access">Community beaches and docks may be private. <a href="#public-access">Find public lake access ↓</a></p>
 {detail}
 <h2 id="public-access">Public beaches and boat launches</h2>
@@ -109,11 +116,12 @@ for t in COMS_:
     path = f'community/{slug}.html'
     ld = {'@context':'https://schema.org', '@type':'Place', 'name':n, 'url':SITE+'/'+path, 'image':SITE+src+'.jpg',
           'geo':{'@type':'GeoCoordinates', 'latitude':round(_lat(t),6), 'longitude':round(_lon(t),6)}}
-    title = 'amenities, hours and map' if full else 'Lake Wallenpaupack area and map'
+    title = 'amenities, hours and map' if full else ('amenities, dues and map' if info.get('published') else 'neighborhood guide and map')
     page(path, f'{n} · {title} | WallyMap', desc, body, ld=ld, kick='', mapb=('?c='+slug, '3D map'))
     group = _inland if shore > 2 else _near
-    group.append(_pp('c-'+slug, n, ref, _lat(t), _lon(t), cat='stay', href='/'+path, maph='/?c='+slug,
-                     sub=lake if shore > 2 else '', note='Amenities, hours and events' if full else '',
+    group.append(_pp('c-'+slug, n, ' · '.join(towns), _lat(t), _lon(t), cat='stay', href='/'+path, maph='/?c='+slug,
+                     sub=' · '.join(filter(None, [info.get('size'), info.get('features')])) or lake,
+                     note=info.get('dues', '') if info.get('published') else '',
                      ph={'src':src+'-sm.jpg', 'credit':'USDA FSA NAIP 2024', 'emblem':_logos.get(n)},
                      url=_logos.get(n, {}).get('page'), urlw='Association'))
 # Keep the photo list within reach on phones. The map remains visible without JavaScript.
@@ -130,19 +138,29 @@ _COMMUNITY_TOOLS = """<script>(()=>{
   toggle.onclick = () => show(toggle.getAttribute('aria-expanded') !== 'true');
   map.before(toggle);
   show(false);
+  // Community cards have no street address. Use the guide's secondary
+  // filter for fee availability while leaving towns in the search box.
+  const fees = document.getElementById('ft');
+  const profiles = JSON.parse(document.getElementById('area-data').textContent);
+  const count = Object.values(profiles).filter(p => p.published).length;
+  fees.setAttribute('aria-label', 'Filter by dues availability');
+  fees.replaceChildren(new Option('All communities', ''), new Option('Published dues · '+count, 'published'));
+  fees.hidden = false;
   for (const card of document.querySelectorAll('.fc')) {
+    const profile = profiles[card.id.slice(4)];
+    if (profile.published) card.dataset.t = 'published';
+    card.dataset.n += ' ' + profile.towns.join(' ').toLowerCase();
     const name = card.querySelector('h3').textContent.toLowerCase();
     if (name.includes("'")) card.dataset.n += ' ' + name.replaceAll("'", '') + ' ' + name.replaceAll("'", '’');
   }
 })();</script>"""
 cardguide('communities', 'Communities around Lake Wallenpaupack',
-          f'Explore {len(COMS_)} communities by name or nearby town. Choose a community for public lake access and nearby dining.',
-          [('communities', 'Near the lake', _near), ('inland', 'Inland', _inland)], 'Search by community or nearby town',
+          f'Compare {len(COMS_)} communities by nearby towns, size, amenities and published HOA dues. Explore each neighborhood on the map.',
+          [('communities', 'Near the lake', _near), ('inland', 'Inland', _inland)], 'Name, town or amenity',
           f'<p class="fine">Community logos belong to the associations linked above. Aerial views from {_NAIP} show the surrounding area. They do not mark property boundaries.</p>'+_LOCATIONS+_COMMUNITY_TOOLS,
-          pre='<p>Near the lake means within two miles of shore in a straight line. Many docks and beaches are private. <a href="/guide/public-access.html">Find public access →</a></p>',
+          pre=_comparison() + '<p class="fine">Distances are straight lines. Near the lake means within two miles of shore. Many docks and beaches are private. <a href="/guide/public-access.html">Find public access →</a></p>',
           mapq='?open=communities', mapw='Map communities', noun='community|communities', keep=True)
 # ---- towns
-TOWNS_ = ['Hawley', 'Honesdale', 'Greentown', 'Lake Ariel', 'Hamlin', 'Tafton', 'Lakeville', 'Newfoundland']
 def intown(n): return [p for p in sorted(POIS, key=lambda p: p['name']) if town(p) == n]
 _TG = [('food', 't-food', 'Eat and drink'), ('nature', 't-do', 'Things to do'), ('stay', 't-stay', 'Places to stay'), ('water', 't-water', 'On the water'), ('shops', 't-shops', 'Shops and services')]
 for c_, s_, lab in _TG: _GC[s_] = _CC[c_]

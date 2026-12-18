@@ -42,3 +42,29 @@ test('one guide card, photo pair and deep-linked page per distinct community', a
     for(const ext of ['-sm.jpg','.jpg']) assert.ok(offline.has(image+ext),name);
   }
 });
+
+test('comparison, public access and referenced fees match static profiles', async () => {
+  const guide = await read('guide/communities.html');
+  const areas = JSON.parse(guide.match(/id="area-data">(.+?)<\/script>/)[1]);
+  const {profiles, sources} = JSON.parse(await read('../data/community_overviews.json'));
+  assert.equal(Object.keys(areas).length, Object.keys(profiles).length);
+  for (const [slug,{name,values,published}] of Object.entries(areas)) {
+    const item = profiles[name];
+    const page = await read('community/'+slug+'.html');
+    assert.match(values[0], /[\d.]+ mi · .+ [\d.]+ mi/);
+    assert.match(values[4], /[\d.]+ mi$/);
+    assert.ok(page.includes('?compare='+slug+'#compare'), name);
+    assert.ok(page.includes('class="area-overview"'), name);
+    for (const key of item.sources || []) assert.ok(page.includes(sources[key][1]), name);
+    assert.equal(published, values[3].includes('$'));
+    if (published) {
+      assert.ok(item.sources.length > 0, name);
+      assert.ok(page.includes(values[3]), name);
+    }
+  }
+  assert.match(areas['the-hideout'].values[3], /\$2,330/);
+  assert.doesNotMatch(await read('community/the-hideout.html'), /\$1,900/);
+  assert.equal(areas['lake-wallenpaupack-estates'].published, false);
+  assert.match(areas['wallenpaupack-lake-estates'].values[3], /\$2,463.80/);
+  assert.match(areas['the-escape'].values[3], /\$2,150/);
+});

@@ -44,3 +44,28 @@ test('all current shopping picks and day plan stops have credited pictures',asyn
    });
  }
 });
+
+test('aerial previews are tied to reviewed pins and kept out of business photos and schema',async()=>{
+ const approved=await json('data/place_areas');
+ const {ids,source}=await json('docs/place-areas');
+ const offline=new Set((await json('docs/offline-manifest')).files);
+ const poi=[...(await json('docs/lake-data')).pois,...(await json('docs/profiles')).places];
+ const pins=new Map(poi.map(p=>[p.id,p]));
+ const details=(await json('docs/place-details')).places;
+ assert.ok(offline.has('place-areas.json'));
+ assert.equal(new Set(ids).size,ids.length);
+ for(const id of ids){
+   const pin={...pins.get(id),...details[id]};
+   assert.deepEqual(approved[id],[pin.dlat,pin.dlon],id);
+   assert.ok(slugs[id] && !photos[id],id);
+   const path='img/place-areas/'+slugs[id]+'.jpg';
+   assert.ok(offline.has(path),path);
+   const html=await read('docs/place/'+slugs[id]+'.html');
+   assert.ok(html.includes('class="portrait area-portrait"><img src="/'+path+'"'),id);
+   assert.ok(html.includes('href="'+source+'">Area view · USDA FSA NAIP 2024 via PASDA'),id);
+   assert.equal(html.split('/img/place-areas/').length,2,'Unexpected extra image reference for '+id);
+ }
+ for(const id of Object.keys(approved)){
+   if(slugs[id] && !photos[id]) assert.ok(ids.includes(id),'Missing preview, check for moved pin '+id);
+ }
+});

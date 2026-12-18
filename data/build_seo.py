@@ -109,6 +109,20 @@ _PH = {**json.load(open('food_photos.json'))['photos'], **(json.load(open('place
 _GAL = json.load(open('place_gallery.json'))['photos'] if os.path.exists('place_gallery.json') else {}
 for _k in list(_GAL):                       # a place with no lead picture of its own takes the first of its gallery, on its page and on cards
     if _k not in _PH and _GAL[_k]: _PH[_k] = _GAL[_k][0]; _GAL[_k] = _GAL[_k][1:]
+# Context only. Never put surrounding-area photography in the business photo
+# catalog, a venue gallery, the visitor picks or a LocalBusiness image field.
+_AREA_SOURCE = 'https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml'
+_AREA_VIEWS = {}
+area_pins = {p["id"]: p for p in PAGED}
+for pid, latlon in json.load(open('place_areas.json')).items():
+    if pid not in slugs or pid in _PH: continue
+    point = area_pins[pid]
+    if latlon != [point['dlat'], point['dlon']]: continue
+    path = f'/img/place-areas/{slugs[pid]}.jpg'
+    if os.path.isfile('../docs'+path): _AREA_VIEWS[pid] = path
+with open('../docs/place-areas.json','w') as out:
+    json.dump({'source':_AREA_SOURCE,'ids':sorted(_AREA_VIEWS)},out,separators=(',',':'))
+
 # Keep marks separate so a logo is never presented as a venue photo.
 _LOGOS = json.load(open('business_logos.json'))['logos']
 with open('../docs/business-logos.json','w') as out:
@@ -159,10 +173,14 @@ def _card(p, g=None, note='', extra=''):
             theme = ' dark' if logo.get('dark') else ' compact' if logo.get('compact') else ''
             pic += (f'<img class="community-logo{theme}" loading="lazy" referrerpolicy="no-referrer" src="{e(logo["src"])}" '
                     f'alt="{e(p["name"])} logo" onload="this.classList.add(\'ready\')" onerror="this.remove()">')
+    elif p['id'] in _AREA_VIEWS:
+        pic += (f'<img class="area-view" loading="lazy" decoding="async" src="{_AREA_VIEWS[p["id"]]}" '
+                f'alt="Area around {e(p["name"])} from above" onerror="this.parentNode.classList.remove(&quot;ph&quot;);this.remove()">'
+                '<span class="cr">Area view · USDA FSA 2024</span>')
     pic += business_logo(p['id'], p['name'])
     acts = (f'<a href="{e(maph)}">3D map</a>' if maph else '') + (f'<a href="tel:{e(re.sub(r"[^+0-9]", "", f["Phone"]))}">Call</a>' if f.get('Phone') else '') + (f'<a href="{e(p["url"])}" rel="nofollow noopener">{e(p.get("urlLabel") or p.get("urlw", "Website"))}</a>' if p.get('url') else '')
     geo = f' data-la="{p["dlat"]}" data-lo="{p["dlon"]}" data-x="{p["x"]:.0f}" data-z="{p["z"]:.0f}"' if has else ''
-    pcl = 'pic' + (' ph' if ph else '') + ('' if has else ' np')
+    pcl = 'pic' + (' ph' if ph or p['id'] in _AREA_VIEWS else '') + ('' if has else ' np')
     return (f'<li class="fc" id="f-{e(p["id"])}" data-g="{g or ''}" data-t="{e(tw)}" data-n="{e((p["name"] + " " + p["kind"] + " " + f.get("Serves", "") + " " + f.get("Address", "") + " " + p.get("sub", "") + " " + tw).lower())}"{geo}{" data-b=1" if p["id"] in _BOAT else ""}>'
             + (f'<a class="{pcl}" href="{e(href)}"{rel} tabindex="-1" aria-hidden="true">{pic}</a>' if href else f'<span class="{pcl}">{pic}</span>')
             + f'<div class="bd"><h3>' + (f'<a href="{e(href)}"{rel}>{e(p["name"])}</a>' if href else f'<span>{e(p["name"])}</span>') + f'</h3><p class="k">{e(p["kind"])}{" · " + e(tw) if tw else ""}{", " + e(p["region"]) if tw and p.get("region") else ""}<span class="dist"></span></p>'

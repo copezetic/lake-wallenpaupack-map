@@ -883,7 +883,15 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const hooks = {frameEvents, leaveCommunity:()=>{if(iso)isolate(null);}, flying: () => !!fly, frame: pts => frameOn(pts)};                                    // filled in by extras.js: the claim form and the business page
 // place pictures (data/build_seo.py writes photos.json): shown from the place's own site or Wikimedia Commons, credited and linked; one that fails to load takes its credit with it
 const PHOTOS = fetch('photos.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-let brandImages;
+let brandImages, areaViews;
+// Read the local aerial index only when a pin lacks a venue photo.
+async function areaPhoto(pid){
+  const slug=profiles?.slugs?.[pid];
+  if (!slug) return;
+  areaViews ??= fetch('place-areas.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const areas=await areaViews;
+  if (areas?.ids?.includes(pid)) return ['img/place-areas/'+slug+'.jpg',areas.source,'USDA FSA NAIP 2024 via PASDA'];
+}
 function addPhoto(p){
   const nav = hooks.navigation;
   brandImages ??= fetch('business-logos.json', {cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
@@ -901,11 +909,13 @@ function addPhoto(p){
     };
     link.append(logo); logo.src=mark[0];
   });
-  if (!p.photo) PHOTOS.then(all => {
-    const ph = all[p.id], h2 = panel.querySelector('h2'); if (!ph || !h2 || hooks.navigation !== nav) return;
+  if (!p.photo) PHOTOS.then(async all => {
+    const area = !all[p.id];
+    const ph = all[p.id] || await areaPhoto(p.id);
+    const h2 = panel.querySelector('h2'); if (!ph || !h2 || hooks.navigation !== nav) return;
     const im = new Image(), cr = document.createElement('div');
-    im.className = 'ph'; im.alt = p.name; im.referrerPolicy = 'no-referrer'; im.decoding = 'async';
-    cr.className = 'cred'; cr.innerHTML = `<a href="${esc(ph[1])}" target="_blank" rel="nofollow noopener" style="color:inherit">Photo: ${esc(ph[2])}</a>`;
+    im.className = 'ph'; im.alt = area ? 'Aerial view of the area around '+p.name : p.name; im.referrerPolicy = 'no-referrer'; im.decoding = 'async';
+    cr.className = 'cred'; cr.innerHTML = `<a href="${esc(ph[1])}" target="_blank" rel="nofollow noopener" style="color:inherit">${area?'Area view ·':'Photo:'} ${esc(ph[2])}</a>`;
     im.onerror = () => { im.remove(); cr.remove(); };
     im.src = ph[0]; panel.querySelector('.x').after(im); h2.after(cr);
   });

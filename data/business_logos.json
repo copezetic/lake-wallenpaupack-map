@@ -1,5 +1,5 @@
 {
- "_note": "Official marks reviewed by eye, linked from the business website. Use contain, never crop. Dark flags white artwork. Keep these separate from venue photos.",
+ "_note": "Official marks reviewed visually. Source links point to the business or Wikimedia Commons file page with origin and licensing information. Display uncropped and separate from venue photos. Dark flags light artwork.",
  "checked": "2026-12-17",
  "logos": {
   "24-7-innovations-7815303245": {
@@ -9,11 +9,23 @@
    "credit": "boatandstore.com",
    "dark": true
   },
+  "84-lumber-7851463933": {
+   "name": "84 Lumber",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/3/3d/84lumber.png",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:84lumber.png"
+  },
   "advance-auto-parts-505190213": {
    "name": "Advance Auto Parts",
    "src": "https://a.mktgcdn.com/p/1b9u5SuacB2qmc3TyFvgHg8XCDC6YbieMLrOKEh77w8/720x720.jpg",
    "page": "https://stores.advanceautoparts.com/pa/honesdale/1194-texas-palmyra-hwy",
    "credit": "stores.advanceautoparts.com"
+  },
+  "american-automobile-association-1372183390": {
+   "name": "AAA North Penn – Honesdale",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/d/d4/American-Automobile-Association-Logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:American-Automobile-Association-Logo.svg"
   },
   "arthur-ave-italian-deli-13507245407": {
    "name": "Arthur Ave Italian Deli",
@@ -63,6 +75,54 @@
    "page": "https://www.cvs.com/store-locator/hamlin-pa-pharmacies/657-hamlin-hwy-po-box-700-hamlin-pa-18427/storeid=748",
    "credit": "cvs.com"
   },
+  "dollar-general-1301636506": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
+  "dollar-general-1413195140": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
+  "dollar-general-417759631": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
+  "dollar-general-440644019": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
+  "dollar-general-4562171722": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
+  "dollar-general-843984486": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
+  "dollar-general-860581042": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
+  "dollar-general-9308377980": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
   "dorflinger-glass-museum-11116297709": {
    "name": "Dorflinger Glass Museum",
    "src": "https://dorflinger.org/wp-content/uploads/2023/02/logo-glass-museum.jpg",
@@ -94,6 +154,12 @@
    "credit": "greshamschophouse.com",
    "dark": true
   },
+  "hawley-post-office-417762896": {
+   "name": "Hawley Post Office",
+   "src": "https://www.usps.com/global-elements/images/logo_mobile.svg",
+   "credit": "usps.com",
+   "page": "https://www.usps.com/"
+  },
   "hawley-public-library-417449244": {
    "name": "Hawley Public Library",
    "src": "https://www.hawleylibrary.org/uploads/1/2/9/0/129043370/rainbow-logo-png.png",
@@ -105,6 +171,12 @@
    "src": "https://www.mavis.com/mavis-generic-logo.png",
    "page": "https://www.mavis.com/locations/hamlin-pa/",
    "credit": "mavis.com"
+  },
+  "joe-s-kwik-marts-9308377993": {
+   "name": "Joe’s Kwik Mart #161",
+   "src": "https://joeskwikmart.com/images/Joes-Kwik-Marts-emblem.jpg",
+   "credit": "joeskwikmart.com",
+   "page": "https://joeskwikmart.com/"
   },
   "lake-owego-camp-7873685640": {
    "name": "Lake Owego Camp",
@@ -124,11 +196,48 @@
    "page": "https://www.ledgeshotel.com/",
    "credit": "ledgeshotel.com"
   },
+  "lords-valley-towing-7851463939": {
+   "name": "Lords Valley Towing & Salvage",
+   "src": "https://images.squarespace-cdn.com/content/v1/6a9da0dc097715145e2c253c/00eec219-4efa-44d2-995e-4178397ef92b/ChatGPT+Image+Sep+8%2C+2026%2C+08_38_32+PM.png?format=1500w",
+   "credit": "lordsvalleytowing.net",
+   "page": "https://www.lordsvalleytowing.net/visit-us",
+   "dark": true
+  },
+  "luhrs-true-value-hardware-7813408720": {
+   "name": "Luhrs True Value Hardware",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/fd/True_Value_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:True_Value_logo.svg"
+  },
+  "mcdonald-s-1327967244": {
+   "name": "McDonald's",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg"
+  },
+  "mcdonald-s-650404719": {
+   "name": "McDonald's",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg"
+  },
+  "mcdonald-s-9308377961": {
+   "name": "McDonald's",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg"
+  },
   "mirabito-7837509259": {
    "name": "Mirabito – Lords Valley",
    "src": "https://www.mirabitostores.com/wp-content/themes/mirabito/images/logo.png",
    "page": "https://www.mirabitostores.com/location/mirabito-convenience-store-125/",
    "credit": "mirabitostores.com"
+  },
+  "mobil-7813408718": {
+   "name": "Mobil",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Mobil_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Mobil_logo.svg"
   },
   "mountainhouse-tavern-7802210422": {
    "name": "Mountainhouse Tavern",
@@ -153,6 +262,18 @@
    "src": "https://huntervalleyrestaurant.com/assets/images/logo-big.png",
    "page": "https://huntervalleyrestaurant.com/",
    "credit": "huntervalleyrestaurant.com"
+  },
+  "ov-04b164bb-c4e": {
+   "name": "Lake Mocatek Campground",
+   "src": "https://img1.wsimg.com/isteam/ip/a4c4f767-d8b6-40fa-a585-0975a399f4e8/blob-832c9c8.png/:/rs=h:91,cg:true,m/qt=q:95",
+   "credit": "lakemocatekcampground.com",
+   "page": "https://lakemocatekcampground.com/"
+  },
+  "ov-0536b9b4-fbf": {
+   "name": "Gravity Restaurant & Bar",
+   "src": "https://img1.wsimg.com/isteam/ip/db271236-44e5-444c-a20a-517a5105be4b/trainlogo.jpg/:/rs=w:114,h:114,m",
+   "credit": "gravityinn.com",
+   "page": "https://www.gravityinn.com/"
   },
   "ov-08790624-a96": {
    "name": "Subway",
@@ -184,11 +305,23 @@
    "page": "https://www.sunoco.com",
    "credit": "sunoco.com"
   },
+  "ov-16939773-bb1": {
+   "name": "The Nelstra Gallery",
+   "src": "https://thenelstragallery.com/wp-content/uploads/2021/09/logo.jpg",
+   "credit": "thenelstragallery.com",
+   "page": "https://thenelstragallery.com/"
+  },
   "ov-181cd2cd-aa5": {
    "name": "Iron Hill at 1940",
    "src": "https://ironhillat1940.com/iron-hill-logo.jpeg",
    "page": "https://ironhillat1940.com/",
    "credit": "ironhillat1940.com"
+  },
+  "ov-194370eb-f36": {
+   "name": "Smokin' Joe's Tobacco Shop #14",
+   "src": "https://www.gotojoes.com/dist/img/favicon/apple-touch-icon-114x114.png",
+   "credit": "gotojoes.com",
+   "page": "https://www.gotojoes.com/"
   },
   "ov-1a00f57a-f69": {
    "name": "Ravyn & Robyn Food & Wine",
@@ -196,11 +329,23 @@
    "page": "https://ravynrobynitalian.com/",
    "credit": "ravynrobynitalian.com"
   },
+  "ov-1d72ed1b-39d": {
+   "name": "Dyberry Mercantile",
+   "src": "https://static.wixstatic.com/media/24c4c5_a1225b974cd448ddac8d8fde6839d97b%7Emv2.jpg/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/24c4c5_a1225b974cd448ddac8d8fde6839d97b%7Emv2.jpg",
+   "credit": "dyberrymercantile.com",
+   "page": "https://www.dyberrymercantile.com/"
+  },
   "ov-1dca417a-538": {
    "name": "CVS Pharmacy",
    "src": "https://www.cvs.com/retail-locator/images/cvspharmacy.svg",
    "page": "https://www.cvs.com/store-locator/hawley-pa-pharmacies/590-palmyra-twnshp-rte-6-lake-region-ctr-hawley-pa-18428/storeid=53",
    "credit": "cvs.com"
+  },
+  "ov-1ff5df6a-f4d": {
+   "name": "NAPA Auto Parts – Honesdale",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/b/b7/NAPA_Auto_Parts_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:NAPA_Auto_Parts_logo.svg"
   },
   "ov-23002623-d95": {
    "name": "Allen's Amish Shoppe",
@@ -257,11 +402,29 @@
    "page": "https://www.thebrewpa.com/",
    "credit": "thebrewpa.com"
   },
+  "ov-27b0bf4b-f7e": {
+   "name": "Wallenpaupack Creek Farm",
+   "src": "https://wallenpaupackcreekfarm.com/wp-content/uploads/cropped-WCF-Logo-192x192.png",
+   "credit": "wallenpaupackcreekfarm.com",
+   "page": "https://wallenpaupackcreekfarm.com/"
+  },
   "ov-2a4a4cdb-61c": {
    "name": "Onvo Express Lake Ariel – Exxon",
    "src": "https://tryonvo.com/wp-content/uploads/2026/04/cropped-cropped-onvo-logo-disect-08@3x-1-180x180.png",
    "page": "https://tryonvo.com/location/onvo-express-lake-ariel/",
    "credit": "tryonvo.com"
+  },
+  "ov-2c4af844-ebc": {
+   "name": "Chestnut Lake Camp",
+   "src": "https://chestnutlakecamp.com/wp-content/uploads/2026/01/Chestnut-Lake-Logo.webp",
+   "credit": "chestnutlakecamp.com",
+   "page": "https://www.chestnutlakecamp.com"
+  },
+  "ov-2e8e3784-316": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
   },
   "ov-30b2590e-a22": {
    "name": "Black Bear Conservatory of Music",
@@ -311,12 +474,48 @@
    "page": "https://ambeeztoybox.com/",
    "credit": "ambeeztoybox.com"
   },
+  "ov-3d29b0c1-667": {
+   "name": "T-Mobile",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/88/T-Mobile_US_Logo_2022_RGB_Magenta_on_Transparent.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:T-Mobile_US_Logo_2022_RGB_Magenta_on_Transparent.svg"
+  },
   "ov-4527cab7-6ed": {
    "name": "Shemanski Maple",
    "src": "https://www.shemanskimaple.com/application/themes/shemanskimaple18/images/shemanski-logo-square-NEW-horizontal-white.png",
    "page": "https://www.shemanskimaple.com/",
    "credit": "shemanskimaple.com",
    "dark": true
+  },
+  "ov-48f3cbfe-f04": {
+   "name": "Waymart Food Mart",
+   "src": "https://find.shell.com/fuel/assets/apple-touch-icon-1ae7d0759bb303b47fa51d18211366b3adb2cbaa74e6406e3b95889b15738c28.png",
+   "credit": "find.shell.com",
+   "page": "https://find.shell.com/us/fuel/12798186-637-roosevelt-hwy/en_US"
+  },
+  "ov-4a380575-0e3": {
+   "name": "Three Hammers Wine Lounge on Main",
+   "src": "https://cdn.grapegears.net/public/media/2022/11/threehammers-logo-2022-00oXp.png",
+   "credit": "threehammerswinery.com",
+   "page": "https://threehammerswinery.com/contact-us"
+  },
+  "ov-4d6ca10a-5f3": {
+   "name": "TJ Maxx",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/1/17/TJ_Maxx_Logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:TJ_Maxx_Logo.svg"
+  },
+  "ov-4f68f3cf-b51": {
+   "name": "Smart Start Ignition Interlock",
+   "src": "https://www.smartstartinc.com/wp-content/uploads/2024/05/ssi-horizontal-logo.svg",
+   "credit": "smartstartinc.com",
+   "page": "https://www.smartstartinc.com/locations/ignition-interlock-pennsylvania-honesdale-411-high-st-18431/"
+  },
+  "ov-52f6743d-4e7": {
+   "name": "Holt True Value Lumber",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/fd/True_Value_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:True_Value_logo.svg"
   },
   "ov-54745272-3f9": {
    "name": "Trail's End Camp",
@@ -354,6 +553,12 @@
    "page": "https://locations.dunkindonuts.com/en/pa/hawley/2527-route-6/348650?utm_source=facebook&utm_medium=local&utm_campaign=localmaps&utm_content=348650&y_source=1_MTIxMTI0MDAtNTU5LWxvY2F0aW9uLndlYnNpdGU%3D",
    "credit": "locations.dunkindonuts.com"
   },
+  "ov-60ccb59a-ebb": {
+   "name": "Hobby Lobby",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Hobby_Lobby_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Hobby_Lobby_logo.svg"
+  },
   "ov-614c8a64-acd": {
    "name": "Queen of Cups Coffee & Vintage",
    "src": "https://images.squarespace-cdn.com/content/v1/68481989011bc4056d32c5d6/603f7679-7442-4b42-94cd-9cef0d5657b5/QOC+logo+green.png?format=1500w",
@@ -366,11 +571,29 @@
    "page": "https://www.davessuperduper.com/stores/daves-super-duper",
    "credit": "davessuperduper.com"
   },
+  "ov-637d34c1-ad1": {
+   "name": "Jersey Mike's Subs",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/9/91/Jersey_Mike%27s_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Jersey_Mike%27s_logo.svg"
+  },
+  "ov-63d21095-bdc": {
+   "name": "Burger King",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Burger_King_2020.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Burger_King_2020.svg"
+  },
   "ov-66dae442-824": {
    "name": "Trashcans Unlimited",
    "src": "https://cdn11.bigcommerce.com/s-xjktrxdn/images/stencil/original/tcu-logo-2017_1490570265__35904.original.png",
    "page": "https://trashcansunlimited.com/",
    "credit": "trashcansunlimited.com"
+  },
+  "ov-68ce6cd1-5dc": {
+   "name": "Fork + Forest",
+   "src": "https://img1.wsimg.com/isteam/ip/34d6c196-4e19-4435-b0eb-a520f90484dc/Untitled%20design%20(2).png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:600,h:600,cg:true",
+   "credit": "wakeinthewoods.com",
+   "page": "https://wakeinthewoods.com/on-site-eats"
   },
   "ov-717f7771-3cb": {
    "name": "Ringside Fire Grill",
@@ -404,6 +627,12 @@
    "credit": "elementscafepa.com",
    "dark": true
   },
+  "ov-77aa2427-efc": {
+   "name": "GNC",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/e/ee/GNC_Logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:GNC_Logo.svg"
+  },
   "ov-77b59afc-570": {
    "name": "Papa John's",
    "src": "https://a.mktgcdn.com/p/PKQuF1R1Hyhyzo1d0GQ6MgdakYL9Y7R3r_aSUi3mZwE/2048x2048.jpg",
@@ -416,6 +645,18 @@
    "page": "https://dorflingerfactorymuseum.com/visit-us/",
    "credit": "dorflingerfactorymuseum.com"
   },
+  "ov-7c4e4f53-217": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
+  "ov-7e3956d4-8d3": {
+   "name": "Country Cafe Hamlin Pennsylvania",
+   "src": "https://countrycafehamlin.com/wp-content/uploads/2022/07/logo-15ac18b6-324w.webp",
+   "credit": "countrycafehamlin.com",
+   "page": "https://countrycafehamlin.com/"
+  },
   "ov-7e6442a5-7ca": {
    "name": "Lighthouse Harbor Marina",
    "src": "https://www.lighthouseharbor.com/images/lighthouseharbor-logo.png",
@@ -427,6 +668,24 @@
    "src": "https://irp.cdn-website.com//82b7011e/dms3rep/multi/opt/rubber_duckie_logo_02-90e05da4-1920w.png",
    "page": "https://www.rubberduckieboatrentals.com/",
    "credit": "rubberduckieboatrentals.com"
+  },
+  "ov-86dd831d-681": {
+   "name": "Pack'em Racks",
+   "src": "https://s.turbifycdn.com/aah/yhst-132372049437282/show-order-3.png",
+   "credit": "packemracks.com",
+   "page": "https://www.packemracks.com/"
+  },
+  "ov-86e602af-fa6": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
+  "ov-8aff4400-6fe": {
+   "name": "Cricket Wireless Authorized Retailer",
+   "src": "https://www.cricketwireless.com/uiassets/logo_cricket-green.png",
+   "credit": "cricketwireless.com",
+   "page": "https://www.cricketwireless.com/"
   },
   "ov-8d502056-163": {
    "name": "Totem Pole Inn",
@@ -458,11 +717,30 @@
    "page": "https://www.wejoarts.com/",
    "credit": "wejoarts.com"
   },
+  "ov-91551ec6-e28": {
+   "name": "SNOWFOX Sushi",
+   "src": "https://www.snowfox.com/wp-content/themes/snowfox/assets/img/logo.png",
+   "credit": "snowfox.com",
+   "page": "https://www.snowfox.com/",
+   "dark": true
+  },
   "ov-91bfcb9f-ab9": {
    "name": "Harbor Freight Tools",
    "src": "https://www.harborfreight.com/public/images/apple-touch-icon.882ab3e7..png",
    "page": "https://www.harborfreight.com/storelocator/650-old-willow-avenue-suite-f-honesdale-18431?number=3241",
    "credit": "harborfreight.com"
+  },
+  "ov-923626b6-3ff": {
+   "name": "Level Grounds Cafe",
+   "src": "https://www.levelgroundscafe.com/uploads/b/2660ee1d46b3c98248c9404f6c5768bef547c9f8b318499a95a8b0cbb00fa72a/level%20grounds%20logo_1705596130.png",
+   "credit": "levelgroundscafe.com",
+   "page": "https://www.levelgroundscafe.com/"
+  },
+  "ov-9294ac68-b5a": {
+   "name": "Goose Pond Scout Reservation",
+   "src": "https://gpsr.nepabsa.org/img/GPSR_Logo_Full.png",
+   "credit": "gpsr.nepabsa.org",
+   "page": "https://gpsr.nepabsa.org/"
   },
   "ov-94a1a412-1dc": {
    "name": "The Wunderkammer Olde Curiosities Shoppe",
@@ -471,17 +749,41 @@
    "credit": "theoldewunderkammer.com",
    "dark": true
   },
+  "ov-9573797a-782": {
+   "name": "Weis Markets",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Weis_Markets_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Weis_Markets_logo.svg"
+  },
   "ov-97856160-842": {
    "name": "Carquest Auto Parts of Honesdale",
    "src": "https://llp-assets.meetsoci.com/live/assets/carquestsites/images/landing/header_h1.png",
    "page": "https://www.carquest.com/locations/pa/honesdale/8794/",
    "credit": "carquest.com"
   },
+  "ov-98459c54-d99": {
+   "name": "Jersey Mike's Subs",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/9/91/Jersey_Mike%27s_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Jersey_Mike%27s_logo.svg"
+  },
   "ov-989b120c-e31": {
    "name": "Dunkin'",
    "src": "https://www.dunkindonuts.com/brands/dun/android-chrome-512x512.png",
    "page": "https://locations.dunkindonuts.com/en/pa/hamlin/535-hamlin-highway/364213?utm_source=bing&utm_medium=local&utm_campaign=localmaps&utm_content=364213&y_source=1_MTA2NzUyNDAxMy00ODMtbG9jYXRpb24ud2Vic2l0ZQ%3D%3D",
    "credit": "locations.dunkindonuts.com"
+  },
+  "ov-9988108b-d54": {
+   "name": "IHOP",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/a/ad/IHOP_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:IHOP_logo.svg"
+  },
+  "ov-9ce0a557-42c": {
+   "name": "The Grill Father",
+   "src": "https://img1.wsimg.com/isteam/ip/78e8b05e-a7ac-424a-a768-232d980a7146/blob-7bdae86.png/:/rs=w:114,h:114,m",
+   "credit": "thegrillfathernepa.com",
+   "page": "https://thegrillfathernepa.com/"
   },
   "ov-9f6f89c7-849": {
    "name": "Time Machine Antiques",
@@ -502,11 +804,23 @@
    "credit": "walmart.com",
    "dark": true
   },
+  "ov-a3755f15-384": {
+   "name": "Smart Start Ignition Interlock",
+   "src": "https://www.smartstartinc.com/wp-content/uploads/2024/05/ssi-horizontal-logo.svg",
+   "credit": "smartstartinc.com",
+   "page": "https://www.smartstartinc.com/locations/ignition-interlock-pennsylvania-honesdale-1199-texas-palmyra-hwy-18431/"
+  },
   "ov-a42c4998-c35": {
    "name": "Gather",
    "src": "https://www.visitgather.com/uploads/b/fead5390-50ef-11ea-af6c-5b6a06ea3ae2/icon_180x180_ios_NDcxOT.png?width=180",
    "page": "https://www.visitgather.com/",
    "credit": "visitgather.com"
+  },
+  "ov-a52b5527-4fc": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
   },
   "ov-a6cdb177-fbb": {
    "name": "Sydenstricker Nobbe Partners – John Deere",
@@ -520,6 +834,18 @@
    "page": "https://lakewallycafe.com/",
    "credit": "lakewallycafe.com"
   },
+  "ov-a8eeeba1-458": {
+   "name": "Intoxalock Ignition Interlock",
+   "src": "https://www.intoxalock.com/locations/permanent-b0b701/assets/images/Intoxalock-logo.30dd1e4e.svg",
+   "credit": "intoxalock.com",
+   "page": "https://www.intoxalock.com/locations/pa/pleasant-mount/1081-great-bend-tpke-6158"
+  },
+  "ov-abea0913-20d": {
+   "name": "NAPA Auto Parts – Hawley",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/b/b7/NAPA_Auto_Parts_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:NAPA_Auto_Parts_logo.svg"
+  },
   "ov-ac26b896-006": {
    "name": "Subway",
    "src": "https://a.mktgcdn.com/p/dFhA_66uHMEdU043s2rxYNIUw5AJ4sknZnrAYgi2jps/240x48.png",
@@ -531,6 +857,18 @@
    "src": "https://countrysidefloral.net/wp-content/uploads/2018/11/cropped-CFG-LOGO-4C.png",
    "page": "https://countrysidefloral.net/",
    "credit": "countrysidefloral.net"
+  },
+  "ov-afc4cc75-ddd": {
+   "name": "Salvation Army Family Store",
+   "src": "https://8hxvw8tw.media.zestyio.com/The-Salvation-Army-Favicon.png",
+   "credit": "salvationarmyusa.org",
+   "page": "https://www.salvationarmyusa.org/"
+  },
+  "ov-b1299d02-bf4": {
+   "name": "Tractor Supply Co.",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/86/TractorSupplyCompanylogo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:TractorSupplyCompanylogo.svg"
   },
   "ov-b33775bc-9aa": {
    "name": "L H Reed & Sons",
@@ -544,6 +882,13 @@
    "page": "https://www.krehelauctions.com/",
    "credit": "krehelauctions.com"
   },
+  "ov-b6fa1624-ed6": {
+   "name": "The Hideout Tiki Bar",
+   "src": "https://hideoutassoc.com/sitedesign/images2/logo.aspx",
+   "credit": "hideoutassoc.com",
+   "page": "https://hideoutassoc.com/Amenities/Food_Beverage/Tiki_Bar",
+   "dark": true
+  },
   "ov-b7b6ca68-45c": {
    "name": "Lake Region IGA",
    "src": "https://www.lakeregioniga.com/wp-content/uploads/sites/229/2018/12/lake_region_logo.png",
@@ -556,11 +901,23 @@
    "page": "https://www.evanselectricpa.com/",
    "credit": "evanselectricpa.com"
   },
+  "ov-bb7fff54-89d": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
   "ov-be851d2e-42d": {
    "name": "Advance Auto Parts",
    "src": "https://a.mktgcdn.com/p/1b9u5SuacB2qmc3TyFvgHg8XCDC6YbieMLrOKEh77w8/720x720.jpg",
    "page": "https://stores.advanceautoparts.com/pa/lake-ariel/618-hamlin-hwy?utm_medium=local&utm_source=yext&utm_content=listing-2016-12-29&utm_campaign=aap&utm_term=facebook",
    "credit": "stores.advanceautoparts.com"
+  },
+  "ov-bfeb682e-b8f": {
+   "name": "Dollar General",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Dollar_General_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
   },
   "ov-c31df7e9-c81": {
    "name": "Sunoco",
@@ -616,11 +973,30 @@
    "page": "https://gertrudehawkchocolates.com/",
    "credit": "gertrudehawkchocolates.com"
   },
+  "ov-ccb0c25f-f63": {
+   "name": "Mattress Firm",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/4/44/Mattress_Firm_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Mattress_Firm_logo.svg"
+  },
+  "ov-d00311b8-b39": {
+   "name": "Costco",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/5/59/Costco_Wholesale_logo_2010-10-26.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Costco_Wholesale_logo_2010-10-26.svg"
+  },
   "ov-d0966c87-9bc": {
    "name": "1st Klas Marina",
    "src": "https://www.1stklas.com/images/1stklas-logo.png",
    "page": "https://www.1stklas.com/--hours",
    "credit": "1stklas.com"
+  },
+  "ov-d0b554bb-531": {
+   "name": "Carousel Water & Fun Park",
+   "src": "https://carousel-icecream.com/wp-content/uploads/2024/01/Carousel_DBC_Logo-removebg-preview-1-2.png",
+   "credit": "carousel-icecream.com",
+   "page": "https://carousel-icecream.com",
+   "dark": true
   },
   "ov-d2a473e8-f96": {
    "name": "Scarfalloto's Towne House Diner",
@@ -665,6 +1041,19 @@
    "page": "https://shop.wirelesszone.com/pa/hamlin/569-hamlin-hwy",
    "credit": "shop.wirelesszone.com"
   },
+  "ov-d558978a-588": {
+   "name": "Marshall's Hilltop Hobbies",
+   "src": "https://static.wixstatic.com/media/c90930_060e976162044199993b0e589fdf68d6~mv2.png/v1/fill/w_362,h_196,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Marshall",
+   "credit": "marshallshilltophobby.com",
+   "page": "https://www.marshallshilltophobby.com/",
+   "dark": true
+  },
+  "ov-d7a0efbb-3bc": {
+   "name": "Tim Hortons",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/b/be/Tim_Hortons_Logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Tim_Hortons_Logo.svg"
+  },
   "ov-daca7fce-e23": {
    "name": "Rotundo Auction Service",
    "src": "https://d1zp91yosdcuuq.cloudfront.net/a/1531/auxiliary/PfsRpSSF460PxHL87OaDdbtEKsK7WoyB7eez0AMv.png",
@@ -682,6 +1071,12 @@
    "src": "https://img-v2.gtsstatic.net/reno/imagereader.aspx?imageurl=https%3A%2F%2Fwww.chantre.com%2Fresources%2Fsiteresources%2Fsiteresources%2Fmy%20folder%2Fchantlogo%20%281%29.jpg",
    "page": "https://www.chantre.com/",
    "credit": "chantre.com"
+  },
+  "ov-de351960-514": {
+   "name": "Luhrs True Value",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/fd/True_Value_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:True_Value_logo.svg"
   },
   "ov-dedfa8a0-a0d": {
    "name": "Rita's Italian Ice and Frozen Custard",
@@ -702,6 +1097,43 @@
    "page": "https://www.nurnbergerbierhaus.info/contact",
    "credit": "nurnbergerbierhaus.info"
   },
+  "ov-e3b3cc40-bf4": {
+   "name": "Kahr Firearms Group",
+   "src": "https://www.kahr.com/wp-content/uploads/2019/12/cropped-favicon-3.png",
+   "credit": "kahr.com",
+   "page": "https://www.kahr.com/"
+  },
+  "ov-e407d1be-266": {
+   "name": "Tractor Supply Co.",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/86/TractorSupplyCompanylogo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:TractorSupplyCompanylogo.svg"
+  },
+  "ov-e4705a8b-5fe": {
+   "name": "Five Below",
+   "src": "https://a.mktgcdn.com/p/ylfugB8Qj4hGOvj8YSsZHpDwAkquKZ7ulWOfb58mJZM/192x192.png",
+   "credit": "locations.fivebelow.com",
+   "page": "https://locations.fivebelow.com/"
+  },
+  "ov-e4fb8cc5-aca": {
+   "name": "Hideout Golf",
+   "src": "https://www.hideoutassoc.com/sitedesign/images2/logo.aspx",
+   "credit": "hideoutassoc.com",
+   "page": "https://www.hideoutassoc.com/Amenities/Golf/Golf_Course",
+   "dark": true
+  },
+  "ov-e63a2448-6c9": {
+   "name": "Honesdale Agway True Value",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/fd/True_Value_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:True_Value_logo.svg"
+  },
+  "ov-e6ee0aaa-04f": {
+   "name": "Joe’s Kwik Marts #181",
+   "src": "https://joeskwikmart.com/images/Joes-Kwik-Marts-emblem.jpg",
+   "credit": "joeskwikmart.com",
+   "page": "https://joeskwikmart.com/"
+  },
   "ov-e749a3be-767": {
    "name": "California Taco Company",
    "src": "https://cdn01.s4shops.com/skytabweb/uploads/da73b262-d708-f011-aaa8-6045bd84ccf3/0ef5d2c6-d708-f011-aaa8-6045bd84ccf3.png",
@@ -720,11 +1152,41 @@
    "page": "https://locations.dollartree.com/pa/honesdale/650-old-willow-ave-unit-b",
    "credit": "locations.dollartree.com"
   },
+  "ov-f11a3ab5-d48": {
+   "name": "Lake Art",
+   "src": "https://www.lakeartpa.com/uploads/b/6135c807cad31c2b8166c83680bb3e3c23b2395cb461abb5c1572d381b4d3b05/LakeArtLogoTagline_Square2328x1144_1588968785.jpg",
+   "credit": "lakeartpa.com",
+   "page": "https://www.lakeartpa.com/"
+  },
+  "ov-f1575004-8eb": {
+   "name": "L & M Boutique",
+   "src": "https://www.landm-boutique.com/uploads/b/8d821e40-3114-11ed-9d9c-9fd93eabe7ce/icon_180x180_ios_NzUxOT.png?width=180",
+   "credit": "landm-boutique.com",
+   "page": "https://www.landm-boutique.com/"
+  },
+  "ov-f1d54a60-781": {
+   "name": "Heberling's Sports Shop",
+   "src": "https://www.heberlings.com/static/Images/DeerLogo.gif",
+   "credit": "heberlings.com",
+   "page": "https://www.heberlings.com/"
+  },
+  "ov-f293e8dc-74b": {
+   "name": "T-Mobile Authorized Retailer",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/88/T-Mobile_US_Logo_2022_RGB_Magenta_on_Transparent.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:T-Mobile_US_Logo_2022_RGB_Magenta_on_Transparent.svg"
+  },
   "ov-f4d7c836-9d6": {
    "name": "Hawley Silk Mill",
    "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-homepage-header-logo-67fe6fa45e32a.svg",
    "page": "https://www.hawleysilkmill.com/cocoon-coffee-house-hawley-pa",
    "credit": "hawleysilkmill.com"
+  },
+  "ov-f50926ef-9f7": {
+   "name": "KFG Proshop",
+   "src": "https://cdn11.bigcommerce.com/s-kp97pt369w/images/stencil/original/kfg-logo3_1612200288__21283.original.png",
+   "credit": "shopkahrfirearmsgroup.com",
+   "page": "https://www.shopkahrfirearmsgroup.com/"
   },
   "ov-f6ec1159-0d1": {
    "name": "Three Hammers Winery",
@@ -738,6 +1200,30 @@
    "page": "https://www.camptowanda.com/",
    "credit": "camptowanda.com"
   },
+  "ov-f9b7a444-eb3": {
+   "name": "Honesdale Gulf",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/7/72/Gulf_Oil_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Gulf_Oil_logo.svg"
+  },
+  "ov-fac641f3-379": {
+   "name": "NAPA Auto Parts – Hamlin",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/b/b7/NAPA_Auto_Parts_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:NAPA_Auto_Parts_logo.svg"
+  },
+  "ov-fe08e0f3-6e5": {
+   "name": "Joe’s Kwik Mart Newfoundland",
+   "src": "https://joeskwikmart.com/images/Joes-Kwik-Marts-emblem.jpg",
+   "credit": "joeskwikmart.com",
+   "page": "https://joeskwikmart.com/"
+  },
+  "paulie-s-14028926807": {
+   "name": "Paulie’s Hot Dogs",
+   "src": "https://paulieshotdogs.com/wp-content/uploads/2021/01/cropped-site-icon-180x180.png",
+   "credit": "paulieshotdogs.com",
+   "page": "https://paulieshotdogs.com/"
+  },
   "pocono-fuels-7858996010": {
    "name": "Pocono Fuels",
    "src": "https://poconofuels.com/wp-content/uploads/PoconoFuels_CMYK_wophone_tag.png",
@@ -750,12 +1236,42 @@
    "page": "https://thepromisedlandinn.com/",
    "credit": "thepromisedlandinn.com"
   },
+  "prompton-post-office-13912982101": {
+   "name": "Prompton Post Office",
+   "src": "https://www.usps.com/global-elements/images/logo_mobile.svg",
+   "credit": "usps.com",
+   "page": "https://www.usps.com/"
+  },
+  "roadside-bistro-1218051537": {
+   "name": "Roadside Bistro",
+   "src": "https://media-cdn.getbento.com/accounts/34980baed931b73ec2956f75ea1bb5a7/media/images/95212favicon.png",
+   "credit": "bistroroadside.com",
+   "page": "https://www.bistroroadside.com/"
+  },
+  "roundhouse-true-value-hardware-441162825": {
+   "name": "Roundhouse True Value Hardware",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/fd/True_Value_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:True_Value_logo.svg"
+  },
+  "south-canaan-post-office-14364087549": {
+   "name": "South Canaan Post Office",
+   "src": "https://www.usps.com/global-elements/images/logo_mobile.svg",
+   "credit": "usps.com",
+   "page": "https://www.usps.com/"
+  },
   "st-tikhon-s-bookstore-cafe-1377088844": {
    "name": "St. Tikhon's Bookstore & Cafe",
    "src": "https://stmpress.com/cdn/shop/files/dsktp-logo_200x.png?v=1614320768",
    "page": "https://stmpress.com/pages/contact-us",
    "credit": "stmpress.com",
    "dark": true
+  },
+  "stickman-bodycare-13462078677": {
+   "name": "Stickman Bodycare",
+   "src": "https://static.wixstatic.com/media/1b06af_9fea0c8a3c0946988e640af49294f7a5%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/1b06af_9fea0c8a3c0946988e640af49294f7a5%7Emv2.png",
+   "credit": "stickmanbodycare.com",
+   "page": "https://www.stickmanbodycare.com/"
   },
   "subway-7815303231": {
    "name": "Subway",
@@ -805,11 +1321,35 @@
    "page": "https://thecooperageproject.org/",
    "credit": "thecooperageproject.org"
   },
+  "the-home-depot-505187064": {
+   "name": "The Home Depot",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/f6/The_Home_Depot_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Home_Depot_logo.svg"
+  },
   "the-settlers-inn-417762893": {
    "name": "The Settlers Inn",
    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/settlersinn-contactus-menu-logo-thesettlersinn-68002c3a40b4b.png",
    "page": "https://www.thesettlersinn.com/",
    "credit": "thesettlersinn.com"
+  },
+  "turkey-hill-1231457219": {
+   "name": "Turkey Hill",
+   "src": "https://www.turkeyhillcstores.com/media/xulp2h2x/th_-primary-header-logo.png?cc=0,0,0,0&width=100&height=86&rnd=133286314188700000",
+   "credit": "turkeyhillcstores.com",
+   "page": "https://www.turkeyhillcstores.com/"
+  },
+  "turkey-hill-440676908": {
+   "name": "Turkey Hill",
+   "src": "https://www.turkeyhillcstores.com/media/xulp2h2x/th_-primary-header-logo.png?cc=0,0,0,0&width=100&height=86&rnd=133286314188700000",
+   "credit": "turkeyhillcstores.com",
+   "page": "https://www.turkeyhillcstores.com/"
+  },
+  "ulu-lagoon-14125204873": {
+   "name": "ulu Lagoon",
+   "src": "https://ululagoon.com/cdn/shop/files/Favicon-Flame_180x180.png?v=1613796557",
+   "credit": "ululagoon.com",
+   "page": "https://ululagoon.com"
   },
   "valero-7873609128": {
    "name": "Greeley Valero",
@@ -829,6 +1369,12 @@
    "page": "https://www.wallenpaupackselfstorage.com/",
    "credit": "wallenpaupackselfstorage.com"
   },
+  "wallymap-all-churnd-up": {
+   "name": "All Churn’d Up",
+   "src": "https://img1.wsimg.com/isteam/ip/34d6c196-4e19-4435-b0eb-a520f90484dc/Untitled%20design%20(5).png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:600,h:600,cg:true",
+   "credit": "wakeinthewoods.com",
+   "page": "https://wakeinthewoods.com/on-site-eats"
+  },
   "walmart-supercenter-505187063": {
    "name": "Walmart Supercenter",
    "src": "https://i5.walmartimages.com/dfw/63fd9f59-b3e1/7a569e53-f29a-4c3d-bfaf-6f7a158bfadd/v1/walmartLogo.svg",
@@ -841,6 +1387,24 @@
    "src": "https://www.waymarthotel.com/viewCustomImageFile?fileName=waymart-hotel-logo-newpng_1615487381161.png&businessID=61",
    "page": "https://www.waymarthotel.com/homeCustom",
    "credit": "waymarthotel.com"
+  },
+  "waymart-post-office-7737596873": {
+   "name": "Waymart Post Office",
+   "src": "https://www.usps.com/global-elements/images/logo_mobile.svg",
+   "credit": "usps.com",
+   "page": "https://www.usps.com/"
+  },
+  "weis-444464839": {
+   "name": "Weis Markets",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Weis_Markets_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Weis_Markets_logo.svg"
+  },
+  "weis-7835181354": {
+   "name": "Weis Markets",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Weis_Markets_logo.svg",
+   "credit": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Weis_Markets_logo.svg"
   },
   "wendy-s-13998508106": {
    "name": "Wendy's",

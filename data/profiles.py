@@ -248,6 +248,11 @@ def render_profile(p, rows, pk, ph, galh):
         raw = e(f['Hours'])
         hours = f'''<details class="hours" data-hours="{raw}" data-checked="{e(p.get('checked',''))}" data-closures="{e(json.dumps(p.get('closures',[])))}"><summary><b>Opening hours</b><span>All hours ⌄</span></summary><p>{raw}</p><small>Local time. Confirm seasonal and holiday hours before visiting.</small></details>'''
     art = portrait(ph,name)
+    if not art and p['id'] in _AREA_VIEWS:
+        art = (f'<figure class="portrait area-portrait"><img src="{_AREA_VIEWS[p["id"]]}" '
+               f'alt="Aerial view of the area around {e(name)} in 2024" width="512" height="288" '
+               'onerror="this.parentNode.remove()">'
+               f'<a class="pc" href="{_AREA_SOURCE}">Area view · USDA FSA NAIP 2024 via PASDA</a></figure>')
     mark = _LOGOS.get(p['id'])
     brand = (f'<a class="brand" href="{e(mark["page"])}" rel="nofollow noopener">{business_logo(p["id"], name, "eager")}</a>' if mark else '')
     park = ''.join(f'<p>{e(l)}</p>' for l in (pk or {}).get('lines', []))

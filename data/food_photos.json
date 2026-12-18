@@ -277,6 +277,48 @@
    "src": "https://my-site-100876-107958.square.site/uploads/b/80b7af7d563e310fb8daffcd55c72547618f6f007e1449513f67ef79f7634b3e/Twisted Rail Front_1590627084.jpg?width=800",
    "page": "https://my-site-100876-107958.square.site/s/order",
    "credit": "my-site-100876-107958.square.site"
+  },
+  "ov-7e3956d4-8d3": {
+   "name": "Country Cafe Hamlin Pennsylvania",
+   "src": "https://countrycafehamlin.com/wp-content/uploads/elementor/thumbs/212134255_1453911508302590_476194261649732145_n-q9hxldsuo3va07h0263nru7ezxqay1q4bf1vm38k0o.jpg",
+   "credit": "countrycafehamlin.com",
+   "page": "https://countrycafehamlin.com/"
+  },
+  "ov-0536b9b4-fbf": {
+   "name": "Gravity Restaurant & Bar",
+   "src": "https://img1.wsimg.com/isteam/ip/db271236-44e5-444c-a20a-517a5105be4b/Dinner%20and%20a%20Story%20with%20Santa.png/:/cr=t:9.62%25,l:0%25,w:100%25,h:80.77%25/rs=w:515,h:234,cg:true",
+   "credit": "gravityinn.com",
+   "page": "https://www.gravityinn.com/"
+  },
+  "paulie-s-14028926807": {
+   "name": "Paulie’s Hot Dogs",
+   "src": "https://paulieshotdogs.com/wp-content/uploads/2021/01/hot-dog-fries.jpg",
+   "credit": "paulieshotdogs.com",
+   "page": "https://paulieshotdogs.com/"
+  },
+  "roadside-bistro-1218051537": {
+   "name": "Roadside Bistro",
+   "src": "https://images.getbento.com/accounts/34980baed931b73ec2956f75ea1bb5a7/media/images/99593Bacon_cheeseburgers_wood_table.jpeg?w=1200&fit=max&auto=compress,format&cs=origin",
+   "credit": "bistroroadside.com",
+   "page": "https://www.bistroroadside.com/"
+  },
+  "ov-8dc7d49f-e4f": {
+   "name": "Sound Bites at the Jam Room",
+   "src": "https://static.wixstatic.com/media/d48a14_3e3e3e3dd43b454dad88632646c5c091~mv2.jpg/v1/fill/w_523,h_507,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/sound-bites-section-img.jpg",
+   "credit": "jamroombrewing.com",
+   "page": "https://www.jamroombrewing.com/sounds-bites"
+  },
+  "ov-3fbad644-799": {
+   "name": "Wine Room",
+   "src": "https://hotelwayne.com/uploads/tTRXN2Q0/c5d6fbe069d90b81193ea6c9ff5e0b1e.jpg",
+   "credit": "hotelwayne.com",
+   "page": "https://hotelwayne.com"
+  },
+  "ov-9ff88f25-004": {
+   "name": "Hopping Eagle Brewing Company",
+   "src": "https://hoppingeaglebrewing.com/images/brewery-hero-optimized.webp",
+   "page": "https://hoppingeaglebrewing.com/",
+   "credit": "hoppingeaglebrewing.com"
   }
  },
  "rejected": {
@@ -406,10 +448,6 @@
   },
   "ov-917d4d63-ce2": {
    "name": "Black and Brass Coffee co.",
-   "why": "logo, chain artwork, stock-looking, people shown or site default picture"
-  },
-  "ov-0536b9b4-fbf": {
-   "name": "Gravity Restaurant & Bar",
    "why": "logo, chain artwork, stock-looking, people shown or site default picture"
   },
   "ov-ccae6b29-a37": {

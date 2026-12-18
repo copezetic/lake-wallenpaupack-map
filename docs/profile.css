@@ -111,3 +111,6 @@ main{max-width:1240px;width:92%;padding:0 0 48px}
 @media(max-width:360px){.profile .actions a{font-size:13px}.actions a:before{display:none}}
 .facts section>*+h2{margin-top:24px}
 .facts section>p+p{margin-top:8px}
+/* Keep the full aerial frame visible at its native aspect ratio. */
+.profile .area-portrait{width:100%;height:auto;min-height:0;aspect-ratio:16/9}
+.profile .area-portrait .pc{background:#082620dc}

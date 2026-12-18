@@ -169,6 +169,10 @@ def _card(p, g=None, note='', extra=''):
     if ph:
         failed = "eventPhotoFallback(this)" if ph.get("event") else "this.parentNode.classList.remove('ph');this.remove()"
         pic += f'<img loading="lazy" referrerpolicy="no-referrer" src="{e(ph["src"])}" alt="{e(ph.get("alt",p["name"]))}" onerror="{failed}"><span class="cr">Photo: {e(ph["credit"])}</span>'
+        if cover := ph.get('community_photo'):
+            pic += (f'<img class="area-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
+                    f'src="{e(cover["src"])}" alt="{e(cover["alt"])}" onload="this.classList.add(\'ready\')" onerror="this.remove()">'
+                    f'<span class="cr cover-credit">{e(cover["credit"])}</span>')
         if logo := ph.get('emblem'):
             theme = ' dark' if logo.get('dark') else ' compact' if logo.get('compact') else ''
             pic += (f'<img class="community-logo{theme}" loading="lazy" referrerpolicy="no-referrer" src="{e(logo["src"])}" '

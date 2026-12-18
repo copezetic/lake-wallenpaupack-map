@@ -37,7 +37,48 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h1>The Forest Lake Club</h1><p class="community-loc">7.9 mi from Lake Wallenpaupack · 7.1 mi from Hawley</p>
 <p>The Forest Lake Club dates to 1882. Members fish and paddle on Corilla, Wolf and Forest lakes and hike on the club grounds.</p>
 <div class="community-actions"><a class="btn" href="/?c=the-forest-lake-club">Show on 3D map</a><a class="btn ghost" href="https://forestlakeclub.net/about-us" rel="nofollow noopener">Community website</a></div></div>
-<figure><img src="/img/communities/the-forest-lake-club.jpg" width="896" height="504" alt="Aerial view of the area around The Forest Lake Club, Pennsylvania"><figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<section class="area-gallery" aria-label="The Forest Lake Club photos">
+<div class="area-images" aria-live="polite"><figure><img src="https://forestlakeclub.net/images/dynamic/getImage.gif?ID=100036" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Canoeing along the autumn shoreline · The Forest Lake Club">
+<figcaption>Canoeing along the autumn shoreline · <a href="https://forestlakeclub.net/about-us/lakes-and-stream" rel="nofollow noopener">forestlakeclub.net</a></figcaption></figure><figure><img src="https://forestlakeclub.net/images/dynamic/getImage.gif?ID=100037" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Canoes at sunset · The Forest Lake Club">
+<figcaption>Canoes at sunset · <a href="https://forestlakeclub.net/about-us/lakes-and-stream" rel="nofollow noopener">forestlakeclub.net</a></figcaption></figure><figure><img src="https://forestlakeclub.net/images/dynamic/getImage.gif?ID=100140" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="A quiet stretch of shoreline · The Forest Lake Club">
+<figcaption>A quiet stretch of shoreline · <a href="https://forestlakeclub.net/" rel="nofollow noopener">forestlakeclub.net</a></figcaption></figure><figure><img src="/img/communities/the-forest-lake-club.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around The Forest Lake Club, Pennsylvania">
+<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="Canoeing along the autumn shoreline"><img referrerpolicy="no-referrer" src="https://forestlakeclub.net/images/dynamic/getImage.gif?ID=100036" alt=""></button><button type="button" aria-label="Canoes at sunset"><img referrerpolicy="no-referrer" src="https://forestlakeclub.net/images/dynamic/getImage.gif?ID=100037" alt=""></button><button type="button" aria-label="A quiet stretch of shoreline"><img referrerpolicy="no-referrer" src="https://forestlakeclub.net/images/dynamic/getImage.gif?ID=100140" alt=""></button><button type="button" aria-label="Area view"><img referrerpolicy="no-referrer" src="/img/communities/the-forest-lake-club-sm.jpg" alt=""></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=the-forest-lake-club#compare">Compare with another community →</a></div>
 <dl><div><dt>Nearby towns</dt><dd><a href="/town/hawley.html">Hawley 7.1 mi</a><br>Greeley 8.7 mi</dd></div><div><dt>Neighborhood size</dt><dd>Over 4,700 acres</dd></div><div><dt>Amenities & services</dt><dd>Three lakes, fishing, hiking and paddling</dd></div><div><dt>Association dues</dt><dd>Ask the club about membership costs</dd></div></dl><p class="fine">Sources checked 2026-12-17 · <a href="https://forestlakeclub.net/recreation/fishing-and-hunting" rel="noopener">Forest Lake Club grounds</a></p>

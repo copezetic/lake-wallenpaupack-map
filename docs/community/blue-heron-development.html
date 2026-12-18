@@ -36,8 +36,49 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><a class="community-back" href="/guide/communities.html">← All communities</a>
 <h1>Blue Heron Development</h1><p class="community-loc">12.3 mi from Lake Wallenpaupack · 8.4 mi from Blooming Grove</p>
 <p>This area sits beside Blue Heron Lake in Pike County, well east of Wallenpaupack. The community’s 95-acre lake is surrounded by forest laced with marked trails.</p>
-<div class="community-actions"><a class="btn" href="/?c=blue-heron-development">Show on 3D map</a></div></div>
-<figure><img src="/img/communities/blue-heron-development.jpg" width="896" height="504" alt="Aerial view of the area around Blue Heron Development, Pennsylvania"><figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<div class="community-actions"><a class="btn" href="/?c=blue-heron-development">Show on 3D map</a><a class="btn ghost" href="https://www.blueheronlake.com/about" rel="nofollow noopener">Community website</a></div></div>
+<section class="area-gallery" aria-label="Blue Heron Development photos">
+<div class="area-images" aria-live="polite"><figure><img src="https://static.wixstatic.com/media/1aa1b2_87cba670c5c24afe851baa04a27a770c~mv2.jpg/v1/fill/w_833,h_625,q_90,enc_avif,quality_auto/1aa1b2_87cba670c5c24afe851baa04a27a770c~mv2.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Lakeside homes at dusk · Blue Heron Development">
+<figcaption>Lakeside homes at dusk · <a href="https://www.blueheronlake.com/about" rel="nofollow noopener">blueheronlake.com</a></figcaption></figure><figure><img src="https://static.wixstatic.com/media/1aa1b2_f224241acc5a4ec1bc02a67d7e0375f6~mv2.jpg/v1/fill/w_1280,h_758,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1aa1b2_f224241acc5a4ec1bc02a67d7e0375f6~mv2.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="The entrance to Blue Heron Lake · Blue Heron Development">
+<figcaption>The entrance to Blue Heron Lake · <a href="https://www.blueheronlake.com/" rel="nofollow noopener">blueheronlake.com</a></figcaption></figure><figure><img src="https://static.wixstatic.com/media/c34855_e5cf38321ece4630b6823e8398a30e23~mv2.jpg/v1/fill/w_353,h_421,q_90,enc_avif,quality_auto/c34855_e5cf38321ece4630b6823e8398a30e23~mv2.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Autumn trees reflected in the water · Blue Heron Development">
+<figcaption>Autumn trees reflected in the water · <a href="https://www.blueheronlake.com/" rel="nofollow noopener">blueheronlake.com</a></figcaption></figure><figure><img src="/img/communities/blue-heron-development.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around Blue Heron Development, Pennsylvania">
+<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="Lakeside homes at dusk"><img referrerpolicy="no-referrer" src="https://static.wixstatic.com/media/1aa1b2_87cba670c5c24afe851baa04a27a770c~mv2.jpg/v1/fill/w_833,h_625,q_90,enc_avif,quality_auto/1aa1b2_87cba670c5c24afe851baa04a27a770c~mv2.jpg" alt=""></button><button type="button" aria-label="The entrance to Blue Heron Lake"><img referrerpolicy="no-referrer" src="https://static.wixstatic.com/media/1aa1b2_f224241acc5a4ec1bc02a67d7e0375f6~mv2.jpg/v1/fill/w_1280,h_758,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1aa1b2_f224241acc5a4ec1bc02a67d7e0375f6~mv2.jpg" alt=""></button><button type="button" aria-label="Autumn trees reflected in the water"><img referrerpolicy="no-referrer" src="https://static.wixstatic.com/media/c34855_e5cf38321ece4630b6823e8398a30e23~mv2.jpg/v1/fill/w_353,h_421,q_90,enc_avif,quality_auto/c34855_e5cf38321ece4630b6823e8398a30e23~mv2.jpg" alt=""></button><button type="button" aria-label="Area view"><img referrerpolicy="no-referrer" src="/img/communities/blue-heron-development-sm.jpg" alt=""></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=blue-heron-development#compare">Compare with another community →</a></div>
 <dl><div><dt>Nearby towns</dt><dd>Blooming Grove 8.4 mi<br>Greeley 10.3 mi</dd></div><div><dt>Neighborhood size</dt><dd>About 1,800 acres</dd></div><div><dt>Amenities & services</dt><dd>95-acre lake and 24 miles of marked trails</dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl><p class="fine">Sources checked 2026-12-17 · <a href="https://www.blueheronlake.com/about" rel="noopener">Blue Heron Lake</a></p>

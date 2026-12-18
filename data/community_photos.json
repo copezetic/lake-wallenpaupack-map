@@ -1,33 +1,6 @@
 {
- "_note": "Display association images from the credited websites. The guide prefers logos and falls back to local USDA aerials. Profile pages keep the aerial and any secondary photograph.",
+ "_note": "Original editorial picks based on community size and local guide coverage. Association photos are displayed from their credited sites. The directory retains association logos and the local aerials work offline.",
  "checked": "2026-12-17",
- "photos": {
-  "Wallenpaupack Lake Estates": {
-   "src": "https://wleonline.org/site/wp-content/uploads/2022/03/1052221_540985049282677_909740815_o.jpeg",
-   "page": "https://wleonline.org/",
-   "credit": "wleonline.org"
-  },
-  "Tanglwood Lakes": {
-   "src": "https://engage.goenumerate.com/s/tanglwoodlakesca/images/8613/misc/photo8_8613.jpg",
-   "page": "https://www.tanglwood.org/",
-   "credit": "tanglwood.org"
-  },
-  "Beechwood Cove": {
-   "src": "https://beechwoodcove.org/wp-content/uploads/2020/06/1.jpg",
-   "page": "https://beechwoodcove.org/",
-   "credit": "beechwoodcove.org"
-  },
-  "Spinnler Point": {
-   "src": "https://images.squarespace-cdn.com/content/v1/5ef76fc7f129cf1266f2e8f5/1615477330550-LO4QSCXMC4YE3PRDC9A4/test.jpg",
-   "page": "https://www.spinnlerpoint.com/",
-   "credit": "spinnlerpoint.com"
-  },
-  "The Escape": {
-   "src": "https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/Lake%20Wallenpaupack.JPG",
-   "page": "https://theescapepoa.com/",
-   "credit": "theescapepoa.com"
-  }
- },
  "logos": {
   "Beechwood Cove": {
    "src": "https://beechwoodcove.org/wp-content/uploads/2022/05/BCPOA-LOGO-160-144.jpg",
@@ -73,5 +46,289 @@
    "page": "https://wleonline.org/",
    "dark": true
   }
+ },
+ "featured": {
+  "The Hideout": [
+   "Lake Ariel",
+   "About 3,200 homes",
+   "Swim at two beaches, take a dip in a heated pool or play a round of golf in this gated community."
+  ],
+  "Wallenpaupack Lake Estates": [
+   "West shore",
+   "1,426 homes in 2023",
+   "Swim at two smaller lakes or three pools, then head to the marina for a day on Wallenpaupack."
+  ],
+  "Indian Rocks": [
+   "Near Ledgedale",
+   "About 490 homes",
+   "Two beaches bring residents to the water. Off the lake, there’s a pool, a clubhouse and courts for tennis and pickleball."
+  ],
+  "Tanglwood Lakes": [
+   "Near Greentown",
+   "About 900 acres",
+   "Paddle on quiet Lake Tanglwood, walk the wooded trails or rent a slip at the marina on Wallenpaupack."
+  ]
+ },
+ "galleries": {
+  "The Hideout": [
+   {
+    "src": "https://www.hideoutassoc.com/Amenities/Recreation/Pools_Beaches/poolpics/img4",
+    "page": "https://www.hideoutassoc.com/Amenities/Recreation/Pools_Beaches",
+    "credit": "hideoutassoc.com",
+    "alt": "Outdoor pool overlooking the lake"
+   },
+   {
+    "src": "https://www.hideoutassoc.com/Amenities/Recreation/Pools_Beaches/poolpics/img1",
+    "page": "https://www.hideoutassoc.com/Amenities/Recreation/Pools_Beaches",
+    "credit": "hideoutassoc.com",
+    "alt": "A summer day at the beach"
+   },
+   {
+    "src": "https://www.hideoutassoc.com/Amenities/Recreation/RecPics/img4",
+    "page": "https://www.hideoutassoc.com/Amenities/Recreation",
+    "credit": "hideoutassoc.com",
+    "alt": "Indoor tennis courts"
+   },
+   {
+    "src": "https://www.hideoutassoc.com/Amenities/Recreation/Pools_Beaches/poolpics/img2",
+    "page": "https://www.hideoutassoc.com/Amenities/Recreation/Pools_Beaches",
+    "credit": "hideoutassoc.com",
+    "alt": "Paddling along the wooded shore"
+   }
+  ],
+  "Wallenpaupack Lake Estates": [
+   {
+    "src": "https://wleonline.org/site/wp-content/uploads/2022/05/Marina-scaled.jpg",
+    "page": "https://wleonline.org/site/marina-amenities/",
+    "credit": "wleonline.org",
+    "alt": "Boat slips at the community marina"
+   },
+   {
+    "src": "https://wleonline.org/site/wp-content/uploads/2022/05/Beaver-Pool-scaled.jpg",
+    "page": "https://wleonline.org/site/beaver-pool-lodge/",
+    "credit": "wleonline.org",
+    "alt": "Beaver Pool from above"
+   },
+   {
+    "src": "https://wleonline.org/site/wp-content/uploads/2022/03/12109313_972991696082008_608140545465894611_n.jpeg",
+    "page": "https://wleonline.org/site/",
+    "credit": "wleonline.org",
+    "alt": "Fall colors reflected in the lake"
+   },
+   {
+    "src": "https://wleonline.org/site/wp-content/uploads/2022/03/1052221_540985049282677_909740815_o.jpeg",
+    "page": "https://wleonline.org/",
+    "credit": "wleonline.org",
+    "alt": "A summer afternoon at the pool"
+   }
+  ],
+  "Indian Rocks": [
+   {
+    "src": "https://www.indianrocks.com/uploads/5/8/9/2/58920607/published/fall-lake-photo_6.jpg?1794507985",
+    "page": "https://www.indianrocks.com/photos.html",
+    "credit": "indianrocks.com",
+    "alt": "Autumn along the shoreline"
+   },
+   {
+    "src": "https://www.indianrocks.com/uploads/5/8/9/2/58920607/5821252.jpg?517",
+    "page": "https://www.indianrocks.com/about.html",
+    "credit": "indianrocks.com",
+    "alt": "The wooded edge of the water"
+   },
+   {
+    "src": "https://www.indianrocks.com/uploads/5/8/9/2/58920607/kick1_orig.jpeg",
+    "page": "https://www.indianrocks.com/photos.html",
+    "credit": "indianrocks.com",
+    "alt": "Summer games on the lawn"
+   }
+  ],
+  "Tanglwood Lakes": [
+   {
+    "src": "https://engage.goenumerate.com/s/tanglwoodlakesca/images/8613/misc/photo8-8613_7.jpg",
+    "page": "https://engage.goenumerate.com/s/tanglwoodlakesca/",
+    "credit": "tanglwood.org",
+    "alt": "Fall color above the lake"
+   },
+   {
+    "src": "https://engage.goenumerate.com/s/tanglwoodlakesca/images/8613/misc/photo8-8613_4.jpg",
+    "page": "https://engage.goenumerate.com/s/tanglwoodlakesca/",
+    "credit": "tanglwood.org",
+    "alt": "Sunset over the water"
+   },
+   {
+    "src": "https://engage.goenumerate.com/s/tanglwoodlakesca/images/8613/misc/photo8-8613_3.jpg",
+    "page": "https://engage.goenumerate.com/s/tanglwoodlakesca/",
+    "credit": "tanglwood.org",
+    "alt": "Woodland trail in winter"
+   },
+   {
+    "src": "https://engage.goenumerate.com/s/tanglwoodlakesca/images/8613/misc/photo8_8613.jpg",
+    "page": "https://www.tanglwood.org/",
+    "credit": "tanglwood.org",
+    "alt": "The Tanglwood Lakes entrance"
+   }
+  ],
+  "The Escape": [
+   {
+    "src": "https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/spring%20lake%20pic%202026.jpeg/:/rs=w:1535,m",
+    "page": "https://theescapepoa.com/",
+    "credit": "theescapepoa.com",
+    "alt": "Sunlight across the water"
+   },
+   {
+    "src": "https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/Marina%20building.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true",
+    "page": "https://theescapepoa.com/",
+    "credit": "theescapepoa.com",
+    "alt": "Community building at The Escape"
+   },
+   {
+    "src": "https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/tennis%20courts.JPG/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true",
+    "page": "https://theescapepoa.com/",
+    "credit": "theescapepoa.com",
+    "alt": "Outdoor courts"
+   },
+   {
+    "src": "https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/Lake%20Wallenpaupack.JPG",
+    "page": "https://theescapepoa.com/",
+    "credit": "theescapepoa.com",
+    "alt": "Lake Wallenpaupack"
+   }
+  ],
+  "Lake Wallenpaupack Estates": [
+   {
+    "src": "https://static.wixstatic.com/media/25132f_d0558ad738344390b36ac2552ff2380f~mv2.jpg/v1/fill/w_822,h_548,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Boats%20Marina.jpg",
+    "page": "https://www.lwepoa.org/about-us",
+    "credit": "lwepoa.org",
+    "alt": "Boats along the marina pier"
+   },
+   {
+    "src": "https://static.wixstatic.com/media/25132f_cbb96fa3b40b40618245c08eac4a9438~mv2.jpg/v1/fill/w_324,h_215,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/DSC_0021_JPG.jpg",
+    "page": "https://www.lwepoa.org/photo-gallery",
+    "credit": "lwepoa.org",
+    "alt": "Kayak storage among the trees"
+   },
+   {
+    "src": "https://static.wixstatic.com/media/25132f_d2ace1fa0e364e54850968f8965fb18a~mv2.jpg/v1/fill/w_600,h_398,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/DSC_0001_JPG.jpg",
+    "page": "https://www.lwepoa.org/photo-gallery",
+    "credit": "lwepoa.org",
+    "alt": "Deer by the woods"
+   },
+   {
+    "src": "https://static.wixstatic.com/media/25132f_f174d035f23542d080ff5f2da55ca757~mv2.jpg/v1/fill/w_1280,h_453,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/25132f_f174d035f23542d080ff5f2da55ca757~mv2.jpg",
+    "page": "https://www.lwepoa.org/",
+    "credit": "lwepoa.org",
+    "alt": "The waterfront from shore"
+   }
+  ],
+  "Cove Point Club": [
+   {
+    "src": "https://www.covepointclub.org/grfx/header1a.jpg",
+    "page": "https://www.covepointclub.org/home/",
+    "credit": "covepointclub.org",
+    "alt": "Sailboats off the shoreline"
+   },
+   {
+    "src": "https://www.covepointclub.org/grfx/header1d.jpg",
+    "page": "https://www.covepointclub.org/home/",
+    "credit": "covepointclub.org",
+    "alt": "Slips at the marina"
+   },
+   {
+    "src": "https://www.covepointclub.org/grfx/header1b.jpg",
+    "page": "https://www.covepointclub.org/home/",
+    "credit": "covepointclub.org",
+    "alt": "Looking out from the dock"
+   }
+  ],
+  "The Forest Lake Club": [
+   {
+    "src": "https://forestlakeclub.net/images/dynamic/getImage.gif?ID=100036",
+    "page": "https://forestlakeclub.net/about-us/lakes-and-stream",
+    "credit": "forestlakeclub.net",
+    "alt": "Canoeing along the autumn shoreline"
+   },
+   {
+    "src": "https://forestlakeclub.net/images/dynamic/getImage.gif?ID=100037",
+    "page": "https://forestlakeclub.net/about-us/lakes-and-stream",
+    "credit": "forestlakeclub.net",
+    "alt": "Canoes at sunset"
+   },
+   {
+    "src": "https://forestlakeclub.net/images/dynamic/getImage.gif?ID=100140",
+    "page": "https://forestlakeclub.net/",
+    "credit": "forestlakeclub.net",
+    "alt": "A quiet stretch of shoreline"
+   }
+  ],
+  "Spinnler Point": [
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5ef76fc7f129cf1266f2e8f5/1595083925973-TL2GR8962ZI84YFDH6XT/image2.jpeg",
+    "page": "https://www.spinnlerpoint.com/community",
+    "credit": "spinnlerpoint.com",
+    "alt": "Community docks from above"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5ef76fc7f129cf1266f2e8f5/1594478258958-IH8Q9MQ94O3RBR8MAS3J/IMG_1442.JPG",
+    "page": "https://www.spinnlerpoint.com/community",
+    "credit": "spinnlerpoint.com",
+    "alt": "Shoreline through the trees"
+   },
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5ef76fc7f129cf1266f2e8f5/1615477330550-LO4QSCXMC4YE3PRDC9A4/test.jpg",
+    "page": "https://www.spinnlerpoint.com/",
+    "credit": "spinnlerpoint.com",
+    "alt": "The lake at Spinnler Point"
+   }
+  ],
+  "Blue Heron Development": [
+   {
+    "src": "https://static.wixstatic.com/media/1aa1b2_87cba670c5c24afe851baa04a27a770c~mv2.jpg/v1/fill/w_833,h_625,q_90,enc_avif,quality_auto/1aa1b2_87cba670c5c24afe851baa04a27a770c~mv2.jpg",
+    "page": "https://www.blueheronlake.com/about",
+    "credit": "blueheronlake.com",
+    "alt": "Lakeside homes at dusk"
+   },
+   {
+    "src": "https://static.wixstatic.com/media/1aa1b2_f224241acc5a4ec1bc02a67d7e0375f6~mv2.jpg/v1/fill/w_1280,h_758,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1aa1b2_f224241acc5a4ec1bc02a67d7e0375f6~mv2.jpg",
+    "page": "https://www.blueheronlake.com/",
+    "credit": "blueheronlake.com",
+    "alt": "The entrance to Blue Heron Lake"
+   },
+   {
+    "src": "https://static.wixstatic.com/media/c34855_e5cf38321ece4630b6823e8398a30e23~mv2.jpg/v1/fill/w_353,h_421,q_90,enc_avif,quality_auto/c34855_e5cf38321ece4630b6823e8398a30e23~mv2.jpg",
+    "page": "https://www.blueheronlake.com/",
+    "credit": "blueheronlake.com",
+    "alt": "Autumn trees reflected in the water"
+   }
+  ],
+  "Rockledge": [
+   {
+    "src": "https://www.rock1and2.com/editor_upload/Image/rockledge%20sign%203.jpg",
+    "page": "https://www.rock1and2.com/info.php?pnum=2",
+    "credit": "rock1and2.com",
+    "alt": "Rockledge entrance sign"
+   },
+   {
+    "src": "https://www.rock1and2.com/editor_upload/Image/rockledge%20home.jpg",
+    "page": "https://www.rock1and2.com/info.php?pnum=2",
+    "credit": "rock1and2.com",
+    "alt": "Boats beside a woodland cabin"
+   }
+  ],
+  "Lakeland Colony": [
+   {
+    "src": "https://img1.wsimg.com/isteam/ip/7014c4b0-442d-4ddd-ac57-933ae9cce1c2/blob.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:1535,m",
+    "page": "https://lakelandcolony.org/",
+    "credit": "lakelandcolony.org",
+    "alt": "Lakeland Colony entrance in the woods"
+   }
+  ],
+  "Beechwood Cove": [
+   {
+    "src": "https://beechwoodcove.org/wp-content/uploads/2020/06/1.jpg",
+    "page": "https://beechwoodcove.org/",
+    "credit": "beechwoodcove.org",
+    "alt": "Beechwood Cove"
+   }
+  ]
  }
 }

@@ -37,13 +37,55 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h1>The Escape</h1><p class="community-loc">Near Lake Wallenpaupack · 1.0 mi from Ledgedale</p>
 <p>The Escape is a Greentown community near Ledgedale. Owners pay monthly for water, sewer, roads and amenities, plus yearly membership dues. Dock fees are separate.</p>
 <div class="community-actions"><a class="btn" href="/?c=the-escape">Show on 3D map</a><a class="btn ghost" href="https://theescapepoa.com/owner-fees" rel="nofollow noopener">Owner fees</a></div></div>
-<figure><img src="/img/communities/the-escape.jpg" width="896" height="504" alt="Aerial view of the area around The Escape, Pennsylvania"><figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<section class="area-gallery" aria-label="The Escape photos">
+<div class="area-images" aria-live="polite"><figure><img src="https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/spring%20lake%20pic%202026.jpeg/:/rs=w:1535,m" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Sunlight across the water · The Escape">
+<figcaption>Sunlight across the water · <a href="https://theescapepoa.com/" rel="nofollow noopener">theescapepoa.com</a></figcaption></figure><figure><img src="https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/Marina%20building.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Community building at The Escape · The Escape">
+<figcaption>Community building at The Escape · <a href="https://theescapepoa.com/" rel="nofollow noopener">theescapepoa.com</a></figcaption></figure><figure><img src="https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/tennis%20courts.JPG/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Outdoor courts · The Escape">
+<figcaption>Outdoor courts · <a href="https://theescapepoa.com/" rel="nofollow noopener">theescapepoa.com</a></figcaption></figure><figure><img src="https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/Lake%20Wallenpaupack.JPG" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Lake Wallenpaupack · The Escape">
+<figcaption>Lake Wallenpaupack · <a href="https://theescapepoa.com/" rel="nofollow noopener">theescapepoa.com</a></figcaption></figure><figure><img src="/img/communities/the-escape.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around The Escape, Pennsylvania">
+<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="Sunlight across the water"><img referrerpolicy="no-referrer" src="https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/spring%20lake%20pic%202026.jpeg/:/rs=w:1535,m" alt=""></button><button type="button" aria-label="Community building at The Escape"><img referrerpolicy="no-referrer" src="https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/Marina%20building.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true" alt=""></button><button type="button" aria-label="Outdoor courts"><img referrerpolicy="no-referrer" src="https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/tennis%20courts.JPG/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true" alt=""></button><button type="button" aria-label="Lake Wallenpaupack"><img referrerpolicy="no-referrer" src="https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/Lake%20Wallenpaupack.JPG" alt=""></button><button type="button" aria-label="Area view"><img referrerpolicy="no-referrer" src="/img/communities/the-escape-sm.jpg" alt=""></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=the-escape#compare">Compare with another community →</a></div>
 <dl><div><dt>Nearby towns</dt><dd>Ledgedale 1.0 mi<br><a href="/town/greentown.html">Greentown 2.5 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>494 lots (2010)</dd></div><div><dt>Amenities & services</dt><dd>Water, sewer, road maintenance and optional docks</dd></div><div><dt>Association dues</dt><dd>$2,150/year developed · $1,430 undeveloped</dd></div></dl><p>Annual totals use 12 monthly payments of $175 or $115 plus $50 membership. A boat dock costs $390 per year and a jet ski dock costs $315. The one-time capital improvement fee is $1,800 for a developed lot or $900 for an undeveloped lot.</p><p class="fine">Sources checked 2026-12-17 · <a href="https://cms7files.revize.com/pikecountypa/Document%20Center/Living%20%26%20Working/Residential%20Subdivision%20Analysis%20%26%20Mapping/Subdivision%20County.pdf#page=1" rel="noopener">Pike County lot inventory (2010)</a> · <a href="https://theescapepoa.com/owner-fees" rel="noopener">The Escape owner fees</a></p>
 <p class="fine">Straight-line distances from map pins. Roads may take you around the lake. Confirm dues, special assessments and dock availability with the association. Unverified dues may still apply.</p></section>
 <p class="community-access">Community beaches and docks may be private. <a href="#public-access">Find public lake access ↓</a></p>
-<div class="community-details"><div><h2>About The Escape</h2><div class="cx"><p style="margin:4px 0"><b style="display:inline">Association:</b> The Escape P.O.A., Greentown</p><p style="margin:4px 0"><b style="display:inline">Monthly fee:</b> $175 developed lot, $115 undeveloped (amenities, roads, sewer and water)</p><p style="margin:4px 0"><b style="display:inline">Membership dues:</b> $50 a year</p><p style="margin:4px 0"><b style="display:inline">Docks:</b> $390 a year; jet ski dock $315</p><p style="margin:4px 0"><b style="display:inline">On purchase:</b> Capital improvement fee $1,800 developed, $900 undeveloped</p><p class="fine" style="margin-top:8px">From the association's website, <a href="https://theescapepoa.com/owner-fees" rel="nofollow noopener">theescapepoa.com</a>, checked 2026-12-17. Ask the association for current fees and rules.</p></div></div><figure><img loading="lazy" referrerpolicy="no-referrer" src="https://img1.wsimg.com/isteam/ip/4509c8ea-0704-4b6a-85e6-e8ed5cfd095c/Lake%20Wallenpaupack.JPG" alt="The Escape" onerror="this.parentNode.remove()"><figcaption>Photo from <a href="https://theescapepoa.com/" rel="nofollow noopener">theescapepoa.com</a></figcaption></figure></div>
+<h2>About The Escape</h2><div class="cx"><p style="margin:4px 0"><b style="display:inline">Association:</b> The Escape P.O.A., Greentown</p><p style="margin:4px 0"><b style="display:inline">Monthly fee:</b> $175 developed lot, $115 undeveloped (amenities, roads, sewer and water)</p><p style="margin:4px 0"><b style="display:inline">Membership dues:</b> $50 a year</p><p style="margin:4px 0"><b style="display:inline">Docks:</b> $390 a year; jet ski dock $315</p><p style="margin:4px 0"><b style="display:inline">On purchase:</b> Capital improvement fee $1,800 developed, $900 undeveloped</p><p class="fine" style="margin-top:8px">From the association's website, <a href="https://theescapepoa.com/owner-fees" rel="nofollow noopener">theescapepoa.com</a>, checked 2026-12-17. Ask the association for current fees and rules.</p></div>
 <h2 id="public-access">Public beaches and boat launches</h2>
 <p>Distances are straight lines from the community marker. Routes by road or water may be longer. <a href="/guide/public-access.html">All public access points →</a></p>
 <ul class="fg"><li class="fc" id="f-acc-ledgedale-recreation-area" data-g="" data-t="" data-n="ledgedale recreation area public boat launch    " data-la="41.3672" data-lo="-75.319" data-x="-4925" data-z="6668"><a class="pic" href="/guide/public-access.html" tabindex="-1" aria-hidden="true"><svg viewBox="-7325 5168 4800 3000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="-4925" cy="6668" r="140" fill="#2f6f8f"/></svg><span class="ico">🚤</span></a><div class="bd"><h3><a href="/guide/public-access.html">Ledgedale Recreation Area</a></h3><p class="k">Public boat launch<span class="dist"></span></p><p class="nt">0.9 mi in a straight line</p></div></li><li class="fc" id="f-acc-ironwood-point-recreation-area" data-g="" data-t="" data-n="ironwood point recreation area public boat launch    " data-la="41.3692" data-lo="-75.2789" data-x="-1578" data-z="6446"><a class="pic" href="/guide/public-access.html" tabindex="-1" aria-hidden="true"><svg viewBox="-3978 4946 4800 3000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="-1578" cy="6446" r="140" fill="#2f6f8f"/></svg><span class="ico">🚤</span></a><div class="bd"><h3><a href="/guide/public-access.html">Ironwood Point Recreation Area</a></h3><p class="k">Public boat launch<span class="dist"></span></p><p class="nt">1.7 mi in a straight line</p></div></li><li class="fc" id="f-acc-caffrey-recreation-area" data-g="" data-t="" data-n="caffrey recreation area public boat launch    " data-la="41.4314" data-lo="-75.2309" data-x="2429" data-z="-431"><a class="pic" href="/guide/public-access.html" tabindex="-1" aria-hidden="true"><svg viewBox="29 -1931 4800 3000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="2429" cy="-431" r="140" fill="#2f6f8f"/></svg><span class="ico">🚤</span></a><div class="bd"><h3><a href="/guide/public-access.html">Caffrey Recreation Area</a></h3><p class="k">Public boat launch<span class="dist"></span></p><p class="nt">6.4 mi in a straight line</p></div></li></ul>

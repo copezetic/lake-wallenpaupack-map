@@ -79,3 +79,84 @@ def _comparison():
     history.replaceState(null,'',url);
   });
 })();</script>"""
+
+
+def _featured_communities():
+    cards = []
+    for name, (area, scale, description) in _community_media['featured'].items():
+        key = sl(name)
+        ph = _galleries[name][0]
+        cards.append(f"""<article class="area-pick">
+<a href="/community/{key}.html">
+<span class="pick-photo"><img src="/img/communities/{key}-sm.jpg" alt="">
+<img referrerpolicy="no-referrer" decoding="async" src="{e(ph['src'])}" alt="{e(ph['alt'])}" onerror="this.remove()"></span>
+<span class="pick-area">{e(area)}</span>
+<h3>{e(name)}</h3><span class="pick-size">{e(scale)}</span>
+<p>{e(description)}</p>
+<span class="pick-link">View community <span aria-hidden="true">→</span></span></a>
+<small><a href="{e(ph['page'])}" rel="nofollow noopener">Photo · {e(ph['credit'])}</a></small></article>""")
+    return f"""<section class="area-highlights" aria-labelledby="pick-label">
+<div class="area-head"><h2 id="pick-label">Featured communities</h2>
+<a href="#directory">Browse all {len(COMS_)} ↓</a>
+<div class="pick-controls" hidden><button type="button" aria-label="Previous featured community">←</button>
+<span aria-live="polite"></span><button type="button" aria-label="Next featured community">→</button></div></div>
+<div class="area-picks">{''.join(cards)}</div></section>
+<div id="directory" class="area-head"><h2>All communities</h2></div>"""
+
+
+def _area_photos(name, src):
+    photos = _galleries.get(name, [])
+    slides = [
+        (p['src'], p['alt'], f'<a href="{e(p["page"])}" rel="nofollow noopener">{e(p["credit"])}</a>')
+        for p in photos
+    ]
+    slides.append((src+'.jpg', 'Area view', _NAIP))
+    figures, thumbs = [], []
+    for i, (url, caption, credit) in enumerate(slides):
+        aerial = i == len(photos)
+        alt = f'Aerial view of the area around {name}, Pennsylvania' if aerial else caption+' · '+name
+        # Never show an association credit on the USDA aerial.
+        figures.append(f"""<figure><img src="{e(url)}" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="{e(alt)}">
+<figcaption>{e(caption)} · {credit}</figcaption></figure>""")
+        thumb = src+'-sm.jpg' if aerial else url
+        thumbs.append(f'<button type="button" aria-label="{e(caption)}"><img referrerpolicy="no-referrer" src="{e(thumb)}" alt=""></button>')
+    if not photos:
+        return figures[0]
+    return f"""<section class="area-gallery" aria-label="{e(name)} photos">
+<div class="area-images" aria-live="polite">{''.join(figures)}</div>
+<div class="area-thumbs" hidden>{''.join(thumbs)}</div></section>""" + """
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script>"""

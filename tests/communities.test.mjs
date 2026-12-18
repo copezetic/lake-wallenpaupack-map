@@ -68,3 +68,27 @@ test('comparison, public access and referenced fees match static profiles', asyn
   assert.match(areas['wallenpaupack-lake-estates'].values[3], /\$2,463.80/);
   assert.match(areas['the-escape'].values[3], /\$2,150/);
 });
+
+test('featured communities have photos, descriptions and galleries with aerial fallback', async () => {
+  const {featured,galleries} = JSON.parse(await read('../data/community_photos.json'));
+  const guide = await read('guide/communities.html');
+  const section = guide.slice(guide.indexOf('class="area-highlights"'),guide.indexOf('id="directory"'));
+  assert.equal(section.match(/class="area-pick"/g).length,Object.keys(featured).length);
+  assert.ok(section.indexOf('The Hideout') >= 0);
+  assert.ok(guide.indexOf('id="f-c-wallenpaupack-lake-estates"') < guide.indexOf('id="f-c-beechwood-cove"'));
+  for (const [name,photos] of Object.entries(galleries)) {
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    const page = await read('community/'+slug+'.html');
+    assert.equal(page.match(/<button type="button" aria-label="[^"]+"><img referrerpolicy=/g).length,photos.length+1);
+    assert.equal(new Set(photos.map(p=>p.src)).size,photos.length);
+    assert.ok(page.includes('/img/communities/'+slug+'.jpg'));
+    for(const p of photos) {
+      assert.ok(p.alt && p.credit && p.src.startsWith('https://') && p.page.startsWith('https://'),name);
+      assert.ok(page.includes(p.src.replaceAll('&','&amp;')) && page.includes(p.page.replaceAll('&','&amp;')),name);
+    }
+    if (featured[name]) {
+      assert.ok(section.includes('/community/'+slug+'.html') && section.includes(featured[name][2]),name);
+      assert.ok(section.includes(photos[0].src.replaceAll('&','&amp;')),name);
+    }
+  }
+});

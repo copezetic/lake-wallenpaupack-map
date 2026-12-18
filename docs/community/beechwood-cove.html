@@ -37,13 +37,52 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h1>Beechwood Cove</h1><p class="community-loc">Near Lake Wallenpaupack · 2.6 mi from Ledgedale</p>
 <p>Beechwood Cove dates to the 1950s. Its 23 homes share a small lakeside park, with space to launch a boat, picnic or store a kayak.</p>
 <div class="community-actions"><a class="btn" href="/?c=beechwood-cove">Show on 3D map</a><a class="btn ghost" href="https://beechwoodcove.org/" rel="nofollow noopener">Community website</a></div></div>
-<figure><img src="/img/communities/beechwood-cove.jpg" width="896" height="504" alt="Aerial view of the area around Beechwood Cove, Pennsylvania"><figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<section class="area-gallery" aria-label="Beechwood Cove photos">
+<div class="area-images" aria-live="polite"><figure><img src="https://beechwoodcove.org/wp-content/uploads/2020/06/1.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Beechwood Cove · Beechwood Cove">
+<figcaption>Beechwood Cove · <a href="https://beechwoodcove.org/" rel="nofollow noopener">beechwoodcove.org</a></figcaption></figure><figure><img src="/img/communities/beechwood-cove.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around Beechwood Cove, Pennsylvania">
+<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="Beechwood Cove"><img referrerpolicy="no-referrer" src="https://beechwoodcove.org/wp-content/uploads/2020/06/1.jpg" alt=""></button><button type="button" aria-label="Area view"><img referrerpolicy="no-referrer" src="/img/communities/beechwood-cove-sm.jpg" alt=""></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=beechwood-cove#compare">Compare with another community →</a></div>
 <dl><div><dt>Nearby towns</dt><dd>Ledgedale 2.6 mi<br><a href="/town/greentown.html">Greentown 3.2 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>41 lots · 23 homes</dd></div><div><dt>Amenities & services</dt><dd>Private launch, 26 slips, picnic area and kayak racks</dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl>
 <p class="fine">Straight-line distances from map pins. Roads may take you around the lake. Confirm dues, special assessments and dock availability with the association. Unverified dues may still apply.</p></section>
 <p class="community-access">Community beaches and docks may be private. <a href="#public-access">Find public lake access ↓</a></p>
-<div class="community-details"><div><h2>About Beechwood Cove</h2><div class="cx"><p style="margin:4px 0"><b style="display:inline">Association:</b> Beechwood Cove Property Owners Association</p><p style="margin:4px 0"><b style="display:inline">Developed:</b> 1950s</p><p style="margin:4px 0"><b style="display:inline">Lots:</b> 41, with 23 homes</p><p style="margin:4px 0"><b style="display:inline">On the water:</b> 3 community docks, 26 boat slips, a private boat launch</p><p style="margin:4px 0"><b style="display:inline">Also:</b> Private park and picnic area, kayak and small-boat racks</p><p class="fine" style="margin-top:8px">From the association's website, <a href="https://beechwoodcove.org/" rel="nofollow noopener">beechwoodcove.org</a>, checked 2026-12-06. Ask the association for current fees and rules.</p></div></div><figure><img loading="lazy" referrerpolicy="no-referrer" src="https://beechwoodcove.org/wp-content/uploads/2020/06/1.jpg" alt="Beechwood Cove" onerror="this.parentNode.remove()"><figcaption>Photo from <a href="https://beechwoodcove.org/" rel="nofollow noopener">beechwoodcove.org</a></figcaption></figure></div>
+<h2>About Beechwood Cove</h2><div class="cx"><p style="margin:4px 0"><b style="display:inline">Association:</b> Beechwood Cove Property Owners Association</p><p style="margin:4px 0"><b style="display:inline">Developed:</b> 1950s</p><p style="margin:4px 0"><b style="display:inline">Lots:</b> 41, with 23 homes</p><p style="margin:4px 0"><b style="display:inline">On the water:</b> 3 community docks, 26 boat slips, a private boat launch</p><p style="margin:4px 0"><b style="display:inline">Also:</b> Private park and picnic area, kayak and small-boat racks</p><p class="fine" style="margin-top:8px">From the association's website, <a href="https://beechwoodcove.org/" rel="nofollow noopener">beechwoodcove.org</a>, checked 2026-12-06. Ask the association for current fees and rules.</p></div>
 <h2 id="public-access">Public beaches and boat launches</h2>
 <p>Distances are straight lines from the community marker. Routes by road or water may be longer. <a href="/guide/public-access.html">All public access points →</a></p>
 <ul class="fg"><li class="fc" id="f-acc-ironwood-point-recreation-area" data-g="" data-t="" data-n="ironwood point recreation area public boat launch    " data-la="41.3692" data-lo="-75.2789" data-x="-1578" data-z="6446"><a class="pic" href="/guide/public-access.html" tabindex="-1" aria-hidden="true"><svg viewBox="-3978 4946 4800 3000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="-1578" cy="6446" r="140" fill="#2f6f8f"/></svg><span class="ico">🚤</span></a><div class="bd"><h3><a href="/guide/public-access.html">Ironwood Point Recreation Area</a></h3><p class="k">Public boat launch<span class="dist"></span></p><p class="nt">0.8 mi in a straight line</p></div></li><li class="fc" id="f-acc-ledgedale-recreation-area" data-g="" data-t="" data-n="ledgedale recreation area public boat launch    " data-la="41.3672" data-lo="-75.319" data-x="-4925" data-z="6668"><a class="pic" href="/guide/public-access.html" tabindex="-1" aria-hidden="true"><svg viewBox="-7325 5168 4800 3000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="-4925" cy="6668" r="140" fill="#2f6f8f"/></svg><span class="ico">🚤</span></a><div class="bd"><h3><a href="/guide/public-access.html">Ledgedale Recreation Area</a></h3><p class="k">Public boat launch<span class="dist"></span></p><p class="nt">2.5 mi in a straight line</p></div></li><li class="fc" id="f-acc-caffrey-recreation-area" data-g="" data-t="" data-n="caffrey recreation area public boat launch    " data-la="41.4314" data-lo="-75.2309" data-x="2429" data-z="-431"><a class="pic" href="/guide/public-access.html" tabindex="-1" aria-hidden="true"><svg viewBox="29 -1931 4800 3000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="2429" cy="-431" r="140" fill="#2f6f8f"/></svg><span class="ico">🚤</span></a><div class="bd"><h3><a href="/guide/public-access.html">Caffrey Recreation Area</a></h3><p class="k">Public boat launch<span class="dist"></span></p><p class="nt">5.3 mi in a straight line</p></div></li></ul>

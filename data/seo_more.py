@@ -24,7 +24,7 @@ for s_ in J('access')['sections'][:2]:
 _lat = lambda t: M['lat0'] - t['z'] / M['kz']; _lon = lambda t: M['lon0'] + t['x'] / M['kx']
 _CPG = {k: v for k, v in json.load(open('community_pages.json')).items() if not k.startswith('_')}
 _community_media = json.load(open('community_photos.json'))
-_CPH, _logos = _community_media['photos'], _community_media['logos']
+_galleries, _logos = _community_media['galleries'], _community_media['logos']
 _CFX = {k: v for k, v in json.load(open('community_facts.json')).items() if not k.startswith('_')} if os.path.exists('community_facts.json') else {}
 def _cfacts(n):
     """Facts the association publishes on its own website, then plain facts from local brokerage community guides (community_facts.json), each credited and linked."""
@@ -82,17 +82,13 @@ for t in COMS_:
     shore = _LAKE.distance(_Pt(t['x'], t['z'])) / 1609.34
     lake = f'{shore:.1f} mi from Lake Wallenpaupack' if shore > 2 else 'Near Lake Wallenpaupack'
     full = _CPG.get(n)
-    source = full['source']['url'] if full else _CFX.get(n, {}).get('web') or _CPH.get(n, {}).get('page') or _logos.get(n, {}).get('page')
+    source = full['source']['url'] if full else _CFX.get(n, {}).get('web') or _galleries.get(n, [{}])[0].get('page') or _logos.get(n, {}).get('page')
     site_label = 'Owner fees' if n == 'The Escape' else 'Community website'
     site_link = f'<a class="btn ghost" href="{e(source)}" rel="nofollow noopener">{site_label}</a>' if source else ''
     detail = (f'<h2>For property owners and guests</h2><div class="cx">{e(full["access"])}</div>' if full else _cfacts(n))
-    ph = _CPH.get(n)
-    if ph:
-        detail = (f'<div class="community-details"><div>{detail}</div><figure><img loading="lazy" referrerpolicy="no-referrer" src="{e(ph["src"])}" alt="{e(n)}" onerror="this.parentNode.remove()">'
-                  f'<figcaption>Photo from <a href="{e(ph["page"])}" rel="nofollow noopener">{e(ph["credit"])}</a></figcaption></figure></div>')
     if full: detail += _full(t, full)
     src = '/img/communities/' + slug
-    photo = f'<figure><img src="{src}.jpg" width="896" height="504" alt="Aerial view of the area around {e(n)}, Pennsylvania"><figcaption>Area view · {_NAIP}</figcaption></figure>'
+    photo = _area_photos(n, src)
     lead = info["lead"]
     desc = f'{n}, PA · {ref}. {lead.split(". ")[0].rstrip(".")}.'
     body = f"""
@@ -119,13 +115,38 @@ for t in COMS_:
     title = 'amenities, hours and map' if full else ('amenities, dues and map' if info.get('published') else 'neighborhood guide and map')
     page(path, f'{n} · {title} | WallyMap', desc, body, ld=ld, kick='', mapb=('?c='+slug, '3D map'))
     group = _inland if shore > 2 else _near
+    # Keep logos as directory covers. Where the association has no logo,
+    # layer its lake view over the local aerial with a linked photo credit.
+    cover = _galleries.get(n, [None])[0] if n not in _logos else None
     group.append(_pp('c-'+slug, n, ' · '.join(towns), _lat(t), _lon(t), cat='stay', href='/'+path, maph='/?c='+slug,
                      sub=' · '.join(filter(None, [info.get('size'), info.get('features')])) or lake,
                      note=info.get('dues', '') if info.get('published') else '',
-                     ph={'src':src+'-sm.jpg', 'credit':'USDA FSA NAIP 2024', 'emblem':_logos.get(n)},
-                     url=_logos.get(n, {}).get('page'), urlw='Association'))
+                     ph={'src':src+'-sm.jpg', 'credit':'USDA FSA NAIP 2024', 'emblem':_logos.get(n), 'community_photo':cover},
+                     url=cover['page'] if cover else _logos.get(n, {}).get('page'), urlw='Photo source' if cover else 'Association'))
+# Feature the large neighborhoods within each group as well. The remaining
+# listings keep their alphabetical order, independent of the comparison menus.
+_priority = list(_community_media['featured'])
+for _cards in (_near, _inland):
+    _cards.sort(key=lambda p: _priority.index(p['name']) if p['name'] in _priority else len(_priority))
 # Keep the photo list within reach on phones. The map remains visible without JavaScript.
 _COMMUNITY_TOOLS = """<script>(()=>{
+  const picks = document.querySelector('.area-picks');
+  const controls = document.querySelector('.pick-controls');
+  const [previous,next] = controls.querySelectorAll('button');
+  const total = picks.children.length;
+  const index = () => Math.max(0,Math.min(total-1,Math.round(picks.scrollLeft / (picks.children[1].offsetLeft-picks.children[0].offsetLeft || 1))));
+  const position = () => controls.querySelector('span').textContent = (index()+1)+' / '+total;
+  function step(delta) {
+    const target = picks.children[(index()+delta+total)%total];
+    picks.scrollTo({left:target.offsetLeft-picks.firstElementChild.offsetLeft,
+                    behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+  }
+  controls.hidden = false;
+  previous.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  picks.addEventListener('scroll',position,{passive:true});
+  window.addEventListener('resize',position);
+  position();
   const map = document.getElementById('fmap');
   const toggle = document.createElement('button');
   toggle.id = 'community-map-toggle';
@@ -158,7 +179,7 @@ cardguide('communities', 'Communities around Lake Wallenpaupack',
           f'Compare {len(COMS_)} communities by nearby towns, size, amenities and published HOA dues. Explore each neighborhood on the map.',
           [('communities', 'Near the lake', _near), ('inland', 'Inland', _inland)], 'Name, town or amenity',
           f'<p class="fine">Community logos belong to the associations linked above. Aerial views from {_NAIP} show the surrounding area. They do not mark property boundaries.</p>'+_LOCATIONS+_COMMUNITY_TOOLS,
-          pre=_comparison() + '<p class="fine">Distances are straight lines. Near the lake means within two miles of shore. Many docks and beaches are private. <a href="/guide/public-access.html">Find public access →</a></p>',
+          pre=_featured_communities() + _comparison() + '<p class="fine">Distances are straight lines. Near the lake means within two miles of shore. Many docks and beaches are private. <a href="/guide/public-access.html">Find public access →</a></p>',
           mapq='?open=communities', mapw='Map communities', noun='community|communities', keep=True)
 # ---- towns
 def intown(n): return [p for p in sorted(POIS, key=lambda p: p['name']) if town(p) == n]

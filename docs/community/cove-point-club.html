@@ -37,7 +37,48 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h1>Cove Point Club</h1><p class="community-loc">Near Lake Wallenpaupack · 2.8 mi from Lakeville</p>
 <p>Cove Point Club has houses and villas on the northeast side of the lake. The marina fee applies even to vacant lots, and villa owners also pay quarterly maintenance.</p>
 <div class="community-actions"><a class="btn" href="/?c=cove-point-club">Show on 3D map</a><a class="btn ghost" href="https://www.covepointclub.org/" rel="nofollow noopener">Community website</a></div></div>
-<figure><img src="/img/communities/cove-point-club.jpg" width="896" height="504" alt="Aerial view of the area around Cove Point Club, Pennsylvania"><figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<section class="area-gallery" aria-label="Cove Point Club photos">
+<div class="area-images" aria-live="polite"><figure><img src="https://www.covepointclub.org/grfx/header1a.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Sailboats off the shoreline · Cove Point Club">
+<figcaption>Sailboats off the shoreline · <a href="https://www.covepointclub.org/home/" rel="nofollow noopener">covepointclub.org</a></figcaption></figure><figure><img src="https://www.covepointclub.org/grfx/header1d.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Slips at the marina · Cove Point Club">
+<figcaption>Slips at the marina · <a href="https://www.covepointclub.org/home/" rel="nofollow noopener">covepointclub.org</a></figcaption></figure><figure><img src="https://www.covepointclub.org/grfx/header1b.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Looking out from the dock · Cove Point Club">
+<figcaption>Looking out from the dock · <a href="https://www.covepointclub.org/home/" rel="nofollow noopener">covepointclub.org</a></figcaption></figure><figure><img src="/img/communities/cove-point-club.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around Cove Point Club, Pennsylvania">
+<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="Sailboats off the shoreline"><img referrerpolicy="no-referrer" src="https://www.covepointclub.org/grfx/header1a.jpg" alt=""></button><button type="button" aria-label="Slips at the marina"><img referrerpolicy="no-referrer" src="https://www.covepointclub.org/grfx/header1d.jpg" alt=""></button><button type="button" aria-label="Looking out from the dock"><img referrerpolicy="no-referrer" src="https://www.covepointclub.org/grfx/header1b.jpg" alt=""></button><button type="button" aria-label="Area view"><img referrerpolicy="no-referrer" src="/img/communities/cove-point-club-sm.jpg" alt=""></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=cove-point-club#compare">Compare with another community →</a></div>
 <dl><div><dt>Nearby towns</dt><dd><a href="/town/lakeville.html">Lakeville 2.8 mi</a><br><a href="/town/hawley.html">Hawley 3.2 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>Over 100 acres</dd></div><div><dt>Amenities & services</dt><dd>Marina and docks, shared water for some homes</dd></div><div><dt>Association dues</dt><dd>$1,325/year including marina</dd></div></dl><p>$950 association fee plus $375 for the marina. The club reviews rates in May. Villa maintenance adds $535.75 per quarter for inside units or $621.25 for outside units. Water adds $250 a year for villas and east-side homes on the community well.</p><p class="fine">Sources checked 2026-12-17 · <a href="https://www.covepointclub.org/realtor-information/" rel="noopener">Cove Point Club fees</a></p>

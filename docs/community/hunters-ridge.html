@@ -37,8 +37,47 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h1>Hunters Ridge</h1><p class="community-loc">7.5 mi from Lake Wallenpaupack · 3.8 mi from Greeley</p>
 <p>Hunters Ridge is inland in Lackawaxen Township. Pike County recorded 23 developed lots here in 2010, giving a sense of how small the subdivision was at the time.</p>
 <div class="community-actions"><a class="btn" href="/?c=hunters-ridge">Show on 3D map</a></div></div>
-<figure><img src="/img/communities/hunters-ridge.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around Hunters Ridge, Pennsylvania">
-<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<section class="area-gallery" aria-label="Hunters Ridge photos">
+<div class="area-images" aria-live="polite"><figure><img src="/img/communities/hunters-ridge.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2024 aerial view of the area around Hunters Ridge, Pennsylvania">
+<figcaption>2024 aerial view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure><figure><img src="/img/communities/hunters-ridge-2008.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2008 aerial view of the area around Hunters Ridge, Pennsylvania">
+<figcaption>2008 aerial view · <a href="https://pasda.psu.edu/uci/DataSummary.aspx?dataset=119">USDA FSA NAIP 2008 via PASDA</a></figcaption></figure><figure><img src="https://data.ski-bigbear.com/assets/aea20afe-3162-4df9-8e83-228aad34435e?key=og" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="The ski area in winter · Ski Big Bear at Masthope Mountain · 2.5 mi">
+<figcaption>Nearby · Ski Big Bear at Masthope Mountain · 2.5 mi · <a href="https://ski-bigbear.com/" rel="nofollow noopener">ski-bigbear.com</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="2024 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/hunters-ridge-sm.jpg" alt=""><span>2024</span></button><button type="button" aria-label="2008 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/hunters-ridge-2008.jpg" alt=""><span>2008</span></button><button type="button" aria-label="Nearby · Ski Big Bear at Masthope Mountain · 2.5 mi"><img referrerpolicy="no-referrer" src="https://data.ski-bigbear.com/assets/aea20afe-3162-4df9-8e83-228aad34435e?key=og" alt=""><span>Nearby</span></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=hunters-ridge#compare">Compare with another community →</a></div>
 <dl><div><dt>Nearby towns</dt><dd>Greeley 3.8 mi<br><a href="/town/hawley.html">Hawley 7.6 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>42 lots (2010)</dd></div><div><dt>Amenities & services</dt><dd>Private amenities unverified. <a href="#public-access">Public access nearby ↓</a></dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl><p class="fine">Sources checked 2026-12-17 · <a href="https://cms7files.revize.com/pikecountypa/Document%20Center/Living%20%26%20Working/Residential%20Subdivision%20Analysis%20%26%20Mapping/Subdivision%20County.pdf#page=1" rel="noopener">Pike County lot inventory (2010)</a></p>

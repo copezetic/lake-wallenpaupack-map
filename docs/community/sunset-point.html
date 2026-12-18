@@ -37,11 +37,50 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h1>Sunset Point</h1><p class="community-loc">Near Lake Wallenpaupack · 2.3 mi from Tafton</p>
 <p>Sunset Point is just south of the Route 6 and Route 507 junction in Tafton. The association counts 37 lakefront homes and maintains common areas facing the water.</p>
 <div class="community-actions"><a class="btn" href="/?c=sunset-point">Show on 3D map</a></div></div>
-<figure><img src="/img/communities/sunset-point.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around Sunset Point, Pennsylvania">
-<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<section class="area-gallery" aria-label="Sunset Point photos">
+<div class="area-images" aria-live="polite"><figure><img src="/img/communities/sunset-point.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2024 aerial view of the area around Sunset Point, Pennsylvania">
+<figcaption>2024 aerial view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure><figure><img src="/img/communities/sunset-point-2008.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2008 aerial view of the area around Sunset Point, Pennsylvania">
+<figcaption>2008 aerial view · <a href="https://pasda.psu.edu/uci/DataSummary.aspx?dataset=119">USDA FSA NAIP 2008 via PASDA</a></figcaption></figure><figure><img src="https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-homepage-topreasonstostay-seethesunset-68068a4e19a5c.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="The resort waterfront at dusk · Silver Birches · 0.4 mi">
+<figcaption>Nearby · Silver Birches · 0.4 mi · <a href="https://www.silverbirchesresortpa.com/" rel="nofollow noopener">silverbirchesresortpa.com</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="2024 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/sunset-point-sm.jpg" alt=""><span>2024</span></button><button type="button" aria-label="2008 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/sunset-point-2008.jpg" alt=""><span>2008</span></button><button type="button" aria-label="Nearby · Silver Birches · 0.4 mi"><img referrerpolicy="no-referrer" src="https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-homepage-topreasonstostay-seethesunset-68068a4e19a5c.jpg" alt=""><span>Nearby</span></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=sunset-point#compare">Compare with another community →</a></div>
-<dl><div><dt>Nearby towns</dt><dd><a href="/town/tafton.html">Tafton 2.3 mi</a><br><a href="/town/hawley.html">Hawley 2.6 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>88 properties</dd></div><div><dt>Amenities & services</dt><dd>Docks, kayak racks and picnic areas</dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl><p class="fine">Sources checked 2026-12-17 · <a href="https://sunsetpointassociation.com/home.html" rel="noopener">Sunset Point Association</a></p>
+<dl><div><dt>Nearby towns</dt><dd><a href="/town/tafton.html">Tafton 2.3 mi</a><br><a href="/town/hawley.html">Hawley 2.6 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>88 properties</dd></div><div><dt>Amenities & services</dt><dd>Docks, kayak racks and picnic areas</dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl><aside class="fee-sample"><h3>Annual association fees · 2026 listing</h3><ul><li><a rel="nofollow noopener" href="https://www.compass.com/homedetails/325-Sunset-Shore-Dr-Hawley-PA-18428/1OMDD6_pid/">325 Sunset Shore Dr</a><b>$650/year</b></li></ul><p>Each amount comes from a property listing. Check with the association for your lot’s dues and any extra assessments.</p></aside><p>The Sunset Shore Drive listing also reports a separate $400 one-time charge.</p><p class="fine">Sources checked 2026-12-17 · <a href="https://sunsetpointassociation.com/home.html" rel="noopener">Sunset Point Association</a></p>
 <p class="fine">Straight-line distances from map pins. Roads may take you around the lake. Confirm dues, special assessments and dock availability with the association. Unverified dues may still apply.</p></section>
 <p class="community-access">Community beaches and docks may be private. <a href="#public-access">Find public lake access ↓</a></p>
 <h2>About Sunset Point</h2><div class="cx"><p style="margin:4px 0"><b style="display:inline">County record:</b> Palmyra Township, Pike County: 74 lots, 66 built (2010) <small style="opacity:.75">· <a href="https://www.puc.pa.gov/pcdocs/1839685.pdf" rel="nofollow noopener">Pike County planning, 2010</a></small></p><p class="fine" style="margin-top:8px">From news reports, public records and other published sources, each linked beside the fact, checked 2026-12-07.</p></div>

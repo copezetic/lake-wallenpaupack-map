@@ -37,8 +37,47 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h1>Nemanie Village</h1><p class="community-loc">Near Lake Wallenpaupack · 2.5 mi from Tafton</p>
 <p>Nemanie Village is in Palmyra Township. You’ll also see Nemanie on water quality reports because the watershed district samples the lake here. Use the public access map when planning a launch.</p>
 <div class="community-actions"><a class="btn" href="/?c=nemanie-village">Show on 3D map</a></div></div>
-<figure><img src="/img/communities/nemanie-village.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around Nemanie Village, Pennsylvania">
-<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<section class="area-gallery" aria-label="Nemanie Village photos">
+<div class="area-images" aria-live="polite"><figure><img src="/img/communities/nemanie-village.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2024 aerial view of the area around Nemanie Village, Pennsylvania">
+<figcaption>2024 aerial view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure><figure><img src="/img/communities/nemanie-village-2008.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2008 aerial view of the area around Nemanie Village, Pennsylvania">
+<figcaption>2008 aerial view · <a href="https://pasda.psu.edu/uci/DataSummary.aspx?dataset=119">USDA FSA NAIP 2008 via PASDA</a></figcaption></figure><figure><img src="https://images.squarespace-cdn.com/content/v1/607f6d574edcc5261a4e72ca/1621727411501-5SKTSHNN9PJN0ZQBSVK5/183343929_5564593693615088_8053055850511466066_n.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="The historical society building at dusk · Wallenpaupack Historical Society · 0.5 mi">
+<figcaption>Nearby · Wallenpaupack Historical Society · 0.5 mi · <a href="https://wallenpaupackhistorical.org/" rel="nofollow noopener">wallenpaupackhistorical.org</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="2024 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/nemanie-village-sm.jpg" alt=""><span>2024</span></button><button type="button" aria-label="2008 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/nemanie-village-2008.jpg" alt=""><span>2008</span></button><button type="button" aria-label="Nearby · Wallenpaupack Historical Society · 0.5 mi"><img referrerpolicy="no-referrer" src="https://images.squarespace-cdn.com/content/v1/607f6d574edcc5261a4e72ca/1621727411501-5SKTSHNN9PJN0ZQBSVK5/183343929_5564593693615088_8053055850511466066_n.jpg" alt=""><span>Nearby</span></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=nemanie-village#compare">Compare with another community →</a></div>
 <dl><div><dt>Nearby towns</dt><dd><a href="/town/tafton.html">Tafton 2.5 mi</a><br><a href="/town/lakeville.html">Lakeville 3.0 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>No verified count</dd></div><div><dt>Amenities & services</dt><dd>Private amenities unverified. <a href="#public-access">Public access nearby ↓</a></dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl>

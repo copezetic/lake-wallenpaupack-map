@@ -9,6 +9,27 @@ _fields = ['Nearby towns', 'Neighborhood size', 'Amenities & services', 'Associa
 _miles_note = 'Straight-line distances from map pins. Roads may take you around the lake.'
 _rates_note = 'Confirm dues, special assessments and dock availability with the association. Unverified dues may still apply.'
 
+def _example_amount(item):
+    value = f'${item["amount"]:,}'
+    return value + ('/month lot rent' if item.get('rent') else '/year')
+
+def _example_summary(info):
+    entries = info.get('examples', [])
+    if not entries:
+        return ''
+    rates = ' and '.join(_example_amount(x) for x in entries)
+    return f'{entries[0]["year"]} listing{"s" if len(entries)>1 else ""} · {rates}'
+
+def _example_note(info):
+    entries = info.get('examples', [])
+    if not entries:
+        return ''
+    rows = ''.join(f'<li><a rel="nofollow noopener" href="{e(x["url"])}">{e(x["property"])}</a><b>{e(_example_amount(x))}</b></li>' for x in entries)
+    heading = 'Monthly lot rent' if entries[0].get('rent') else 'Annual association fees'
+    note = ('Check the lease for current rent and utility charges.' if entries[0].get('rent') else
+            'Each amount comes from a property listing. Check with the association for your lot’s dues and any extra assessments.')
+    return f'<aside class="fee-sample"><h3>{heading} · {entries[0]["year"]} listing{"s" if len(entries)>1 else ""}</h3><ul>{rows}</ul><p>{note}</p></aside>'
+
 def _snapshot(t, slug, info, towns):
     access = nearest(t, ACC)[0]
     public = f'{access["name"]} · {mi(t, access):.1f} mi'
@@ -18,7 +39,7 @@ def _snapshot(t, slug, info, towns):
     values = [' · '.join(towns), size, features, dues, public]
     # Keep search by mailing town useful when another town is physically closer.
     aliases = [town for town in TOWNS_ if town in info['lead']]
-    _comparisons[slug] = dict(name=t['n'], values=values, towns=aliases, published=info.get('published', False))
+    _comparisons[slug] = dict(name=t['n'], values=values, towns=aliases, published=info.get('published', False), example=_example_summary(info))
     town_links = []
     for town, label in zip(nearest(t, _refs, 2), towns):
         if town['n'] in TOWNS_:
@@ -35,7 +56,7 @@ def _snapshot(t, slug, info, towns):
     cite = f'<p class="fine">Sources checked {e(_OV["checked"])} · {sources}</p>' if sources else ''
     return f"""<section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare={slug}#compare">Compare with another community →</a></div>
-<dl>{rows}</dl>{notes}{cite}
+<dl>{rows}</dl>{_example_note(info)}{notes}{cite}
 <p class="fine">{_miles_note} {_rates_note}</p></section>"""
 
 def _comparison():
@@ -46,7 +67,7 @@ def _comparison():
 <summary>Compare two communities</summary>
 <div class="area-pickers"><label>First community<select>{options}</select></label><label>Second community<select>{options}</select></label></div>
 <table aria-label="Community comparison" aria-live="polite"><thead><tr><th scope="col"><a></a></th><th scope="col"><a></a></th></tr></thead>
-<tbody>{rows}</tbody></table><p class="fine">{_miles_note} {_rates_note} Select a community name above for fee details and sources.</p></details>
+<tbody>{rows}</tbody></table><p class="fine">{_miles_note} {_rates_note} Listing amounts apply to individual properties. Choose a community name for details and sources.</p></details>
 <script type="application/json" id="area-data">{data}</script>""" + """
 <script>(()=>{
   const box = document.querySelector('#compare');
@@ -64,7 +85,15 @@ def _comparison():
       const row = areas[s.value], link = box.querySelectorAll('thead a')[i];
       link.textContent = row.name;
       link.href = '/community/' + s.value + '.html';
-      box.querySelectorAll('tbody td:nth-child('+(i+1)+')').forEach((td,j)=>td.textContent=row.values[j]);
+      box.querySelectorAll('tbody td:nth-child('+(i+1)+')').forEach((td,j)=>{
+        td.textContent=row.values[j];
+        if(j===3 && row.example){
+          const detail=document.createElement('strong');
+          detail.className='area-rate';
+          detail.textContent=row.example;
+          td.append(detail);
+        }
+      });
     });
   }
   display();
@@ -106,22 +135,31 @@ def _featured_communities():
 
 def _area_photos(name, src):
     photos = _galleries.get(name, [])
-    slides = [
-        (p['src'], p['alt'], f'<a href="{e(p["page"])}" rel="nofollow noopener">{e(p["credit"])}</a>')
-        for p in photos
-    ]
-    slides.append((src+'.jpg', 'Area view', _NAIP))
+    archive = '<a href="https://pasda.psu.edu/uci/DataSummary.aspx?dataset=119">USDA FSA NAIP 2008 via PASDA</a>'
+    # Always start with a neighborhood image, even if only nearby images load.
+    slides = photos + [
+        dict(src=src+'.jpg', year=2024, credit=_NAIP),
+        dict(src=src+'-2008.jpg', year=2008, credit=archive)
+    ] + _community_media['nearby'].get(name, [])
     figures, thumbs = [], []
-    for i, (url, caption, credit) in enumerate(slides):
-        aerial = i == len(photos)
-        alt = f'Aerial view of the area around {name}, Pennsylvania' if aerial else caption+' · '+name
-        # Never show an association credit on the USDA aerial.
-        figures.append(f"""<figure><img src="{e(url)}" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="{e(alt)}">
+    for i, item in enumerate(slides):
+        url = item['src']
+        year = item.get('year')
+        nearby = item.get('near')
+        if year:
+            caption = f'{year} aerial view'
+            alt = f'{year} aerial view of the area around {name}, Pennsylvania'
+            credit = item['credit']
+        else:
+            caption = 'Nearby · '+nearby if nearby else item['alt']
+            alt = item['alt']+' · '+(nearby or name)
+            credit = f'<a href="{e(item["page"])}" rel="nofollow noopener">{e(item["credit"])}</a>'
+        kind = ' class="map-photo"' if name == 'Laurel Lane' and 'map' in alt.lower() else ''
+        figures.append(f"""<figure{kind}><img src="{e(url)}" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="{e(alt)}">
 <figcaption>{e(caption)} · {credit}</figcaption></figure>""")
-        thumb = src+'-sm.jpg' if aerial else url
-        thumbs.append(f'<button type="button" aria-label="{e(caption)}"><img referrerpolicy="no-referrer" src="{e(thumb)}" alt=""></button>')
-    if not photos:
-        return figures[0]
+        thumb = src+'-sm.jpg' if year==2024 else url
+        tag = f'<span>{year}</span>' if year else '<span>Nearby</span>' if nearby else ''
+        thumbs.append(f'<button type="button" aria-label="{e(caption)}"><img referrerpolicy="no-referrer" src="{e(thumb)}" alt="">{tag}</button>')
     return f"""<section class="area-gallery" aria-label="{e(name)} photos">
 <div class="area-images" aria-live="polite">{''.join(figures)}</div>
 <div class="area-thumbs" hidden>{''.join(thumbs)}</div></section>""" + """

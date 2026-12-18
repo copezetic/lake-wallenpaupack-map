@@ -51,6 +51,30 @@
     "rockledge": [
       "Lake Region Homes area guide",
       "https://lakeregionhomes.com/rockledge-lake-wallenpaupacklake-wallenpaupack-real-estate-listings/"
+    ],
+    "bc": [
+      "Beechwood Cove resale form",
+      "https://beechwoodcove.org/wp-content/uploads/2022/10/BCPOA-Request-for-5407-Resale-Certificate.pdf#page=1"
+    ],
+    "ll": [
+      "Laurel Lane resale form",
+      "https://www.laurellanedevelopment.net/_files/ugd/7af055_48d9ce784d9c4923bfb275f8be69f494.pdf#page=1"
+    ],
+    "spinnler": [
+      "Spinnler Point buyer’s guide",
+      "https://www.spinnlerpoint.com/buyers-guide"
+    ],
+    "lakeland": [
+      "Lakeland Colony resale instructions",
+      "https://lakelandcolony.org/for-realtors%2Fbuyers"
+    ],
+    "millbrook": [
+      "Millbrook Homeowners Association",
+      "https://www.millbrookonthelake.com/about.html"
+    ],
+    "paradise": [
+      "Paradise Point Association",
+      "https://www.wallyppa.com/"
     ]
   },
   "towns": [
@@ -80,7 +104,7 @@
     }
   ],
   "checked": "2026-12-17",
-  "_note": "Original editorial summaries based on community_facts.json and community_pages.json. Extra sources linked by key. A missing field means unverified. Keep dated lot inventories distinct from home counts and current dues.",
+  "_note": "Original editorial summaries based on community_facts.json and community_pages.json. Extra sources linked by key. A missing field means unverified. Keep dated lot inventories distinct from home counts and current dues. Listing examples are annual costs for specific properties only, kept separate from association schedules. Monthly land rent is labeled separately.",
   "profiles": {
     "Bear Ridge 2": {
       "lead": "Bear Ridge 2 is the eastern of the two Bear Ridge markers near Greeley. Check the subdivision name on the deed before requesting a road maintenance agreement or fee schedule."
@@ -91,7 +115,19 @@
     "Beechwood Cove": {
       "lead": "Beechwood Cove dates to the 1950s. Its 23 homes share a small lakeside park, with space to launch a boat, picnic or store a kayak.",
       "size": "41 lots · 23 homes",
-      "features": "Private launch, 26 slips, picnic area and kayak racks"
+      "features": "Private launch, 26 slips, picnic area and kayak racks",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 750,
+          "property": "112 Beechwood Cove Rd",
+          "url": "https://www.scottkompa.com/property-search/detail/337/PAPI2000906/112-beechwood-cove-rd-greentown-pa-18426/"
+        }
+      ],
+      "sources": [
+        "bc"
+      ],
+      "extra": "Beechwood Cove lists a separate $250 fee to prepare the resale certificate and supporting documents."
     },
     "Big Woods Two": {
       "lead": "Big Woods Two is near Ironwood Point. Pike County counted both sections of Big Woods together, including 70 developed lots in 2010.",
@@ -108,12 +144,29 @@
     "Boulder Point": {
       "lead": "Boulder Point occupies a peninsula in Paupack Township. Roughly 40 of its 55 properties front the lake, and the association owns about seven acres of shared land.",
       "size": "About 55 properties",
-      "features": "6.8 acres of common land"
+      "features": "6.8 acres of common land",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 500,
+          "property": "81 Boulder Point Rd",
+          "url": "https://www.coldwellbankerhomes.com/philadelphia-central-pa/81-boulder-point-rd/pid_74163146/"
+        }
+      ]
     },
     "Colony Cove": {
       "lead": "Colony Cove has three sections. North, East and South each have their own bylaws, so check the section before comparing dock privileges or dues.",
       "size": "About 155 properties across three sections",
-      "features": "Community water, dock and beach"
+      "features": "Community water, dock and beach",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 1000,
+          "property": "105 Cottage Rd",
+          "url": "https://century21keim.com/listing/PA/Tafton/105-Cottage-Road-18464/228027325"
+        }
+      ],
+      "extra": "The example is for one Cottage Road property. Ask whether North, East or South rules apply to your lot."
     },
     "Cove Point Club": {
       "lead": "Cove Point Club has houses and villas on the northeast side of the lake. The marina fee applies even to vacant lots, and villa owners also pay quarterly maintenance.",
@@ -153,7 +206,15 @@
     "Lake View Acres": {
       "lead": "Lake View Acres has a mix of lakefront and off-water homes. Some owners away from the shoreline use community slips, so ask how a slip is assigned before counting on one.",
       "size": "73 lots (2010)",
-      "features": "Central water and boat slips"
+      "features": "Central water and boat slips",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 600,
+          "property": "113 Paradise Rd W",
+          "url": "https://www.coldwellbankerhomes.com/pa/greentown/113-paradise-road-w/pid_72129704/"
+        }
+      ]
     },
     "Lake Wallenpaupack Estates": {
       "lead": "Lake Wallenpaupack Estates is near Ledgedale on the Greentown side of the lake. Look for the LWEPOA name to distinguish it from Wallenpaupack Lake Estates on the west shore.",
@@ -168,23 +229,74 @@
     "Lakeland Colony": {
       "lead": "Lakeland Colony pairs a small residential community with a large tract of woods. Members share more than 350 acres of woodland in the Lake Ariel area.",
       "size": "113 member residences",
-      "features": "350+ acres of member woodland"
+      "features": "350+ acres of member woodland",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 1125,
+          "property": "1466 Lakeland Dr",
+          "url": "https://www.coldwellbankerhomes.com/pa/lake-ariel/1466-lakeland-dr/pid_73781618/"
+        }
+      ],
+      "sources": [
+        "lakeland"
+      ],
+      "extra": "Lakeland Colony charges $200 to prepare a resale package. Ask about dock fees separately."
     },
     "Laurel Lane": {
       "lead": "Laurel Lane is off Route 507 in the Ledgedale area of Greentown. Some homes sit on the water and others have lake privileges, so check the deed for the access that comes with a particular lot.",
       "size": "160 lots (2010)",
       "features": "Lakefront homes and shared lake access",
       "sources": [
-        "county"
-      ]
+        "county",
+        "ll"
+      ],
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 700,
+          "property": "200 Laurel Ln",
+          "url": "https://www.geldermangroup.com/property-search/detail/509/PW261399/200-laurel-ln-greentown-pa-18426/"
+        }
+      ],
+      "extra": "Laurel Lane’s resale form calls for a one-time capital improvement fee equal to that year’s improved-lot dues. It also lists a $100 resale certificate fee."
     },
     "Lynndale": {
       "lead": "Lynndale has about 13 lakefront homes. Owners away from the water can join a waiting list for a community boat slip.",
       "size": "83 lots (2010)",
-      "features": "20+ slips, boat launch, picnic area and shared water"
+      "features": "20+ slips, boat launch, picnic area and shared water",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 650,
+          "property": "107 Timber Ln",
+          "url": "https://www.geldermangroup.com/property-search/detail/509/PW264108/107-timber-ln-tafton-pa-18464/"
+        }
+      ],
+      "extra": "The Timber Lane listing also reports a $100 transfer charge."
     },
     "Millbrook Cove": {
-      "lead": "Silver Birches operates a 16-suite retreat at Millbrook Cove. That count covers the resort alone. For a stay, check which parts of the waterfront are included with your room."
+      "lead": "Millbrook has a grassy beach with picnic tables in the shade. A footbridge crosses the stream between the beach and the parking area for the community docks.",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 1600,
+          "property": "134 Laurel Trail",
+          "url": "https://www.geldermangroup.com/property-search/detail/509/PW253577/134-laurel-trl-greentown-pa-18426/"
+        },
+        {
+          "year": 2026,
+          "amount": 1800,
+          "property": "168 Hemlock Brook Trail",
+          "url": "https://www.geldermangroup.com/property-search/detail/509/PW263913/168-hemlock-brook-trl-greentown-pa-18426/"
+        }
+      ],
+      "sources": [
+        "millbrook"
+      ],
+      "features": "Private beach, picnic tables and 82 private boat slips",
+      "dues": "Discounts for volunteer work",
+      "extra": "The Millbrook Homeowners Association reduces annual dues for volunteers who help care for the grounds and docks. Ask how much credit is available this year."
     },
     "Nemanie Village": {
       "lead": "Nemanie Village is in Palmyra Township. You’ll also see Nemanie on water quality reports because the watershed district samples the lake here. Use the public access map when planning a launch."
@@ -199,7 +311,19 @@
     "Paradise Point": {
       "lead": "Paradise Point sits on Martin’s Cove. Around 44 properties face the lake, and the community has roughly 66 slips for owners who live off the water.",
       "size": "About 190 properties",
-      "features": "Community wells and boat slips"
+      "features": "Community wells, a private launch and four dock areas",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 400,
+          "property": "84 Lakeview Dr",
+          "url": "https://www.howardhanna.com/property/84-lakeview-drive-lakeville-pa-18438-420002015447"
+        }
+      ],
+      "sources": [
+        "paradise"
+      ],
+      "extra": "The Lakeview Drive example includes road maintenance and water. Check with Paradise Point about dock assignments and separate charges."
     },
     "Rockledge": {
       "lead": "Rockledge grew from a group of summer cottages in Lakeville in the early 1950s. The swimming pier has its own area away from the small-boat launch.",
@@ -207,11 +331,30 @@
       "size": "About 96 properties · 23 lakefront",
       "sources": [
         "rockledge"
-      ]
+      ],
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 735,
+          "property": "103 Ledge Rd",
+          "url": "https://www.ezhomesearch.com/propertydetails/us/pa/lakeville/103-ledge-drive-18438/pw262653/"
+        }
+      ],
+      "extra": "This example is in Rockledge I. Confirm the section and current annual assessment for your property."
     },
     "Rustic Acres Mobile Home Community": {
       "lead": "Rustic Acres is an inland mobile home community near Greentown. Ask whether the land is owned or leased and which utilities are covered before comparing monthly costs.",
-      "dues": "Check lot rent and utilities with management"
+      "dues": "Check lot rent and utilities with management",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 400,
+          "property": "102 Middle Rd",
+          "url": "https://www.coldwellbankerhomes.com/pa/greentown/102-middle-rd/pid_69894230/",
+          "rent": true
+        }
+      ],
+      "extra": "The Middle Road listing includes water, sewer, garbage and road maintenance in the rent."
     },
     "Seeley's Landing": {
       "lead": "Seeley’s Landing is near the Hawley end of the lake. For a day on the water, check marina services separately from any private dock rights attached to a home."
@@ -219,7 +362,12 @@
     "Spinnler Point": {
       "lead": "Spinnler Point began as a Tafton farm that the family divided into parcels in the 1930s. Members now share four places to reach the lake.",
       "size": "More than 120 families",
-      "features": "Four member access areas along the shore"
+      "features": "Four member access areas along the shore",
+      "sources": [
+        "spinnler"
+      ],
+      "dues": "Based on home, lots and boat slip",
+      "extra": "Road maintenance is included. The association lists a $125 resale certificate application fee and a one-time $1,500 community improvement fee for the buyer at closing."
     },
     "Sterling Shores": {
       "lead": "Sterling Shores is near Ledgedale at the western end of the lake. Ledgedale Recreation Area is a useful starting point for visitors bringing a boat."
@@ -233,7 +381,16 @@
       "features": "Docks, kayak racks and picnic areas",
       "sources": [
         "sunset"
-      ]
+      ],
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 650,
+          "property": "325 Sunset Shore Dr",
+          "url": "https://www.compass.com/homedetails/325-Sunset-Shore-Dr-Hawley-PA-18428/1OMDD6_pid/"
+        }
+      ],
+      "extra": "The Sunset Shore Drive listing also reports a separate $400 one-time charge."
     },
     "Tanglwood Lakes": {
       "lead": "Tanglwood Lakes gives paddlers a quieter alternative to the big lake. Lake Tanglwood prohibits gas motors, while the Wallenpaupack marina rents slips separately.",
@@ -241,12 +398,28 @@
       "features": "Beach, 106-slip marina, fitness center, trails and courts",
       "sources": [
         "county"
+      ],
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 1755,
+          "property": "104 Hickory Ln",
+          "url": "https://www.geldermangroup.com/property-search/detail/509/PW260893/122-ruffed-grouse-dr-greentown-pa-18426/"
+        }
       ]
     },
     "Tanglwood North": {
       "lead": "Tanglwood North spans parts of Palmyra and Blooming Grove townships. The former ski hill is a local landmark. The beach and marina listed for Tanglwood Lakes belong to a separate community.",
       "size": "730 lots (2010)",
-      "features": "Water service through Aqua Pennsylvania"
+      "features": "Water service through Aqua Pennsylvania",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 724,
+          "property": "146 Gunstock Ln",
+          "url": "https://www.compass.com/homedetails/146-Gunstock-Ln-Tafton-PA-18464/1O331S_pid/"
+        }
+      ]
     },
     "The Escape": {
       "lead": "The Escape is a Greentown community near Ledgedale. Owners pay monthly for water, sewer, roads and amenities, plus yearly membership dues. Dock fees are separate.",
@@ -294,16 +467,41 @@
     },
     "Whispering Pines": {
       "lead": "Whispering Pines is a small subdivision in Palmyra Township. The county counted 28 developed lots out of 37 in 2010. Caffrey Recreation Area is a nearby public option for boaters.",
-      "size": "37 lots (2010)"
+      "size": "37 lots (2010)",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 1950,
+          "property": "Manor Woods Ct (vacant lot)",
+          "url": "https://www.geldermangroup.com/property-search/detail/509/22290/manor-woods-ct-paupack-pa-18451/"
+        }
+      ],
+      "extra": "The example covers a vacant lot marketed with a boat slip. Ask about annual fees for an improved lot."
     },
     "Wilson Hill": {
       "lead": "Wilson Hill is close to Hawley and the northern end of the lake. The county recorded 88 developed lots here in 2010. For a public swim, look toward Palmyra Township Public Beach.",
-      "size": "154 lots (2010)"
+      "size": "154 lots (2010)",
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 400,
+          "property": "171 Wilsonville Rd",
+          "url": "https://www.homes.com/property/171-wilsonville-rd-hawley-pa/xdd6vk1sl25mj/"
+        }
+      ]
     },
     "Woodlyn Shores": {
       "lead": "Woodlyn Shores follows Lake Drive near Route 590 at the northern end of the lake. The dam and the short distance to Hawley help place it on the map.",
       "sources": [
         "woodlyn"
+      ],
+      "examples": [
+        {
+          "year": 2026,
+          "amount": 425,
+          "property": "17 Lake Dr",
+          "url": "https://www.geldermangroup.com/property-search/detail/509/PW254049/17-lake-dr-hawley-pa-18428/"
+        }
       ]
     }
   }

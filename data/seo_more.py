@@ -120,7 +120,7 @@ for t in COMS_:
     cover = _galleries.get(n, [None])[0] if n not in _logos else None
     group.append(_pp('c-'+slug, n, ' · '.join(towns), _lat(t), _lon(t), cat='stay', href='/'+path, maph='/?c='+slug,
                      sub=' · '.join(filter(None, [info.get('size'), info.get('features')])) or lake,
-                     note=info.get('dues', '') if info.get('published') else '',
+                     note=info['dues'] if info.get('published') else _example_summary(info),
                      ph={'src':src+'-sm.jpg', 'credit':'USDA FSA NAIP 2024', 'emblem':_logos.get(n), 'community_photo':cover},
                      url=cover['page'] if cover else _logos.get(n, {}).get('page'), urlw='Photo source' if cover else 'Association'))
 # Feature the large neighborhoods within each group as well. The remaining
@@ -164,22 +164,38 @@ _COMMUNITY_TOOLS = """<script>(()=>{
   const fees = document.getElementById('ft');
   const profiles = JSON.parse(document.getElementById('area-data').textContent);
   const count = Object.values(profiles).filter(p => p.published).length;
+  const examples = Object.values(profiles).filter(p => p.example && !p.published).length;
   fees.setAttribute('aria-label', 'Filter by dues availability');
-  fees.replaceChildren(new Option('All communities', ''), new Option('Published dues · '+count, 'published'));
+  fees.replaceChildren(new Option('All communities', ''), new Option('Published dues · '+count, 'published'), new Option('Listing examples · '+examples, 'example'));
   fees.hidden = false;
   for (const card of document.querySelectorAll('.fc')) {
     const profile = profiles[card.id.slice(4)];
     if (profile.published) card.dataset.t = 'published';
+    else if (profile.example) card.dataset.t = 'example';
     card.dataset.n += ' ' + profile.towns.join(' ').toLowerCase();
     const name = card.querySelector('h3').textContent.toLowerCase();
     if (name.includes("'")) card.dataset.n += ' ' + name.replaceAll("'", '') + ' ' + name.replaceAll("'", '’');
   }
+  const feeFilter = new URLSearchParams(location.search).get('fees');
+  if (['published','example'].includes(feeFilter)) {
+    fees.value = feeFilter;
+    // The directory attaches its filter listeners in the next script.
+    document.addEventListener('DOMContentLoaded',()=>fees.dispatchEvent(new Event('change')), {once:true});
+  }
+  function shareFilter() {
+    const url = new URL(location.href);
+    if (fees.value) url.searchParams.set('fees',fees.value);
+    else url.searchParams.delete('fees');
+    history.replaceState(null,'',url);
+  }
+  fees.addEventListener('change',shareFilter);
+  document.addEventListener('DOMContentLoaded',()=>document.getElementById('fx').addEventListener('click',shareFilter), {once:true});
 })();</script>"""
 cardguide('communities', 'Communities around Lake Wallenpaupack',
           f'Compare {len(COMS_)} communities by nearby towns, size, amenities and published HOA dues. Explore each neighborhood on the map.',
           [('communities', 'Near the lake', _near), ('inland', 'Inland', _inland)], 'Name, town or amenity',
           f'<p class="fine">Community logos belong to the associations linked above. Aerial views from {_NAIP} show the surrounding area. They do not mark property boundaries.</p>'+_LOCATIONS+_COMMUNITY_TOOLS,
-          pre=_featured_communities() + _comparison() + '<p class="fine">Distances are straight lines. Near the lake means within two miles of shore. Many docks and beaches are private. <a href="/guide/public-access.html">Find public access →</a></p>',
+          pre=_featured_communities() + _comparison() + '<p class="fine">Published dues come from associations. Listing examples show charges for individual properties. Distances are straight lines. Near the lake means within two miles of shore. Many docks and beaches are private. <a href="/guide/public-access.html">Find public access →</a></p>',
           mapq='?open=communities', mapw='Map communities', noun='community|communities', keep=True)
 # ---- towns
 def intown(n): return [p for p in sorted(POIS, key=lambda p: p['name']) if town(p) == n]

@@ -1,5 +1,5 @@
 {
- "_note": "Original editorial picks based on community size and local guide coverage. Association photos are displayed from their credited sites. The directory retains association logos and the local aerials work offline.",
+ "_note": "Original editorial picks based on community size and local guide coverage. Association photos are displayed from their credited sites. The directory retains association logos and the local aerials work offline. Nearby images show named locations outside or close to a neighborhood, never an entitlement to access. Distances are from the map pin. USDA aerials use the same geographic extent for 2008 and 2024.",
  "checked": "2026-12-17",
  "logos": {
   "Beechwood Cove": {
@@ -322,12 +322,282 @@
     "alt": "Lakeland Colony entrance in the woods"
    }
   ],
+  "Laurel Lane": [
+   {
+    "src": "https://static.wixstatic.com/media/82fcd3_2ac0ed473d464d64a8cbc78a1df577b4~mv2_d_4725_2372_s_2.jpg/v1/fill/w_1120,h_801,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/82fcd3_2ac0ed473d464d64a8cbc78a1df577b4~mv2_d_4725_2372_s_2.jpg",
+    "page": "https://www.laurellanedevelopment.net/",
+    "credit": "laurellanedevelopment.net",
+    "alt": "Paddling photo from the Laurel Lane association"
+   },
+   {
+    "src": "https://static.wixstatic.com/media/7af055_7a4b076fe1dd417fb6ae7be78331c4ad~mv2.png/v1/fill/w_851,h_711,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/LLDA%20Map%20created%20from%20Pike%20GIS.png",
+    "page": "https://www.laurellanedevelopment.net/community-map",
+    "credit": "laurellanedevelopment.net",
+    "alt": "Laurel Lane association map"
+   }
+  ],
+  "Millbrook Cove": [
+   {
+    "src": "https://www.millbrookonthelake.com/uploads/1/2/8/1/128102160/img-0798.jpg",
+    "page": "https://www.millbrookonthelake.com/about.html",
+    "credit": "millbrookonthelake.com",
+    "alt": "Ducks on the dock at Millbrook"
+   },
+   {
+    "src": "https://www.millbrookonthelake.com/uploads/1/2/8/1/128102160/img-5105_orig.jpg",
+    "page": "https://www.millbrookonthelake.com/about.html",
+    "credit": "millbrookonthelake.com",
+    "alt": "Path to the water at Millbrook"
+   },
+   {
+    "src": "https://www.millbrookonthelake.com/uploads/1/2/8/1/128102160/20230520-205027788-ios-01.png",
+    "page": "https://www.millbrookonthelake.com/about.html",
+    "credit": "millbrookonthelake.com",
+    "alt": "A boat moored at Millbrook"
+   }
+  ]
+ },
+ "nearby": {
+  "Bear Ridge 2": [
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lord_House_%282%29.JPG/960px-Lord_House_%282%29.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Lord_House_(2).JPG",
+    "credit": "Apc106, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Historic Lord House",
+    "near": "Lord House · 3.1 mi"
+   }
+  ],
+  "Bear Ridge Estates": [
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lord_House_%282%29.JPG/960px-Lord_House_%282%29.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Lord_House_(2).JPG",
+    "credit": "Apc106, CC BY-SA 3.0, Wikimedia Commons",
+    "alt": "Historic Lord House",
+    "near": "Lord House · 3.1 mi"
+   }
+  ],
   "Beechwood Cove": [
    {
-    "src": "https://beechwoodcove.org/wp-content/uploads/2020/06/1.jpg",
-    "page": "https://beechwoodcove.org/",
-    "credit": "beechwoodcove.org",
-    "alt": "Beechwood Cove"
+    "src": "https://ironwoodpoint.com/wp-content/uploads/2017/10/Home-Page-Header-2.jpg",
+    "page": "https://ironwoodpoint.com/",
+    "credit": "ironwoodpoint.com",
+    "alt": "Evening at Ironwood Point",
+    "near": "Ironwood Point Recreation Area Campground · 0.8 mi"
+   }
+  ],
+  "Big Woods Two": [
+   {
+    "src": "https://ironwoodpoint.com/wp-content/uploads/2017/10/Reservations-1.jpg",
+    "page": "https://ironwoodpoint.com/",
+    "credit": "ironwoodpoint.com",
+    "alt": "Wooded campsites at Ironwood Point",
+    "near": "Ironwood Point Recreation Area Campground · 0.3 mi"
+   }
+  ],
+  "Boulder Point": [
+   {
+    "src": "https://caffreyrecreation.com/wp-content/uploads/2019/12/015f1ba7e36b51e970d5cfb8bc87b6526bcfcb9e14.jpg",
+    "page": "https://caffreyrecreation.com/",
+    "credit": "caffreyrecreation.com",
+    "alt": "Docks at Caffrey",
+    "near": "Caffrey Recreation Area · 0.5 mi"
+   }
+  ],
+  "Colony Cove": [
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/607f6d574edcc5261a4e72ca/1621727411501-5SKTSHNN9PJN0ZQBSVK5/183343929_5564593693615088_8053055850511466066_n.jpg",
+    "page": "https://wallenpaupackhistorical.org/",
+    "credit": "wallenpaupackhistorical.org",
+    "alt": "The historical society building at dusk",
+    "near": "Wallenpaupack Historical Society · 0.8 mi"
+   }
+  ],
+  "Deer Haven": [
+   {
+    "src": "https://newwavemarina.com/wp-content/uploads/2026/03/front-experience.jpg",
+    "page": "https://newwavemarina.com/",
+    "credit": "newwavemarina.com",
+    "alt": "View from the dock",
+    "near": "New Wave Marina · 0.6 mi"
+   }
+  ],
+  "Hunters Ridge": [
+   {
+    "src": "https://data.ski-bigbear.com/assets/aea20afe-3162-4df9-8e83-228aad34435e?key=og",
+    "page": "https://ski-bigbear.com/",
+    "credit": "ski-bigbear.com",
+    "alt": "The ski area in winter",
+    "near": "Ski Big Bear at Masthope Mountain · 2.5 mi"
+   }
+  ],
+  "Lake View Acres": [
+   {
+    "src": "https://ironwoodpoint.com/wp-content/uploads/2017/10/01-home-info-panels-3.jpg",
+    "page": "https://ironwoodpoint.com/",
+    "credit": "ironwoodpoint.com",
+    "alt": "Sailing at Ironwood Point",
+    "near": "Ironwood Point Recreation Area Campground · 0.4 mi"
+   }
+  ],
+  "Lynndale": [
+   {
+    "src": "https://cdnmedia.endeavorsuite.com/images/organizations/8d62ae1a-7366-4e0d-87bf-ca0225a9c778/2025-01-17.jpg",
+    "page": "https://www.seeleysmarina.com/marina",
+    "credit": "seeleysmarina.com",
+    "alt": "Marina sign",
+    "near": "Seeley's Marina · 1.0 mi"
+   }
+  ],
+  "Nemanie Village": [
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/607f6d574edcc5261a4e72ca/1621727411501-5SKTSHNN9PJN0ZQBSVK5/183343929_5564593693615088_8053055850511466066_n.jpg",
+    "page": "https://wallenpaupackhistorical.org/",
+    "credit": "wallenpaupackhistorical.org",
+    "alt": "The historical society building at dusk",
+    "near": "Wallenpaupack Historical Society · 0.5 mi"
+   }
+  ],
+  "New Salem": [
+   {
+    "src": "https://lacawac.org/wp-content/uploads/2025/11/Hero-01-scaled.jpg",
+    "page": "https://lacawac.org/",
+    "credit": "lacawac.org",
+    "alt": "Water and shoreline at Lacawac Sanctuary",
+    "near": "Lacawac Sanctuary · 0.8 mi"
+   },
+   {
+    "src": "https://driftwoodcovemarina.net/site/wp-content/uploads/2023/10/FB_IMG_1557688501080.jpg",
+    "page": "https://driftwoodcovemarina.com/site/",
+    "credit": "driftwoodcovemarina.com",
+    "alt": "Marina docks through the trees",
+    "near": "Driftwood Cove Marina · 0.2 mi"
+   }
+  ],
+  "Oakview": [
+   {
+    "src": "https://newwavemarina.com/wp-content/uploads/2026/03/slider-1.jpg",
+    "page": "https://newwavemarina.com/",
+    "credit": "newwavemarina.com",
+    "alt": "Lake view from New Wave Marina",
+    "near": "New Wave Marina · 1.6 mi"
+   }
+  ],
+  "Paradise Point": [
+   {
+    "src": "https://image-tc.galaxy.tf/wijpeg-di1ocm7fonnguuyjes3v7lucc/dji-0218.jpg",
+    "page": "https://www.covepoconoresorts.com/cove-haven-resort",
+    "credit": "covepoconoresorts.com",
+    "alt": "Autumn at Cove Haven",
+    "near": "Cove Haven Resort · 0.5 mi"
+   }
+  ],
+  "Rustic Acres Mobile Home Community": [
+   {
+    "src": "https://static1.squarespace.com/static/64b485bc9791ab26a4f3d98f/t/64e6aa508690b246b7bf827d/1692838480342/20230818_090637.jpg?format=1500w",
+    "page": "https://www.stonehavenhill.com/",
+    "credit": "stonehavenhill.com",
+    "alt": "Horses in the pasture",
+    "near": "Stonehaven Hill Stables · 1.6 mi"
+   }
+  ],
+  "Seeley's Landing": [
+   {
+    "src": "https://cdnmedia.endeavorsuite.com/images/organizations/8d62ae1a-7366-4e0d-87bf-ca0225a9c778/2025-01-17.jpg",
+    "page": "https://www.seeleysmarina.com/marina",
+    "credit": "seeleysmarina.com",
+    "alt": "Marina sign",
+    "near": "Seeley's Marina · 0.0 mi"
+   },
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-gallery-13-67f7d18602df7.jpg",
+    "page": "https://www.silverbirchesresortpa.com/gallery",
+    "credit": "silverbirchesresortpa.com",
+    "alt": "The lake at sunset",
+    "near": "Silver Birches · 0.1 mi"
+   }
+  ],
+  "Sterling Shores": [
+   {
+    "src": "https://images.squarespace-cdn.com/content/v1/5ff6392efb4bba769dcfb181/1609983658130-FB8KC81YK30K2SR2IRPF/28168358_546658855718131_2133334571226348030_n.jpg",
+    "page": "https://www.ledgedalerecreationarea.com/",
+    "credit": "ledgedalerecreationarea.com",
+    "alt": "Docks at Ledgedale",
+    "near": "Ledgedale Recreation Area · 1.1 mi"
+   },
+   {
+    "src": "https://published-assets.ari-build.com/Content/Published/Site/27181/img/Gallery/gallery-3.jpg",
+    "page": "https://www.sterlingmarina.com/",
+    "credit": "sterlingmarina.com",
+    "alt": "Sterling Marina in autumn",
+    "near": "Sterling Marina · 1.4 mi"
+   }
+  ],
+  "Sunset Harbour": [
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-j-resort-activities-11-resized-6a2c6caa2ee3f.jpg",
+    "page": "https://www.silverbirchesresortpa.com/",
+    "credit": "silverbirchesresortpa.com",
+    "alt": "Paddling along the resort shoreline",
+    "near": "Silver Birches · 0.2 mi"
+   }
+  ],
+  "Sunset Point": [
+   {
+    "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-homepage-topreasonstostay-seethesunset-68068a4e19a5c.jpg",
+    "page": "https://www.silverbirchesresortpa.com/",
+    "credit": "silverbirchesresortpa.com",
+    "alt": "The resort waterfront at dusk",
+    "near": "Silver Birches · 0.4 mi"
+   }
+  ],
+  "Tanglwood North": [
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Lake_Wallenpaupack%2C_Pennsylvania_%284095488190%29.jpg/960px-Lake_Wallenpaupack%2C_Pennsylvania_%284095488190%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack,_Pennsylvania_(4095488190).jpg",
+    "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons",
+    "alt": "The township beach",
+    "near": "Palmyra Township Public Beach · 2.3 mi"
+   }
+  ],
+  "Whispering Pines": [
+   {
+    "src": "https://i0.wp.com/caffreyrecreation.com/wp-content/uploads/2020/10/DJI_0082-scaled.jpeg?fit=768%2C576&ssl=1",
+    "page": "https://caffreyrecreation.com/",
+    "credit": "caffreyrecreation.com",
+    "alt": "Lake view from Caffrey",
+    "near": "Caffrey Recreation Area · 1.1 mi"
+   }
+  ],
+  "Wilson Hill": [
+   {
+    "src": "https://le-cdn.hibuwebsites.com/0f3d1510a53b490093e9892f05c642cc/dms3rep/multi/opt/10683815-1920w.jpg",
+    "page": "https://www.wilsonvillecampground1.com/amenities/3694247",
+    "credit": "wilsonvillecampground1.com",
+    "alt": "Wilsonville boat docks",
+    "near": "Wilsonville Recreation Area Campground · 0.4 mi"
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Lake_Wallenpaupack_Dam_from_PA_590%2C_Nov._2026.jpg/960px-Lake_Wallenpaupack_Dam_from_PA_590%2C_Nov._2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack_Dam_from_PA_590,_Nov._2026.jpg",
+    "credit": "Mr. Matté, CC BY-SA 4.0, Wikimedia Commons",
+    "alt": "View of the dam",
+    "near": "Lake Wallenpaupack Dam Overlook · 0.6 mi"
+   }
+  ],
+  "Woodlyn Shores": [
+   {
+    "src": "https://brodheadwatershed.org/wp-content/uploads/2019/12/Shuman3_web.jpg",
+    "page": "https://brodheadwatershed.org/shuman-point-natural-area/",
+    "credit": "brodheadwatershed.org",
+    "alt": "The wooded trail at Shuman Point",
+    "near": "Shuman Point Natural Area · 0.7 mi"
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Lake_Wallenpaupack%2C_Pennsylvania_%284094727825%29.jpg/960px-Lake_Wallenpaupack%2C_Pennsylvania_%284094727825%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack,_Pennsylvania_(4094727825).jpg",
+    "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons",
+    "alt": "Lake view near the visitor center",
+    "near": "Lake Wallenpaupack Visitor Center · 0.9 mi"
    }
   ]
  }

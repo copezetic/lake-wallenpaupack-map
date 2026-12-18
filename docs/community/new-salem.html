@@ -37,8 +37,48 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h1>New Salem</h1><p class="community-loc">Near Lake Wallenpaupack · 0.9 mi from Ledgedale</p>
 <p>New Salem borders Lacawac Sanctuary off Lacawac Road. Local guides group it with Parkside and count roughly 30 lakefront properties between them.</p>
 <div class="community-actions"><a class="btn" href="/?c=new-salem">Show on 3D map</a></div></div>
-<figure><img src="/img/communities/new-salem.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around New Salem, Pennsylvania">
-<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<section class="area-gallery" aria-label="New Salem photos">
+<div class="area-images" aria-live="polite"><figure><img src="/img/communities/new-salem.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2024 aerial view of the area around New Salem, Pennsylvania">
+<figcaption>2024 aerial view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure><figure><img src="/img/communities/new-salem-2008.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2008 aerial view of the area around New Salem, Pennsylvania">
+<figcaption>2008 aerial view · <a href="https://pasda.psu.edu/uci/DataSummary.aspx?dataset=119">USDA FSA NAIP 2008 via PASDA</a></figcaption></figure><figure><img src="https://lacawac.org/wp-content/uploads/2025/11/Hero-01-scaled.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Water and shoreline at Lacawac Sanctuary · Lacawac Sanctuary · 0.8 mi">
+<figcaption>Nearby · Lacawac Sanctuary · 0.8 mi · <a href="https://lacawac.org/" rel="nofollow noopener">lacawac.org</a></figcaption></figure><figure><img src="https://driftwoodcovemarina.net/site/wp-content/uploads/2023/10/FB_IMG_1557688501080.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Marina docks through the trees · Driftwood Cove Marina · 0.2 mi">
+<figcaption>Nearby · Driftwood Cove Marina · 0.2 mi · <a href="https://driftwoodcovemarina.com/site/" rel="nofollow noopener">driftwoodcovemarina.com</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="2024 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/new-salem-sm.jpg" alt=""><span>2024</span></button><button type="button" aria-label="2008 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/new-salem-2008.jpg" alt=""><span>2008</span></button><button type="button" aria-label="Nearby · Lacawac Sanctuary · 0.8 mi"><img referrerpolicy="no-referrer" src="https://lacawac.org/wp-content/uploads/2025/11/Hero-01-scaled.jpg" alt=""><span>Nearby</span></button><button type="button" aria-label="Nearby · Driftwood Cove Marina · 0.2 mi"><img referrerpolicy="no-referrer" src="https://driftwoodcovemarina.net/site/wp-content/uploads/2023/10/FB_IMG_1557688501080.jpg" alt=""><span>Nearby</span></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=new-salem#compare">Compare with another community →</a></div>
 <dl><div><dt>Nearby towns</dt><dd>Ledgedale 0.9 mi<br><a href="/town/greentown.html">Greentown 3.7 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>About 91 properties including Parkside</dd></div><div><dt>Amenities & services</dt><dd>Private amenities unverified. <a href="#public-access">Public access nearby ↓</a></dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl>

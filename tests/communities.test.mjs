@@ -79,7 +79,7 @@ test('featured communities have photos, descriptions and galleries with aerial f
   for (const [name,photos] of Object.entries(galleries)) {
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g,'-');
     const page = await read('community/'+slug+'.html');
-    assert.equal(page.match(/<button type="button" aria-label="[^"]+"><img referrerpolicy=/g).length,photos.length+1);
+    assert.equal(page.match(/<button type="button" aria-label="[^"]+"><img referrerpolicy=/g).length,photos.length+2);
     assert.equal(new Set(photos.map(p=>p.src)).size,photos.length);
     assert.ok(page.includes('/img/communities/'+slug+'.jpg'));
     for(const p of photos) {
@@ -89,6 +89,37 @@ test('featured communities have photos, descriptions and galleries with aerial f
     if (featured[name]) {
       assert.ok(section.includes('/community/'+slug+'.html') && section.includes(featured[name][2]),name);
       assert.ok(section.includes(photos[0].src.replaceAll('&','&amp;')),name);
+    }
+  }
+});
+
+test('area history, nearby photos and property-specific examples are clearly identified',async()=>{
+  const {galleries,nearby} = JSON.parse(await read('../data/community_photos.json'));
+  const offline = new Set(JSON.parse(await read('offline-manifest.json')).files);
+  const {profiles} = JSON.parse(await read('../data/community_overviews.json'));
+  const guide = await read('guide/communities.html');
+  const areas = JSON.parse(guide.match(/id="area-data">(.+?)<\/script>/)[1]);
+  for (const [slug,{name,example,published}] of Object.entries(areas)){
+    const page = await read('community/'+slug+'.html');
+    const own = galleries[name]||[], local = nearby[name]||[];
+    const figures = page.split('class="area-images"')[1].split('class="area-thumbs"')[0];
+    assert.equal(figures.match(/<figure/g).length,own.length+local.length+2,name);
+    assert.ok(offline.has('img/communities/'+slug+'-2008.jpg'),name);
+    assert.ok(figures.includes('2008 aerial view') && figures.includes('2024 aerial view'));
+    assert.ok(figures.includes('/img/communities/'+slug+'-2008.jpg'));
+    for(const image of local) {
+      assert.ok(image.near && image.near.endsWith(' mi') && image.credit);
+      assert.ok(figures.includes('Nearby · '+image.near.replaceAll('&','&amp;').replaceAll("'","&#x27;")),name);
+    }
+    const examples = profiles[name].examples || [];
+    assert.equal(Boolean(example),examples.length>0);
+    if(example) {
+      assert.equal(published,false);
+      assert.ok(page.includes('class="fee-sample"'));
+      for(const x of examples){
+        assert.ok(page.includes(x.url) && example.includes(x.amount.toLocaleString('en-US')));
+        if(x.rent) assert.match(example,/month lot rent/);
+      }
     }
   }
 });

@@ -37,11 +37,51 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h1>Wilson Hill</h1><p class="community-loc">Near Lake Wallenpaupack · 1.4 mi from Hawley</p>
 <p>Wilson Hill is close to Hawley and the northern end of the lake. The county recorded 88 developed lots here in 2010. For a public swim, look toward Palmyra Township Public Beach.</p>
 <div class="community-actions"><a class="btn" href="/?c=wilson-hill">Show on 3D map</a></div></div>
-<figure><img src="/img/communities/wilson-hill.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around Wilson Hill, Pennsylvania">
-<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<section class="area-gallery" aria-label="Wilson Hill photos">
+<div class="area-images" aria-live="polite"><figure><img src="/img/communities/wilson-hill.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2024 aerial view of the area around Wilson Hill, Pennsylvania">
+<figcaption>2024 aerial view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure><figure><img src="/img/communities/wilson-hill-2008.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2008 aerial view of the area around Wilson Hill, Pennsylvania">
+<figcaption>2008 aerial view · <a href="https://pasda.psu.edu/uci/DataSummary.aspx?dataset=119">USDA FSA NAIP 2008 via PASDA</a></figcaption></figure><figure><img src="https://le-cdn.hibuwebsites.com/0f3d1510a53b490093e9892f05c642cc/dms3rep/multi/opt/10683815-1920w.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Wilsonville boat docks · Wilsonville Recreation Area Campground · 0.4 mi">
+<figcaption>Nearby · Wilsonville Recreation Area Campground · 0.4 mi · <a href="https://www.wilsonvillecampground1.com/amenities/3694247" rel="nofollow noopener">wilsonvillecampground1.com</a></figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Lake_Wallenpaupack_Dam_from_PA_590%2C_Nov._2026.jpg/960px-Lake_Wallenpaupack_Dam_from_PA_590%2C_Nov._2026.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="View of the dam · Lake Wallenpaupack Dam Overlook · 0.6 mi">
+<figcaption>Nearby · Lake Wallenpaupack Dam Overlook · 0.6 mi · <a href="https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack_Dam_from_PA_590,_Nov._2026.jpg" rel="nofollow noopener">Mr. Matté, CC BY-SA 4.0, Wikimedia Commons</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="2024 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/wilson-hill-sm.jpg" alt=""><span>2024</span></button><button type="button" aria-label="2008 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/wilson-hill-2008.jpg" alt=""><span>2008</span></button><button type="button" aria-label="Nearby · Wilsonville Recreation Area Campground · 0.4 mi"><img referrerpolicy="no-referrer" src="https://le-cdn.hibuwebsites.com/0f3d1510a53b490093e9892f05c642cc/dms3rep/multi/opt/10683815-1920w.jpg" alt=""><span>Nearby</span></button><button type="button" aria-label="Nearby · Lake Wallenpaupack Dam Overlook · 0.6 mi"><img referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Lake_Wallenpaupack_Dam_from_PA_590%2C_Nov._2026.jpg/960px-Lake_Wallenpaupack_Dam_from_PA_590%2C_Nov._2026.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt=""><span>Nearby</span></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=wilson-hill#compare">Compare with another community →</a></div>
-<dl><div><dt>Nearby towns</dt><dd><a href="/town/hawley.html">Hawley 1.4 mi</a><br><a href="/town/tafton.html">Tafton 3.6 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>154 lots (2010)</dd></div><div><dt>Amenities & services</dt><dd>Private amenities unverified. <a href="#public-access">Public access nearby ↓</a></dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl>
+<dl><div><dt>Nearby towns</dt><dd><a href="/town/hawley.html">Hawley 1.4 mi</a><br><a href="/town/tafton.html">Tafton 3.6 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>154 lots (2010)</dd></div><div><dt>Amenities & services</dt><dd>Private amenities unverified. <a href="#public-access">Public access nearby ↓</a></dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl><aside class="fee-sample"><h3>Annual association fees · 2026 listing</h3><ul><li><a rel="nofollow noopener" href="https://www.homes.com/property/171-wilsonville-rd-hawley-pa/xdd6vk1sl25mj/">171 Wilsonville Rd</a><b>$400/year</b></li></ul><p>Each amount comes from a property listing. Check with the association for your lot’s dues and any extra assessments.</p></aside>
 <p class="fine">Straight-line distances from map pins. Roads may take you around the lake. Confirm dues, special assessments and dock availability with the association. Unverified dues may still apply.</p></section>
 <p class="community-access">Community beaches and docks may be private. <a href="#public-access">Find public lake access ↓</a></p>
 <h2>About Wilson Hill</h2><div class="cx"><p style="margin:4px 0"><b style="display:inline">County record:</b> Palmyra Township, Pike County: 154 lots, 88 built (2010) <small style="opacity:.75">· <a href="https://www.puc.pa.gov/pcdocs/1839685.pdf" rel="nofollow noopener">Pike County planning, 2010</a></small></p><p class="fine" style="margin-top:8px">From news reports, public records and other published sources, each linked beside the fact, checked 2026-12-07.</p></div>

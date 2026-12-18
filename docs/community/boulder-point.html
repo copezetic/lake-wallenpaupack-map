@@ -37,11 +37,50 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h1>Boulder Point</h1><p class="community-loc">Near Lake Wallenpaupack · 2.7 mi from Tafton</p>
 <p>Boulder Point occupies a peninsula in Paupack Township. Roughly 40 of its 55 properties front the lake, and the association owns about seven acres of shared land.</p>
 <div class="community-actions"><a class="btn" href="/?c=boulder-point">Show on 3D map</a></div></div>
-<figure><img src="/img/communities/boulder-point.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around Boulder Point, Pennsylvania">
-<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<section class="area-gallery" aria-label="Boulder Point photos">
+<div class="area-images" aria-live="polite"><figure><img src="/img/communities/boulder-point.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2024 aerial view of the area around Boulder Point, Pennsylvania">
+<figcaption>2024 aerial view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure><figure><img src="/img/communities/boulder-point-2008.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2008 aerial view of the area around Boulder Point, Pennsylvania">
+<figcaption>2008 aerial view · <a href="https://pasda.psu.edu/uci/DataSummary.aspx?dataset=119">USDA FSA NAIP 2008 via PASDA</a></figcaption></figure><figure><img src="https://caffreyrecreation.com/wp-content/uploads/2019/12/015f1ba7e36b51e970d5cfb8bc87b6526bcfcb9e14.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Docks at Caffrey · Caffrey Recreation Area · 0.5 mi">
+<figcaption>Nearby · Caffrey Recreation Area · 0.5 mi · <a href="https://caffreyrecreation.com/" rel="nofollow noopener">caffreyrecreation.com</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="2024 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/boulder-point-sm.jpg" alt=""><span>2024</span></button><button type="button" aria-label="2008 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/boulder-point-2008.jpg" alt=""><span>2008</span></button><button type="button" aria-label="Nearby · Caffrey Recreation Area · 0.5 mi"><img referrerpolicy="no-referrer" src="https://caffreyrecreation.com/wp-content/uploads/2019/12/015f1ba7e36b51e970d5cfb8bc87b6526bcfcb9e14.jpg" alt=""><span>Nearby</span></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=boulder-point#compare">Compare with another community →</a></div>
-<dl><div><dt>Nearby towns</dt><dd><a href="/town/tafton.html">Tafton 2.7 mi</a><br><a href="/town/lakeville.html">Lakeville 2.8 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>About 55 properties</dd></div><div><dt>Amenities & services</dt><dd>6.8 acres of common land</dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl>
+<dl><div><dt>Nearby towns</dt><dd><a href="/town/tafton.html">Tafton 2.7 mi</a><br><a href="/town/lakeville.html">Lakeville 2.8 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>About 55 properties</dd></div><div><dt>Amenities & services</dt><dd>6.8 acres of common land</dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl><aside class="fee-sample"><h3>Annual association fees · 2026 listing</h3><ul><li><a rel="nofollow noopener" href="https://www.coldwellbankerhomes.com/philadelphia-central-pa/81-boulder-point-rd/pid_74163146/">81 Boulder Point Rd</a><b>$500/year</b></li></ul><p>Each amount comes from a property listing. Check with the association for your lot’s dues and any extra assessments.</p></aside>
 <p class="fine">Straight-line distances from map pins. Roads may take you around the lake. Confirm dues, special assessments and dock availability with the association. Unverified dues may still apply.</p></section>
 <p class="community-access">Community beaches and docks may be private. <a href="#public-access">Find public lake access ↓</a></p>
 <h2>About Boulder Point</h2><div class="cx"><p style="margin:4px 0"><b style="display:inline">Association:</b> Boulder Point Association, Inc., which owns about 6.8 acres of common land <small style="opacity:.75">· <a href="https://taxservices.waynecountypa.gov/Parcel/Name/BOULDER%20POINT" rel="nofollow noopener">Wayne County tax records</a></small></p><p style="margin:4px 0"><b style="display:inline">Township:</b> Paupack Township, Wayne County <small style="opacity:.75">· <a href="https://taxservices.waynecountypa.gov/Parcel/33771" rel="nofollow noopener">Wayne County tax records</a></small></p><p style="margin:4px 0"><b style="display:inline">Size:</b> About 55 properties on a large peninsula, about 40 of them lakefront <small style="opacity:.75">· <a href="https://www.geldermangroup.com/buying-selling-guides/lake-wallenpaupack-real-estate-guide/" rel="nofollow noopener">Gelderman Group lake guide</a></small></p><p class="fine" style="margin-top:8px">From news reports, public records and other published sources, each linked beside the fact, checked 2026-12-07.</p></div>

@@ -1,4 +1,4 @@
-"""Fetch public 2024 USDA FSA NAIP imagery via PASDA at two display sizes.
+"""Fetch public 2008 and 2024 USDA FSA NAIP imagery via PASDA at two display sizes.
 Run only to refresh missing files. Coordinates are map anchors, not boundaries.
 Each request is a geographic export, with no image edits or labels applied.
 """
@@ -44,10 +44,11 @@ def sites():
         yield slug,','.join(f'{v:.7f}' for v in [lon-dx,lat-dy,lon+dx,lat+dy])
 
 def fetch(job):
-    slug,box,w=job
-    path=OUT/(slug+('-sm' if w==352 else '')+'.jpg')
+    slug,box,w,year=job
+    service=SERVICE if year==2024 else SERVICE.replace('NAIP2024','NAIP2008_WEB')
+    path=OUT/(slug+('-2008' if year==2008 else '-sm' if w==352 else '')+'.jpg')
     if path.exists():return
-    url=f'{SERVICE}?bbox={box}&bboxSR=4326&imageSR=3857&size={w},{w*9//16}&format=jpg&f=image'
+    url=f'{service}?bbox={box}&bboxSR=4326&imageSR=3857&size={w},{w*9//16}&format=jpg&f=image'
     try:
         with urlopen(Request(url,headers={'User-Agent':'WallyMap community guide/1.0'}),timeout=85) as response:
             data=response.read()
@@ -62,5 +63,5 @@ def fetch(job):
 if __name__=='__main__':
     OUT.mkdir(parents=True,exist_ok=True)
     with ThreadPoolExecutor(4) as pool:
-        missing=list(filter(None,pool.map(fetch,((s,b,w) for w in (352,896) for s,b in sites()))))
+        missing=list(filter(None,pool.map(fetch,((s,b,w,year) for year,w in [(2024,352),(2024,896),(2008,896)] for s,b in sites()))))
     if missing:raise SystemExit(f'Missing {missing}')

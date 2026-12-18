@@ -37,11 +37,51 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h1>Woodlyn Shores</h1><p class="community-loc">Near Lake Wallenpaupack · 1.6 mi from Hawley</p>
 <p>Woodlyn Shores follows Lake Drive near Route 590 at the northern end of the lake. The dam and the short distance to Hawley help place it on the map.</p>
 <div class="community-actions"><a class="btn" href="/?c=woodlyn-shores">Show on 3D map</a></div></div>
-<figure><img src="/img/communities/woodlyn-shores.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around Woodlyn Shores, Pennsylvania">
-<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<section class="area-gallery" aria-label="Woodlyn Shores photos">
+<div class="area-images" aria-live="polite"><figure><img src="/img/communities/woodlyn-shores.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2024 aerial view of the area around Woodlyn Shores, Pennsylvania">
+<figcaption>2024 aerial view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure><figure><img src="/img/communities/woodlyn-shores-2008.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2008 aerial view of the area around Woodlyn Shores, Pennsylvania">
+<figcaption>2008 aerial view · <a href="https://pasda.psu.edu/uci/DataSummary.aspx?dataset=119">USDA FSA NAIP 2008 via PASDA</a></figcaption></figure><figure><img src="https://brodheadwatershed.org/wp-content/uploads/2019/12/Shuman3_web.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="The wooded trail at Shuman Point · Shuman Point Natural Area · 0.7 mi">
+<figcaption>Nearby · Shuman Point Natural Area · 0.7 mi · <a href="https://brodheadwatershed.org/shuman-point-natural-area/" rel="nofollow noopener">brodheadwatershed.org</a></figcaption></figure><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Lake_Wallenpaupack%2C_Pennsylvania_%284094727825%29.jpg/960px-Lake_Wallenpaupack%2C_Pennsylvania_%284094727825%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Lake view near the visitor center · Lake Wallenpaupack Visitor Center · 0.9 mi">
+<figcaption>Nearby · Lake Wallenpaupack Visitor Center · 0.9 mi · <a href="https://commons.wikimedia.org/wiki/File:Lake_Wallenpaupack,_Pennsylvania_(4094727825).jpg" rel="nofollow noopener">Doug Kerr, CC BY-SA 2.0, Wikimedia Commons</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="2024 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/woodlyn-shores-sm.jpg" alt=""><span>2024</span></button><button type="button" aria-label="2008 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/woodlyn-shores-2008.jpg" alt=""><span>2008</span></button><button type="button" aria-label="Nearby · Shuman Point Natural Area · 0.7 mi"><img referrerpolicy="no-referrer" src="https://brodheadwatershed.org/wp-content/uploads/2019/12/Shuman3_web.jpg" alt=""><span>Nearby</span></button><button type="button" aria-label="Nearby · Lake Wallenpaupack Visitor Center · 0.9 mi"><img referrerpolicy="no-referrer" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Lake_Wallenpaupack%2C_Pennsylvania_%284094727825%29.jpg/960px-Lake_Wallenpaupack%2C_Pennsylvania_%284094727825%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt=""><span>Nearby</span></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=woodlyn-shores#compare">Compare with another community →</a></div>
-<dl><div><dt>Nearby towns</dt><dd><a href="/town/hawley.html">Hawley 1.6 mi</a><br><a href="/town/tafton.html">Tafton 3.5 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>No verified count</dd></div><div><dt>Amenities & services</dt><dd>Private amenities unverified. <a href="#public-access">Public access nearby ↓</a></dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl><p class="fine">Sources checked 2026-12-17 · <a href="https://www.pikewaynepoconos.com/woodlyn-shores" rel="noopener">Woodlyn Shores area guide</a></p>
+<dl><div><dt>Nearby towns</dt><dd><a href="/town/hawley.html">Hawley 1.6 mi</a><br><a href="/town/tafton.html">Tafton 3.5 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>No verified count</dd></div><div><dt>Amenities & services</dt><dd>Private amenities unverified. <a href="#public-access">Public access nearby ↓</a></dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl><aside class="fee-sample"><h3>Annual association fees · 2026 listing</h3><ul><li><a rel="nofollow noopener" href="https://www.geldermangroup.com/property-search/detail/509/PW254049/17-lake-dr-hawley-pa-18428/">17 Lake Dr</a><b>$425/year</b></li></ul><p>Each amount comes from a property listing. Check with the association for your lot’s dues and any extra assessments.</p></aside><p class="fine">Sources checked 2026-12-17 · <a href="https://www.pikewaynepoconos.com/woodlyn-shores" rel="noopener">Woodlyn Shores area guide</a></p>
 <p class="fine">Straight-line distances from map pins. Roads may take you around the lake. Confirm dues, special assessments and dock availability with the association. Unverified dues may still apply.</p></section>
 <p class="community-access">Community beaches and docks may be private. <a href="#public-access">Find public lake access ↓</a></p>
 

@@ -36,12 +36,52 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><a class="community-back" href="/guide/communities.html">← All communities</a>
 <h1>Laurel Lane</h1><p class="community-loc">Near Lake Wallenpaupack · 0.5 mi from Ledgedale</p>
 <p>Laurel Lane is off Route 507 in the Ledgedale area of Greentown. Some homes sit on the water and others have lake privileges, so check the deed for the access that comes with a particular lot.</p>
-<div class="community-actions"><a class="btn" href="/?c=laurel-lane">Show on 3D map</a></div></div>
-<figure><img src="/img/communities/laurel-lane.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Aerial view of the area around Laurel Lane, Pennsylvania">
-<figcaption>Area view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure></div>
+<div class="community-actions"><a class="btn" href="/?c=laurel-lane">Show on 3D map</a><a class="btn ghost" href="https://www.laurellanedevelopment.net/" rel="nofollow noopener">Community website</a></div></div>
+<section class="area-gallery" aria-label="Laurel Lane photos">
+<div class="area-images" aria-live="polite"><figure><img src="https://static.wixstatic.com/media/82fcd3_2ac0ed473d464d64a8cbc78a1df577b4~mv2_d_4725_2372_s_2.jpg/v1/fill/w_1120,h_801,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/82fcd3_2ac0ed473d464d64a8cbc78a1df577b4~mv2_d_4725_2372_s_2.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Paddling photo from the Laurel Lane association · Laurel Lane">
+<figcaption>Paddling photo from the Laurel Lane association · <a href="https://www.laurellanedevelopment.net/" rel="nofollow noopener">laurellanedevelopment.net</a></figcaption></figure><figure class="map-photo"><img src="https://static.wixstatic.com/media/7af055_7a4b076fe1dd417fb6ae7be78331c4ad~mv2.png/v1/fill/w_851,h_711,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/LLDA%20Map%20created%20from%20Pike%20GIS.png" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="Laurel Lane association map · Laurel Lane">
+<figcaption>Laurel Lane association map · <a href="https://www.laurellanedevelopment.net/community-map" rel="nofollow noopener">laurellanedevelopment.net</a></figcaption></figure><figure><img src="/img/communities/laurel-lane.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2024 aerial view of the area around Laurel Lane, Pennsylvania">
+<figcaption>2024 aerial view · <a href="https://www.pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA FSA NAIP 2024 via PASDA</a></figcaption></figure><figure><img src="/img/communities/laurel-lane-2008.jpg" width="896" height="504" referrerpolicy="no-referrer" decoding="async" alt="2008 aerial view of the area around Laurel Lane, Pennsylvania">
+<figcaption>2008 aerial view · <a href="https://pasda.psu.edu/uci/DataSummary.aspx?dataset=119">USDA FSA NAIP 2008 via PASDA</a></figcaption></figure></div>
+<div class="area-thumbs" hidden><button type="button" aria-label="Paddling photo from the Laurel Lane association"><img referrerpolicy="no-referrer" src="https://static.wixstatic.com/media/82fcd3_2ac0ed473d464d64a8cbc78a1df577b4~mv2_d_4725_2372_s_2.jpg/v1/fill/w_1120,h_801,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/82fcd3_2ac0ed473d464d64a8cbc78a1df577b4~mv2_d_4725_2372_s_2.jpg" alt=""></button><button type="button" aria-label="Laurel Lane association map"><img referrerpolicy="no-referrer" src="https://static.wixstatic.com/media/7af055_7a4b076fe1dd417fb6ae7be78331c4ad~mv2.png/v1/fill/w_851,h_711,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/LLDA%20Map%20created%20from%20Pike%20GIS.png" alt=""></button><button type="button" aria-label="2024 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/laurel-lane-sm.jpg" alt=""><span>2024</span></button><button type="button" aria-label="2008 aerial view"><img referrerpolicy="no-referrer" src="/img/communities/laurel-lane-2008.jpg" alt=""><span>2008</span></button></div></section>
+<script>(()=>{
+  const gallery = document.querySelector('.area-gallery');
+  const figures = [...gallery.querySelectorAll('figure')];
+  const bar = gallery.querySelector('.area-thumbs');
+  const buttons = [...bar.querySelectorAll('button')];
+  function show(index) {
+    figures.forEach((figure,i)=>{
+      figure.hidden=i!==index;
+      buttons[i].setAttribute('aria-pressed',i===index);
+    });
+  }
+  show(0);
+  bar.hidden=false;
+  buttons.forEach((btn,i)=>{
+    btn.onclick=()=>show(i);
+    const img = figures[i].querySelector('img');
+    function failed(){
+      btn.hidden = true;
+      if(!figures[i].hidden) show(buttons.findIndex(b=>!b.hidden));
+      bar.hidden = buttons.filter(b=>!b.hidden).length<2;
+    }
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete && !img.naturalWidth) failed();
+  });
+  gallery.onkeydown=event=>{
+    if(event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
+    const available=buttons.filter(b=>!b.hidden);
+    if(!available.includes(event.target))return;
+    event.preventDefault();
+    const n=available.length;
+    const next=available[(available.indexOf(event.target)+(event.key==='ArrowLeft'?-1:1)+n)%n];
+    next.focus();
+    next.click();
+  };
+})();</script></div>
 <section class="area-overview">
 <div class="area-head"><h2>At a glance</h2><a href="/guide/communities.html?compare=laurel-lane#compare">Compare with another community →</a></div>
-<dl><div><dt>Nearby towns</dt><dd>Ledgedale 0.5 mi<br><a href="/town/greentown.html">Greentown 3.1 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>160 lots (2010)</dd></div><div><dt>Amenities & services</dt><dd>Lakefront homes and shared lake access</dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl><p class="fine">Sources checked 2026-12-17 · <a href="https://cms7files.revize.com/pikecountypa/Document%20Center/Living%20%26%20Working/Residential%20Subdivision%20Analysis%20%26%20Mapping/Subdivision%20County.pdf#page=1" rel="noopener">Pike County lot inventory (2010)</a></p>
+<dl><div><dt>Nearby towns</dt><dd>Ledgedale 0.5 mi<br><a href="/town/greentown.html">Greentown 3.1 mi</a></dd></div><div><dt>Neighborhood size</dt><dd>160 lots (2010)</dd></div><div><dt>Amenities & services</dt><dd>Lakefront homes and shared lake access</dd></div><div><dt>Association dues</dt><dd>Current dues unverified</dd></div></dl><aside class="fee-sample"><h3>Annual association fees · 2026 listing</h3><ul><li><a rel="nofollow noopener" href="https://www.geldermangroup.com/property-search/detail/509/PW261399/200-laurel-ln-greentown-pa-18426/">200 Laurel Ln</a><b>$700/year</b></li></ul><p>Each amount comes from a property listing. Check with the association for your lot’s dues and any extra assessments.</p></aside><p>Laurel Lane’s resale form calls for a one-time capital improvement fee equal to that year’s improved-lot dues. It also lists a $100 resale certificate fee.</p><p class="fine">Sources checked 2026-12-17 · <a href="https://cms7files.revize.com/pikecountypa/Document%20Center/Living%20%26%20Working/Residential%20Subdivision%20Analysis%20%26%20Mapping/Subdivision%20County.pdf#page=1" rel="noopener">Pike County lot inventory (2010)</a> · <a href="https://www.laurellanedevelopment.net/_files/ugd/7af055_48d9ce784d9c4923bfb275f8be69f494.pdf#page=1" rel="noopener">Laurel Lane resale form</a></p>
 <p class="fine">Straight-line distances from map pins. Roads may take you around the lake. Confirm dues, special assessments and dock availability with the association. Unverified dues may still apply.</p></section>
 <p class="community-access">Community beaches and docks may be private. <a href="#public-access">Find public lake access ↓</a></p>
 <h2>About Laurel Lane</h2><div class="cx"><p style="margin:4px 0"><b style="display:inline">Where:</b> Ledgedale area of Greentown, off Route 507</p><p style="margin:4px 0"><b style="display:inline">Association:</b> Property owners association</p><p style="margin:4px 0"><b style="display:inline">Homes:</b> A mix of lakefront homes and homes with lake privileges</p><p style="margin:4px 0"><b style="display:inline">School district:</b> Wallenpaupack Area</p><p class="fine" style="margin-top:8px">Local real estate guides · <a href="https://www.chantre.com/localguide/laurel-lane-greentown-pa" rel="nofollow noopener">Davis R. Chant Realtors</a>, checked 2026-12-07. Confirm fees, rules and rentals with the association.</p></div>

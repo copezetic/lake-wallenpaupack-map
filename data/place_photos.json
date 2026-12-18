@@ -2,6 +2,12 @@
  "_note": "Pictures shown from the venue or its authorized dealer profile with credit and a link. Reviewed individually. See build_place_photos.py.",
  "checked": "2026-12-17",
  "photos": {
+  "ov-1919a08a-f7e": {
+   "name": "Seaman's Marine",
+   "src": "/img/seamans-marine-entrance.jpg",
+   "page": "https://www.seamansmarine.com/locations/30016",
+   "credit": "Seaman's Marine"
+  },
   "ov-5214c41e-f7a": {
    "name": "Art on the Edge",
    "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/hawleyssilkmill-about-originsandarchitecture-67fe5d442ee47.jpg",

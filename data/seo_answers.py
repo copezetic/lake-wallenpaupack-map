@@ -299,7 +299,36 @@ if _gigs or _wk:
 _y = datetime.date.today().year if datetime.date.today().month > 6 else datetime.date.today().year - 1; _eve, _day = f'{_y}-12-31', f'{_y + 1}-01-01'
 _nye = [g for g in _gigs if g['d'] == _eve]; _nyd = [x for x in _evd['events'] if x.get('d0') == _day and not x.get('d1')] ; _nyg = [g for g in _gigs if g['d'] == _day]
 _eve_events = [x for x in _evd['events'] if x.get('d0') == _eve and TODAY <= _eve]
-if TODAY <= _day and (_nye or _nyd or _eve_events):
+_holiday_edition = '2026-12-20' <= TODAY <= '2027-01-01'
+if _holiday_edition:
+    # Both URLs survive late-December rebuilds even as the original event count drops.
+    def _holiday_card(x, i):
+        a = _D(x['d0'])
+        badge = f'<span class="dtb"><i>{a.strftime("%b")}</i><b>{a.day}</b><u>{a.strftime("%a")}</u></span>'
+        item = _evc(x, 700 + i, badge, _when(x), ' · '.join(filter(None, [x.get('time'), x.get('where')])))
+        item['href'] = '/' + _EVP[sl(x['n'])]
+        return _card(item)
+
+    def _holiday_cards(events, music):
+        cards = ''.join(_holiday_card(x, i) for i, x in enumerate(events))
+        cards += ''.join(_card(_gc(g, 900 + i)) for i, g in enumerate(music))
+        return '<h2>Event photos, venues and tickets</h2><ul class="fg">' + cards + '</ul>' if cards else ''
+
+    _december = sorted((x for x in _evd['events'] if max(TODAY, '2026-12-21') <= x.get('d0', '') <= '2026-12-30'
+                        and not x.get('d1')), key=lambda x: x['d0'])
+    _music_week = [g for g in _gigs if '2026-12-21' <= g['d'] <= '2026-12-30']
+    _common = [('All events', '/guide/events.html'), ('Winter guide', '/guide/winter.html'),
+               ('Where to eat', '/guide/restaurants.html'), ('Places to stay', '/guide/places-to-stay.html')]
+    answer(holiday.CHRISTMAS, 'Christmas Week Events at Lake Wallenpaupack, 2026',
+           'Plan December 21–30 in Hawley and Honesdale, PA. Find Christmas Eve train times, a candlelight service, live music and outings after Christmas.',
+           holiday.planner(holiday.CHRISTMAS, TODAY) + _holiday_cards(_december, _music_week),
+           rel=[('New Year’s Eve', holiday.NEW_YEAR_PATH)] + _common, group='Winter')
+    answer(holiday.NEW_YEAR, 'New Year’s Eve at Lake Wallenpaupack, 2026',
+           'Compare December 31 dinners in Hawley, PA, live music and the Silver Birches party. Find prices, times and New Year’s Day plans for 2027.',
+           holiday.planner(holiday.NEW_YEAR, TODAY) + _holiday_cards(
+               _eve_events + [x for x in _nyd if x['d0'] >= TODAY], _nye + _nyg),
+           rel=[('Christmas week', holiday.CHRISTMAS_PATH)] + _common, group='Winter')
+elif TODAY <= _day and (_nye or _nyd or _eve_events):
     _evp = lambda x, i: _pp(f'ny-{i}', x['n'], 'New Year’s Day' + (' · ' + x['time'] if x.get('time') else ''), x.get('lat'), x.get('lon'), cat='nature', sub=x.get('where', ''), note=x.get('note', ''), href=x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page',
                             badge='<span class="dtb"><i>Jan</i><b>1</b><u>New Year</u></span>', ph=_EPH.get(x['n']))
     _eve_cards = ''.join(_card(_evc(x, 800 + i, '<span class="dtb"><i>Dec</i><b>31</b><u>NYE</u></span>', _when(x), ' · '.join(filter(None, [x.get('time'), x.get('where')])))) for i, x in enumerate(_eve_events))
@@ -314,7 +343,7 @@ if TODAY <= _day and (_nye or _nyd or _eve_events):
 
 _xy = datetime.date.today().year; _x25 = f'{_xy}-12-25'
 _xev = sorted((x for x in _evd['events'] if x.get('d0') and (x.get('d1') or x['d0']) >= TODAY and x['d0'] <= _x25 and re.search(r'Santa|Christmas|Holiday|Winterfest|Christkindl|Solstice|Festival of Lights|nativity', x['n'], re.I)), key=lambda x: (x['d0'], x['n']))
-if TODAY <= _x25 and len(_xev) >= 3:
+if not _holiday_edition and TODAY <= _x25 and len(_xev) >= 3:
     def _xc(x, i):
         a = _D(x['d0']); b = _D(x['d1']) if x.get('d1') else a
         return _evc(x, 700 + i, f'<span class="dtb"><i>{a.strftime("%b")}</i><b>{a.day if b == a else f"{a.day}–{b.day}"}</b><u>{a.strftime("%a") if b == a else a.strftime("%a") + "–" + b.strftime("%a")}</u></span>', _when(x), ' · '.join(v for v in (x.get('time'), x.get('where')) if v))
@@ -334,7 +363,15 @@ for a in ANS:
     faq = [(a['q'], a['short'])] * a['q'].endswith('?') + a['faq']
     others = [o for o in ANS if o is not a and o['group'] == a['group']] + [o for o in ANS if o is not a and o['group'] != a['group']]
     map_link = {'grocery-stores-near-lake-wallenpaupack':'?groceries','convenience-stores-near-lake-wallenpaupack':'?convenience'}.get(a['sl'],'')
-    if a['sl'] == 'what-fish-are-in-lake-wallenpaupack':
+    if _holiday_edition and a['sl'] in holiday.GUIDES:
+        controls = '<a class="btn" href="/?open=events">Map the events</a><a class="btn ghost" href="#weekly">Get weekend picks</a>'
+        if a['sl'] == holiday.CHRISTMAS:
+            opening = ('<div class="hero"><img src="/img/christmas-lake.jpg" alt="" fetchpriority="high">'
+                       '<div class="in"><div class="kick">December 21–30 · Pennsylvania</div>'
+                       f'<h1>{e(a["q"])}</h1><p>{e(a["short"])}</p>{controls}</div></div>')
+        else:
+            opening = hero('lake-dusk', 'Hawley · December 31 to January 1', a['q'], a['short'], controls)
+    elif a['sl'] == 'what-fish-are-in-lake-wallenpaupack':
         opening = species_header(a['q'], a['short'])
     elif a['sl'] == 'antique-shops-near-lake-wallenpaupack':
         opening = trail_opening(_antiques, BY, slugs, _atlas, _PH)

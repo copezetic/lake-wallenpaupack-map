@@ -383,6 +383,7 @@ for k, xs in _evg.items():
              else f'<h1>{e(x0["n"] + yr)}</h1><p>{e(lead)}</p>')
             + ('<h2>When</h2>' if up else '<h2>Usual timing</h2>') + dates + ''.join(dict.fromkeys(host_link(x) for x in (up or xs)))
             + (f'<p><a href="{e(org)}" rel="nofollow noopener">Tickets, times and details from the organiser →</a></p>' if org else '')
+            + holiday.guide_links(_EVP[k], TODAY)
             + (f'<h2>Places to eat nearby</h2>{nl(pt, FOOD, 6)}<h2>Places to stay nearby</h2>{nl(pt, STAY, 3)}' if pt['x'] is not None else '')
             + ('<h2>Also coming up</h2><ul class="l">' + ''.join(f'<li><a href="/{_EVP[k2]}">{e(n2)}</a><small>{_Dt(d0).strftime("%a, %b %-d")}</small></li>' for d0, k2, n2 in more) + '</ul>' if more else '')
             + '<p><a href="/guide/this-weekend.html">This weekend at the lake →</a></p>'
@@ -425,7 +426,7 @@ _twb = (f'<div class="cx" id="twold" style="display:none"><b>This page is for th
 import weekend
 _wkhtml = weekend.build(_days, _wk, _all, _rng, _card, hero)
 _warn, _tail = _twb.split('</script>', 1)
-_twb = _warn + '</script>' + _wkhtml + _tail
+_twb = _warn + '</script>' + _wkhtml + holiday.guide_links('guide/this-weekend.html', TODAY) + _tail
 guide('this-weekend', f'This weekend at Lake Wallenpaupack ({_rng})', _twd, _twb, top=lambda _: '', mapq='?outing=all', mapw='Map this weekend', ptitle=f'This weekend at Lake Wallenpaupack, {_rng} | WallyMap')
 if ('this-weekend', 'This weekend') not in NAV: NAV.insert(next((i for i, (s, t) in enumerate(NAV) if s == 'events'), len(NAV)), ('this-weekend', 'This weekend'))
 # an event that has passed keeps its page for 13 months: Google goes on listing it, and a dead link there loses the visitor.
@@ -438,10 +439,14 @@ for x in sorted(_past.values(), key=lambda x: x['d0'], reverse=True):
     _pu = f"event/{sl(x['n'])}.html"
     if _pu in URLS or not _oldest <= (x.get('d1') or x['d0']) < TODAY: continue
     _held = _ewhen(x); _pl = f'{x["n"]} was held {_held}{" at " + x["where"] if x.get("where") else ""}. No new date is listed yet.'
-    page(_pu, f'{x["n"]}: held {_held.split(" · ")[0]} | WallyMap', _pl,
-         f'<h1>{e(x["n"])}</h1><p class="cx"><b>This event has passed.</b> {e(_pl)}</p>' + (f'<p>{e(x["note"])}</p>' if x.get('note') else '')
+    _arch_title = ('Woodloch Festival of Lights Public Night' if x['n'] == 'Festival of Lights Public Night'
+                   and 'Woodloch' in x.get('where', '') else x['n'])
+    _arch_header = (_phero(_EPH[x['n']], x['n'], 'Past event', _arch_title, _held, '')
+                    if _pu in holiday.ENTRY_POINTS and x['n'] in _EPH else f'<h1>{e(_arch_title)}</h1>')
+    page(_pu, f'{_arch_title}: held {_held.split(" · ")[0]} | WallyMap', _pl,
+         _arch_header + f'<p class="cx"><b>This event has passed.</b> {e(_pl)}</p>' + (f'<p>{e(x["note"])}</p>' if x.get('note') else '')
          + (f'<p><a href="{e(x["url"])}" rel="nofollow noopener">Organiser’s page →</a></p>' if x.get('url') else '')
-         + host_link(x) + '<h2>Coming up around the lake</h2><ul class="l">' + ''.join(f'<li><a href="/{_EVP[k2]}">{e(n2)}</a><small>{_Dt(d0).strftime("%a, %b %-d")}</small></li>' for d0, k2, n2 in _nxt[:12]) + '</ul>'
+         + holiday.guide_links(_pu, TODAY) + host_link(x) + '<h2>Coming up around the lake</h2><ul class="l">' + ''.join(f'<li><a href="/{_EVP[k2]}">{e(n2)}</a><small>{_Dt(d0).strftime("%a, %b %-d")}</small></li>' for d0, k2, n2 in _nxt[:12]) + '</ul>'
          + '<p><a href="/guide/this-weekend.html">This weekend at the lake →</a> · <a href="/guide/events.html">All events →</a> · <a href="/">Open the map →</a></p>', kick='')
     _np += 1
 # the page GitHub shows for an address that does not exist; kept out of the sitemap

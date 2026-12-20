@@ -12,6 +12,7 @@ J = lambda f: json.load(open(f'../docs/{f}.json'))
 e = lambda s: html.escape(str(s), quote=True)
 GUIDES = []   # (slug, title) filled as pages are written
 import weekly
+import holiday_guides as holiday
 from event_images import EVENT_PHOTO_SCRIPT, LAKE_PHOTO, event_photos
 import sitenav
 story_covers = {}
@@ -27,11 +28,14 @@ GUIDE_TITLES = {
 
 def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None):
     title = GUIDE_TITLES.get(path, title)
-    signup = path in story_covers or path == 'guide/weekend-report.html' or path.startswith('event/') or path in ('guide/events.html','guide/this-weekend.html','guide/live-music-near-lake-wallenpaupack.html','guide/index.html')
+    holiday_path = '/' + path in (holiday.CHRISTMAS_PATH, holiday.NEW_YEAR_PATH)
+    signup = holiday_path or path in story_covers or path == 'guide/weekend-report.html' or path.startswith('event/') or path in ('guide/events.html','guide/this-weekend.html','guide/live-music-near-lake-wallenpaupack.html','guide/index.html')
     styles = weekly.STYLES if signup else ''
     alias = DETAILS.get('pageAliases',{}).get(path[6:-5]) if path.startswith('place/') else None
     canonical = f'place/{slugs[alias]}.html' if alias in slugs else path
     share, sw, sh = SITE+'/og.jpg?v=2', 1200, 630
+    if '/' + path == holiday.CHRISTMAS_PATH and '2026-12-20' <= TODAY <= '2027-01-01':
+        share, sw, sh = SITE+'/img/christmas-lake.jpg', 1200, 461
     if path.startswith('community/') or path == 'guide/communities.html':
         styles += '<link rel="stylesheet" href="/community.css">'
     if path.startswith('community/'):
@@ -40,6 +44,8 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
     if path in retired: styles += '<meta name="robots" content="noindex">'
     elif path != canonical: styles += f'<meta http-equiv="refresh" content="0; url=/{canonical}">'
     elif path.startswith('place/'): styles += '<link rel="stylesheet" href="/profile.css"><script type="module" src="/profile.js"></script>'
+    # Use the directory URL in search and shares without redirecting the index file to itself.
+    if path == 'guide/index.html': canonical = 'guide/'
     if path == '404.html': styles += '<meta name="robots" content="noindex"><script src="/recover.js"></script>'
     if path in ('guide/weekend-report.html','guide/share-wallymap.html'):
         styles += '<link rel="stylesheet" href="/partners.css">'
@@ -513,7 +519,7 @@ for i, m in enumerate(d.get('markets', [])):
                    sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page', ph=_EPH.get(m['n'])))
 cardguide('events', 'Events around Lake Wallenpaupack', 'What is on in Hawley, Honesdale and around the lake: dated events by month, the weekly farmers markets, and the yearly events whose next date is not out yet. Each links to its organiser.',
     ([('on-now', 'On now', _now)] if _now else []) + [('m' + k, t, l) for k, (t, l) in sorted(_mon.items())] + [('weekly', 'Every week', _mk), ('yearly', 'Every year, date to come', _yr)],
-    'Search events, e.g. market, Santa, concert', f'<p class="fine">Dates come from the organisers\' own listings, checked {e(d["updated"])}. A card with "date to come" is a yearly event whose next date has not been published; the usual timing and the last date held are shown. Confirm before you travel. Pictures come from organisers, venues and credited Wikimedia Commons photographers. Unsplash photos illustrate the activity. The event page links to the source.</p>', noun='event|events', keep=True, mapq='?open=events', mapw='See events on the map')
+    'Search events, e.g. market, Santa, concert', f'<p class="fine">Dates come from the organisers\' own listings, checked {e(d["updated"])}. A card with "date to come" is a yearly event whose next date has not been published; the usual timing and the last date held are shown. Confirm before you travel. Pictures come from organisers, venues and credited Wikimedia Commons photographers. Unsplash photos illustrate the activity. The event page links to the source.</p>', noun='event|events', pre=holiday.guide_links('guide/events.html', TODAY), keep=True, mapq='?open=events', mapw='See events on the map')
 d = J('beer-wine')
 _bs = {t['poi']: t for t in d['stops']}
 body = ''.join('<h2>' + e(o['title']) + '</h2><p>' + e(o['note']) + '</p><ul class="fg">' + ''.join(_card(BY[pid], None, _bs[pid]['note'], '<p class="nt"><a href="' + e(_bs[pid]['url']) + '" rel="nofollow noopener">Official site and current hours</a></p>') for pid in o['stops'] if pid in BY) + '</ul>' for o in d['outings'])

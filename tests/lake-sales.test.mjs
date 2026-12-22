@@ -91,3 +91,18 @@ test('the lightweight guide matches the map and each mapped community links to i
   for(const key of ['lon0','lat0','kx','kz'])assert.equal(small.meta[key],map.meta[key]);
   for(const area of assignCommunities([],small))assert.ok(doc('community/'+area.slug+'.html').includes('homes-for-sale.html?community='+area.slug));
 });
+
+import {brokerPhoto} from '../docs/lake-sales.js';
+test('a brokerage lead photo needs the permitted office, its own page and the matching MLS number',()=>{
+  const photo={src:'https://cdn.listingphotos.sierrastatic.com/large/v1792785674/509/509_PW263702_01.jpg',
+    page:'https://www.geldermangroup.com/property-search/detail/509/PW263702/73-lakeshore-dr-lakeville-pa-18438/'};
+  const h={addr:'73 Lakeshore Dr, Lakeville, PA 18438',mls:'PW-263702',firm:'Iron Valley R E Innovate',by:'Agent Name',photo};
+  const lead=brokerPhoto(h);
+  assert.equal(lead.href,photo.page);
+  assert.equal(lead.credit,'Photo: Agent Name · Iron Valley Real Estate Innovate');
+  assert.equal(brokerPhoto({...h,firm:'Chant Hawley'}),null);
+  assert.equal(brokerPhoto({...h,mls:'PW-263703'}),null);
+  assert.equal(brokerPhoto({...h,photo:{...photo,src:'https://elsewhere.example/509_PW263702_01.jpg'}}),null);
+  assert.equal(brokerPhoto({...h,photo:{...photo,page:'https://www.geldermangroup.com/property-search/detail/509/PW263702/"><script>'}}),null);
+  assert.equal(brokerPhoto({...h,photo:undefined}),null);
+});

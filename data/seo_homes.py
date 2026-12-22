@@ -42,10 +42,10 @@ _hbody = _AGCSS + f'''<style>{TB}td:last-child{{white-space:nowrap}}td a,.hl a{{
 .hx b{{font-size:22px}}.hf{{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}}
 .hf label{{display:block;font-size:14.5px;color:var(--mut)}}.hf .w{{grid-column:1/-1}}.hf input:not([type=checkbox]),.hf textarea{{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:16px system-ui;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg,transparent);color:var(--ink)}}
 .hf .ck{{color:var(--ink);font-size:15.5px;display:flex;gap:9px;align-items:flex-start}}.hf .ck input{{margin-top:4px;flex:none;width:18px;height:18px}}.hf .hp{{position:absolute;left:-9999px}}.hf button{{border:0;cursor:pointer;font:inherit;font-weight:700}}#hfm.ok{{color:var(--acc)}}#hfm.er{{color:#e0705a}}</style>
-<link rel="stylesheet" href="/lake-sales.css?v=3">
+<link rel="stylesheet" href="/lake-sales.css?v=4">
 <h2>For sale near the lake</h2>
 <div id="lake-sale-guide"><a href="/?homes">Browse homes and land on the map</a></div>
-<script type="module" src="/lake-sales.js?v=3"></script>
+<script type="module" src="/lake-sales.js?v=4"></script>
 <p class="fine">Choose <b>View listing photos</b> to open the brokerage gallery or filter by <b>3D tours</b> to walk through a home. Optional area views are available in map details. Source: <a href="https://pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA NAIP 2024 via PASDA</a>. Verify parcel boundaries and availability with the listing agent.</p>
 <h2>Broader searches by ZIP code</h2>
 <p>These are the eight ZIP codes around the lake. Each link opens that ZIP code's current homes for sale on the listing site itself.</p>

@@ -27,6 +27,15 @@ export function saleMedia(h,index){
   }
   return media;
 }
+// Lead photo read each night from the listing brokerage's own page, shown only for
+// Iron Valley Real Estate Innovate, which agreed to it in writing (2026-12-22).
+export function brokerPhoto(h){
+  const p=h?.photo, code=String(h?.mls||'').replace('-','');
+  if(!p||!/^Iron Valley\b/i.test(h.firm||'')||!/^PW\d{4,8}$/.test(code))return null;
+  if(!new RegExp('^https://cdn\\.listingphotos\\.sierrastatic\\.com/[a-z]+/v\\d+/509/509_'+code+'_\\d+\\.jpg$').test(p.src))return null;
+  if(typeof p.page!=='string'||!p.page.startsWith('https://www.geldermangroup.com/property-search/detail/509/'+code+'/')||!/^[\w:/.?=&%-]+$/.test(p.page))return null;
+  return {src:p.src,href:p.page,alt:'Listing photo of '+h.addr,credit:'Photo: '+[h.by,'Iron Valley Real Estate Innovate'].filter(Boolean).join(' · ')};
+}
 // Match the map's even-odd fill, including holes and disconnected sections.
 // A label without an outline, or a pin in two outlines, is not a match.
 const areaSlug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -98,7 +107,11 @@ async function inventory(geometry){
   if(!res.ok)throw Error('Unavailable');
   const data=await res.json();
   if(!data.listings?.length || !(Date.now()-Date.parse(data.updated)<72*3600000))throw Error('Stale');
-  for(const h of data.listings)Object.assign(h,saleMedia(h,index));
+  for(const h of data.listings){
+    Object.assign(h,saleMedia(h,index));
+    const lead=brokerPhoto(h);
+    if(lead){h.photos=[lead,...(h.photos||[])];h.gallery=lead.href;}
+  }
   data.areas=shapes?assignCommunities(data.listings,shapes):null;
   if(data.areas?.length)cached={data,at:Date.now()};
   return data;
@@ -122,7 +135,10 @@ function aerial(h){
   return 'https://imagery.pasda.psu.edu/arcgis/rest/services/pasda/NAIP2024/MapServer/export?bbox='+bbox+'&bboxSR=4326&imageSR=3857&size=512,288&format=jpg&f=image';
 }
 const areaPhoto=h=>`<figure class="sale-area"><img loading="lazy" decoding="async" width="512" height="288" referrerpolicy="no-referrer" src="${esc(aerial(h))}" alt="Aerial view of the area around ${esc(h.t)}"><figcaption>Area view · USDA 2024</figcaption></figure>`;
-const still=p=>`<figure class="sale-area"><img src="${esc(p.src)}" loading="lazy" decoding="async" width="512" height="288" alt="${esc(p.alt)}"><figcaption>${esc(p.credit)}</figcaption></figure>`;
+const still=(p,linked)=>{
+  const img=`<img src="${esc(p.src)}" loading="lazy" decoding="async" width="512" height="288" alt="${esc(p.alt)}"${p.href?` onerror="this.closest('figure').remove()"`:''}>`;
+  return `<figure class="sale-area">${linked===true&&p.href?`<a href="${esc(p.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.alt)} (opens brokerage website)">${img}</a>`:img}<figcaption>${esc(p.credit)}</figcaption></figure>`;
+};
 const showcase=h=>'https://my.matterport.com/show/?m='+h.tour;
 const galleryButton=h=>h.gallery?`<a class="sale-gallery" href="${esc(h.gallery)}" target="_blank" rel="noopener noreferrer" aria-label="Listing photos for ${esc(h.addr)} (opens brokerage website)">View listing photos ↗</a>`:'';
 const tourFrame=h=>h.walkthrough&&!h.tour?`<a class="sale-tour-link" href="${esc(h.walkthrough)}" target="_blank" rel="noopener noreferrer">Open Zillow 3D Home tour ↗</a>`:`<div class="sale-tour"><iframe loading="lazy" title="3D walk-through of ${esc(h.t)}" allowfullscreen allow="fullscreen; xr-spatial-tracking" referrerpolicy="strict-origin-when-cross-origin" src="${showcase(h)}&amp;play=0"></iframe><a href="${showcase(h)}" target="_blank" rel="noopener">Open 3D tour in a new tab ↗</a></div>`;
@@ -133,7 +149,7 @@ function detail(h,agents){
   const agent=agents.find(a=>/^https:\/\//.test(a.url)&&norm(a.t)===norm(h.t)&&norm(a.town)===norm(h.town));
   return `<button class="sale-back" type="button">← Back to results</button>
   ${hasTour(h)?tourFrame(h):''}
-  ${h.photos?.length?h.photos.map(still).join(''):''}
+  ${h.photos?.length?h.photos.map(p=>still(p,true)).join(''):''}
   ${galleryButton(h)}
   <div class="sale-detail"><strong>${dollars(h.price)}</strong><h3>${esc(h.addr)}</h3>
   ${h.area?`<p>${profile(h.area)} · ${h.area.src==='broker'?`<a href="${esc(h.areaSource)}" target="_blank" rel="noopener">Broker link ↗</a>`:originLabel(h.area)}<br>Confirm HOA membership with the agent.</p>`:''}

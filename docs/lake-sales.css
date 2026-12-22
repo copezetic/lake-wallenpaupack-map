@@ -14,7 +14,8 @@
 .sale-row:hover,.sale-row:focus-visible{border-color:currentColor;box-shadow:0 3px 10px #142e3018}
 .sale-area{position:relative;display:block;margin:0;overflow:hidden;background:#b2bca7;aspect-ratio:16/9}
 .sale-area img{width:100%;height:100%;display:block;object-fit:cover}
-.sale-area figcaption{position:absolute;bottom:7px;left:8px;padding:3px 7px;background:#102c2be0;color:white;font:500 11px system-ui;border-radius:4px}
+.sale-area a{display:block;height:100%}
+.sale-area figcaption{position:absolute;bottom:7px;left:8px;max-width:calc(100% - 16px);box-sizing:border-box;pointer-events:none;padding:3px 7px;background:#102c2be0;color:white;font:500 11px system-ui;border-radius:4px}
 .sale-desc{display:block;padding:14px;overflow-wrap:anywhere}
 .sale-desc b,.sale-desc b~span{display:block;margin-top:4px}
 .sale-desc b{font:600 19px/1.25 var(--serif,Georgia,serif)}

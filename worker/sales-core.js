@@ -68,3 +68,37 @@ export async function collect(key,reserve,send=fetch) {
   if(!listings.length)throw Error('No sale listings');
   return listings;
 }
+
+// Lead photos, only for a brokerage that has agreed to it in writing: Iron Valley
+// Real Estate Innovate (Rachel Thompson for Bridget Gelderman, 2026-12-22). The photo
+// is read from the brokerage's own public listing page, which must itself name that
+// office as the listing office. Any doubt means no photo. A listing that leaves the
+// feed takes its photo with it, so nothing is kept by hand.
+// The feed names some of its offices differently, so the brokerage's own page decides.
+const photoFirm=/^Iron Valley\b/i;
+const photoMls=/^PW-\d{4,8}$/;
+const photoRoot='https://www.geldermangroup.com/property-search/detail/509/';
+export function leadPhoto(html,mls){
+  if(typeof html!=='string'||!photoMls.test(mls))return null;
+  const code=mls.replace('-','');
+  const meta=name=>(html.match(new RegExp('<meta[^>]+property="og:'+name+'"[^>]+content="([^"]+)"'))||[])[1]||'';
+  const src=meta('image'), page=meta('url');
+  if(!/courtesy of Iron Valley R ?E Innovate\b/i.test(html))return null;
+  if(!new RegExp('^https://cdn\\.listingphotos\\.sierrastatic\\.com/[a-z]+/v\\d+/509/509_'+code+'_\\d+\\.jpg$').test(src))return null;
+  if(!page.startsWith(photoRoot+code+'/')||!/^[\w:/.?=&%-]+$/.test(page)||page.length>300)return null;
+  return {src,page};
+}
+export async function addPhotos(listings,send=fetch,wait=1500){
+  let found=0;
+  for(const h of listings.filter(h=>photoFirm.test(h.firm||'')&&photoMls.test(h.mls||'')).slice(0,80)){
+    delete h.photo;
+    try{
+      const res=await send(photoRoot+h.mls.replace('-','')+'/',{headers:{'User-Agent':'listing-photo-reader/1.0',Accept:'text/html'},
+        signal:AbortSignal.timeout(20000)});
+      const photo=res.ok?leadPhoto(await res.text(),h.mls):null;
+      if(photo){h.photo=photo;found++;}
+    }catch{}
+    if(wait)await new Promise(done=>setTimeout(done,wait));
+  }
+  return found;
+}

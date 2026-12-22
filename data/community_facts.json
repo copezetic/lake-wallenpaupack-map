@@ -92,6 +92,12 @@
     "value": "A corporation whose members hold shares for their lots",
     "source": "Lakeland Colony",
     "url": "https://lakelandcolony.org/for-realtors%2Fbuyers"
+   },
+   {
+    "label": "Lakeland North",
+    "value": "County records also list a Lakeland North Association within the Lakeland subdivision",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/33048"
    }
   ],
   "notesChecked": "2026-12-22"
@@ -834,6 +840,12 @@
     "value": "About a mile of improved road with three entrances off Lakeshore Drive",
     "source": "Rockledge Community Association",
     "url": "https://www.rock1and2.com/info.php?pnum=2"
+   },
+   {
+    "label": "Section 3",
+    "value": "County records list a separate Rockledge Section 3 Community association within the Rockledge subdivision",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/35987"
    }
   ],
   "notesChecked": "2026-12-22"
@@ -868,6 +880,12 @@
     "value": "Paupack Township, Wayne County",
     "source": "Wayne County tax records",
     "url": "https://taxservices.waynecountypa.gov/Parcel/Name/WOODLYN"
+   },
+   {
+    "label": "County name",
+    "value": "The county parcel map lists 238 parcels here as the Paupack Point subdivision, with a Paupack Point Water Association",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
    }
   ],
   "notesChecked": "2026-12-22"
@@ -885,6 +903,18 @@
     "value": "Paupack Township, Wayne County",
     "source": "Wayne County tax records",
     "url": "https://taxservices.waynecountypa.gov/Parcel/33358"
+   },
+   {
+    "label": "Size",
+    "value": "234 parcels across the county's Briar Hill, Briar Hill North, Briar Hill South East and Briar Hill Summit subdivisions",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
+   },
+   {
+    "label": "Water",
+    "value": "Briar Hill Water Co.",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
    }
   ],
   "notesChecked": "2026-12-22"
@@ -902,6 +932,300 @@
     "value": "Paupack Township, Wayne County",
     "source": "Wayne County tax records",
     "url": "https://taxservices.waynecountypa.gov/Parcel/32777"
+   },
+   {
+    "label": "County name",
+    "value": "The county parcel map lists the surrounding 174 parcels as the Lyons Creek Development subdivision",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Woodland Hills": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Woodland Hills Association, Lakeville",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/57582"
+   },
+   {
+    "label": "Township",
+    "value": "Paupack Township, Wayne County",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/57582"
+   },
+   {
+    "label": "Size",
+    "value": "225 parcels in the county's Woodland Hills subdivision",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Sandy Shore": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Sandy Shore Property Owners Association",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/Name/SANDY%20SHORE"
+   },
+   {
+    "label": "Water",
+    "value": "Sandy Shore Water Co.",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/Name/SANDY%20SHORE"
+   },
+   {
+    "label": "Township",
+    "value": "Paupack Township, Wayne County",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
+   },
+   {
+    "label": "Size",
+    "value": "263 parcels listed by the county as the Sandy Shore Pine Hill Area",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Pine Beach": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Listed by the county as South Pine Beach Comm Assn Inc",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
+   },
+   {
+    "label": "Township",
+    "value": "Paupack Township, Wayne County",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
+   },
+   {
+    "label": "Size",
+    "value": "109 parcels in the county's Pine Beach subdivision",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Parkside": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Parkside Community Association",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/Name/PARKSIDE"
+   },
+   {
+    "label": "Township",
+    "value": "Paupack and Salem townships, Wayne County",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
+   },
+   {
+    "label": "Size",
+    "value": "52 parcels in the county's Parkside subdivision",
+    "source": "Wayne County parcel map",
+    "url": "https://experience.arcgis.com/experience/ecb23aace6b84ca2ae5e61f1bc55fcdd"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Hemlock Point": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Hemlock Point Community Association",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Lake access",
+    "value": "The association owns lake access areas on the shore",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Township",
+    "value": "Palmyra Township, Pike County",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Lots",
+    "value": "93 lots, 68 developed in 2010",
+    "source": "Pike County lot inventory (2010)",
+    "url": "https://cms7files.revize.com/pikecountypa/Document%20Center/Living%20%26%20Working/Residential%20Subdivision%20Analysis%20%26%20Mapping/Subdivision%20County.pdf#page=1"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Penn Wood": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Penn Wood Association",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Township",
+    "value": "Palmyra Township, Pike County",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Lots",
+    "value": "106 lots, 95 developed in 2010",
+    "source": "Pike County lot inventory (2010)",
+    "url": "https://cms7files.revize.com/pikecountypa/Document%20Center/Living%20%26%20Working/Residential%20Subdivision%20Analysis%20%26%20Mapping/Subdivision%20County.pdf#page=1"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Paupack Gardens": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Paupack Gardens Association",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Common land",
+    "value": "Association lots by the lake and a play area",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Township",
+    "value": "Palmyra Township, Pike County",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Lots",
+    "value": "46 lots, all developed in 2010",
+    "source": "Pike County lot inventory (2010)",
+    "url": "https://cms7files.revize.com/pikecountypa/Document%20Center/Living%20%26%20Working/Residential%20Subdivision%20Analysis%20%26%20Mapping/Subdivision%20County.pdf#page=1"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Big Woods One": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Big Woods I P.O.A., Inc.",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Docks",
+    "value": "The association owns three dock lots on the shore",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Township",
+    "value": "Palmyra Township, Pike County",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Lake Harbor": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Listed by the county as Lake Harbor Community (Lake Harbor Assn)",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Township",
+    "value": "Palmyra Township, Pike County",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Circle Green": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Circle Green Association",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Common land",
+    "value": "About 45 acres of association land on Forest Circle, with a pool building; the county also lists a Circle Green Condominium",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Township",
+    "value": "Palmyra Township, Pike County",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Sunset Village": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Sunset Village Association",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Roads",
+    "value": "The association owns the community roads",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Township",
+    "value": "Palmyra Township, Pike County",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Simons Point": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Listed by the county as Simons Point Cove Dock Assoc",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Water",
+    "value": "Simons Point Water System",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
+   },
+   {
+    "label": "Township",
+    "value": "Palmyra Township, Pike County",
+    "source": "Pike County parcel records",
+    "url": "https://gis.pikepa.org/arcgis/rest/services/PikeCo_Parcels/MapServer/0"
    }
   ],
   "notesChecked": "2026-12-22"

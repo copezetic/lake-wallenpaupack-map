@@ -211,9 +211,9 @@
   {
    "n": "Briar Hill",
    "k": "community",
-   "lat": 41.417942,
-   "lon": -75.26306,
-   "src": "where the road of that name meets the lake (OpenStreetMap), matched to the Wayne County association record"
+   "lat": 41.416543,
+   "lon": -75.255825,
+   "src": "middle of the shoreline touched by the Briar Hill subdivisions on the Wayne County parcel map"
   },
   {
    "n": "Sunny Point",
@@ -221,6 +221,90 @@
    "lat": 41.440524,
    "lon": -75.21365,
    "src": "where the road of that name meets the lake (OpenStreetMap), matched to the Wayne County association record"
+  },
+  {
+   "n": "Woodland Hills",
+   "k": "community",
+   "lat": 41.421907,
+   "lon": -75.248408,
+   "src": "shoreline touched by this subdivision on the Wayne County parcel map"
+  },
+  {
+   "n": "Sandy Shore",
+   "k": "community",
+   "lat": 41.424412,
+   "lon": -75.239363,
+   "src": "shoreline touched by this subdivision on the Wayne County parcel map"
+  },
+  {
+   "n": "Pine Beach",
+   "k": "community",
+   "lat": 41.45651,
+   "lon": -75.20091,
+   "src": "shoreline touched by this subdivision on the Wayne County parcel map"
+  },
+  {
+   "n": "Parkside",
+   "k": "community",
+   "lat": 41.370823,
+   "lon": -75.295496,
+   "src": "shoreline touched by this subdivision on the Wayne County parcel map"
+  },
+  {
+   "n": "Hemlock Point",
+   "k": "community",
+   "lat": 41.367137,
+   "lon": -75.272736,
+   "src": "association-owned shore parcel in Pike County parcel records"
+  },
+  {
+   "n": "Penn Wood",
+   "k": "community",
+   "lat": 41.370732,
+   "lon": -75.262565,
+   "src": "association-owned shore parcel in Pike County parcel records"
+  },
+  {
+   "n": "Paupack Gardens",
+   "k": "community",
+   "lat": 41.411971,
+   "lon": -75.234709,
+   "src": "association-owned shore parcel in Pike County parcel records"
+  },
+  {
+   "n": "Big Woods One",
+   "k": "community",
+   "lat": 41.366101,
+   "lon": -75.276679,
+   "src": "association-owned shore parcel in Pike County parcel records"
+  },
+  {
+   "n": "Lake Harbor",
+   "k": "community",
+   "lat": 41.371779,
+   "lon": -75.256215,
+   "src": "association-owned shore parcel in Pike County parcel records"
+  },
+  {
+   "n": "Circle Green",
+   "k": "community",
+   "lat": 41.395041,
+   "lon": -75.245401,
+   "src": "association-owned shore parcel in Pike County parcel records"
+  },
+  {
+   "n": "Sunset Village",
+   "k": "community",
+   "lat": 41.406246,
+   "lon": -75.241683,
+   "src": "association-owned shore parcel in Pike County parcel records"
+  },
+  {
+   "n": "Simons Point",
+   "k": "community",
+   "lat": 41.418681,
+   "lon": -75.216378,
+   "src": "association-owned shore parcel in Pike County parcel records"
   }
  ]
 }

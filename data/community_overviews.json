@@ -505,10 +505,46 @@
       ]
     },
     "Briar Hill": {
-      "lead": "Briar Hill is on the Wayne County side of the lake in Paupack Township, about a third of a mile along the shore from Paradise Point. Briar Hill Drive and Briar Hill Road lead down toward the water."
+      "lead": "Briar Hill is on the Wayne County side of the lake in Paupack Township, between Paradise Point and Woodland Hills. Briar Hill Drive and Briar Hill Road lead down toward the water."
     },
     "Sunny Point": {
       "lead": "Sunny Point is on the Wayne County side of the lake in Paupack Township, about half a mile from Cove Point Club. Sunny Point Road leads down toward the water."
+    },
+    "Woodland Hills": {
+      "lead": "Woodland Hills is on the Wayne County side of the lake in Paupack Township, about 0.5 miles in a straight line from Paradise Point. The marker sits where the community's land meets the shore in county parcel records."
+    },
+    "Sandy Shore": {
+      "lead": "Sandy Shore is on the Wayne County side of the lake in Paupack Township, about 0.8 miles in a straight line from Boulder Point. The marker sits where the community's land meets the shore in county parcel records."
+    },
+    "Pine Beach": {
+      "lead": "Pine Beach is on the Wayne County side of the lake in Paupack Township, about 0.4 miles in a straight line from Woodlyn Shores. The marker sits where the community's land meets the shore in county parcel records."
+    },
+    "Parkside": {
+      "lead": "Parkside is on the Wayne County side of the lake in Paupack and Salem townships, about 0.6 miles in a straight line from Big Woods Two. The marker sits where the community's land meets the shore in county parcel records."
+    },
+    "Hemlock Point": {
+      "lead": "Hemlock Point is on the Pike County side of the lake in Palmyra Township, next to Lake View Acres. The marker sits where the community's land meets the shore in county parcel records."
+    },
+    "Penn Wood": {
+      "lead": "Penn Wood is on the Pike County side of the lake in Palmyra Township, about 0.5 miles in a straight line from Lake View Acres. The marker sits where the community's land meets the shore in county parcel records."
+    },
+    "Paupack Gardens": {
+      "lead": "Paupack Gardens is on the Pike County side of the lake in Palmyra Township, about 0.2 miles in a straight line from Nemanie Village. The marker sits where the community's land meets the shore in county parcel records."
+    },
+    "Big Woods One": {
+      "lead": "Big Woods One is on the Pike County side of the lake in Palmyra Township, about 0.3 miles in a straight line from Lake View Acres. The marker sits where the community's land meets the shore in county parcel records."
+    },
+    "Lake Harbor": {
+      "lead": "Lake Harbor is on the Pike County side of the lake in Palmyra Township, about 0.4 miles in a straight line from Deer Haven. The marker sits where the community's land meets the shore in county parcel records."
+    },
+    "Circle Green": {
+      "lead": "Circle Green is on the Pike County side of the lake in Palmyra Township, about 0.7 miles in a straight line from Millbrook Cove. The marker sits where the community's land meets the shore in county parcel records."
+    },
+    "Sunset Village": {
+      "lead": "Sunset Village is on the Pike County side of the lake in Palmyra Township, about 0.7 miles in a straight line from Nemanie Village. The marker sits where the community's land meets the shore in county parcel records."
+    },
+    "Simons Point": {
+      "lead": "Simons Point is on the Pike County side of the lake in Palmyra Township, about 0.5 miles in a straight line from Colony Cove. The marker sits where the community's land meets the shore in county parcel records."
     }
   }
 }

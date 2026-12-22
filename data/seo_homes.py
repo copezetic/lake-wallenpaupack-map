@@ -42,11 +42,11 @@ _hbody = _AGCSS + f'''<style>{TB}td:last-child{{white-space:nowrap}}td a,.hl a{{
 .hx b{{font-size:22px}}.hf{{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}}
 .hf label{{display:block;font-size:14.5px;color:var(--mut)}}.hf .w{{grid-column:1/-1}}.hf input:not([type=checkbox]),.hf textarea{{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:16px system-ui;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg,transparent);color:var(--ink)}}
 .hf .ck{{color:var(--ink);font-size:15.5px;display:flex;gap:9px;align-items:flex-start}}.hf .ck input{{margin-top:4px;flex:none;width:18px;height:18px}}.hf .hp{{position:absolute;left:-9999px}}.hf button{{border:0;cursor:pointer;font:inherit;font-weight:700}}#hfm.ok{{color:var(--acc)}}#hfm.er{{color:#e0705a}}</style>
-<link rel="stylesheet" href="/lake-sales.css?v=2">
+<link rel="stylesheet" href="/lake-sales.css?v=3">
 <h2>For sale near the lake</h2>
 <div id="lake-sale-guide"><a href="/?homes">Browse homes and land on the map</a></div>
-<script type="module" src="/lake-sales.js?v=2"></script>
-<p class="fine">Listing photos open on the brokerage’s website. Select 3D tours to look inside participating homes. Aerial views show the area around each listing pin. Source: <a href="https://pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA NAIP 2024 via PASDA</a>. Verify parcel boundaries and availability with the listing agent.</p>
+<script type="module" src="/lake-sales.js?v=3"></script>
+<p class="fine">Choose <b>View listing photos</b> to open the brokerage gallery or filter by <b>3D tours</b> to walk through a home. Optional area views are available in map details. Source: <a href="https://pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA NAIP 2024 via PASDA</a>. Verify parcel boundaries and availability with the listing agent.</p>
 <h2>Broader searches by ZIP code</h2>
 <p>These are the eight ZIP codes around the lake. Each link opens that ZIP code's current homes for sale on the listing site itself.</p>
 <div class="tw"><table><thead><tr><th>ZIP code</th><th>Homes for sale, {MN}</th><th>Median asking price</th><th>See them on</th></tr></thead>{_zt}</table></div>
@@ -55,6 +55,7 @@ _hbody = _AGCSS + f'''<style>{TB}td:last-child{{white-space:nowrap}}td a,.hl a{{
 {('<ul class="hl">' + ''.join(_hli(l) for l in sorted(_HL, key=lambda l: l["t"])) + '</ul><p class="fine">Each home here was sent in by its listing agent or brokerage, named on the card. Details are theirs: confirm everything with them. In alphabetical order.</p>') if _HL
   else '<div class="agi" id="hnone"><b>None yet.</b> This is where homes appear when the agent selling them sends them in. Agents: it is free, and the details are just below.</div>'}
 <h2 id="agents-add">Agents: add a home</h2>
+<p><b>Already listed?</b> <a href="mailto:info@wallymap.com?subject=WallyMap%20listing%20photo">Send a cover photo</a> with the address, MLS number and photographer credit. Please confirm we can show it on WallyMap while your listing is active.</p>
 <p>If you are the listing agent, or you are sending it for the listing brokerage, add your home here. Each one is checked against your own listing page before it appears, usually within a day. Homes need to be in one of the eight ZIP codes around the lake listed above: {', '.join(sorted(z['zip'] for z in MK['zips']))}.</p>
 <div class="st hx"><div><b>Free</b><span>A card on this page: address, price, your line or two, open houses, and your name, brokerage and phone. Up for 60 days.</span></div>
 <div><b>Lit up on the map</b><span>The house itself glows on the 3D map with a For sale flag, so buyers see which cove it sits in and what is nearby. ${_LIT['price']} for each home {e(_LIT['per'])}, or included in the agent package. Marked Sponsored.</span></div></div>
@@ -98,4 +99,4 @@ if(r.ok){{f.reset();m.innerHTML='Thank you. We will check it against your listin
 catch(e){{m.textContent='Could not reach the service. Please email info@wallymap.com instead.';m.className='er';}}bt.disabled=false;}});}})()</script>
 <h2>Compare where a home sits</h2>
 <p><a href="/guide/communities.html">Every lake community, on the map →</a><br><a href="/guide/real-estate.html#agents">Real estate agents around the lake →</a><br><a href="/guide/real-estate.html">Asking prices and days on market, month by month →</a></p>'''
-guide('homes-for-sale', 'Homes for sale around Lake Wallenpaupack', f'Explore homes and land within five miles of Lake Wallenpaupack. Filter by asking price, bedrooms and distance to the shoreline.', _hbody, mapq='?homes', mapw='See these homes on the map')
+guide('homes-for-sale', 'Homes for sale around Lake Wallenpaupack', f'Explore homes and land within five miles of Lake Wallenpaupack. Filter by community, asking price, bedrooms and distance to the shoreline.', _hbody, mapq='?homes', mapw='See these homes on the map')

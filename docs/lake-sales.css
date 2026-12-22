@@ -68,3 +68,26 @@
 @media(max-width:760px){#panel .sale-filters .sale-search{grid-column:span 2}}
 .sale-card .sale-tour{padding:10px 10px 0}
 .sale-card .sale-tour a{margin-left:5px}
+
+/* Keep community browsing visible even when the phone's filters are folded. */
+.lake-sales .sale-location{padding:12px 14px 4px;border-radius:14px;background:color-mix(in srgb,var(--acc,#276155) 8%,transparent);margin-bottom:6px}
+.sale-location label{display:block;font:650 13px/1.4 system-ui}
+.sale-location select{display:block;width:100%;min-width:0;box-sizing:border-box;padding:9px 7px;margin-top:4px;font:500 16px system-ui;color:inherit;background:var(--paper-sale);border:1px solid var(--line-sale);border-radius:8px}
+.lake-sales .sale-compare{margin:0;padding:0;border:0;background:none}
+.lake-sales .sale-compare summary{padding:11px 0;cursor:pointer;font:650 14px/1.4 system-ui;letter-spacing:normal;text-transform:none}
+.sale-compare p,.sale-location [data-area-info]:not(:empty){font:14px/1.45 system-ui;margin:0 0 10px}
+.sale-stats{margin-bottom:10px;font:600 13px/1.35 system-ui;font-variant-numeric:tabular-nums}
+.sale-stats>div,.lake-sales .sale-stats button{display:grid;grid-template-columns:minmax(0,1fr) 52px 42px;align-items:center;text-align:right;padding:5px 6px}
+.sale-stats span:first-child{text-align:left;overflow-wrap:anywhere}
+.lake-sales .sale-stats button{appearance:none;width:100%;min-height:42px;background:none;color:inherit;border:none;border-top:1px solid var(--line-sale);border-radius:0;cursor:pointer;font:inherit;font-size:14px;margin:0}
+.sale-stats button span:first-child{text-decoration:underline;text-underline-offset:3px}
+.lake-sales .sale-stats button:hover,.lake-sales .sale-stats button:focus-visible{background:color-mix(in srgb,currentColor 9%,transparent)}
+.sale-desc .sale-neighborhood{font:600 13px/1.4 system-ui;color:var(--acc,#276155)}
+#panel .sale-location{padding:8px 9px 0}
+#panel .sale-location select{padding-inline:3px}
+@media(min-width:851px){#lake-sale-guide .sale-location:not(:has(details[open])){display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:end;padding-bottom:12px}#lake-sale-guide [data-area-info]:not(:empty){grid-column:1/-1;margin:8px 0 0}}
+.sale-map-card{padding-bottom:10px;border-bottom:1px solid var(--line-sale)}
+#panel .sale-map-card .sale-row{border:0}
+#panel .sale-map-card .sale-gallery{margin:0;min-height:38px}
+.lake-sales .sale-tour-link{display:block;padding:15px;font:650 15px system-ui;color:var(--acc,#276155);background:color-mix(in srgb,currentColor 8%,transparent)}
+.sale-card:not(:has(.sale-tour,.sale-area,.sale-tour-link)){border-top:3px solid color-mix(in srgb,var(--acc,#276155) 55%,transparent)}

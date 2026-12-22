@@ -553,17 +553,17 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
         openSheet('Lake Wallenpaupack','Homes & land for sale',
           `<div class="tabs" data-market>${views.map(([id,name])=>`<button data-view="${id}" aria-pressed="${mode===id}">${name}</button>`).join('')}</div>
           <div id="saleBrowser" aria-label="Lake listings">Loading listings…</div>
-          <div class="acts"><a class="btn" href="/guide/homes-for-sale.html">Browse with aerial views</a><a class="btn" href="/guide/real-estate.html#agents">Find an agent</a></div>
+          <div class="acts"><a class="btn" data-sale-guide href="/guide/homes-for-sale.html">Browse photos &amp; tours</a><a class="btn" href="/guide/real-estate.html#agents">Find an agent</a></div>
           <details class="market-stats"><summary>County and ZIP trends · ${mon}</summary>${marketSummary()}</details>`,['Homes for sale','homes-for-sale']);
         const root=panel.querySelector('#saleBrowser');
         panel.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>marketSheet(b.dataset.view));
         if(!document.querySelector('#saleStyle')){
-          const css=document.createElement('link');css.rel='stylesheet';css.id='saleStyle';css.href='/lake-sales.css?v=2';document.head.append(css);
+          const css=document.createElement('link');css.rel='stylesheet';css.id='saleStyle';css.href='/lake-sales.css?v=3';document.head.append(css);
         }
         const requested=active===-2?Q.get('sale'):null;
-        import('./lake-sales.js?v=2').then(({mount,salePins})=>{
+        import('./lake-sales.js?v=3').then(({mount,salePins})=>{
           if(root.isConnected && panel.classList.contains('open'))
-            return mount(root,{panel,agents:homes,requested,share,pins:salePins(c)});
+            return mount(root,{panel,agents:homes,requested,community:active===-2?Q.get("community"):null,geometry:c.D,share,pins:salePins(c)});
         }).catch(()=>{root.textContent='Unable to load listings. Open the guide below or try again.';});
         return;
       }

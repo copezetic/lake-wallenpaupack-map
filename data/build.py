@@ -500,3 +500,6 @@ json.dump(out, open(dst, 'w'), separators=(',', ':'))
 import dempack; dempack.write(dem_u16, site)
 print('wrote', os.path.getsize(dst) // 1024, 'KB | roads', len(roads), 'water', len(water), 'features', len(features), 'piers', len(piers),
       'lakes', len(lakes), 'towns', len(towns), 'pois', len(pois), 'buildings', nb)
+
+import sale_communities
+sale_communities.write(out, site)

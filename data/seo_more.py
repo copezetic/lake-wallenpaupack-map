@@ -85,6 +85,7 @@ for t in COMS_:
     source = full['source']['url'] if full else _CFX.get(n, {}).get('web') or _galleries.get(n, [{}])[0].get('page') or _logos.get(n, {}).get('page')
     site_label = 'Owner fees' if n == 'The Escape' else 'Community website'
     site_link = f'<a class="btn ghost" href="{e(source)}" rel="nofollow noopener">{site_label}</a>' if source else ''
+    sale_link = f'<a class="btn ghost" href="/guide/homes-for-sale.html?community={slug}">Homes &amp; land for sale</a>' if t.get('a') else ''
     detail = (f'<h2>For property owners and guests</h2><div class="cx">{e(full["access"])}</div>' if full else _cfacts(n))
     if full: detail += _full(t, full)
     src = '/img/communities/' + slug
@@ -96,7 +97,7 @@ for t in COMS_:
 <div><a class="community-back" href="/guide/communities.html">← All communities</a>
 <h1>{e(n)}</h1><p class="community-loc">{e(lake)} · {e(ref)}</p>
 {f'<p>{e(lead)}</p>' if lead else ''}
-<div class="community-actions"><a class="btn" href="/?c={slug}">Show on 3D map</a>{site_link}</div></div>
+<div class="community-actions"><a class="btn" href="/?c={slug}">Show on 3D map</a>{sale_link}{site_link}</div></div>
 {photo}</div>
 {overview}
 <p class="community-access">Community beaches and docks may be private. <a href="#public-access">Find public lake access ↓</a></p>

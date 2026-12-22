@@ -51,3 +51,43 @@ test('brokerage gallery destinations match their MLS numbers',()=>{
     if(m.tour)assert.equal(result.tour,m.tour);
   }
 });
+
+import {assignCommunities,breakdown} from '../docs/lake-sales.js';
+const square=(x,z,w)=>[[x,z],[x+w,z],[x+w,z+w],[x,z+w]];
+const shapeData={
+  meta:{lon0:0,lat0:0,kx:2,kz:2},
+  towns:[{n:'Lake Club',a:[square(0,0,10),square(2,2,2)],src:'census'},
+    {n:'Lake Club',a:[square(20,20,5)],src:'census'},
+    {n:'Other',a:[square(8,8,5)],src:'streets'},{n:'Only a marker',x:40,z:40}]};
+const pin=(x,z,base=a)=>({...base,lon:x/2,lat:-z/2});
+test('community filters include detached sections and skip holes, conflicts and markers',()=>{
+  const items=[pin(1,1),pin(3,3),pin(9,9),pin(21,21,b),pin(40,40),pin(11,11),{...a}];
+  const areas=assignCommunities(items,shapeData);
+  assert.deepEqual(areas.map(a=>a.name),['Lake Club','Other']);
+  assert.deepEqual(filtered(items,{community:'lake-club'}),[items[0],items[3]]);
+  assert.deepEqual(filtered(items,{community:'lake-club',kind:'homes',beds:3}),[items[0]]);
+  assert.deepEqual(filtered(items,{community:'unmatched'}),[items[1],items[2],items[4],items[6]]);
+  assert.deepEqual(filtered(items,{community:'missing'}),[]);
+  assert.deepEqual(breakdown(items,areas).map(r=>[r.homes,r.land]),[[1,1],[1,0],[4,0]]);
+  assert.equal(filtered(items,{q:'LAKE CLUB'}).length,2);
+});
+test('broker-provided locations and walkthroughs stay with the exact listing',()=>{
+  const h={...pin(40,40),id:'one'};
+  const idx={AB12:{id:'one',areaName:'Blue Lake',gallery:'https://www.chantre.com/sales/detail/1/test',zillowTour:'12345678-abcd-1234-abcd-0123456789ab'}};
+  Object.assign(h,saleMedia(h,idx));
+  const conflict={...h,...pin(1,1)};
+  const areas=assignCommunities([h,conflict],shapeData);
+  assert.equal(h.area.slug,'blue-lake');
+  assert.equal(conflict.area,null);
+  assert.equal(breakdown([h,conflict],areas).find(r=>r.slug==='blue-lake').homes,1);
+  assert.deepEqual(filtered([a,h],{media:'tour'}),[h]);
+  assert.deepEqual(filtered([a,h],{order:'photos'}),[h,a]);
+  assert.deepEqual(saleMedia({...h,id:'different'},idx),{});
+});
+test('the lightweight guide matches the map and each mapped community links to its own listings',()=>{
+  const doc=file=>readFileSync(new URL('../docs/'+file,import.meta.url),'utf8');
+  const map=JSON.parse(doc('lake-data.json')), small=JSON.parse(doc('sale-communities.json'));
+  assert.deepEqual(small.towns,map.towns.filter(t=>t.a?.length).map(({n,a,src})=>({n,a,src})));
+  for(const key of ['lon0','lat0','kx','kz'])assert.equal(small.meta[key],map.meta[key]);
+  for(const area of assignCommunities([],small))assert.ok(doc('community/'+area.slug+'.html').includes('homes-for-sale.html?community='+area.slug));
+});

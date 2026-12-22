@@ -378,7 +378,7 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=12';
 import { initFishing } from './fishing.js?v=1';
 import { initAreas } from './areas.js?v=1';
-import { initExtras, openNow } from './extras.js?v=45';
+import { initExtras, openNow } from './extras.js?v=46';
 import { initVisitor } from './visitor.js?v=20';
 import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=6';
 import { initImmersive } from './immersive.js?v=4';
@@ -1188,6 +1188,7 @@ function isolate(t, fly = true, query = ''){
   openSheet('Community', t.n, `<a class="community-link" href="/community/${slug}.html">
     <img src="/img/communities/${slug}-sm.jpg" alt="" width="352" height="198">View community guide →</a>
     <p class="fine">Area photo · ${communityCredit}</p>
+    ${t.a?.length?`<div class="acts"><a class="btn pri" href="/?homes&amp;community=${slug}">Homes &amp; land for sale</a></div>`:''}
     <button class="wide" id="allComs">← Back to communities</button>
     <p>${note} Amenities may be private. <a href="/guide/public-access.html">Public lake access</a></p>
     ${here.length ? `<div class="sec">Nearby places</div><div class="plist">${here.map(p => `<button data-poi="${p.id}">${esc(p.name)}<small>${esc(p.kind || '')}</small></button>`).join('')}</div>` : ''}

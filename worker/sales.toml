@@ -1,0 +1,21 @@
+name = "wallymap-sales"
+main = "sales-worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[triggers]
+crons = []
+
+[[durable_objects.bindings]]
+name = "INVENTORY"
+class_name = "LakeSales"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LakeSales"]
+
+[[ratelimits]]
+name = "READ_LIMIT"
+namespace_id = "721353"
+simple = { limit = 30, period = 60 }

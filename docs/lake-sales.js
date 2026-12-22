@@ -27,11 +27,14 @@ export function saleMedia(h,index){
   }
   return media;
 }
-// Lead photo read each night from the listing brokerage's own page, shown only for
-// Iron Valley Real Estate Innovate, which agreed to it in writing (2026-12-22).
-export function brokerPhoto(h){
-  const p=h?.photo, code=String(h?.mls||'').replace('-','');
-  if(!p||!/^Iron Valley\b/i.test(h.firm||'')||!/^PW\d{4,8}$/.test(code))return null;
+// Lead photos for Iron Valley Real Estate Innovate listings, which the brokerage agreed
+// to in writing (2026-12-22). A scheduled job reads each main photo from the brokerage's
+// own listing page into sale-photos.json; nothing is edited by hand. A photo shows only
+// while its listing is in the live feed, and not at all if the file has gone stale.
+export function brokerPhoto(h,index){
+  const code=String(h?.mls||'').replace('-',''), p=index?.photos?.[h?.mls];
+  if(!p||!(Date.now()-Date.parse(index.updated)<10*86400000))return null;
+  if(!/^Iron Valley\b/i.test(h.firm||'')||!/^PW\d{4,8}$/.test(code))return null;
   if(!new RegExp('^https://cdn\\.listingphotos\\.sierrastatic\\.com/[a-z]+/v\\d+/509/509_'+code+'_\\d+\\.jpg$').test(p.src))return null;
   if(typeof p.page!=='string'||!p.page.startsWith('https://www.geldermangroup.com/property-search/detail/509/'+code+'/')||!/^[\w:/.?=&%-]+$/.test(p.page))return null;
   return {src:p.src,href:p.page,alt:'Listing photo of '+h.addr,credit:'Photo: '+[h.by,'Iron Valley Real Estate Innovate'].filter(Boolean).join(' · ')};
@@ -99,17 +102,18 @@ const communityParam=slug=>slug?'&community='+encodeURIComponent(slug):'';
 let cached;
 async function inventory(geometry){
   if(cached && Date.now()-cached.at<300000)return cached.data;
-  const [shapes,res,index]=await Promise.all([
+  const [shapes,res,index,leads]=await Promise.all([
     geometry||fetch('/sale-communities.json',{signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch(endpoint,{signal:AbortSignal.timeout(12000)}),
-    fetch('/sale-media.json',{cache:'no-cache',signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():{}).catch(()=>({}))
+    fetch('/sale-media.json',{cache:'no-cache',signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():{}).catch(()=>({})),
+    fetch('/sale-photos.json',{cache:'no-cache',signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():null).catch(()=>null)
   ]);
   if(!res.ok)throw Error('Unavailable');
   const data=await res.json();
   if(!data.listings?.length || !(Date.now()-Date.parse(data.updated)<72*3600000))throw Error('Stale');
   for(const h of data.listings){
     Object.assign(h,saleMedia(h,index));
-    const lead=brokerPhoto(h);
+    const lead=brokerPhoto(h,leads);
     if(lead){h.photos=[lead,...(h.photos||[])];h.gallery=lead.href;}
   }
   data.areas=shapes?assignCommunities(data.listings,shapes):null;

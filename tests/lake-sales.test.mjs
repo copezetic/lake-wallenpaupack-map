@@ -93,16 +93,27 @@ test('the lightweight guide matches the map and each mapped community links to i
 });
 
 import {brokerPhoto} from '../docs/lake-sales.js';
-test('a brokerage lead photo needs the permitted office, its own page and the matching MLS number',()=>{
+test('a brokerage lead photo needs the permitted office, its own page, the matching MLS number and a fresh file',()=>{
   const photo={src:'https://cdn.listingphotos.sierrastatic.com/large/v1792785674/509/509_PW263702_01.jpg',
     page:'https://www.geldermangroup.com/property-search/detail/509/PW263702/73-lakeshore-dr-lakeville-pa-18438/'};
-  const h={addr:'73 Lakeshore Dr, Lakeville, PA 18438',mls:'PW-263702',firm:'Iron Valley R E Innovate',by:'Agent Name',photo};
-  const lead=brokerPhoto(h);
+  const h={addr:'73 Lakeshore Dr, Lakeville, PA 18438',mls:'PW-263702',firm:'Iron Valley R E Innovate',by:'Agent Name'};
+  const index=p=>({updated:new Date().toISOString(),photos:{'PW-263702':p}});
+  const lead=brokerPhoto(h,index(photo));
   assert.equal(lead.href,photo.page);
   assert.equal(lead.credit,'Photo: Agent Name · Iron Valley Real Estate Innovate');
-  assert.equal(brokerPhoto({...h,firm:'Chant Hawley'}),null);
-  assert.equal(brokerPhoto({...h,mls:'PW-263703'}),null);
-  assert.equal(brokerPhoto({...h,photo:{...photo,src:'https://elsewhere.example/509_PW263702_01.jpg'}}),null);
-  assert.equal(brokerPhoto({...h,photo:{...photo,page:'https://www.geldermangroup.com/property-search/detail/509/PW263702/"><script>'}}),null);
-  assert.equal(brokerPhoto({...h,photo:undefined}),null);
+  assert.equal(brokerPhoto({...h,firm:'Chant Hawley'},index(photo)),null);
+  assert.equal(brokerPhoto({...h,mls:'PW-263703'},index(photo)),null);
+  assert.equal(brokerPhoto(h,index({...photo,src:'https://elsewhere.example/509_PW263702_01.jpg'})),null);
+  assert.equal(brokerPhoto(h,index({...photo,page:'https://www.geldermangroup.com/property-search/detail/509/PW263702/"><script>'})),null);
+  assert.equal(brokerPhoto(h,{...index(photo),updated:new Date(Date.now()-11*86400000).toISOString()}),null);
+  assert.equal(brokerPhoto(h,null),null);
+});
+test('the published lead photo file only holds brokerage photo and page links keyed by MLS number',()=>{
+  const {updated,photos}=JSON.parse(readFileSync(new URL('../docs/sale-photos.json',import.meta.url)));
+  assert(!Number.isNaN(Date.parse(updated)));
+  for(const [mls,p] of Object.entries(photos)){
+    const code=mls.replace('-','');
+    assert.match(p.src,new RegExp('^https://cdn\\.listingphotos\\.sierrastatic\\.com/[a-z]+/v\\d+/509/509_'+code+'_\\d+\\.jpg$'));
+    assert(p.page.startsWith('https://www.geldermangroup.com/property-search/detail/509/'+code+'/'));
+  }
 });

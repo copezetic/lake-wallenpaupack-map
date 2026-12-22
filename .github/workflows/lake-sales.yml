@@ -1,11 +1,6 @@
 name: Lake sale listings
 on:
   workflow_dispatch:
-    inputs:
-      photos_only:
-        description: Re-read brokerage lead photos without requesting listings
-        type: boolean
-        default: false
   schedule:
     - cron: '15 11 * * *'
 permissions:
@@ -25,7 +20,7 @@ jobs:
           sparse-checkout: worker
       - run: node worker/sales-test.mjs
       - name: Update the private snapshot
-        run: node worker/refresh-sales.mjs ${{ inputs.photos_only && 'photos' || '' }}
+        run: node worker/refresh-sales.mjs
         env:
           WALLYMAP_RENTCAST: ${{ secrets.WALLYMAP_RENTCAST }}
           WALLYMAP_SALES_PUBLISH: ${{ secrets.WALLYMAP_SALES_PUBLISH }}

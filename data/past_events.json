@@ -601,6 +601,16 @@
   "lon": -75.2041924
  },
  {
+  "n": "Christmas Eve Specials at The Dock",
+  "d0": "2026-12-24",
+  "time": "11:30 am–6 pm",
+  "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+  "note": "Lunch or early dinner with a Christmas Eve specials menu alongside the regular menu.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.180243
+ },
+ {
   "n": "Christmas Eve at the Brewery",
   "d0": "2026-12-24",
   "time": "Noon–5 pm",
@@ -662,6 +672,16 @@
   "url": "https://www.thestourbridgeline.net/"
  },
  {
+  "n": "New Year's Eve Around the Globe",
+  "d0": "2026-12-31",
+  "time": "5–10 pm",
+  "where": "Glass-wine.bar.kitchen at Ledges Hotel, 119 Falls Avenue, Hawley",
+  "note": "Five-course tasting menu with a champagne toast; live music by Greg Kondrat from 8 to 10 pm. $125 per person plus tax.",
+  "url": "https://www.ledgeshotel.com/things-to-do-in-hawley-pa",
+  "lat": 41.472244,
+  "lon": -75.17133
+ },
+ {
   "n": "New Year's Eve Bash",
   "d0": "2026-12-31",
   "time": "8:30 pm–1 am",
@@ -670,6 +690,16 @@
   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
   "lat": 41.43196,
   "lon": -75.18024
+ },
+ {
+  "n": "New Year's Eve Dinner at The Settlers Inn",
+  "d0": "2026-12-31",
+  "time": "5:30–10 pm",
+  "where": "The Settlers Inn, 4 Main Avenue, Hawley",
+  "note": "Special New Year's Eve menu in the dining room with live music by Dan Bradley. $125 per person plus tax and service.",
+  "url": "https://www.thesettlersinn.com/things-to-do-in-hawley-pa",
+  "lat": 41.481538,
+  "lon": -75.183172
  },
  {
   "n": "New Year’s Eve Specials at The Dock",
@@ -692,6 +722,16 @@
   "lon": -75.29157
  },
  {
+  "n": "Fireside Live with Callie Gelderman",
+  "d0": "2027-01-01",
+  "time": "6–9 pm",
+  "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+  "note": "Friday live music by the fire in the pub at The Dock, with Callie Gelderman playing.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.180243
+ },
+ {
   "n": "First Day Hike",
   "d0": "2027-01-01",
   "time": "11 am",
@@ -700,6 +740,16 @@
   "lat": 41.37928,
   "lon": -75.29157,
   "url": "https://lacawac.org/programs-and-events/nature-programs/"
+ },
+ {
+  "n": "New Year's Day Brunch at The Settlers Inn",
+  "d0": "2027-01-01",
+  "time": "11:30 am–2:30 pm",
+  "where": "The Settlers Inn, 4 Main Avenue, Hawley",
+  "note": "New Year's Day brunch that includes a mimosa. $49 plus tax and service.",
+  "url": "https://www.thesettlersinn.com/things-to-do-in-hawley-pa",
+  "lat": 41.481538,
+  "lon": -75.183172
  },
  {
   "n": "Open Mic Night at Cocoon",
@@ -721,6 +771,24 @@
   "lon": -75.20573
  },
  {
+  "n": "Newfoundland Indoor Farmers & Artisans Market",
+  "d0": "2027-01-02",
+  "time": "11 am–1:30 pm",
+  "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+  "note": "Winter indoor version of the Newfoundland market, held in the library on the first Saturday of the month from November through April. It moves to the second Saturday in bad weather.",
+  "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1513"
+ },
+ {
+  "n": "Winter Melodies with Billy Spanton",
+  "d0": "2027-01-02",
+  "time": "Music starts at 1 pm",
+  "where": "Three Hammers Winery, 877 Welcome Lake Rd, Hawley",
+  "note": "Acoustic set by Billy Spanton in the winery's enclosed pavilion, which has propane fire tables; dress warmly.",
+  "url": "https://threehammerswinery.com/events",
+  "lat": 41.5042,
+  "lon": -75.09093
+ },
+ {
   "n": "Acoustic Bluegrass Jam",
   "d0": "2027-01-05",
   "time": "7–9 pm",
@@ -729,6 +797,16 @@
   "url": "https://thecooperageproject.org/events-news/acoustic-bluegrass-jam-422-433-454/?occurrence=2027-01-05",
   "lat": 41.57515,
   "lon": -75.25726
+ },
+ {
+  "n": "Fireside Live with Greg Kondrat",
+  "d0": "2027-01-08",
+  "time": "6–9 pm",
+  "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+  "note": "Friday live music by the fire in the pub at The Dock, with Greg Kondrat playing.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.180243
  },
  {
   "n": "Next Stop Comedy Night",
@@ -741,6 +819,32 @@
   "lon": -75.18053
  },
  {
+  "n": "Poses & Pours",
+  "d0": "2027-01-08",
+  "time": "4–5:30 pm",
+  "where": "Vault 240, Hawley Silk Mill, 8 Silk Mill Drive, Hawley",
+  "note": "All-levels yoga session with Maryanne followed by a glass of wine. $20 per person, pay on site.",
+  "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa",
+  "lat": 41.47208,
+  "lon": -75.17249
+ },
+ {
+  "n": "Romping Radishes",
+  "d0": "2027-01-09",
+  "time": "10–11 am",
+  "where": "Wayne County Public Library, 1406 Main Street, Honesdale",
+  "note": "Hands-on healthy living class for children in preschool through second grade and their caregivers. Free, $5 per child suggested; both January sessions are at the library instead of The Cooperage.",
+  "url": "https://thecooperageproject.org/events-news/romping-radishes-2026-370-340-250-754-825-803/?occurrence=2027-01-09&time=1799488800"
+ },
+ {
+  "n": "Second Saturday Book Sale",
+  "d0": "2027-01-09",
+  "time": "9 am–3 pm",
+  "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
+  "note": "Used book sale at $3 plus tax per bag, benefiting the library. DVDs are not included.",
+  "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-590"
+ },
+ {
   "n": "Trail to Trail guided hike",
   "d0": "2027-01-09",
   "time": "10 am",
@@ -749,6 +853,16 @@
   "url": "https://lacawac.org/programs-and-events/nature-programs/",
   "lat": 41.37928,
   "lon": -75.29157
+ },
+ {
+  "n": "Fireside Live with Johnny D",
+  "d0": "2027-01-15",
+  "time": "6–9 pm",
+  "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+  "note": "Friday live music by the fire in the pub at The Dock, with Johnny D playing.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.180243
  },
  {
   "n": "Open Mic Night at Cocoon",
@@ -769,6 +883,54 @@
   "url": "https://www.lumos-experiences.com/event/an-abba-candlelight-experience-in-honesdale-pa-saturday-january-16th"
  },
  {
+  "n": "Speakeasy Night",
+  "d0": "2027-01-16",
+  "time": "5–9 pm",
+  "where": "Glass-wine.bar.kitchen at Ledges Hotel, 119 Falls Avenue, Hawley",
+  "note": "Prohibition-themed evening with speakeasy cocktails, Italian American specials and live swing by the Robert Kopec Trio. The regular menu is also available.",
+  "url": "https://www.ledgeshotel.com/things-to-do-in-hawley-pa",
+  "lat": 41.472244,
+  "lon": -75.17133
+ },
+ {
+  "n": "Supper Club Unplugged",
+  "d0": "2027-01-17",
+  "time": "5:30–9 pm",
+  "where": "The Settlers Inn, 4 Main Avenue, Hawley",
+  "note": "Three-course winter dinner over Martin Luther King Jr. weekend with Erin McClelland on guitar. $67 per person.",
+  "url": "https://www.thesettlersinn.com/things-to-do-in-hawley-pa",
+  "lat": 41.481538,
+  "lon": -75.183172
+ },
+ {
+  "n": "Winter Cocktail Class",
+  "d0": "2027-01-20",
+  "time": "5–6 pm",
+  "where": "Glass-wine.bar.kitchen at Ledges Hotel, 119 Falls Avenue, Hawley",
+  "note": "One-hour cocktail-making class at Glass.",
+  "url": "https://www.ledgeshotel.com/things-to-do-in-hawley-pa",
+  "lat": 41.472244,
+  "lon": -75.17133
+ },
+ {
+  "n": "Fireside Live with Leo B",
+  "d0": "2027-01-22",
+  "time": "6–9 pm",
+  "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+  "note": "Friday live music by the fire in the pub at The Dock, with Leo B playing.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.180243
+ },
+ {
+  "n": "Romping Radishes",
+  "d0": "2027-01-23",
+  "time": "10–11 am",
+  "where": "Wayne County Public Library, 1406 Main Street, Honesdale",
+  "note": "Hands-on healthy living class for children in preschool through second grade and their caregivers. Free, $5 per child suggested; both January sessions are at the library instead of The Cooperage.",
+  "url": "https://thecooperageproject.org/events-news/romping-radishes-2026-370-340-250-754-825-803/?occurrence=2027-01-23&time=1800698400"
+ },
+ {
   "n": "Vertical Library Tasting: Grenache",
   "d0": "2027-01-23",
   "where": "Three Hammers Winery, 877 Welcome Lake Rd, Hawley",
@@ -776,6 +938,16 @@
   "url": "https://threehammerswinery.com/events",
   "lat": 41.5042,
   "lon": -75.09093
+ },
+ {
+  "n": "Fireside Live with Sean O'Flynn",
+  "d0": "2027-01-29",
+  "time": "6–9 pm",
+  "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+  "note": "Friday live music by the fire in the pub at The Dock, with Sean O'Flynn playing.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.180243
  },
  {
   "n": "Line Dance Night at Runaway Train Brewery",
@@ -788,6 +960,34 @@
   "lon": -75.25806
  },
  {
+  "n": "Fireside Live with Eric Langburg",
+  "d0": "2027-02-05",
+  "time": "6–9 pm",
+  "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+  "note": "Friday live music by the fire in the pub at The Dock, with Eric Langburg playing.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.180243
+ },
+ {
+  "n": "Next Stop Comedy Night",
+  "d0": "2027-02-05",
+  "time": "Seating 7:30 pm, show 8 pm",
+  "where": "Wallenpaupack Brewing Co., 73 Welwood Ave, Hawley",
+  "note": "Monthly stand-up show with a new line-up each time. Tickets $27 with fees included; the kitchen closes at 8:30 pm.",
+  "url": "https://www.nextstopcomedy.com/events/wallenpaupack-brewing-2027-02-05-8-pm",
+  "lat": 41.46572,
+  "lon": -75.18053
+ },
+ {
+  "n": "Newfoundland Indoor Farmers & Artisans Market",
+  "d0": "2027-02-06",
+  "time": "11 am–1:30 pm",
+  "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+  "note": "Winter indoor version of the Newfoundland market, held in the library on the first Saturday of the month from November through April. It moves to the second Saturday in bad weather.",
+  "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1514"
+ },
+ {
   "n": "Wally Ice Fest",
   "d0": "2027-02-06",
   "d1": "2027-02-07",
@@ -795,6 +995,33 @@
   "note": "Pond hockey weekend with skating, keg curling, bonfire, bands and food. Depends on the ice, so it is sometimes moved.",
   "url": "https://wallyicefest.com/",
   "time": "Music tent Sat 10 am–8 pm · Sun 11 am–3 pm"
+ },
+ {
+  "n": "Fireside Live with Marc Von Em",
+  "d0": "2027-02-12",
+  "time": "6–9 pm",
+  "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+  "note": "Friday live music by the fire in the pub at The Dock, with Marc Von Em playing.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.180243
+ },
+ {
+  "n": "Mary Poppins",
+  "d0": "2027-02-12",
+  "d1": "2027-02-13",
+  "time": "Fri 7 pm; Sat 1 pm and 7 pm",
+  "where": "Honesdale Performing Arts Center, 459 Terrace Street, Honesdale",
+  "note": "Honesdale High School's musical, three performances over two days. Recommended for ages 5 and up; everyone needs a ticket.",
+  "url": "https://honesdalepac.com/OnStage/archive/2026-2027/marypoppins"
+ },
+ {
+  "n": "Second Saturday Book Sale",
+  "d0": "2027-02-13",
+  "time": "9 am–3 pm",
+  "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
+  "note": "Used book sale at $3 plus tax per bag, benefiting the library. DVDs are not included.",
+  "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-591"
  },
  {
   "n": "Trail to Trail guided hike",
@@ -805,6 +1032,90 @@
   "url": "https://lacawac.org/programs-and-events/nature-programs/",
   "lat": 41.37928,
   "lon": -75.29157
+ },
+ {
+  "n": "Fireside Live with Brian St John",
+  "d0": "2027-02-19",
+  "time": "6–9 pm",
+  "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+  "note": "Friday live music by the fire in the pub at The Dock, with Brian St John playing.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.180243
+ },
+ {
+  "n": "Fireside Live with Sean O'Flynn",
+  "d0": "2027-02-26",
+  "time": "6–9 pm",
+  "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+  "note": "Friday live music by the fire in the pub at The Dock, with Sean O'Flynn playing.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.180243
+ },
+ {
+  "n": "Vertical Library Tasting: Syrah",
+  "d0": "2027-02-27",
+  "where": "Three Hammers Winery, 877 Welcome Lake Rd, Hawley",
+  "note": "Several vintages of Syrah tasted side by side. $65, or $55 for members; reservations required.",
+  "url": "https://threehammerswinery.com/events",
+  "lat": 41.5042,
+  "lon": -75.09093
+ },
+ {
+  "n": "Next Stop Comedy Night",
+  "d0": "2027-03-05",
+  "time": "Seating 7:30 pm, show 8 pm",
+  "where": "Wallenpaupack Brewing Co., 73 Welwood Ave, Hawley",
+  "note": "Monthly stand-up show with a new line-up each time. Tickets $27 with fees included; the kitchen closes at 8:30 pm.",
+  "url": "https://www.nextstopcomedy.com/events/wallenpaupack-brewing-2027-03-05-8-pm",
+  "lat": 41.46572,
+  "lon": -75.18053
+ },
+ {
+  "n": "Newfoundland Indoor Farmers & Artisans Market",
+  "d0": "2027-03-06",
+  "time": "11 am–1:30 pm",
+  "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+  "note": "Winter indoor version of the Newfoundland market, held in the library on the first Saturday of the month from November through April. It moves to the second Saturday in bad weather.",
+  "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1515"
+ },
+ {
+  "n": "Second Saturday Book Sale",
+  "d0": "2027-03-13",
+  "time": "9 am–3 pm",
+  "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
+  "note": "Used book sale at $3 plus tax per bag, benefiting the library. DVDs are not included.",
+  "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-592"
+ },
+ {
+  "n": "Trail to Trail guided hike",
+  "d0": "2027-03-13",
+  "time": "10 am",
+  "where": "Lacawac Sanctuary, 94 Sanctuary Rd, Lake Ariel",
+  "note": "Monthly second-Saturday hike in a year-long series covering every trail at the sanctuary. Free, registration required.",
+  "url": "https://lacawac.org/programs-and-events/nature-programs/",
+  "lat": 41.37928,
+  "lon": -75.29157
+ },
+ {
+  "n": "Vertical Library Tasting: Cuvee red blend",
+  "d0": "2027-03-13",
+  "where": "Three Hammers Winery, 877 Welcome Lake Rd, Hawley",
+  "note": "Several vintages of the Cuvee red blend tasted side by side. $75, or $60 for members; reservations required.",
+  "url": "https://threehammerswinery.com/events",
+  "lat": 41.5042,
+  "lon": -75.09093
+ },
+ {
+  "n": "Chili & Wing Cookoff",
+  "d0": "2027-03-21",
+  "time": "Noon–4 pm",
+  "where": "Silver Birches, 205 Route 507, Hawley",
+  "note": "Chili and wings from area restaurants, organisations and individuals, with a People's Choice vote, live music and a 50/50 raffle. Tickets $30, $15 for children 10 and under; proceeds go to the Settlers Cares Foundation.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.18024
  },
  {
   "n": "Run-Walk for the Osprey 10K",

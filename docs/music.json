@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-22",
  "gigs": [
   {
    "d": "2026-12-18",
@@ -378,6 +378,54 @@
    "where": "73 Welwood Ave, Hawley",
    "lat": 41.46572,
    "lon": -75.18053
+  },
+  {
+   "d": "2027-02-05",
+   "act": "Eric Langburg",
+   "venue": "The Dock on Wallenpaupack",
+   "where": "Silver Birches, 205 Route 507, Hawley",
+   "lat": 41.43196,
+   "lon": -75.18024,
+   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+   "time": "6–9 pm",
+   "t24": "18",
+   "what": "Fireside Live: music by the fire in the pub."
+  },
+  {
+   "d": "2027-02-12",
+   "act": "Marc Von Em",
+   "venue": "The Dock on Wallenpaupack",
+   "where": "Silver Birches, 205 Route 507, Hawley",
+   "lat": 41.43196,
+   "lon": -75.18024,
+   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+   "time": "6–9 pm",
+   "t24": "18",
+   "what": "Fireside Live: music by the fire in the pub."
+  },
+  {
+   "d": "2027-02-19",
+   "act": "Brian St John",
+   "venue": "The Dock on Wallenpaupack",
+   "where": "Silver Birches, 205 Route 507, Hawley",
+   "lat": 41.43196,
+   "lon": -75.18024,
+   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+   "time": "6–9 pm",
+   "t24": "18",
+   "what": "Fireside Live: music by the fire in the pub."
+  },
+  {
+   "d": "2027-02-26",
+   "act": "Sean O’Flynn",
+   "venue": "The Dock on Wallenpaupack",
+   "where": "Silver Birches, 205 Route 507, Hawley",
+   "lat": 41.43196,
+   "lon": -75.18024,
+   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+   "time": "6–9 pm",
+   "t24": "18",
+   "what": "Fireside Live: music by the fire in the pub."
   }
  ],
  "weekly": [

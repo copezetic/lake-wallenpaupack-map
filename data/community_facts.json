@@ -46,7 +46,22 @@
     "Residents",
     "Full-time and part-time"
    ]
-  ]
+  ],
+  "notes": [
+   {
+    "label": "Homes",
+    "value": "Single homes, villas (townhomes, not condominiums) and lots",
+    "source": "Cove Point Club",
+    "url": "https://www.covepointclub.org/realtor-information/"
+   },
+   {
+    "label": "Docks",
+    "value": "No deed guarantees a slip; the association provides a dock slip under its membership documents and the lake owner's shoreline rules",
+    "source": "Cove Point Club",
+    "url": "https://www.covepointclub.org/realtor-information/"
+   }
+  ],
+  "notesChecked": "2026-12-22"
  },
  "Lakeland Colony": {
   "web": "https://lakelandcolony.org/",
@@ -64,7 +79,22 @@
     "Common land",
     "Over 350 acres of woodland for members"
    ]
-  ]
+  ],
+  "notes": [
+   {
+    "label": "Office address",
+    "value": "Lakeland Colony Corporation, 1422 Lakeland Drive, Lake Ariel, PA 18436",
+    "source": "Lakeland Colony",
+    "url": "https://lakelandcolony.org/for-realtors%2Fbuyers"
+   },
+   {
+    "label": "Structure",
+    "value": "A corporation whose members hold shares for their lots",
+    "source": "Lakeland Colony",
+    "url": "https://lakelandcolony.org/for-realtors%2Fbuyers"
+   }
+  ],
+  "notesChecked": "2026-12-22"
  },
  "Spinnler Point": {
   "web": "https://www.spinnlerpoint.com/",
@@ -86,7 +116,28 @@
     "History",
     "The Spinnler family farm, sold off in parcels from the 1930s: one of the first communities on the lake"
    ]
-  ]
+  ],
+  "notes": [
+   {
+    "label": "Gated",
+    "value": "No; roads are private",
+    "source": "Spinnler Point Colony Association",
+    "url": "https://www.spinnlerpoint.com/buyers-guide"
+   },
+   {
+    "label": "Boat slips",
+    "value": "94 community slips, many deeded with homes; one per property, extra slips by wait list",
+    "source": "Spinnler Point Colony Association",
+    "url": "https://www.spinnlerpoint.com/buyers-guide"
+   },
+   {
+    "label": "Vacation rentals",
+    "value": "Allowed, minimum seven consecutive days, with guest and vehicle registration",
+    "source": "Spinnler Point Colony Association",
+    "url": "https://www.spinnlerpoint.com/buyers-guide"
+   }
+  ],
+  "notesChecked": "2026-12-22"
  },
  "The Escape": {
   "web": "https://theescapepoa.com/owner-fees",
@@ -112,7 +163,16 @@
     "On purchase",
     "Capital improvement fee $1,800 developed, $900 undeveloped"
    ]
-  ]
+  ],
+  "notes": [
+   {
+    "label": "Office",
+    "value": "101 Escape Way, Greentown, PA 18426 (mail: P.O. Box 282); 570-857-9090",
+    "source": "The Escape POA",
+    "url": "https://theescapepoa.com/contact-us"
+   }
+  ],
+  "notesChecked": "2026-12-22"
  },
  "Indian Rocks": {
   "guides": {
@@ -165,7 +225,28 @@
     "School district",
     "Western Wayne"
    ]
-  ]
+  ],
+  "notes": [
+   {
+    "label": "Office phone",
+    "value": "570-689-7582",
+    "source": "Indian Rocks POA",
+    "url": "https://www.indianrocks.com/"
+   },
+   {
+    "label": "Property owners",
+    "value": "Approximately 920",
+    "source": "Indian Rocks POA",
+    "url": "https://www.indianrocks.com/"
+   },
+   {
+    "label": "Services",
+    "value": "24-hour public safety and a central water system",
+    "source": "Indian Rocks POA",
+    "url": "https://www.indianrocks.com/"
+   }
+  ],
+  "notesChecked": "2026-12-22"
  },
  "The Hideout": {
   "guides": {
@@ -210,7 +291,28 @@
     "Amenities",
     "Two beaches, two heated outdoor pools, a golf course and tennis courts"
    ]
-  ]
+  ],
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Association of Property Owners of The Hideout, 640 The Hideout, Lake Ariel, PA 18436",
+    "source": "The Hideout",
+    "url": "https://www.hideoutassoc.com/"
+   },
+   {
+    "label": "Office phone",
+    "value": "570-698-4100",
+    "source": "The Hideout",
+    "url": "https://www.hideoutassoc.com/"
+   },
+   {
+    "label": "Open space",
+    "value": "Nearly 250 acres of woodland preserved",
+    "source": "The Hideout",
+    "url": "https://www.hideoutassoc.com/"
+   }
+  ],
+  "notesChecked": "2026-12-22"
  },
  "Laurel Lane": {
   "guides": {
@@ -239,7 +341,34 @@
      "Wallenpaupack Area"
     ]
    ]
-  }
+  },
+  "notes": [
+   {
+    "label": "Office phone",
+    "value": "570-689-0731",
+    "source": "Laurel Lane Development Association",
+    "url": "https://www.laurellanedevelopment.net/contact"
+   },
+   {
+    "label": "Township",
+    "value": "Greene and Palmyra Townships, Pike County",
+    "source": "Laurel Lane Development Association",
+    "url": "https://www.laurellanedevelopment.net/"
+   },
+   {
+    "label": "Docks",
+    "value": "Community dock slips are rented from the association; slips are not part of the deed and do not transfer on sale; waiting list when full; community launch ramps",
+    "source": "Laurel Lane Development Association",
+    "url": "https://www.laurellanedevelopment.net/_files/ugd/7af055_9195af167b794e229eb38c5214c60363.pdf"
+   },
+   {
+    "label": "Rentals",
+    "value": "Allowed with an annual landlord rental registration and the township permit; new owners must wait two years; renters may not use community slips or launch at community docks",
+    "source": "Laurel Lane Development Association",
+    "url": "https://www.laurellanedevelopment.net/_files/ugd/7af055_c59802a113e24862bece123895ec6ec9.pdf"
+   }
+  ],
+  "notesChecked": "2026-12-22"
  },
  "Tanglwood Lakes": {
   "guides": {
@@ -284,7 +413,28 @@
      "Wallenpaupack Area"
     ]
    ]
-  }
+  },
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Tanglwood Lakes Community Association, Inc. (TLCA), 102 Tanglwood Drive, Greentown, PA 18426",
+    "source": "Tanglwood Lakes Community Association",
+    "url": "https://www.tanglwood.org/"
+   },
+   {
+    "label": "Office phone",
+    "value": "570-857-1186",
+    "source": "Tanglwood Lakes Community Association",
+    "url": "https://www.tanglwood.org/"
+   },
+   {
+    "label": "Services",
+    "value": "Public safety patrols (7am-11pm, 1am weekends), paved roads, weekly garbage pickup, snow removal, central water (Aqua); Tafton Fire Company substation in the community center",
+    "source": "Tanglwood Lakes Community Association",
+    "url": "https://engage.goenumerate.com/s/tanglwoodlakesca/hoapage.php?page=gen_2_8613"
+   }
+  ],
+  "notesChecked": "2026-12-22"
  },
  "Big Woods Two": {
   "notes": [
@@ -413,9 +563,33 @@
     "value": "The Retreat at Millbrook Cove: 16 lakefront suites run by Silver Birches Resort",
     "source": "Discover NEPA",
     "url": "https://www.discovernepa.com/thing-to-do/the-retreat-at-millbrook-cove/"
+   },
+   {
+    "label": "Association",
+    "value": "Millbrook Homeowners Association, PO Box 37, Greentown, PA 18426; self-managed and self-maintained",
+    "source": "Millbrook Homeowners Association",
+    "url": "https://www.millbrookonthelake.com/"
+   },
+   {
+    "label": "Founded",
+    "value": "1955, by the Gumble Brothers; named for the brook that runs down from the old sawmill",
+    "source": "Millbrook Homeowners Association",
+    "url": "https://www.millbrookonthelake.com/about.html"
+   },
+   {
+    "label": "On the water",
+    "value": "Grassy beach area with picnic tables, swim docks, a boat ramp and private boat slips (82, per the association)",
+    "source": "Millbrook Homeowners Association",
+    "url": "https://www.millbrookonthelake.com/about.html"
+   },
+   {
+    "label": "Season",
+    "value": "Docks assembled around mid-April; boats come out in late September",
+    "source": "Millbrook Homeowners Association",
+    "url": "https://www.millbrookonthelake.com/about.html"
    }
   ],
-  "notesChecked": "2026-12-07"
+  "notesChecked": "2026-12-22"
  },
  "Nemanie Village": {
   "notes": [
@@ -487,9 +661,45 @@
     "value": "Palmyra Township, Pike County: 74 lots, 66 built (2010)",
     "source": "Pike County planning, 2010",
     "url": "https://www.puc.pa.gov/pcdocs/1839685.pdf"
+   },
+   {
+    "label": "Association",
+    "value": "Sunset Point Association",
+    "source": "Sunset Point Association",
+    "url": "http://sunsetpointassociation.com/contact-us.html"
+   },
+   {
+    "label": "Location",
+    "value": "Tafton, Palmyra Township, Pike County; less than a mile south of the Route 6 / Route 507 intersection",
+    "source": "Sunset Point Association",
+    "url": "http://sunsetpointassociation.com/home.html"
+   },
+   {
+    "label": "Size",
+    "value": "88 properties, 37 of them lakefront homes",
+    "source": "Sunset Point Association",
+    "url": "http://sunsetpointassociation.com/home.html"
+   },
+   {
+    "label": "On the water",
+    "value": "Dock-lot common areas with buoys, docks, kayak racks and picnic areas",
+    "source": "Sunset Point Association",
+    "url": "http://sunsetpointassociation.com/home.html"
+   },
+   {
+    "label": "Short-term rentals",
+    "value": "Prohibited (deed-restricted community); owners who held or had applied for township permits by March 31, 2021 may continue, and the permit ends on sale",
+    "source": "Sunset Point Association",
+    "url": "https://nebula.wsimg.com/b20426b0020f0e021b4c92ef7706c883?AccessKeyId=F4BB30DFFB9B13D7F237&disposition=0&alloworigin=1"
+   },
+   {
+    "label": "School district",
+    "value": "Wallenpaupack Area",
+    "source": "Sunset Point Association",
+    "url": "http://sunsetpointassociation.com/home.html"
    }
   ],
-  "notesChecked": "2026-12-07"
+  "notesChecked": "2026-12-22"
  },
  "Tanglwood North": {
   "notes": [
@@ -605,6 +815,61 @@
     "Water supply",
     "Two community wells and a local distribution system"
    ]
-  ]
+  ],
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Rockledge Community Association, Inc. (chartered; volunteer officers and elected board), Lakeshore Drive, Lakeville, PA 18438",
+    "source": "Rockledge Community Association",
+    "url": "https://www.rock1and2.com/info.php?pnum=2"
+   },
+   {
+    "label": "Homes",
+    "value": "Sixty-plus homes, summer and year-round",
+    "source": "Rockledge Community Association",
+    "url": "https://www.rock1and2.com/info.php?pnum=2"
+   },
+   {
+    "label": "Roads",
+    "value": "About a mile of improved road with three entrances off Lakeshore Drive",
+    "source": "Rockledge Community Association",
+    "url": "https://www.rock1and2.com/info.php?pnum=2"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Sterling Shores": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Sterling Shores Cottagers Assn Inc",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/37528"
+   },
+   {
+    "label": "Township",
+    "value": "Salem Township, Wayne County",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/37528"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Woodlyn Shores": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Woodlyn Shores Assoc Inc, 40 Lake Dr, Hawley",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/Name/WOODLYN"
+   },
+   {
+    "label": "Township",
+    "value": "Paupack Township, Wayne County",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/Name/WOODLYN"
+   }
+  ],
+  "notesChecked": "2026-12-22"
  }
 }

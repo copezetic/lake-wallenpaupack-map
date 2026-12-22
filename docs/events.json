@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-22",
  "fireworks": {
   "lat": 41.4525,
   "lon": -75.187,
@@ -694,6 +694,177 @@
    "url": "https://www.facebook.com/events/2958480997847233/",
    "lat": 41.43196,
    "lon": -75.180243
+  },
+  {
+   "n": "Christmas Eve Specials at The Dock",
+   "d0": "2026-12-24",
+   "time": "11:30 am–6 pm",
+   "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+   "note": "Lunch or early dinner with a Christmas Eve specials menu alongside the regular menu.",
+   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+   "lat": 41.43196,
+   "lon": -75.180243
+  },
+  {
+   "n": "New Year's Day Brunch at The Settlers Inn",
+   "d0": "2027-01-01",
+   "time": "11:30 am–2:30 pm",
+   "where": "The Settlers Inn, 4 Main Avenue, Hawley",
+   "note": "New Year's Day brunch that includes a mimosa. $49 plus tax and service.",
+   "url": "https://www.thesettlersinn.com/things-to-do-in-hawley-pa",
+   "lat": 41.481538,
+   "lon": -75.183172
+  },
+  {
+   "n": "Newfoundland Indoor Farmers & Artisans Market",
+   "d0": "2027-01-02",
+   "time": "11 am–1:30 pm",
+   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+   "note": "Winter indoor version of the Newfoundland market, held in the library on the first Saturday of the month from November through April. It moves to the second Saturday in bad weather.",
+   "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1513"
+  },
+  {
+   "n": "Poses & Pours",
+   "d0": "2027-01-08",
+   "time": "4–5:30 pm",
+   "where": "Vault 240, Hawley Silk Mill, 8 Silk Mill Drive, Hawley",
+   "note": "All-levels yoga session with Maryanne followed by a glass of wine. $20 per person, pay on site.",
+   "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa",
+   "lat": 41.47208,
+   "lon": -75.17249
+  },
+  {
+   "n": "Romping Radishes",
+   "d0": "2027-01-09",
+   "time": "10–11 am",
+   "where": "Wayne County Public Library, 1406 Main Street, Honesdale",
+   "note": "Hands-on healthy living class for children in preschool through second grade and their caregivers. Free, $5 per child suggested; both January sessions are at the library instead of The Cooperage.",
+   "url": "https://thecooperageproject.org/events-news/romping-radishes-2026-370-340-250-754-825-803/?occurrence=2027-01-09&time=1799488800"
+  },
+  {
+   "n": "Second Saturday Book Sale",
+   "d0": "2027-01-09",
+   "time": "9 am–3 pm",
+   "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
+   "note": "Used book sale at $3 plus tax per bag, benefiting the library. DVDs are not included.",
+   "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-590"
+  },
+  {
+   "n": "Winter Cocktail Class",
+   "d0": "2027-01-20",
+   "time": "5–6 pm",
+   "where": "Glass-wine.bar.kitchen at Ledges Hotel, 119 Falls Avenue, Hawley",
+   "note": "One-hour cocktail-making class at Glass.",
+   "url": "https://www.ledgeshotel.com/things-to-do-in-hawley-pa",
+   "lat": 41.472244,
+   "lon": -75.17133
+  },
+  {
+   "n": "Romping Radishes",
+   "d0": "2027-01-23",
+   "time": "10–11 am",
+   "where": "Wayne County Public Library, 1406 Main Street, Honesdale",
+   "note": "Hands-on healthy living class for children in preschool through second grade and their caregivers. Free, $5 per child suggested; both January sessions are at the library instead of The Cooperage.",
+   "url": "https://thecooperageproject.org/events-news/romping-radishes-2026-370-340-250-754-825-803/?occurrence=2027-01-23&time=1800698400"
+  },
+  {
+   "n": "Next Stop Comedy Night",
+   "d0": "2027-02-05",
+   "time": "Seating 7:30 pm, show 8 pm",
+   "where": "Wallenpaupack Brewing Co., 73 Welwood Ave, Hawley",
+   "note": "Monthly stand-up show with a new line-up each time. Tickets $27 with fees included; the kitchen closes at 8:30 pm.",
+   "url": "https://www.nextstopcomedy.com/events/wallenpaupack-brewing-2027-02-05-8-pm",
+   "lat": 41.46572,
+   "lon": -75.18053
+  },
+  {
+   "n": "Newfoundland Indoor Farmers & Artisans Market",
+   "d0": "2027-02-06",
+   "time": "11 am–1:30 pm",
+   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+   "note": "Winter indoor version of the Newfoundland market, held in the library on the first Saturday of the month from November through April. It moves to the second Saturday in bad weather.",
+   "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1514"
+  },
+  {
+   "n": "Mary Poppins",
+   "d0": "2027-02-12",
+   "d1": "2027-02-13",
+   "time": "Fri 7 pm; Sat 1 pm and 7 pm",
+   "where": "Honesdale Performing Arts Center, 459 Terrace Street, Honesdale",
+   "note": "Honesdale High School's musical, three performances over two days. Recommended for ages 5 and up; everyone needs a ticket.",
+   "url": "https://honesdalepac.com/OnStage/archive/2026-2027/marypoppins"
+  },
+  {
+   "n": "Second Saturday Book Sale",
+   "d0": "2027-02-13",
+   "time": "9 am–3 pm",
+   "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
+   "note": "Used book sale at $3 plus tax per bag, benefiting the library. DVDs are not included.",
+   "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-591"
+  },
+  {
+   "n": "Vertical Library Tasting: Syrah",
+   "d0": "2027-02-27",
+   "where": "Three Hammers Winery, 877 Welcome Lake Rd, Hawley",
+   "note": "Several vintages of Syrah tasted side by side. $65, or $55 for members; reservations required.",
+   "url": "https://threehammerswinery.com/events",
+   "lat": 41.5042,
+   "lon": -75.09093
+  },
+  {
+   "n": "Next Stop Comedy Night",
+   "d0": "2027-03-05",
+   "time": "Seating 7:30 pm, show 8 pm",
+   "where": "Wallenpaupack Brewing Co., 73 Welwood Ave, Hawley",
+   "note": "Monthly stand-up show with a new line-up each time. Tickets $27 with fees included; the kitchen closes at 8:30 pm.",
+   "url": "https://www.nextstopcomedy.com/events/wallenpaupack-brewing-2027-03-05-8-pm",
+   "lat": 41.46572,
+   "lon": -75.18053
+  },
+  {
+   "n": "Newfoundland Indoor Farmers & Artisans Market",
+   "d0": "2027-03-06",
+   "time": "11 am–1:30 pm",
+   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+   "note": "Winter indoor version of the Newfoundland market, held in the library on the first Saturday of the month from November through April. It moves to the second Saturday in bad weather.",
+   "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1515"
+  },
+  {
+   "n": "Second Saturday Book Sale",
+   "d0": "2027-03-13",
+   "time": "9 am–3 pm",
+   "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
+   "note": "Used book sale at $3 plus tax per bag, benefiting the library. DVDs are not included.",
+   "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-592"
+  },
+  {
+   "n": "Trail to Trail guided hike",
+   "d0": "2027-03-13",
+   "time": "10 am",
+   "where": "Lacawac Sanctuary, 94 Sanctuary Rd, Lake Ariel",
+   "note": "Monthly second-Saturday hike in a year-long series covering every trail at the sanctuary. Free, registration required.",
+   "url": "https://lacawac.org/programs-and-events/nature-programs/",
+   "lat": 41.37928,
+   "lon": -75.29157
+  },
+  {
+   "n": "Vertical Library Tasting: Cuvee red blend",
+   "d0": "2027-03-13",
+   "where": "Three Hammers Winery, 877 Welcome Lake Rd, Hawley",
+   "note": "Several vintages of the Cuvee red blend tasted side by side. $75, or $60 for members; reservations required.",
+   "url": "https://threehammerswinery.com/events",
+   "lat": 41.5042,
+   "lon": -75.09093
+  },
+  {
+   "n": "Chili & Wing Cookoff",
+   "d0": "2027-03-21",
+   "time": "Noon–4 pm",
+   "where": "Silver Birches, 205 Route 507, Hawley",
+   "note": "Chili and wings from area restaurants, organisations and individuals, with a People's Choice vote, live music and a 50/50 raffle. Tickets $30, $15 for children 10 and under; proceeds go to the Settlers Cares Foundation.",
+   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+   "lat": 41.43196,
+   "lon": -75.18024
   }
  ],
  "markets": [

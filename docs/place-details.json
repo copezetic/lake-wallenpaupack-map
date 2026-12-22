@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-22",
   "_note": "Only stated fields were checked. Source links do not imply a site visit, complete verification, or permission to reproduce photography. Redirects preserve old shared place links.",
   "redirects": {
     "ov-6c5646b6-638": "ov-e63a2448-6c9",
@@ -4379,7 +4379,8 @@
           "name": "Scenic Wild Delaware River",
           "url": "https://scenicwilddelawareriver.com/entries/mill-market-hawley-pa/fe7a1117-c4a7-4e54-8e9f-34c831377eb2"
         }
-      ]
+      ],
+      "checkedNote": "Website link removed: the address it pointed to no longer belongs to the shop."
     },
     "ov-c2d87984-8b3": {
       "kind": "Health food store"
@@ -6400,6 +6401,327 @@
         ]
       ],
       "url": "https://waynecountyartsalliance.org/galleries-art-walk/wcaa-gallery/"
+    },
+    {
+      "id": "the-stourbridge-line",
+      "name": "The Stourbridge Line",
+      "cat": "nature",
+      "kind": "Scenic train rides",
+      "dlat": 41.572584,
+      "dlon": -75.255907,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "812 Main St, Honesdale"
+        ],
+        [
+          "Phone",
+          "570-470-2697"
+        ]
+      ],
+      "url": "https://thestourbridgeline.net/",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "The Stourbridge Line",
+          "url": "https://thestourbridgeline.net/"
+        }
+      ]
+    },
+    {
+      "id": "glass-wine-bar-kitchen",
+      "name": "Glass – wine.bar.kitchen",
+      "cat": "food",
+      "kind": "Restaurant",
+      "dlat": 41.473195,
+      "dlon": -75.171288,
+      "zip": "18428",
+      "facts": [
+        [
+          "Address",
+          "119 Falls Avenue, Hawley"
+        ],
+        [
+          "Phone",
+          "570-226-1337"
+        ]
+      ],
+      "url": "https://www.ledgeshotel.com/ledges-restaurant-hawley-pa",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Glass – wine.bar.kitchen",
+          "url": "https://www.ledgeshotel.com/ledges-restaurant-hawley-pa"
+        }
+      ]
+    },
+    {
+      "id": "the-hawley-hub",
+      "name": "The Hawley Hub",
+      "cat": "nature",
+      "kind": "Community arts space",
+      "dlat": 41.47592,
+      "dlon": -75.18212,
+      "zip": "18428",
+      "facts": [
+        [
+          "Address",
+          "318 Main Ave, Hawley"
+        ]
+      ],
+      "url": "https://www.thehawleyhub.com/",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "The Hawley Hub",
+          "url": "https://www.thehawleyhub.com/"
+        }
+      ]
+    },
+    {
+      "id": "lake-region-fitness",
+      "name": "Lake Region Fitness",
+      "cat": "shops",
+      "kind": "Gym",
+      "dlat": 41.47208,
+      "dlon": -75.17249,
+      "zip": "18428",
+      "facts": [
+        [
+          "Address",
+          "8 Silk Mill Drive, Hawley"
+        ],
+        [
+          "Phone",
+          "570-390-4496"
+        ]
+      ],
+      "url": "https://www.hawleysilkmill.com/lake-region-fitness-hawley-pa",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Lake Region Fitness",
+          "url": "https://www.hawleysilkmill.com/lake-region-fitness-hawley-pa"
+        }
+      ]
+    },
+    {
+      "id": "apple-day-spa-and-salon",
+      "name": "Apple Day Spa & Salon",
+      "cat": "shops",
+      "kind": "Day spa",
+      "dlat": 41.558965,
+      "dlon": -75.243207,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "152 Grandview Ave, Honesdale"
+        ],
+        [
+          "Phone",
+          "570-253-4770"
+        ]
+      ],
+      "url": "https://www.appledayspa.com/",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Apple Day Spa & Salon",
+          "url": "https://www.appledayspa.com/"
+        }
+      ]
+    },
+    {
+      "id": "bricks-and-view-venue",
+      "name": "Bricks & View Venue",
+      "cat": "nature",
+      "kind": "Event venue",
+      "dlat": 41.570057,
+      "dlon": -75.253113,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "525 Church Street, Honesdale"
+        ],
+        [
+          "Phone",
+          "570-903-2668"
+        ]
+      ],
+      "url": "https://bricksandviewvenue.com/",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Bricks & View Venue",
+          "url": "https://bricksandviewvenue.com/"
+        }
+      ]
+    },
+    {
+      "id": "creative-corner-pottery-painting-studio",
+      "name": "Creative Corner Pottery Painting Studio",
+      "cat": "shops",
+      "kind": "Arts crafts and hobby store",
+      "dlat": 41.574868,
+      "dlon": -75.257087,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "1008 Main Street, Suite 1A, Honesdale"
+        ]
+      ],
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Greater Honesdale Partnership member directory",
+          "url": "https://visithonesdalepa.com/membership/member-directory/"
+        }
+      ]
+    },
+    {
+      "id": "863-greenhouse",
+      "name": "863 Greenhouse",
+      "cat": "shops",
+      "kind": "Gift shop",
+      "dlat": 41.573012,
+      "dlon": -75.255973,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "863 Main Street, Honesdale"
+        ]
+      ],
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Greater Honesdale Partnership member directory",
+          "url": "https://visithonesdalepa.com/membership/member-directory/"
+        }
+      ]
+    },
+    {
+      "id": "the-cats-pajamas",
+      "name": "The Cat's Pajamas",
+      "cat": "shops",
+      "kind": "Second hand store",
+      "dlat": 41.570722,
+      "dlon": -75.254733,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "621 Main Street, Honesdale"
+        ],
+        [
+          "Phone",
+          "570-647-0057"
+        ]
+      ],
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Greater Honesdale Partnership member directory",
+          "url": "https://visithonesdalepa.com/membership/member-directory/"
+        }
+      ]
+    },
+    {
+      "id": "dearben-on-main",
+      "name": "Dearben On Main",
+      "cat": "shops",
+      "kind": "Gift shop",
+      "dlat": 41.570688,
+      "dlon": -75.254715,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "617 Main St, Honesdale"
+        ]
+      ],
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Greater Honesdale Partnership member directory",
+          "url": "https://visithonesdalepa.com/membership/member-directory/"
+        }
+      ]
+    },
+    {
+      "id": "evergreen",
+      "name": "Evergreen",
+      "cat": "shops",
+      "kind": "Gift shop",
+      "dlat": 41.574646,
+      "dlon": -75.25698,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "968 Main Street, Suite C, Honesdale"
+        ]
+      ],
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Greater Honesdale Partnership member directory",
+          "url": "https://visithonesdalepa.com/membership/member-directory/"
+        }
+      ]
+    },
+    {
+      "id": "atichabydesign",
+      "name": "atichabyDesign",
+      "cat": "shops",
+      "kind": "Gift shop",
+      "dlat": 41.570654,
+      "dlon": -75.254696,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "613 Main St, Honesdale"
+        ],
+        [
+          "Phone",
+          "570-251-0397"
+        ]
+      ],
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Greater Honesdale Partnership member directory",
+          "url": "https://visithonesdalepa.com/membership/member-directory/"
+        }
+      ]
+    },
+    {
+      "id": "schoolhouse-yoga-shala",
+      "name": "Schoolhouse Yoga Shala",
+      "cat": "shops",
+      "kind": "Yoga studio",
+      "dlat": 41.574334,
+      "dlon": -75.265127,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "646 W. Park Street, Honesdale"
+        ]
+      ],
+      "url": "https://schoolhouse-yoga.square.site/",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Schoolhouse Yoga Shala",
+          "url": "https://schoolhouse-yoga.square.site/"
+        }
+      ]
     }
   ]
 }

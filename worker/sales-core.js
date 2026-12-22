@@ -88,7 +88,7 @@ export function leadPhoto(html,mls){
   if(!page.startsWith(photoRoot+code+'/')||!/^[\w:/.?=&%-]+$/.test(page)||page.length>300)return null;
   return {src,page};
 }
-export async function addPhotos(listings,send=fetch,wait=1500){
+export async function addPhotos(listings,send=fetch,wait=1500,seen={}){
   let found=0;
   for(const h of listings.filter(h=>photoFirm.test(h.firm||'')&&photoMls.test(h.mls||'')).slice(0,80)){
     delete h.photo;
@@ -96,8 +96,10 @@ export async function addPhotos(listings,send=fetch,wait=1500){
       const res=await send(photoRoot+h.mls.replace('-','')+'/',{headers:{'User-Agent':'listing-photo-reader/1.0',Accept:'text/html'},
         signal:AbortSignal.timeout(20000)});
       const photo=res.ok?leadPhoto(await res.text(),h.mls):null;
+      const key=photo?'photo':res.ok?'page without a usable photo':'status '+res.status;
+      seen[key]=(seen[key]||0)+1;
       if(photo){h.photo=photo;found++;}
-    }catch{}
+    }catch(e){seen[e.name||'error']=(seen[e.name||'error']||0)+1;}
     if(wait)await new Promise(done=>setTimeout(done,wait));
   }
   return found;

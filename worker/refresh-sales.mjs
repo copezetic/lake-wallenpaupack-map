@@ -20,7 +20,8 @@ if(process.argv[2]==='photos'){
   const {calls}=await post('/reserve',{page});
   console.log('Reserved request',calls,'of 39');
 });
-console.log('Lead photos found:',await addPhotos(listings));
+const seen={};
+console.log('Lead photos found:',await addPhotos(listings,fetch,1500,seen),JSON.stringify(seen));
 const {count}=await post('/publish',listings);
 if(count!==listings.length)throw Error('Publish count mismatch');
 console.log('Published',count,'listings');

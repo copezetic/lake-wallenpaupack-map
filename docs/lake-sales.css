@@ -46,3 +46,25 @@
 .lake-sales .sale-options summary{cursor:pointer;padding:9px 0;font:600 15px/1.4 system-ui;overflow-wrap:anywhere}
 .lake-sales .sale-options:not([open]) summary{border-block:1px solid var(--line-sale)}
 @media(max-width:760px){#panel:has(.lake-sales) .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#panel:has(.lake-sales) .tabs button{padding:6px 2px;min-height:37px;letter-spacing:.04em;font-size:12px;text-transform:none}#panel .sale-info{font-size:13px;margin:10px 0}}
+
+/* Photo links always lead to the broker. Only approved stills and hosted tours display inline. */
+.sale-filters .sale-search{grid-column:span 4}
+.sale-filters label:has([name=media]){grid-column:span 2}
+.sale-card{display:flex;flex-direction:column;min-width:0;background:var(--paper-sale);border:1px solid var(--line-sale);border-radius:15px;padding:0;margin:0;overflow:hidden}
+.sale-card .sale-row{flex:1;border:0;border-radius:0}
+.sale-card:hover,.sale-card:focus-within{border-color:var(--lake);box-shadow:0 4px 14px #142e3012}
+.sale-card a.sale-row:focus-visible{outline-offset:-3px}
+.lake-sales .sale-gallery{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:24px;padding:0 12px;margin:10px 0;font:650 14px system-ui;color:white;background:#15544b;text-decoration:none;border:1px solid #ffffff40}
+.lake-sales .sale-gallery:hover,.lake-sales .sale-gallery:focus-visible{text-decoration:underline;background:#0c3934}
+.lake-sales .sale-gallery.alt{color:inherit;border-color:var(--line-sale);background:transparent}
+.sale-card .sale-gallery{margin:0 12px 13px}
+.sale-desc b~span.sale-badge{display:inline-block;background:#e4f0e7;color:#15463b;padding:3px 9px;border-radius:20px;font:650 12px system-ui;margin:7px 0 2px}
+.sale-tour iframe{display:block;width:100%;aspect-ratio:4/3;border:0;background:#132d29;border-radius:12px}
+.sale-tour a{display:inline-block;margin-top:6px;font:600 14px system-ui}
+.sale-detail details summary{cursor:pointer;padding:10px 0}
+.sale-detail .sale-area,.lake-sales .sale-area+.sale-area{margin-top:12px}
+#panel .sale-filters .sale-search,#panel .sale-filters label:has([name=media]){grid-column:span 1}
+@media(max-width:850px){.sale-filters .sale-search,.sale-filters label:has([name=media]){grid-column:span 1}}
+@media(max-width:760px){#panel .sale-filters .sale-search{grid-column:span 2}}
+.sale-card .sale-tour{padding:10px 10px 0}
+.sale-card .sale-tour a{margin-left:5px}

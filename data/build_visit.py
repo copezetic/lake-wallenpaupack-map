@@ -100,7 +100,7 @@ def build():
 <title>Visit Lake Wallenpaupack: Where to Eat, Events and Things to Do | WallyMap</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="https://wallymap.com/visit/">
 <meta property="og:title" content="Visit Lake Wallenpaupack"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://wallymap.com/img/{HERO[0]}.jpg"><meta property="og:url" content="https://wallymap.com/visit/"><meta property="og:site_name" content="WallyMap"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="apple-touch-icon" href="/icon-180.png">{sitenav.STYLES}
-{weekly.STYLES}<link rel="stylesheet" href="/visit/guide.css">{weekly.SCRIPT}{EVENT_PHOTO_SCRIPT}</head><body>
+{weekly.STYLES}<link rel="stylesheet" href="/visit/guide.css?v=2">{weekly.SCRIPT}{EVENT_PHOTO_SCRIPT}</head><body>
 {sitenav.header('/visit/', ' sm')}<script>{sitenav.JS}</script>
 <div class="hero">
 {hero}
@@ -110,6 +110,7 @@ def build():
 </div>
 {jump}
 <main>
+<aside class="estate-feature" aria-label="Real estate"><div><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 3l10 8M5 10v10h5v-6h4v6h5V10"/></svg><span><strong>Homes &amp; land for sale</strong><small>Search by price, bedrooms and distance to the lake.</small></span></div><nav aria-label="Property search"><a href="/guide/homes-for-sale.html">Browse listings</a><a href="/?homes">View on map <span aria-hidden="true">→</span></a></nav></aside>
 {explore()}
 <a class="lake-stories" href="/guide/discover-the-lake.html"><img src="/img/history/wilsonville.jpg" alt="" loading="lazy"><span><strong>Discover the Lake</strong>16 photo stories and interactive maps, with fresh picks for each season.</span><b aria-hidden="true">→</b></a>
 <section id="events"><div class="sh"><h2 class="calendar-title">Coming up</h2><a class="more" href="/guide/events.html">Events calendar</a></div>

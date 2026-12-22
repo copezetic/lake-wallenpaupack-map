@@ -22,3 +22,32 @@ test('sorting never mutates the unfiltered feed',()=>{
   assert.deepEqual(filtered(rows,{order:'low'}),[b,c,a]);
   assert.deepEqual(rows,[b,c,a]);
 });
+
+import {saleMedia} from '../docs/lake-sales.js';
+import {readFileSync} from 'node:fs';
+test('only an exact, current MLS and listing ID pair unlocks a photo or tour',()=>{
+  const h={...a,id:'p1'};
+  const idx={AB12:{id:'p1',tour:'abcdef12345',gallery:'https://www.chantre.com/sales/detail/1/listing',photos:[{src:'/img/sale-photos/house.webp',alt:'Porch',credit:'Agent'}]}};
+  const result=saleMedia(h,idx);
+  assert.equal(result.photos.length,1);
+  assert.equal(result.tour,'abcdef12345');
+  assert.deepEqual(saleMedia({...h,id:'p2'},idx),{});
+  assert.deepEqual(saleMedia({...h,mls:'ZZ12'},idx),{});
+  assert.deepEqual(saleMedia(h,{}),{});
+  assert.deepEqual(saleMedia(h,{AB12:{id:'p1',tour:'untrusted',gallery:'javascript:alert(1)',photos:[{src:'https://invalid.com/sample.jpg'}]}}),{gallery:'',tour:'',photos:[]});
+});
+test('photo and tour filters combine with existing property filters',()=>{
+  const images=[{...a,gallery:'link'},b,{...c,gallery:'link',tour:'tour-id'}];
+  assert.deepEqual(filtered(images,{media:'gallery'}),[images[0],images[2]]);
+  assert.deepEqual(filtered(images,{media:'tour'}),[images[2]]);
+  assert.deepEqual(filtered(images,{media:'gallery',beds:'2'}),[images[0]]);
+});
+test('brokerage gallery destinations match their MLS numbers',()=>{
+  const entries=JSON.parse(readFileSync(new URL('../docs/sale-media.json',import.meta.url)));
+  for(const [mls,m] of Object.entries(entries)){
+    const result=saleMedia({mls,id:m.id},entries);
+    assert(result.gallery || result.photos.length>0 || result.tour);
+    if(m.gallery)assert(result.gallery.toLowerCase().replaceAll('-','').includes(mls.toLowerCase().replaceAll('-','')));
+    if(m.tour)assert.equal(result.tour,m.tour);
+  }
+});

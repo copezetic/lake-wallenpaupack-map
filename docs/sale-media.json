@@ -1,0 +1,792 @@
+{
+ "22-290": {
+  "id": "Manor-Woods-Ct,-Paupack,-PA-18451",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/22290/manor-woods-ct-paupack-pa-18451/"
+ },
+ "22-3153": {
+  "id": "20-Pine-St,-Lakeville,-PA-18438",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/223153/20-pine-st-lakeville-pa-18438/"
+ },
+ "PW-242885": {
+  "id": "Hamlin-Hwy,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW242885/hamlin-hwy-lake-ariel-pa-18436/"
+ },
+ "PW-250179": {
+  "id": "Eastwood-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW250179/eastwood-dr-greentown-pa-18426/"
+ },
+ "PW-251599": {
+  "id": "100-S-Granite-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW251599/100-s-granite-dr-greentown-pa-18426/"
+ },
+ "PW-251738": {
+  "id": "204-Bellemonte-Ave,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW251738/204-bellemonte-ave-hawley-pa-18428/"
+ },
+ "PW-251906": {
+  "id": "Evergreen-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW251906/evergreen-dr-greentown-pa-18426/"
+ },
+ "PW-252216": {
+  "id": "22-Highland-Ln,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW252216/22-highland-ln-hawley-pa-18428/"
+ },
+ "PW-252556": {
+  "id": "152-Ridgeview-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW252556/152-ridgeview-dr-lake-ariel-pa-18436/"
+ },
+ "PW-252649": {
+  "id": "82-Blue-Heron-Way,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW252649/82-blue-heron-way-hawley-pa-18428/"
+ },
+ "PW-252786": {
+  "id": "45-Forest-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW252786/45-forest-ln-lake-ariel-pa-18436/"
+ },
+ "PW-253066": {
+  "id": "120-Melody-Ln,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW253066/120-melody-ln-greentown-pa-18426/"
+ },
+ "PW-253177": {
+  "id": "110-Paupack-Point-Rd,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW253177/110-paupack-point-rd-hawley-pa-18428/"
+ },
+ "PW-253493": {
+  "id": "23-S-Fairway-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW253493/23-s-fairway-dr-lake-ariel-pa-18436/"
+ },
+ "PW-253496": {
+  "id": "101-Bear-Trap-Mountain-Rd,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW253496/101-bear-trap-mountain-rd-greentown-pa-18426/"
+ },
+ "PW-253935": {
+  "id": "19-Tarot-Ct,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW253935/19-tarot-ct-lake-ariel-pa-18436/"
+ },
+ "PW-260032": {
+  "id": "21-Bruin-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260032/21-bruin-rd-lake-ariel-pa-18436/"
+ },
+ "PW-260103": {
+  "id": "147-Rockway-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260103/147-rockway-rd-lake-ariel-pa-18436/"
+ },
+ "PW-260163": {
+  "id": "32-Ridge-Trl,-Lakeville,-PA-18438",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260163/32-ridge-trl-lakeville-pa-18438/"
+ },
+ "PW-260222": {
+  "id": "1026-Hibernation-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260222/1026-hibernation-rd-lake-ariel-pa-18436/"
+ },
+ "PW-260242": {
+  "id": "Church-St,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260242/church-st-hawley-pa-18428/"
+ },
+ "PW-260332": {
+  "id": "190-Garrity-Rd,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260332/190-garrity-rd-hawley-pa-18428/"
+ },
+ "PW-260388": {
+  "id": "1033-Indian-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260388/1033-indian-dr-lake-ariel-pa-18436/"
+ },
+ "PW-260395": {
+  "id": "69-E-Sterling-Rd,-Newfoundland,-PA-18445",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260395/69-e-sterling-rd-newfoundland-pa-18445/"
+ },
+ "PW-260440": {
+  "id": "143-Hidden-Lake-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260440/143-hidden-lake-dr-lake-ariel-pa-18436/"
+ },
+ "PW-260561": {
+  "id": "522-Spring-St,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260561/522-spring-st-hawley-pa-18428/"
+ },
+ "PW-260636": {
+  "id": "924-927-Hibernation-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260636/924-927-hibernation-rd-lake-ariel-pa-18436/"
+ },
+ "PW-260726": {
+  "id": "16-Squirrel-Mew,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260726/16-squirrel-mew-lake-ariel-pa-18436/"
+ },
+ "PW-260731": {
+  "id": "20-Glen-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.chantre.com/sales/detail/581-l-585-pw-260731/20-glen-road-paupack-glenn-lake-ariel-pa-18436"
+ },
+ "PW-260826": {
+  "id": "1067-Rolling-Hills-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260826/1067-rolling-hills-dr-lake-ariel-pa-18436/"
+ },
+ "PW-260833": {
+  "id": "102-Rocky-Rd,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260833/102-rocky-rd-hawley-pa-18428/"
+ },
+ "PW-260836": {
+  "id": "30-Wildwood-Ct-N,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260836/30-wildwood-ct-n-lake-ariel-pa-18436/"
+ },
+ "PW-260884": {
+  "id": "201-Saw-Mill-Rd,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260884/201-sawmill-rd-greentown-pa-18426/"
+ },
+ "PW-260886": {
+  "id": "145-Maple-Ridge-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260886/145-maple-ridge-dr-hawley-pa-18428/"
+ },
+ "PW-260900": {
+  "id": "130-Ozark-Rd,-Tafton,-PA-18464",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW260900/130-ozark-rd-tafton-pa-18464/"
+ },
+ "PW-261004": {
+  "id": "4-Deer-Field-Ct,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261004/4-deer-field-ct-lake-ariel-pa-18436/"
+ },
+ "PW-261048": {
+  "id": "134-Wedgewood-Dr,-Blooming-Grove,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261048/134-wedgewood-dr-blooming-grove-pa-18428/"
+ },
+ "PW-261050": {
+  "id": "1139-Acacia-Dr,-Unit-5,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261050/1139-acacia-dr-hawley-pa-18428/"
+ },
+ "PW-261151": {
+  "id": "92-Thornwood-Ter,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261151/92-thornwood-terrace-lake-ariel-pa-18436/?src=2"
+ },
+ "PW-261220": {
+  "id": "104-St-Moritz-Dr,-Tafton,-PA-18464",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261220/104-st-moritz-dr-tafton-pa-18464/"
+ },
+ "PW-261314": {
+  "id": "103-Orchard-Ln,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261314/103-orchard-ln-greentown-pa-18426/"
+ },
+ "PW-261425": {
+  "id": "130-Creek-Rd,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261425/130-creek-rd-hawley-pa-18428/"
+ },
+ "PW-261442": {
+  "id": "19-Polaris-Way,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261442/19-polaris-way-lake-ariel-pa-18436/"
+ },
+ "PW-261483": {
+  "id": "34-Split-Rail-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261483/34-split-rail-ln-lake-ariel-pa-18436/"
+ },
+ "PW-261507": {
+  "id": "240-W-Shore-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261507/240-w-shore-dr-hawley-pa-18428/"
+ },
+ "PW-261558": {
+  "id": "100-Splitrail-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261558/100-splitrail-ln-lake-ariel-pa-18436/"
+ },
+ "PW-261585": {
+  "id": "106-Quarry-Ln,-Tafton,-PA-18464",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261585/106-quarry-ln-tafton-pa-18464/"
+ },
+ "PW-261763": {
+  "id": "1051-Harmony-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261763/1051-harmony-dr-lake-ariel-pa-18436/"
+ },
+ "PW-261799": {
+  "id": "150-Chestnuthill-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261799/150-chestnuthill-dr-lake-ariel-pa-18436/"
+ },
+ "PW-261877": {
+  "id": "536-Route,-507,-Paupack,-PA-18451",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261877/536-rt-507-paupack-pa-18451/?src=2"
+ },
+ "PW-261917": {
+  "id": "111-Deer-Xing,-Paupack,-PA-18451",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261917/111-deer-xing-paupack-pa-18451/"
+ },
+ "PW-262009": {
+  "id": "93-Cub-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262009/93-cub-rd-lake-ariel-pa-18436/"
+ },
+ "PW-262025": {
+  "id": "88-Blue-Heron-Way,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262025/88-blue-heron-way-hawley-pa-18428/"
+ },
+ "PW-262085": {
+  "id": "110-Blue-Heron-Way,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262085/110-blue-heron-way-hawley-pa-18428/"
+ },
+ "PW-262106": {
+  "id": "182-Lennon-Rd,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262106/182-lennon-rd-greentown-pa-18426/"
+ },
+ "PW-262109": {
+  "id": "141-Paper-Birch-S,-Tafton,-PA-18464",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262109/141-paper-birch-s-tafton-pa-18464/"
+ },
+ "PW-262137": {
+  "id": "147-N-Evergreen-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262137/147-n-evergreen-dr-greentown-pa-18426/"
+ },
+ "PW-262159": {
+  "id": "3935-Chip-Ct,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262159/3935-chip-ct-lake-ariel-pa-18436/"
+ },
+ "PW-262212": {
+  "id": "618-1st-St,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262212/618-1st-st-hawley-pa-18428/"
+ },
+ "PW-262219": {
+  "id": "105-Alta-Ln,-Tafton,-PA-18464",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262219/105-alta-ln-tafton-pa-18464/"
+ },
+ "PW-262256": {
+  "id": "578-Lakeview-Dr-E,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262256/578-lakeview-dr-e-lake-ariel-pa-18436/"
+ },
+ "PW-262264": {
+  "id": "130-Lake-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262264/130-lake-rd-lake-ariel-pa-18436/"
+ },
+ "PW-262285": {
+  "id": "42-Glenwood-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262285/42-glenwood-ln-lake-ariel-pa-18436/"
+ },
+ "PW-262336": {
+  "id": "55-N-Fairway-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262336/55-n-fairway-dr-lake-ariel-pa-18436/"
+ },
+ "PW-262337": {
+  "id": "194-Windemere,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262337/194-windemere-lake-ariel-pa-18436/"
+ },
+ "PW-262343": {
+  "id": "78-E-Shore-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262343/78-e-shore-dr-hawley-pa-18428/"
+ },
+ "PW-262359": {
+  "id": "1458-63-Woodcrest-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262359/145863-woodcrest-ln-lake-ariel-pa-18436/"
+ },
+ "PW-262386": {
+  "id": "1045-Bear-Trail-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262386/1045-bear-trail-rd-lake-ariel-pa-18436/"
+ },
+ "PW-262389": {
+  "id": "136-Hilltop-Ln,-Blooming-Grove,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262389/136-hilltop-ln-blooming-grove-pa-18428/"
+ },
+ "PW-262401": {
+  "id": "33-Forest-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262401/33-forest-ln-lake-ariel-pa-18436/"
+ },
+ "PW-262412": {
+  "id": "72-Blue-Heron-Way,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262412/72-blue-heron-way-hawley-pa-18428/"
+ },
+ "PW-262414": {
+  "id": "401-Lake-Giles-Rd,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262414/401-lake-giles-rd-hawley-pa-18428/"
+ },
+ "PW-262427": {
+  "id": "44-Northgate-Ct-S,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262427/44-northgate-ct-s-lake-ariel-pa-18436/"
+ },
+ "PW-262432": {
+  "id": "2616-Boulder-Ct,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262432/2616-boulder-ct-lake-ariel-pa-18436/"
+ },
+ "PW-262434": {
+  "id": "114-Lone-Oak-Dr,-Lakeville,-PA-18438",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262434/114-lone-oak-dr-lakeville-pa-18438/"
+ },
+ "PW-262479": {
+  "id": "1011-Cedar-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262479/1011-cedar-dr-lake-ariel-pa-18436/"
+ },
+ "PW-262523": {
+  "id": "181-Marina-Way,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262523/181-marina-way-greentown-pa-18426/"
+ },
+ "PW-262536": {
+  "id": "93-Brookfield-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262536/93-brookfield-rd-lake-ariel-pa-18436/"
+ },
+ "PW-262539": {
+  "id": "914-Main-St,-Newfoundland,-PA-18445",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262539/914-main-st-newfoundland-pa-18445/"
+ },
+ "PW-262547": {
+  "id": "8-Cedar-Ct,-Lakeville,-PA-18438",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262547/8-cedar-ct-lakeville-pa-18438/"
+ },
+ "PW-262548": {
+  "id": "91-Parkwood-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262548/91-parkwood-dr-lake-ariel-pa-18436/"
+ },
+ "PW-262621": {
+  "id": "57-Deer-Park-Ln,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262621/57-deer-park-ln-hawley-pa-18428/"
+ },
+ "PW-262681": {
+  "id": "52-Milky-Way,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262681/52-milky-way-hawley-pa-18428/"
+ },
+ "PW-262710": {
+  "id": "241-St-Marys-Church-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262710/241-st-marys-church-rd-lake-ariel-pa-18436/"
+ },
+ "PW-262724": {
+  "id": "1353-Dewberry-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262724/1353-dewberry-dr-hawley-pa-18428/"
+ },
+ "PW-262731": {
+  "id": "115-Teak-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262731/115-teak-dr-greentown-pa-18426/"
+ },
+ "PW-262789": {
+  "id": "101-Ivywood-Ln,-Paupack,-PA-18451",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262789/101-ivywood-ln-paupack-pa-18451/"
+ },
+ "PW-262790": {
+  "id": "1179-Beaver-Lake-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262790/1179-beaver-lake-dr-lake-ariel-pa-18436/"
+ },
+ "PW-262796": {
+  "id": "406-Windsor-Rd,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262796/406-windsor-rd-hawley-pa-18428/"
+ },
+ "PW-262799": {
+  "id": "28-Lakeview-Dr,-Lakeville,-PA-18438",
+  "gallery": "https://www.chantre.com/sales/detail/581-l-585-pw-262799/28-lakeview-drive-paradise-point-lakeville-pa-18438",
+  "tour": "TVFMFi9sfNn"
+ },
+ "PW-262816": {
+  "id": "164-E-Sterling-Rd,-Newfoundland,-PA-18445",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262816/164-e-sterling-rd-newfoundland-pa-18445/"
+ },
+ "PW-262822": {
+  "id": "131-Shady-Glen-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262822/131-shady-glen-dr-greentown-pa-18426/"
+ },
+ "PW-262828": {
+  "id": "5-Beechwood-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262828/5-beechwood-dr-lake-ariel-pa-18436/"
+ },
+ "PW-262838": {
+  "id": "965-Westwood-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262838/965-westwood-dr-lake-ariel-pa-18436/"
+ },
+ "PW-262851": {
+  "id": "104-Pico-Ln,-Tafton,-PA-18464",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262851/104-pico-ln-tafton-pa-18464/"
+ },
+ "PW-262856": {
+  "id": "102-Redstart-Ct,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262856/102-redstart-ct-hawley-pa-18428/"
+ },
+ "PW-262864": {
+  "id": "206-Old-Schoolhouse-Rd,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262864/206-old-schoolhouse-rd-greentown-pa-18426/"
+ },
+ "PW-262920": {
+  "id": "Squaw-Valley-Ln,-Tafton,-PA-18464",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262920/squaw-valley-ln-tafton-pa-18464/"
+ },
+ "PW-262962": {
+  "id": "205-Maple-Ave,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262962/205-maple-ave-hawley-pa-18428/"
+ },
+ "PW-262969": {
+  "id": "117-Alfred-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262969/117-alfred-dr-greentown-pa-18426/"
+ },
+ "PW-262978": {
+  "id": "1170-Wallenpaupack-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262978/1170-wallenpaupack-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263064": {
+  "id": "165-Pennwood-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.chantre.com/sales/detail/581-l-585-pw-263064/165-pennwood-drive-greentown-pa-18426"
+ },
+ "PW-263093": {
+  "id": "1007-Salem-Park-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263093/1007-salem-park-ln-lake-ariel-pa-18436/"
+ },
+ "PW-263102": {
+  "id": "225-Bellemonte-Ave,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263102/225-bellemonte-ave-hawley-pa-18428/"
+ },
+ "PW-263106": {
+  "id": "1012-Fawnhill-Ct,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263106/1012-fawnhill-ct-lake-ariel-pa-18436/"
+ },
+ "PW-263173": {
+  "id": "185-S-Fairway-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263173/185-s-fairway-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263207": {
+  "id": "138-Eastwood-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263207/138-eastwood-dr-greentown-pa-18426/"
+ },
+ "PW-263216": {
+  "id": "4-Pebble-Ct,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263216/4-pebble-ct-lake-ariel-pa-18436/"
+ },
+ "PW-263230": {
+  "id": "811-Texas-Palmyra-Hwy,-Honesdale,-PA-18431",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263230/811-texas-palmyra-hwy-honesdale-pa-18431/"
+ },
+ "PW-263238": {
+  "id": "165-Indian-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263238/165-indian-dr-greentown-pa-18426/"
+ },
+ "PW-263258": {
+  "id": "1466-Lakeland-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263258/1466-lakeland-dr-lake-ariel-pa-18436/?src=2"
+ },
+ "PW-263278": {
+  "id": "290-Chestnuthill-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263278/290-chestnuthill-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263294": {
+  "id": "120-Tiffany-Rd,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263294/120-tiffany-rd-hawley-pa-18428/"
+ },
+ "PW-263311": {
+  "id": "159-Parkwood-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263311/159-parkwood-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263315": {
+  "id": "109-Marina-Village-Ln,-Greentown,-PA-18426",
+  "gallery": "https://www.chantre.com/sales/detail/581-l-585-pw-263315/109-marina-village-lane-marina-village-greentown-pa-18426",
+  "tour": "Hw63B7A7ze9"
+ },
+ "PW-263326": {
+  "id": "111-Pike-St,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263326/111-pike-st-hawley-pa-18428/"
+ },
+ "PW-263328": {
+  "id": "7-Pine-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263328/7-pine-ln-lake-ariel-pa-18436/"
+ },
+ "PW-263330": {
+  "id": "201-Grandview-Ave,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263330/201-grandview-ave-hawley-pa-18428/"
+ },
+ "PW-263333": {
+  "id": "162-Eastwood-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263333/162-eastwood-dr-greentown-pa-18426/"
+ },
+ "PW-263336": {
+  "id": "27-Oak-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263336/27-oak-dr-hawley-pa-18428/"
+ },
+ "PW-263338": {
+  "id": "205-Garrity-Rd,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263338/205-garrity-rd-hawley-pa-18428/"
+ },
+ "PW-263351": {
+  "id": "Snow-Drift-Rd,-Newfoundland,-PA-18445",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263351/snow-drift-rd-newfoundland-pa-18445/"
+ },
+ "PW-263357": {
+  "id": "104-Sugarberry-Ln,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263357/104-sugar-berry-ln-greentown-pa-18426/"
+ },
+ "PW-263375": {
+  "id": "207-Pulsar-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263375/207-pulsar-dr-hawley-pa-18428/"
+ },
+ "PW-263380": {
+  "id": "30-Beaver-Pond-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263380/30-beaver-pond-rd-lake-ariel-pa-18436/"
+ },
+ "PW-263400": {
+  "id": "16-Highpoint-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263400/16-highpoint-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263407": {
+  "id": "108-Grace-View-Ln,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263407/108-grace-view-ln-greentown-pa-18426/"
+ },
+ "PW-263416": {
+  "id": "101-Cold-Spring-Ln,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263416/101-cold-spring-ln-greentown-pa-18426/"
+ },
+ "PW-263418": {
+  "id": "125-Rockway-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263418/125-rockway-rd-lake-ariel-pa-18436/"
+ },
+ "PW-263430": {
+  "id": "30-Brentwood-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263430/30-brentwood-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263461": {
+  "id": "131-Water-View-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263461/131-water-view-dr-hawley-pa-18428/"
+ },
+ "PW-263467": {
+  "id": "3-Chipmunk-Ct,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263467/3-chipmunk-ct-hawley-pa-18428/"
+ },
+ "PW-263489": {
+  "id": "1453-Lakeland-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263489/1453-lakeland-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263502": {
+  "id": "78-Grandview-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263502/78-grandview-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263503": {
+  "id": "81-Boulder-Point-Rd,-Lakeville,-PA-18438",
+  "gallery": "https://www.chantre.com/sales/detail/581-l-585-pw-263503/81-boulder-point-road-boulder-point-lakeville-pa-18438"
+ },
+ "PW-263510": {
+  "id": "288-Gumbletown-Rd,-Paupack,-PA-18451",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263510/288-gumbletown-rd-paupack-pa-18451/"
+ },
+ "PW-263522": {
+  "id": "411-Spring-St,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263522/411-spring-st-hawley-pa-18428/"
+ },
+ "PW-263528": {
+  "id": "28-Cedarwood,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263528/28-cedarwood-lake-ariel-pa-18436/"
+ },
+ "PW-263539": {
+  "id": "271-N-Gate-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263539/271-n-gate-rd-lake-ariel-pa-18436/"
+ },
+ "PW-263545": {
+  "id": "260-Chestnuthill-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263545/260-chestnuthill-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263547": {
+  "id": "136-Eastwood-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263547/136-eastwood-dr-greentown-pa-18426/"
+ },
+ "PW-263585": {
+  "id": "212-Chestnuthill-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263585/212-chestnuthill-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263590": {
+  "id": "41-Deerfoot-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263590/41-deerfoot-rd-lake-ariel-pa-18436/"
+ },
+ "PW-263598": {
+  "id": "81-Ridge-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263598/81-ridge-rd-lake-ariel-pa-18436/"
+ },
+ "PW-263606": {
+  "id": "50-Paupack-Point-Rd,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263606/50-paupack-point-rd-hawley-pa-18428/"
+ },
+ "PW-263653": {
+  "id": "10-Garden-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263653/10-garden-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263683": {
+  "id": "Sun-Valley-Dr,-Tafton,-PA-18464",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263683/sun-valley-dr-tafton-pa-18464/"
+ },
+ "PW-263688": {
+  "id": "297-Tinkwig-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263688/297-tinkwig-dr-hawley-pa-18428/"
+ },
+ "PW-263702": {
+  "id": "73-Lakeshore-Dr,-Lakeville,-PA-18438",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263702/73-lakeshore-dr-lakeville-pa-18438/"
+ },
+ "PW-263703": {
+  "id": "1874-Lake-Ariel-Hwy,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263703/1874-lake-ariel-hwy-lake-ariel-pa-18436/"
+ },
+ "PW-263746": {
+  "id": "8-Garden-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263746/8-garden-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263759": {
+  "id": "Polaris-Way,-Select-One,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263759/polaris-way-select-one-pa-18436/"
+ },
+ "PW-263783": {
+  "id": "361-Lakeview-Dr-W,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263783/361-lakeview-dr-w-lake-ariel-pa-18436/"
+ },
+ "PW-263821": {
+  "id": "14-Boulder-Ct,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263821/14-boulder-ct-lake-ariel-pa-18436/"
+ },
+ "PW-263846": {
+  "id": "1017-Hickory-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263846/1017-hickory-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263850": {
+  "id": "173-S-Fairway-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263850/173-s-fairway-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263854": {
+  "id": "3-Woodridge-Ct,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263854/3-woodridge-ct-lake-ariel-pa-18436/"
+ },
+ "PW-263869": {
+  "id": "115-Spruce-St,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263869/115-spruce-st-greentown-pa-18426/"
+ },
+ "PW-263888": {
+  "id": "1929-Grandview-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263888/1929-grandview-dr-lake-ariel-pa-18436/?src=2"
+ },
+ "PW-263898": {
+  "id": "26-Lakeside-Dr,-Lakeville,-PA-18438",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263898/26-lakeside-dr-lakeville-pa-18438/"
+ },
+ "PW-263913": {
+  "id": "168-Hemlock-Brook-Trl,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263913/168-hemlock-brook-trl-greentown-pa-18426/"
+ },
+ "PW-263916": {
+  "id": "4-Grandview-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263916/4-grandview-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263933": {
+  "id": "97-Lake-View-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263933/97-lake-view-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263969": {
+  "id": "103-Apple-Ln,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263969/103-apple-ln-hawley-pa-18428/"
+ },
+ "PW-263976": {
+  "id": "45-Roamingwood-Ct,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263976/45-roamingwood-ct-lake-ariel-pa-18436/"
+ },
+ "PW-263977": {
+  "id": "22-Deerfield-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263977/22-deerfield-rd-lake-ariel-pa-18436/"
+ },
+ "PW-263978": {
+  "id": "5-Booboo-Ln,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263978/5-booboo-ln-hawley-pa-18428/"
+ },
+ "PW-263985": {
+  "id": "37-Deerfoot-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263985/37-deerfoot-rd-lake-ariel-pa-18436/"
+ },
+ "PW-263989": {
+  "id": "1059-Lakeland-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263989/1059-lakeland-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263994": {
+  "id": "1012-Sundew-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263994/1012-sundew-rd-lake-ariel-pa-18436/"
+ },
+ "PW-263995": {
+  "id": "45-Grandview-Dr,-Lot-1955,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263995/45-grandview-dr-lake-ariel-pa-18436/"
+ },
+ "PW-263998": {
+  "id": "101-Rita-Dr,-Newfoundland,-PA-18445",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW263998/101-rita-dr-newfoundland-pa-18445/"
+ },
+ "PW-264000": {
+  "id": "15-2nd-Rd,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264000/15-2nd-rd-hawley-pa-18428/"
+ },
+ "PW-264004": {
+  "id": "224-Boulder-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264004/224-boulder-rd-lake-ariel-pa-18436/"
+ },
+ "PW-264021": {
+  "id": "1119-Ledgedale-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264021/1119-ledgedale-rd-lake-ariel-pa-18436/"
+ },
+ "PW-264038": {
+  "id": "134-Laurel-Hill-Dr,-Unit-106,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264038/134-laurel-hill-dr-greentown-pa-18426/"
+ },
+ "PW-264046": {
+  "id": "103-Hemlock-Dr,-Lakeville,-PA-18438",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264046/103-hemlock-dr-lakeville-pa-18438/"
+ },
+ "PW-264051": {
+  "id": "3-Parkwood-Ct,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264051/3-parkwood-ct-lake-ariel-pa-18436/"
+ },
+ "PW-264052": {
+  "id": "159-E-Shore-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264052/159-e-shore-dr-hawley-pa-18428/"
+ },
+ "PW-264069": {
+  "id": "799-Tink-Wig-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264069/799-tink-wig-dr-hawley-pa-18428/"
+ },
+ "PW-264076": {
+  "id": "94-Woodhill-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264076/94-woodhill-ln-lake-ariel-pa-18436/"
+ },
+ "PW-264078": {
+  "id": "56-Forest-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264078/56-forest-ln-lake-ariel-pa-18436/"
+ },
+ "PW-264079": {
+  "id": "1234-Woodhill-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264079/1234-woodhill-ln-lake-ariel-pa-18436/"
+ },
+ "PW-264092": {
+  "id": "213-Fawnwood-Ct,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264092/213-fawnwood-ct-hawley-pa-18428/"
+ },
+ "PW-264093": {
+  "id": "608-Wren-Ct,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264093/608-wren-ct-hawley-pa-18428/"
+ },
+ "PW-264094": {
+  "id": "267-Water-View-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264094/267-waterview-dr-hawley-pa-18428/"
+ },
+ "PW-264095": {
+  "id": "827-Redstart-Ct,-Lackawaxen,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264095/827-redstart-ct-lackawaxen-pa-18428/"
+ },
+ "PW-264107": {
+  "id": "107-Killington-Ln,-Tafton,-PA-18464",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264107/107-killington-ln-tafton-pa-18464/"
+ },
+ "PW-264108": {
+  "id": "107-Timber-Ln,-Tafton,-PA-18464",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264108/107-timber-ln-tafton-pa-18464/"
+ },
+ "PW-264110": {
+  "id": "145-Bear-Rock-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264110/145-bear-rock-rd-lake-ariel-pa-18436/"
+ },
+ "PW-264116": {
+  "id": "1866-Lake-Ariel-Hwy,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264116/1866-lake-ariel-hwy-lake-ariel-pa-18436/"
+ },
+ "PW-264126": {
+  "id": "1017-Bluebird-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264126/1017-bluebird-dr-lake-ariel-pa-18436/"
+ },
+ "PW-264132": {
+  "id": "1932-Grandview-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264132/1932-grandview-dr-lake-ariel-pa-18436/"
+ },
+ "PW-264156": {
+  "id": "3-Booboo-Ln,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264156/3-booboo-ln-hawley-pa-18428/"
+ },
+ "PW-264172": {
+  "id": "37-Crestview-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264172/37-crestview-rd-lake-ariel-pa-18436/"
+ },
+ "PW-264183": {
+  "id": "219-Pulsar-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264183/219-pulsar-dr-hawley-pa-18428/"
+ },
+ "PW-264202": {
+  "id": "1174-Beaver-Lake-Dr,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264202/1174-beaver-lake-dr-lake-ariel-pa-18436/"
+ }
+}

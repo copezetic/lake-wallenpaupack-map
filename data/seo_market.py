@@ -8,7 +8,7 @@ cty = ''.join(f'<h3 style="font-size:26px;margin:.8em 0 0">{e(c["n"])}</h3><div 
 hist = ''
 for k, hs in MK['history'].items():
     hist += f'<h2>{e(k)}: each {MN.split()[0]} since {hs[0]["y"]}</h2><div class="tw"><table><thead><tr><th>Year</th><th>Median asking price</th><th>Homes for sale</th><th>Median days listed</th></tr></thead>' + ''.join(f'<tr><th>{h["y"]}</th><td>{usd(h["price"])}</td><td>{n0(h["active"])}</td><td>{n0(h["days"])}</td></tr>' for h in hs) + '</table></div>'
-body = f'''<style>{TB}</style><h2>{MN} at a glance</h2>{cty}
+body = f'''<style>{TB}</style><p><a class="btn" href="/guide/homes-for-sale.html">Browse homes &amp; land for sale →</a> <a class="btn ghost" href="/?homes">Open listing map</a></p><h2>{MN} at a glance</h2>{cty}
 <h2>Around the lake, by ZIP code</h2><div class="tw"><table>{head}{''.join(mrow(z, f"{z['n']} ({z['zip']})") for z in MK['zips'])}</table></div>
 <p class="fine">ZIP codes with only a handful of listings swing widely from month to month.</p>{hist}
 {agents_section()}

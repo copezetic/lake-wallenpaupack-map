@@ -166,3 +166,18 @@ footer{color:var(--mut);font-size:13.5px;padding:34px 0 90px}footer a{color:inhe
  .planbox .stop figure{margin-bottom:6px}
  .planbox .stop img{aspect-ratio:1.85}
 }
+
+.estate-feature,.estate-feature>div,.estate-feature nav{display:flex;align-items:center;gap:14px}
+.estate-feature{margin:18px 0 4px;padding:16px clamp(14px,2.3vw,28px);justify-content:space-between;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--lake) 7%,var(--paper))}
+.estate-feature svg{width:42px;height:42px;flex:none;color:var(--lake);stroke-width:1.5}
+.estate-feature strong{font:700 clamp(22px,2vw,28px)/1.15 var(--serif);letter-spacing:-.02em}
+.estate-feature small{display:block;margin-top:4px;font:14px/1.4 system-ui;color:var(--mut)}
+.estate-feature a{font:650 14px/1.2 system-ui;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:24px}
+.estate-feature a:first-child{background:#15544b;border-color:#15544b;color:white}
+.estate-feature a:hover,.estate-feature a:focus-visible{text-decoration:underline}
+@media(max-width:830px){
+ .estate-feature{display:block;margin-top:12px;padding:14px}
+ .estate-feature nav{margin-top:11px;gap:8px}
+ .estate-feature a{flex:1;font-size:13px;padding:0 5px}
+ .estate-feature>div{gap:10px}.estate-feature svg{height:30px;width:30px}
+}

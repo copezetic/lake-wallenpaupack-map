@@ -558,10 +558,10 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
         const root=panel.querySelector('#saleBrowser');
         panel.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>marketSheet(b.dataset.view));
         if(!document.querySelector('#saleStyle')){
-          const css=document.createElement('link');css.rel='stylesheet';css.id='saleStyle';css.href='/lake-sales.css?v=1';document.head.append(css);
+          const css=document.createElement('link');css.rel='stylesheet';css.id='saleStyle';css.href='/lake-sales.css?v=2';document.head.append(css);
         }
         const requested=active===-2?Q.get('sale'):null;
-        import('./lake-sales.js?v=1').then(({mount,salePins})=>{
+        import('./lake-sales.js?v=2').then(({mount,salePins})=>{
           if(root.isConnected && panel.classList.contains('open'))
             return mount(root,{panel,agents:homes,requested,share,pins:salePins(c)});
         }).catch(()=>{root.textContent='Unable to load listings. Open the guide below or try again.';});

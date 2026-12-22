@@ -16,10 +16,17 @@ export function initVisitor(c) {
     M('water', 'On the water', T('Show boats, beaches and fishing on the map') + R('waterItems') + T('Open the full list') + R('waterLinks')) +
     M('stay', 'Stay', T('Show places to stay on the map') + R('stayItems') + T('Open the full list') + R('stayLinks')) +
     M('stock', 'Stock up', T('Show shops, gas and help on the map') + R('stockItems') + T('Open the full list') + R('stockLinks')) +
-    M('homes', 'Homes', T('Show homes and agents on the map') + R('homesItems') + T('Open the full list') + R('homesLinks')) +
+    '<div class="estate-nav"><a id="saleShortcut" href="/?homes" aria-label="Real estate — homes and land for sale"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 3l10 8M5 10v10h5v-6h4v6h5V10"/></svg><span>Real estate</span></a>' +
+    M('homes', '<span aria-hidden="true">⌄</span><span class="estate-sr">More real estate links</span>', T('Show homes and agents on the map') + R('homesItems') + T('Open the full list') + R('homesLinks')) + '</div>' +
     M('experience', 'Map', T('Show on the map') + R('catItems') + T('Find and browse') + R('exploreItems') + T('Right now at the lake') + R('conditionItems') + T('Map settings') + R('experienceItems'));
   const G = id => document.getElementById(id), groups = {cats:G('catItems'),explore:G('exploreItems'),eat:G('eatItems'),do:G('doItems'),water:G('waterItems'),stay:G('stayItems'),stock:G('stockItems'),homes:G('homesItems'),conditions:G('conditionItems'),experience:G('experienceItems')};
   const closeMenus = () => menu.querySelectorAll('details').forEach(d=>d.open=false);
+  G('saleShortcut').onclick=e=>{
+    if(!hooks.market||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+    e.preventDefault();closeMenus();
+    if(document.body.classList.contains('vg-open'))G('vgMin')?.click();
+    hooks.leaveCommunity();hooks.resetView();hooks.market();
+  };
   menu.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) menu.querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false;}); }));
   document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))closeMenus();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus();});

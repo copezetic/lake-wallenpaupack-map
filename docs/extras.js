@@ -208,7 +208,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       c.hooks.resetView?.();
     };
     const back=document.createElement('button'); back.className='btn'; back.textContent='Back to homes';
-    back.onclick=()=>fromMarket?c.hooks.market():homesSheet();
+    back.onclick=()=>fromMarket?c.hooks.agentListings():homesSheet();
     panel.querySelector('h2').after(back);
     c.hooks.frame([l]);
   }
@@ -236,11 +236,11 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
     c.hooks.endLayer=()=>{delete c.hooks.endLayer;showHomes(false);c.hooks.resetView();};
     panel.querySelectorAll('button[data-h]').forEach(b => b.onclick = () => homeSheet(all[+b.dataset.h]));
   }
-  if (homes.length) homesChip = addChip(homes.some(l => l.opens.length) ? 'Open houses' : 'Homes for sale', () => {      // a switch: on puts the homes on the map with their list, off takes them away
+  homesChip = addChip('Homes for sale', () => {      // a switch: on puts the homes on the map with their list, off takes them away
     if (!homesOn) return homesSheet();
     showHomes(false); if (panel.classList.contains('open') && /homes for sale/i.test(panel.textContent)) panel.querySelector('.x')?.click(); say('Homes for sale are off the map.'); }, 'fx');
   if(homesChip) homesChip.dataset.homesToggle='true';
-  if(Q.has('homes') && homes.length)setTimeout(()=>c.hooks.market?c.hooks.market():homesSheet(),800);
+
 
   /* ---------- trails ---------- */
   const OUT = await getJSON('outdoors.json');
@@ -544,11 +544,29 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       `<p class="fine">Listing figures: <a href="${esc(MK.source_url)}" target="_blank" rel="noopener">${esc(MK.source)}</a>. They describe homes listed for sale (asking prices), not recorded sale prices, and cover whole counties and ZIP codes, not just lakefront. ZIP codes with few listings swing widely. Seasonal shares: U.S. Census Bureau, American Community Survey. General information only, not an appraisal or advice.</p>`);
     const zips=MK.zips.map(z=>({...z,...D.towns.find(t=>t.n===z.n && ['town','hamlet'].includes(t.k))})).filter(z=>Number.isFinite(z.x));
     const offices=(brokerages?.items||[]).filter(r=>r.k==='office' && Number.isFinite(r.lat) && Number.isFinite(r.lon));
-    const views=[['homes','For sale',homes],['zips','ZIP prices',zips],['offices','Offices',offices]].filter(([, ,rows])=>rows.length);
+    const views=[['sales','For sale',[true]],['homes','Agent listings',homes],['zips','ZIP prices',zips],['offices','Offices',offices]].filter(([, ,rows])=>rows.length);
     function marketSheet(mode=views[0]?.[0],active=-1){
       const selected=views.find(([id])=>id===mode)||views[0];
       mode=selected?.[0];
       if(!selected)return openSheet('Real estate market',mon,marketSummary());
+      if(mode==='sales'){
+        openSheet('Lake Wallenpaupack','Homes & land for sale',
+          `<div class="tabs" data-market>${views.map(([id,name])=>`<button data-view="${id}" aria-pressed="${mode===id}">${name}</button>`).join('')}</div>
+          <div id="saleBrowser" aria-label="Lake listings">Loading listings…</div>
+          <div class="acts"><a class="btn" href="/guide/homes-for-sale.html">Browse with aerial views</a><a class="btn" href="/guide/real-estate.html#agents">Find an agent</a></div>
+          <details class="market-stats"><summary>County and ZIP trends · ${mon}</summary>${marketSummary()}</details>`,['Homes for sale','homes-for-sale']);
+        const root=panel.querySelector('#saleBrowser');
+        panel.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>marketSheet(b.dataset.view));
+        if(!document.querySelector('#saleStyle')){
+          const css=document.createElement('link');css.rel='stylesheet';css.id='saleStyle';css.href='/lake-sales.css?v=1';document.head.append(css);
+        }
+        const requested=active===-2?Q.get('sale'):null;
+        import('./lake-sales.js?v=1').then(({mount,salePins})=>{
+          if(root.isConnected && panel.classList.contains('open'))
+            return mount(root,{panel,agents:homes,requested,share,pins:salePins(c)});
+        }).catch(()=>{root.textContent='Unable to load listings. Open the guide below or try again.';});
+        return;
+      }
       const [,label,rows]=selected;
       const isZip=mode==='zips', isHome=mode==='homes';
       const describe=r=>isZip?[r.n+' '+r.zip,usd(r.price)+' median · '+n0(r.active)+' for sale · '+n0(r.days)+' days listed']
@@ -571,10 +589,11 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       const back=panel.querySelector('#backMarket');if(back)back.onclick=()=>marketSheet(mode);
     }
     c.hooks.market=()=>marketSheet();
-    if(homesChip)homesChip.onclick=()=>marketSheet('homes');
+    c.hooks.agentListings=()=>marketSheet('homes');
+    if(homesChip)homesChip.onclick=()=>marketSheet('sales');
     addChip('Market',c.hooks.market);
     if(offices.length)addChip('Brokerage offices',()=>marketSheet('offices')).dataset.menu='homes';
-    if(Q.has('market') || (Q.has('homes')&&!homes.length)) setTimeout(()=>marketSheet(Q.get('market')||undefined,Q.get('market')==='offices'?requestedProvider(offices):-1),800);
+    if(Q.has('market') || Q.has('homes')) setTimeout(()=>marketSheet(Q.get('market')||'sales',Q.get('market')==='offices'?requestedProvider(offices):-2),800);
 
   }
   /* ---------- a small joke for anyone who zooms in on the public campground: a black bear making off with a picnic basket ---------- */

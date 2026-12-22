@@ -1,0 +1,48 @@
+.lake-sales{--line-sale:color-mix(in srgb,currentColor 19%,transparent);--paper-sale:var(--card,#fffaf2);color:var(--ink);scroll-margin-top:84px;font:15px/1.4 system-ui,sans-serif}
+.lake-sales [hidden]{display:none!important}
+.sale-head,.sale-pages{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.sale-head [data-tally],.sale-detail strong{font:600 24px/1.2 var(--serif,Georgia,serif)}
+.lake-sales .sale-back{background:none;border:0;font:600 14px system-ui;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0;color:inherit}
+.sale-filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.sale-filters label{font:600 12px system-ui;display:block;min-width:0}
+.sale-filters .sale-search{grid-column:1/-1}
+.sale-filters input,.sale-filters select{display:block;box-sizing:border-box;font:400 16px system-ui;padding:7px 5px;width:100%;min-height:40px;border:1px solid var(--line-sale);border-radius:8px;background:var(--paper-sale);color:inherit;margin-top:4px}
+.sale-filters input{padding-left:11px}
+.sale-info{font:14px/1.45 system-ui;margin:14px 0;opacity:.86}
+.sale-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,244px),1fr));gap:16px}
+.lake-sales .sale-row{appearance:none;display:block;box-sizing:border-box;width:100%;text-align:left;font:15px/1.4 system-ui;color:inherit;cursor:pointer;background:var(--paper-sale);border-radius:14px;overflow:hidden;padding:0;border:1px solid var(--line-sale);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.sale-row:hover,.sale-row:focus-visible{border-color:currentColor;box-shadow:0 3px 10px #142e3018}
+.sale-area{position:relative;display:block;margin:0;overflow:hidden;background:#b2bca7;aspect-ratio:16/9}
+.sale-area img{width:100%;height:100%;display:block;object-fit:cover}
+.sale-area figcaption{position:absolute;bottom:7px;left:8px;padding:3px 7px;background:#102c2be0;color:white;font:500 11px system-ui;border-radius:4px}
+.sale-desc{display:block;padding:14px;overflow-wrap:anywhere}
+.sale-desc b,.sale-desc b~span{display:block;margin-top:4px}
+.sale-desc b{font:600 19px/1.25 var(--serif,Georgia,serif)}
+.sale-desc .sale-open{padding-top:6px;font:600 14px system-ui;color:var(--acc,#276155)}
+.sale-mi{font:13px system-ui;white-space:nowrap}
+.sale-cost,.sale-pin{--sale-color:#286155}
+.sale-cost.mid,.sale-pin.mid{--sale-color:#225376}
+.sale-cost.high,.sale-pin.high{--sale-color:#8e3b29}
+.sale-cost.lot,.sale-pin.lot{--sale-color:#77541b}
+.sale-cost{font:700 17px system-ui;color:inherit}
+.sale-cost:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sale-color);margin-right:5px;border:1px solid #ffffff75}
+.sale-pin{background:var(--sale-color);color:white;border-radius:22px;border:2px solid #fff9e9;box-shadow:0 2px 6px #001b2e60;pointer-events:auto;cursor:pointer;touch-action:manipulation;font:700 12px/1 system-ui;padding:6px 8px;z-index:4}
+.sale-pin.group{background:#113d45;min-width:32px;height:32px;padding:4px;border-radius:50%}
+.sale-pin:hover,.sale-pin:focus-visible,.sale-pin.chosen{z-index:6;outline:3px solid #f5b84c}
+.sale-pin.chosen{font-size:16px;padding:8px 12px}
+.sale-pages button:disabled{opacity:.4;cursor:default}
+#panel .sale-list{display:block}
+#panel .sale-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+#panel .sale-row{border:0;border-bottom:1px solid var(--line-sale);border-radius:0;background:none}
+#panel .sale-row:hover{background:#859e9720}
+#panel .sale-desc{padding:12px 2px}
+#panel .sale-detail{margin:13px auto}
+#panel .sale-detail h3{font:600 20px/1.24 var(--serif,Georgia,serif);margin:6px 0}
+#panel .sale-area{border-radius:12px}
+#panel .sale-pages .btn{margin:0;padding:9px 10px}
+@media(max-width:850px){.sale-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#panel .sale-filters{grid-template-columns:repeat(3,minmax(0,1fr))}#panel .sale-filters select{font-size:14px;padding:6px 2px}}
+.lake-sales .sale-options{padding:0;margin:0;border:0;background:none}
+.lake-sales .sale-options summary{cursor:pointer;padding:9px 0;font:600 15px/1.4 system-ui;overflow-wrap:anywhere}
+.lake-sales .sale-options:not([open]) summary{border-block:1px solid var(--line-sale)}
+@media(max-width:760px){#panel:has(.lake-sales) .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}#panel:has(.lake-sales) .tabs button{padding:6px 2px;min-height:37px;letter-spacing:.04em;font-size:12px;text-transform:none}#panel .sale-info{font-size:13px;margin:10px 0}}

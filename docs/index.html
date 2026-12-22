@@ -378,7 +378,7 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { initSky } from './sky.js?v=12';
 import { initFishing } from './fishing.js?v=1';
 import { initAreas } from './areas.js?v=1';
-import { initExtras, openNow } from './extras.js?v=43';
+import { initExtras, openNow } from './extras.js?v=44';
 import { initVisitor } from './visitor.js?v=19';
 import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=6';
 import { initImmersive } from './immersive.js?v=4';
@@ -1637,6 +1637,7 @@ function frame(now){
   life.update(now, camD); sky.update(now);
   renderer.render(scene, camera);
   layout();
+  hooks.paintSales?.();
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

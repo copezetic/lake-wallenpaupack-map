@@ -1,5 +1,5 @@
 # run inside build_seo.py, after seo_market.py: "Homes for sale around Lake Wallenpaupack" (guide/homes-for-sale.html).
-# WallyMap holds no listing feed. The page does two honest things:
+# Daily listings load separately from the agent queue and ZIP summaries.
 #  1. links to each lake ZIP code's own search on the big listing sites (a link, nothing copied), beside the month's counts from market.json
 #  2. shows homes that the listing agent or brokerage sent in themselves (../docs/listings.json):
 #       free entries  : "free": true with by / firm / phone, t, town, optional price, note, url, open, until. A line on this page only.
@@ -42,10 +42,15 @@ _hbody = _AGCSS + f'''<style>{TB}td:last-child{{white-space:nowrap}}td a,.hl a{{
 .hx b{{font-size:22px}}.hf{{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}}
 .hf label{{display:block;font-size:14.5px;color:var(--mut)}}.hf .w{{grid-column:1/-1}}.hf input:not([type=checkbox]),.hf textarea{{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:16px system-ui;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg,transparent);color:var(--ink)}}
 .hf .ck{{color:var(--ink);font-size:15.5px;display:flex;gap:9px;align-items:flex-start}}.hf .ck input{{margin-top:4px;flex:none;width:18px;height:18px}}.hf .hp{{position:absolute;left:-9999px}}.hf button{{border:0;cursor:pointer;font:inherit;font-weight:700}}#hfm.ok{{color:var(--acc)}}#hfm.er{{color:#e0705a}}</style>
-<h2>Search every home for sale, by ZIP code</h2>
-<p>These are the eight ZIP codes around the lake. Each link opens that ZIP code's current homes for sale on the listing site itself, where the listings are complete and up to date.</p>
+<link rel="stylesheet" href="/lake-sales.css?v=1">
+<h2>For sale near the lake</h2>
+<div id="lake-sale-guide"><a href="/?homes">Browse homes and land on the map</a></div>
+<script type="module" src="/lake-sales.js?v=1"></script>
+<p class="fine">Aerial views show the area around each listing pin. Source: <a href="https://pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">USDA NAIP 2024 via PASDA</a>. Verify parcel boundaries and availability with the listing agent.</p>
+<h2>Broader searches by ZIP code</h2>
+<p>These are the eight ZIP codes around the lake. Each link opens that ZIP code's current homes for sale on the listing site itself.</p>
 <div class="tw"><table><thead><tr><th>ZIP code</th><th>Homes for sale, {MN}</th><th>Median asking price</th><th>See them on</th></tr></thead>{_zt}</table></div>
-<p class="fine">WallyMap does not hold or copy these listings and is not affiliated with either site. The counts and prices are <a href="{e(MK['source_url'])}" rel="nofollow noopener">{e(MK['source'])}</a> figures for {MN}, so the number you see today will differ. <a href="/guide/real-estate.html">All the market figures →</a></p>
+<p class="fine">These external searches cover entire ZIP codes. WallyMap is independent of both sites. The counts and prices are <a href="{e(MK['source_url'])}" rel="nofollow noopener">{e(MK['source'])}</a> figures for {MN}, so the number you see today will differ. <a href="/guide/real-estate.html">All the market figures →</a></p>
 <h2 id="sent">Homes sent in by their agents</h2>
 {('<ul class="hl">' + ''.join(_hli(l) for l in sorted(_HL, key=lambda l: l["t"])) + '</ul><p class="fine">Each home here was sent in by its listing agent or brokerage, named on the card. Details are theirs: confirm everything with them. In alphabetical order.</p>') if _HL
   else '<div class="agi" id="hnone"><b>None yet.</b> This is where homes appear when the agent selling them sends them in. Agents: it is free, and the details are just below.</div>'}
@@ -93,4 +98,4 @@ if(r.ok){{f.reset();m.innerHTML='Thank you. We will check it against your listin
 catch(e){{m.textContent='Could not reach the service. Please email info@wallymap.com instead.';m.className='er';}}bt.disabled=false;}});}})()</script>
 <h2>Compare where a home sits</h2>
 <p><a href="/guide/communities.html">Every lake community, on the map →</a><br><a href="/guide/real-estate.html#agents">Real estate agents around the lake →</a><br><a href="/guide/real-estate.html">Asking prices and days on market, month by month →</a></p>'''
-guide('homes-for-sale', 'Homes for sale around Lake Wallenpaupack', f'Where to see every home for sale around Lake Wallenpaupack: a search link for each of the eight lake ZIP codes with {MN} counts and asking prices, plus homes sent in by their listing agents.', _hbody, mapq='?homes', mapw='See these homes on the map')
+guide('homes-for-sale', 'Homes for sale around Lake Wallenpaupack', f'Explore homes and land within five miles of Lake Wallenpaupack. Filter by asking price, bedrooms and distance to the shoreline.', _hbody, mapq='?homes', mapw='See these homes on the map')

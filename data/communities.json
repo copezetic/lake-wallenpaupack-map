@@ -207,6 +207,20 @@
    "lat": 41.44237,
    "lon": -75.34083,
    "src": "Overture (association office)"
+  },
+  {
+   "n": "Briar Hill",
+   "k": "community",
+   "lat": 41.417942,
+   "lon": -75.26306,
+   "src": "where the road of that name meets the lake (OpenStreetMap), matched to the Wayne County association record"
+  },
+  {
+   "n": "Sunny Point",
+   "k": "community",
+   "lat": 41.440524,
+   "lon": -75.21365,
+   "src": "where the road of that name meets the lake (OpenStreetMap), matched to the Wayne County association record"
   }
  ]
 }

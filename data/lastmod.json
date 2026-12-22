@@ -27,6 +27,10 @@
 "a11dc2ca",
 "2026-12-22"
 ],
+"community/briar-hill.html": [
+"a314db01",
+"2026-12-22"
+],
 "community/colony-cove.html": [
 "9860534a",
 "2026-12-22"
@@ -105,6 +109,10 @@
 ],
 "community/sterling-shores.html": [
 "5661ff3e",
+"2026-12-22"
+],
+"community/sunny-point.html": [
+"68291a52",
 "2026-12-22"
 ],
 "community/sunset-harbour.html": [
@@ -648,8 +656,8 @@
 "2026-12-22"
 ],
 "guide/communities.html": [
-"727c9cbb",
-"2026-12-18"
+"fb2574dd",
+"2026-12-22"
 ],
 "guide/convenience-stores-near-lake-wallenpaupack.html": [
 "aff352de",
@@ -740,7 +748,7 @@
 "2026-12-22"
 ],
 "guide/index.html": [
-"508af19c",
+"b6ec780b",
 "2026-12-22"
 ],
 "guide/is-lake-wallenpaupack-man-made.html": [

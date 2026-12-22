@@ -871,5 +871,39 @@
    }
   ],
   "notesChecked": "2026-12-22"
+ },
+ "Briar Hill": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Briar Hill North & South Association, Lakeville",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/33358"
+   },
+   {
+    "label": "Township",
+    "value": "Paupack Township, Wayne County",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/33358"
+   }
+  ],
+  "notesChecked": "2026-12-22"
+ },
+ "Sunny Point": {
+  "notes": [
+   {
+    "label": "Association",
+    "value": "Sunny Point Cottagers Association",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/32777"
+   },
+   {
+    "label": "Township",
+    "value": "Paupack Township, Wayne County",
+    "source": "Wayne County tax records",
+    "url": "https://taxservices.waynecountypa.gov/Parcel/32777"
+   }
+  ],
+  "notesChecked": "2026-12-22"
  }
 }

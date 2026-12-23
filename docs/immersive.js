@@ -247,7 +247,7 @@ body.riding #rideBar{display:flex}
       const current=ride;
       current.view=Q.get('view')==='follow'?'follow':r.kind==='car'&&Q.get('view')==='bike'?'cycle':'seat';
       // Keep the normal map and the fishing game free of close-up assets.
-      import('./ride-view.js?v=1').then(({makeRideView})=>{
+      import('./ride-view.js?v=2').then(({makeRideView})=>{
         if(ride!==current)return;
         ride.scenery=makeRideView(c,ride,groundY,skin);
         veh(r.kind).visible=ride.view==='follow';drawBar();
@@ -308,14 +308,11 @@ body.riding #rideBar{display:flex}
   /* ---------- moving water and cloud shadows: a second skin over the ground that sparkles on the lakes and drifts shade across the hills ---------- */
   let skin = null, skinOn = store.get('lake-water') !== 'off' && !still;
   function makeSkin(){
-    const g0 = terrain.children[0].geometry, geo = new THREE.BufferGeometry(); geo.setAttribute('position', g0.attributes.position); geo.setAttribute('uv', g0.attributes.uv);
-    let n = 0; for (const m of terrain.children) n += m.geometry.index.count; const idx = new Uint32Array(n); let o = 0; for (const m of terrain.children){ idx.set(m.geometry.index.array, o); o += m.geometry.index.count; }
-    geo.setIndex(new THREE.BufferAttribute(idx, 1)); geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0, 0), 1e6);
     const XS = M.xmax - M.xmin, ZS = M.zmax - M.zmin, W = c.small ? 768 : 1280, cv = document.createElement('canvas'); cv.width = W; cv.height = Math.round(W * ZS / XS);
     const g = cv.getContext('2d'), S = W / XS; g.fillStyle = '#000'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#fff';
     for (const w of D.water){ g.beginPath(); for (const r of [w.o, ...w.h]){ r.forEach((p, i) => i ? g.lineTo((p[0] - M.xmin) * S, (p[1] - M.zmin) * S) : g.moveTo((p[0] - M.xmin) * S, (p[1] - M.zmin) * S)); g.closePath(); } g.fill('evenodd'); }
     const mask = new THREE.CanvasTexture(cv); mask.minFilter = THREE.LinearFilter; mask.generateMipmaps = false;
-    const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1.5, polygonOffsetUnits: -1.5,
+    const material = new THREE.ShaderMaterial({transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1.5, polygonOffsetUnits: -1.5,
       uniforms: {mask: {value: mask}, t: {value: 0}, dark: {value: 0}, ice: {value: 0}, near: {value: 1}, cloud: {value: .5}, size: {value: new THREE.Vector2(XS, ZS)}},
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
       fragmentShader: `precision highp float; varying vec2 vUv; uniform sampler2D mask; uniform float t, dark, ice, near, cloud; uniform vec2 size;
@@ -330,10 +327,18 @@ body.riding #rideBar{display:flex}
             float r2 = noise(w / 60. + vec2(t * .16, t * .1)) * noise(w / 150. - vec2(t * .05, t * .09));
             float sp = smoothstep(.44, .62, r1) * near * .8 + smoothstep(.4, .54, r2) * (1. - near) * .6;
             sp *= (1. - dark * .82) * (1. - sh * 2.2);
-            col = mix(col, vec3(1., .99, .95), clamp(sp * 1.6, 0., 1.)); a = max(a * (1. - sp), sp * .38);
+            col = mix(col, vec3(1., .99, .95), clamp(sp * 1.6, 0., 1.)); a = max(a * (1. - sp), sp * mix(.095,.38,near));
           }
-          if (a < .004) discard; gl_FragColor = vec4(col, a); }`}));
-    m.renderOrder = 1; m.frustumCulled = false; scene.add(m); return m;
+          if (a < .004) discard; gl_FragColor = vec4(col, a); }`});
+    // Reuse the land tiles' positions and bounds. Offscreen terrain no longer
+    // incurs a second draw for the water and cloud overlay.
+    const surface=new THREE.Group();
+    for(const tile of terrain.children){
+      const patch=new THREE.Mesh(tile.geometry,material);
+      patch.renderOrder=1;surface.add(patch);
+    }
+    scene.add(surface);
+    return {material,get visible(){return surface.visible;},set visible(v){surface.visible=v;}};
   }
 
   /* ---------- lights at night: glowing points on the houses near you once it is dark (coloured strings in winter).
@@ -350,9 +355,9 @@ body.riding #rideBar{display:flex}
   dusk.frustumCulled = false; dusk.renderOrder = 5; dusk.visible = false; scene.add(dusk);
   function drawLights(dk){
     const op = nightEl ? parseFloat(nightEl.style.opacity) || 0 : 0;
-    if (nightEl && op > 0){ nightEl.style.visibility = 'hidden'; scene.background = pageBg; dusk.visible = true; dusk.material.uniforms.tint.value.copy(WHITE).lerp(NIGHT, op); }
+    if (nightEl && op > 0){ nightEl.style.visibility = 'hidden'; scene.background = pageBg; dusk.visible = true; dusk.material.uniforms.tint.value.copy(WHITE).lerp(NIGHT, op*(1-.55*THREE.MathUtils.smoothstep(c.getCamD(),4500,17000))); }
     else { if (nightEl) nightEl.style.visibility = ''; scene.background = null; dusk.visible = false; }
-    const A = dk < .3 ? 0 : Math.min(1, (dk - .3) / .4); lightMat.opacity = A * .9; lightGrp.visible = A > 0; if (!A) return;
+    const A = dk < .3 ? 0 : Math.min(1, (dk - .3) / .4)*(1-THREE.MathUtils.smoothstep(c.getCamD(),2300,5600)); lightMat.opacity = A * .9; lightGrp.visible = A > 0; if (!A) return;
     const winter = c.season() === 'winter';
     for (const [t, pts] of lit) if (t.state !== 2 || pts.userData.blds !== t.blds || pts.userData.winter !== winter){ lightGrp.remove(pts); pts.geometry.dispose(); lit.delete(t); }
     for (const t of tiles){ if (t.state !== 2 || !t.blds || lit.has(t)) continue; const pos = [], col = []; let n = 0;
@@ -434,6 +439,6 @@ body.riding #rideBar{display:flex}
       if (track) track.visible = false;
       if (ride){ rideFrame(dt); if(ride && !ride.scenery && ride.r.railOffset != null) showTrack(ride.r.railOffset+ride.s); }
       else if (rail){ const show = camD < 9000; veh('train').visible = show; if (show){ railS += railDir * 26 * dt; if (railS > rail.L - 90){ railS = rail.L - 90; railDir = -1; } if (railS < 90){ railS = 90; railDir = 1; } setTrain(rail, railS); showTrack(railS); } }
-      if (skin && skin.visible){ const u = skin.material.uniforms; u.t.value = now / 1000; u.dark.value = dk; u.near.value = Math.max(0, Math.min(1, 1.25 - camD / 9000)); u.cloud.value = .35 + .65 * ((sky.W && sky.W.cover) || 0); }
+      if (skin && (skin.visible || ride?.scenery)){ const u = skin.material.uniforms; u.t.value = now / 1000; u.dark.value = dk; u.near.value = Math.max(0, Math.min(1, 1.25 - camD / 9000)); u.cloud.value = .35 + .65 * ((sky.W && sky.W.cover) || 0); }
       drawLights(dk); audio.frame(now, camD, dk); } };
 }

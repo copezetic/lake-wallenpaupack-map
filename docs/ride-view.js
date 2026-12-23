@@ -473,12 +473,12 @@ export function makeRideView(c,ride,ground,skin){
   const patches=c.groundMeshes.slice(1).map(mesh=>groundDetail(T,{mesh,x0:0,x1:1,z0:0,z1:1},time));
   const world=new T.Group();
   world.add(assets.sky,seat);if(cycle)world.add(cycle);if(deck)world.add(deck,edge);
-  const oldFog=scene.fog,oldFar=c.farMat?.visible,oldMask=skin?.layers.mask;
+  const oldFog=scene.fog,oldFar=c.farMat?.visible,showWater=skin?.visible;
   const fog=new T.FogExp2(0xdbe5df,lane.water ? .00072:.00135);
   const effectTiles=new Map();
   // Draw only visible terrain tiles for the moving lake surface. The full lake shader
   // normally processes the complete terrain grid regardless of camera direction.
-  if(skin)skin.layers.disable(0);
+  if(skin)skin.visible=false;
   if(c.farMat)c.farMat.visible=false;
   scene.add(world);scene.fog=fog;
   const shaded=new WeakSet();
@@ -499,7 +499,7 @@ export function makeRideView(c,ride,ground,skin){
           }else m.material=assets.siding;
         }
       }
-      if(!skin?.visible)continue;
+      if(!showWater)continue;
       const x=camera.position.x,z=camera.position.z;
       const near=Math.max(t.x0-x,x-t.x1,t.z0-z,z-t.z1)<(lane.water?2100:700);
       if(near&&!effectTiles.has(t)){
@@ -556,7 +556,7 @@ export function makeRideView(c,ride,ground,skin){
     const dk=sky.dark();
     fog.color.set(0xdbe5df).lerp(targetColor,dk*.6);
     assets.sky.material.color.set(0xffffff).lerp(targetColor,dk*.6);
-    time.value=skin?.visible?age:0;deck?.userData.move(s);edge?.userData.move(s);dress();
+    time.value=showWater?age:0;deck?.userData.move(s);edge?.userData.move(s);dress();
     const now=performance.now();
     if(now-stamp>100){
       stamp=now;locate(s,p,yaw,now);
@@ -581,7 +581,7 @@ export function makeRideView(c,ride,ground,skin){
       for(const restore of patches)restore();
       if(edge){edge.geometry.dispose();edge.material.dispose();}
       if(c.farMat)c.farMat.visible=oldFar;
-      if(skin)skin.layers.mask=oldMask;
+      if(skin)skin.visible=showWater;
       for(const t of tiles)if(t.group)for(const m of t.group.children){
         const normal=m.userData.normalLook;if(!normal)continue;
         m.geometry=normal.geometry;m.material=normal.material;delete m.userData.normalLook;

@@ -143,6 +143,18 @@ body.far .pin.minor .tag,body.far .pin.minor .stem,.pin.tuck .tag,.pin.tuck .ste
 .pin .dot{position:relative}.pin .dot::after{content:'';position:absolute;inset:-12px;border-radius:50%}
 .lake.tuck{visibility:hidden}
 .pin.off{display:none}
+body.lakescape .lb.lake.big,body.lakescape .lb.town:not(.pick){color:#fffef2;text-shadow:0 1px 3px #103431,0 1px 7px #103431,0 0 14px #103431}
+body.lakescape .lb.lake.big{font-size:clamp(15px,1.9vw,25px);letter-spacing:.04em}
+body.lakescape.vg-open .lb.lake.big{font-size:clamp(15px,1.55vw,21px)}
+body.lakescape:not(.touch) .pin.tuck .dot::after{inset:-3px}
+body.lakescape .lb.town:not(.pick){font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+body.lakescape .lb.town.t1{font-size:12px}
+body.lakescape .pin.tuck{pointer-events:none}
+body.lakescape .pin.tuck .dot{pointer-events:auto;width:10px;height:10px;border:1.6px solid #fff9e8;box-shadow:0 1px 4px #0f292cd9}
+body.lakescape .pin.tuck:is(:hover,:focus-visible){z-index:4}
+body.lakescape .pin.tuck:is(:hover,:focus-visible) :is(.tag,.stem){visibility:visible}
+body.lakescape .pin.tuck:is(:hover,:focus-visible) .dot{transform:scale(1.25)}
+body.lakescape .pin.tuck:is(:hover,:focus-visible) .tag{border-radius:6px;box-shadow:0 2px 6px #182c2ca6;background:#103831;color:#fffbed;border-color:#fff8}
 .pin.home .tag{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}.pin.home .stem{height:16px;background:var(--accent)}.pin.home .dot{width:11px;height:11px}
 #panel .lnk{all:unset;cursor:pointer;text-decoration:underline;color:var(--accent)}
 #panel .plist.near button{display:flex;gap:8px;align-items:baseline;width:100%;box-sizing:border-box}#panel .plist.near b{font:700 10.5px var(--sc);letter-spacing:.12em;color:var(--ink-soft);min-width:92px}#panel .plist.near small{margin-left:auto;white-space:nowrap}
@@ -381,7 +393,8 @@ import { initAreas } from './areas.js?v=1';
 import { initExtras, openNow } from './extras.js?v=46';
 import { initVisitor } from './visitor.js?v=20';
 import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=6';
-import { initImmersive } from './immersive.js?v=5';
+import { lakeFrame, lakeMaterials } from './lake-view.js?v=1';
+import { initImmersive } from './immersive.js?v=6';
 
 const EX = 2.0;            // vertical exaggeration
 const WASH = '241,234,219', WASH_A = .56, FADE = 1300;   // the ground pales toward the edge of the detailed map and runs on, faded, past it
@@ -557,6 +570,7 @@ function paint(x0, z0, x1, z1, TW, detail){
     for (const r of mine) if (r.k === k){ line(r.p); g.strokeStyle = 'rgba(70,72,52,.55)'; g.lineWidth = wd + Math.max(1.6, 2*S); g.stroke(); } }
   for (const k of order) for (const r of mine) if (r.k === k){ line(r.p);
     g.strokeStyle = WID[k]*S < 2.2 ? (k === 'street' ? 'rgba(246,239,220,.85)' : '#fbf4de') : k === 'hwy' ? '#f8e9bd' : k === 'main' ? '#f6efdc' : '#efe7d2';
+    if(!detail && !LITE) g.strokeStyle=k==='street'?'rgba(246,239,220,.36)': k==='main'?'rgba(253,245,214,.83)':'#ffedbd';
     g.lineWidth = Math.max(MINW[k], WID[k]*S); g.stroke(); }
   for (const r of mine) if (r.ih){ line(r.p); g.strokeStyle = 'rgba(92,58,24,.8)'; g.lineWidth = Math.max(3.6, 17*S + Math.max(1.6, 2*S)); g.stroke(); }
   for (const r of mine) if (r.ih){ line(r.p); g.strokeStyle = '#eeb866'; g.lineWidth = Math.max(2.4, 17*S); g.stroke(); }
@@ -566,7 +580,7 @@ function paint(x0, z0, x1, z1, TW, detail){
   // street names
   g.textAlign = 'center'; g.textBaseline = 'middle';
   for (const L of roadLabels){
-    if (!detail && L.k === 'street') continue;
+    if (!detail && (L.k==='street'||(!LITE && L.k!=='hwy'))) continue;
     if (L.m[0] < x0 - 200 || L.m[0] > x1 + 200 || L.m[1] < z0 - 200 || L.m[1] > z1 + 200) continue;
     const fs = detail ? L.fsm * S * (small ? 1.3 : 1) : (small ? 12 : 15);
     if (!detail && L.len * S < L.txt.length * fs * .7) continue;
@@ -618,11 +632,12 @@ function buildTerrain(){
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', pA); geo.setAttribute('uv', uA); geo.setIndex(idx[j * NTX + i]);
     const x0 = M.xmin + i * TWX, z0 = M.zmin + j * TWZ;
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(x0 + TWX / 2, maxH / 2, z0 + TWZ / 2), Math.hypot(TWX, TWZ) / 2 + maxH);
-    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map: mapTex})); top.add(mesh);
+    const mesh = new THREE.Mesh(geo, landscape.material(mapTex)); top.add(mesh);
     tiles.push({i, j, x0, z0, x1: x0 + TWX, z1: z0 + TWZ, mesh, state: 0, tex: null, group: null, movers: []});
   }
   return top;
 }
+const landscape=lakeMaterials(THREE,LITE);
 const terrain = buildTerrain();
 scene.add(terrain);
 /* the finer boxes: each gets its own close-set mesh and painting (with its own hill shading), and the coarse ground under it is pressed out of the way */
@@ -639,7 +654,7 @@ const patchMeshes = PATCHES.map(q => {
       const lit = (-gx * -1 + 1.15 - gz * -1) / Math.hypot(gx * 3, 1, gz * 3) / 1.15, v = Math.max(0, Math.min(1, .5 + (lit - 1) * 1.1 - Math.hypot(gx, gz) * .35)), o = (j * N + i) * 4, c = v < .5 ? 0 : 255;
       im.data[o] = im.data[o+1] = im.data[o+2] = c; im.data[o+3] = Math.min(84, Math.abs(v - .5) * 230); }
     sg.putImageData(im, 0, 0); g.imageSmoothingQuality = 'high'; g.drawImage(sm, 0, 0, W, H); t.needsUpdate = true; return t; };
-  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map: tex()})); m.userData.repaint = () => { m.material.map.dispose(); m.material.map = tex(); m.material.needsUpdate = true; };
+  const m = new THREE.Mesh(geo, landscape.material(tex())); m.userData.repaint = () => { m.material.map.dispose(); m.material.map = tex(); m.material.needsUpdate = true; };
   scene.add(m); return m; });
 function setSeason(k){                               // repaint the ground and water, and let the close-up tiles grow their trees again in the new colours
   if (!SEASONS[k] || k === SEASON) return; SEASON = k;
@@ -737,6 +752,11 @@ function sleepTile(t){
 function tilesUpdate(x, z, dist){
   const reach = Math.min(2600, dist * .6), gap = t => Math.hypot(Math.max(t.x0 - x, 0, x - t.x1), Math.max(t.z0 - z, 0, z - t.z1));
   const want = dist < 5200 ? tiles.filter(t => gap(t) < reach).sort((a, b) => gap(a) - gap(b)).slice(0, MAXT) : [];
+  // Close-up textures and buildings shouldn't linger on a whole-lake view.
+  if(dist>6200){
+    for(const t of tiles)if(t.state===2)sleepTile(t);
+    return;
+  }
   const awake = tiles.filter(t => t.state);
   if (awake.length > MAXT - (want.some(t => !t.state) ? 1 : 0)){
     const spare = awake.filter(t => t.state === 2 && !want.includes(t)).sort((a, b) => gap(b) - gap(a))[0]; if (spare) sleepTile(spare); }
@@ -749,9 +769,27 @@ const controls = new MapControls(camera, canvas);
 controls.enableDamping = true; controls.dampingFactor = .09;
 controls.minDistance = 160; controls.maxDistance = 64000; controls.maxPolarAngle = Math.PI * .47;
 controls.zoomSpeed = 1.1; controls.rotateSpeed = .5;
-const cx0 = (-75.248 - M.lon0) * M.kx, cz0 = -(41.4115 - M.lat0) * M.kz + 150;      // the opening view is the lake itself; the towns are a pan away
-const aspect0 = (innerWidth / innerHeight) || 1.6;
-const HOME = {t: new THREE.Vector3(cx0, 60, cz0), az: aspect0 < 1 ? -0.9 : -0.25, pol: 0.82, d: aspect0 < 1 ? Math.min(60000, 24000 / aspect0) : Math.max(27000, 44000 / aspect0)};
+const mainLake=D.lakes.find(l=>l.n==='Lake Wallenpaupack');
+const shoreline=D.water.find(w=>w.n===mainLake.n).o;
+function homeView(){
+  const h=canvas.clientHeight, w=canvas.clientWidth;
+  const guide=document.body.classList.contains('vg-open') && innerWidth>760?document.getElementById('vg').offsetWidth:0;
+  const head=document.querySelector('header').offsetHeight;
+  const fit=lakeFrame(shoreline,w-guide,h,Math.max(head+41,small?238:215),small?111:88,camera.fov);
+  return {...fit,t:new THREE.Vector3(fit.x,Y(mainLake.x,mainLake.z),fit.z)};
+}
+const HOME=homeView();
+function updateHome(){
+  const offset=new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+  const resting=!fly&&!imm.riding()&&controls.target.distanceTo(HOME.t)<1&&
+    Math.abs(offset.theta-HOME.az)<.001&&Math.abs(offset.phi-HOME.pol)<.001&&Math.abs(offset.radius-HOME.d)<1;
+  Object.assign(HOME,homeView());
+  if(resting)place(HOME.t,HOME.az,HOME.pol,HOME.d);
+}
+function flyHome(){
+  Object.assign(HOME,homeView());
+  flyTo(HOME.t.x,HOME.t.z,HOME.d,HOME.az);fly.p1=HOME.pol;fly.t1.copy(HOME.t);
+}
 function place(t, az, pol, d){
   controls.target.copy(t);
   camera.position.set(t.x + d*Math.sin(pol)*Math.sin(az), t.y + d*Math.cos(pol), t.z + d*Math.sin(pol)*Math.cos(az));
@@ -793,7 +831,7 @@ function frameEvents(pts,fit=false){
   fly.p1=mobile?1.08:.8;
 }
 function frameOn(pts){
-  if (!pts || !pts.length) return flyTo(HOME.t.x, HOME.t.z, HOME.d, HOME.az);
+  if (!pts || !pts.length) return flyHome();
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of pts){ x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); z0 = Math.min(z0, p.z); z1 = Math.max(z1, p.z); }
   const asp = (innerWidth / innerHeight) || 1.6, span = Math.max((x1 - x0) / Math.min(1, asp), (z1 - z0) * 1.25);
   const d = Math.min(controls.maxDistance, Math.max(2600, span * 1.15)); let cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
@@ -820,7 +858,22 @@ for (const p of D.pois){
   const el = document.createElement('button'); el.className = 'lb pin' + (p.major ? '' : ' minor'); el.style.setProperty('--c', CATS[p.cat].c);
   el.innerHTML = `<span class="tag"></span><span class="stem"></span><span class="dot"></span>`; el.firstChild.textContent = p.name;
   el.setAttribute('aria-label', p.name+' · '+CATS[p.cat].label);
-  el.addEventListener('click', e => { e.stopPropagation(); openPlace(p); });
+  el.addEventListener('click', e => {
+    e.stopPropagation();
+    if(!e.detail || !document.body.classList.contains('lakescape'))return openPlace(p);
+    // At lake scale, several businesses can occupy one dot. Offer the
+    // visible choices instead of letting the last DOM element win.
+    const here=el.lastElementChild.getBoundingClientRect();
+    const nearby=items.filter(q=>{
+      if(!q.poi||!q.shown||q.el.classList.contains('off'))return false;
+      const b=q.el.lastElementChild.getBoundingClientRect();
+      return b.width && Math.hypot(b.x-here.x,b.y-here.y)<(e.pointerType==='touch'?20:10);
+    }).map(q=>q.poi);
+    if(nearby.length<2)return openPlace(p);
+    openSheet('On the map','Places here','<div class="plist stock-list">'+nearby.map(q=>
+      '<button>'+esc(q.name)+'<small>'+esc(CATS[q.cat].label)+'</small></button>').join('')+'</div>');
+    panel.querySelectorAll('.plist button').forEach((button,i)=>button.onclick=()=>openPlace(nearby[i]));
+  });
   pinEls.set(p.id, el); const it = addLabel(el, p.x, p.z, 6); it.poi = p; it.maxD = p.major ? 0 : 9000;
 }
 let foundIt = null;
@@ -833,6 +886,11 @@ function markFound(name, x, z){
 const v = new THREE.Vector3();
 function layout(){
   const w = canvas.clientWidth, h = canvas.clientHeight, one = document.body.classList.contains('onecat');   // one category chosen: every pin of it shows at any zoom
+  const quiet=camD>11500&&!one&&!iso&&!document.body.classList.contains('sheet');
+  if(document.body.classList.contains('lakescape')!==quiet){
+    document.body.classList.toggle('lakescape',quiet);
+    for(const it of items) if(!it.poi)it.w=0;
+  }
   const used=[], layer=document.body.classList.contains('map-layer');
   const bounds=layer?(small?[21,document.querySelector('header').offsetHeight+20,w-21,h*.48-74]:[30,164,w-395,h-56]):null;
   const overview=document.body.classList.contains('wk-overview');
@@ -870,6 +928,7 @@ function layout(){
   const live = items.filter(it => it.shown && !it.el.classList.contains('off') && !it.el.classList.contains('search-off')).sort((a, b) => rank(a) - rank(b));
   for (const it of live){
     if (it.poi && !it.poi.major && far && !it.el.classList.contains('collection-pin')){ it.el.classList.remove('tuck'); continue; }
+    if (quiet && it.poi && !it.el.matches('.sel,.collection-pin,.home')){it.el.classList.add('tuck');continue;}
     if (it.dot) continue;                                     // a bare dot (a home for sale) never steps aside for a name tag
     const dotX = (it.r[0]+it.r[2])/2, dotY = it.r[3]+16;
     const obscured = small && it.poi && kept.some(k => dotX > k[0]-7 && dotX < k[2]+7 && dotY > k[1]-7 && dotY < k[3]+7);
@@ -1064,7 +1123,7 @@ tiltBtns.forEach(b => b.onclick = () => tiltTo(+b.dataset.tilt));
 function tiltMark(phi){ const k = phi < .45 ? 0 : phi < 1.12 ? 1 : 2; if (k !== tiltOn){ tiltOn = k; tiltBtns.forEach((b, i) => b.classList.toggle('on', i === k)); } }
 document.getElementById('zIn').onclick = () => zoomBy(.6);
 document.getElementById('zOut').onclick = () => zoomBy(1.7);
-document.getElementById('zAll').onclick = () => { closePanel(); flyTo(HOME.t.x, HOME.t.z, HOME.d, HOME.az); };
+document.getElementById('zAll').onclick = () => { closePanel(); flyHome(); };
 { let dn = null;                           // a plain tap on the map (not a drag) closes an open place card
   canvas.addEventListener('pointerdown', e => { dn = [e.clientX, e.clientY, performance.now()]; });
   canvas.addEventListener('pointerup', e => { if (!dn || EDIT) return; const moved = Math.hypot(e.clientX - dn[0], e.clientY - dn[1]), held = performance.now() - dn[2]; dn = null;
@@ -1638,6 +1697,7 @@ function frame(now){
   document.body.classList.toggle('far', sphTmp.radius > 3600);
   camD = imm.riding() ? 2300 : sphTmp.radius;       // during a ride the surroundings are dressed as if seen from a little way off
   if (farMat){ farMat.uniforms.fadeB.value = Math.min(62000, Math.max(9000, camD * 1.5)); farMat.uniforms.fadeA.value = farMat.uniforms.fadeB.value * .08; }
+  landscape.update(camD,SEASON);
   tilesUpdate(controls.target.x, controls.target.z, camD);
   life.update(now, camD); sky.update(now);
   renderer.render(scene, camera);
@@ -1661,7 +1721,7 @@ if (!EMBED) { const vg = document.getElementById('vg'), fr = document.getElement
   const shift = () => { if (returnTo) return; // The list owns the framing of its pins.
     const w = canvas.clientWidth, h = canvas.clientHeight;      // keep the lake centred in the part of the map still showing
     if (!vgOpen) camera.clearViewOffset(); else if (narrow()) camera.setViewOffset(w, h, 0, Math.round(vg.offsetHeight * .12), w, h)   /* the header already covers the top on a phone, so a small lift puts the lake in the strip between */; else camera.setViewOffset(w, h, Math.round(vg.offsetWidth / 2), 0, w, h);
-    camera.updateProjectionMatrix(); for (const it of items) it.w = 0; };
+    camera.updateProjectionMatrix(); updateHome(); for (const it of items) it.w = 0; };
   const setVg = (on, keep) => {
     const previous = returnTo;
     vgOpen = on;

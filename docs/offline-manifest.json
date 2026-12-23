@@ -1,6 +1,6 @@
 {
-  "version": "b59aa2e5fe983257",
-  "bytes": 123058722,
+  "version": "5bdeb18822ce24ce",
+  "bytes": 123067776,
   "files": [
     "./",
     "404.html",
@@ -2060,6 +2060,7 @@
     "lake-data.json",
     "lake-sales.css",
     "lake-sales.js",
+    "lake-view.js",
     "lake.svg",
     "links.json",
     "listings.json",

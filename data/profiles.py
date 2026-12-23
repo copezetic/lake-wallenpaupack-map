@@ -7,6 +7,9 @@ from shapely.strtree import STRtree
 # Match the venue that the organiser names. Nearby venues and event sponsors
 # do not imply a location. Values are the stable profile URLs.
 venues = {
+    'Wayne County Public Library':'wayne-county-library-honesdale-branch',
+    'Hamlin Community Library':'salem-public-library',
+    'Newfoundland Area Public Library':'newfoundland-library',
     'Crazy Country Club':'crazy-country-club',
     'Drafts Bar & Grill':'drafts-bar-and-grill',
     'Honesdale Greenhouse and Flower Shop':'honesdale-greenhouse-and-flower-shop',

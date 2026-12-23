@@ -11,7 +11,7 @@
       "x": 6500.411589045771,
       "z": -5353.993080000015,
       "url": "https://www.poconomountains.com/hawley/events/farmers-market/",
-      "note": "Every Friday, all year. In the park from May through October, then at The Hawley Hub from November through April.",
+      "note": "Normally Fridays in Bingham Park from May through October and at The Hawley Hub from November through April. Confirm holiday dates with the market before visiting, especially Christmas and New Year’s Day.",
       "map": "/?outing=d5c0b0a572aa4e98"
     },
     {
@@ -85,6 +85,18 @@
       "url": "https://www.hereandnowbrewing.com/events",
       "note": "Curated by percussionist Tyler Dempsey; the line-up is posted on the brewery’s social pages.",
       "map": "/?outing=3b07a55f2260c33d"
+    },
+    {
+      "key": "ba4beb49996b700c",
+      "day": "Sunday, December 27",
+      "time": "11 am–4 pm",
+      "name": "Art Under $100 & More Holiday Sale",
+      "where": "WCAA Gallery & Artisan Shop, 959 Main St, Honesdale",
+      "x": 287.7942881235998,
+      "z": -16213.133897999467,
+      "url": "https://waynecountyartsalliance.org/artists/au100/",
+      "note": "Browse paintings, ceramics, jewelry and prints by more than 40 local artists across two floors. Admission is free. The sale ends Sunday, December 27.",
+      "map": "/?outing=ba4beb49996b700c"
     },
     {
       "key": "658febd79d42264e",

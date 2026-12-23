@@ -599,6 +599,16 @@
   "url": "https://www.waynelibraries.org/event/holiday-ornament-making-class-series-1296"
  },
  {
+  "n": "Art Under $100 & More Holiday Sale",
+  "d0": "2026-12-24",
+  "time": "11 am–4 pm",
+  "where": "WCAA Gallery & Artisan Shop, 959 Main St, Honesdale",
+  "note": "Browse paintings, ceramics, jewelry and prints by more than 40 local artists across two floors. Admission is free. The sale ends Sunday, December 27.",
+  "url": "https://waynecountyartsalliance.org/artists/au100/",
+  "lat": 41.574127,
+  "lon": -75.256552
+ },
+ {
   "n": "Christmas Candlelight Services",
   "d0": "2026-12-24",
   "time": "6 pm",
@@ -629,6 +639,16 @@
   "lon": -75.18053
  },
  {
+  "n": "Qigong at Newfoundland Library",
+  "d0": "2026-12-24",
+  "time": "10:30–11:30 am",
+  "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+  "note": "A certified instructor leads gentle movement and breathing exercises in the community meeting room. Ages 19 and up. The $10 class fee supports the library.",
+  "url": "https://www.waynelibraries.org/event/qigong-1425",
+  "lat": 41.306378,
+  "lon": -75.320611
+ },
+ {
   "n": "Pocono Winter Wonderland Express",
   "d0": "2026-12-26",
   "time": "1 pm",
@@ -644,6 +664,16 @@
   "where": "Stourbridge Line, Honesdale Station",
   "note": "Train ride along the Lackawaxen River with pints from Runaway Train Brewery.",
   "url": "https://www.thestourbridgeline.net/"
+ },
+ {
+  "n": "Art Under $100 & More Holiday Sale",
+  "d0": "2026-12-27",
+  "time": "11 am–4 pm",
+  "where": "WCAA Gallery & Artisan Shop, 959 Main St, Honesdale",
+  "note": "Browse paintings, ceramics, jewelry and prints by more than 40 local artists across two floors. Admission is free. The sale ends Sunday, December 27.",
+  "url": "https://waynecountyartsalliance.org/artists/au100/",
+  "lat": 41.574127,
+  "lon": -75.256552
  },
  {
   "n": "Pocono Winter Wonderland Express",
@@ -668,24 +698,70 @@
   "d0": "2026-12-28",
   "time": "10–10:45 am",
   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
-  "note": "Before-hours dance party at the library for children up to age 5 with a caregiver.",
-  "url": "https://www.waynelibraries.org/event/baby-rave-1362"
+  "note": "A morning dance party with music and lights for children ages 0–5. A caregiver must stay and participate. Register with the library by 10 am on December 28.",
+  "url": "https://www.waynelibraries.org/event/baby-rave-1362",
+  "lat": 41.306378,
+  "lon": -75.320611
  },
  {
   "n": "Eric Mintel Investigates: Paranormal Talk",
   "d0": "2026-12-29",
-  "time": "5:30 pm",
+  "time": "5:30–6:30 pm",
   "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
-  "note": "Ghosts, UFOs, Bigfoot and regional folklore, including cases in the Poconos. Free, but space is limited, so register with the library.",
-  "url": "https://www.facebook.com/events/1719469829607599"
+  "note": "A free talk about regional folklore and paranormal investigations for ages 19 and up. Registration is required by 5:30 pm on December 29. Call the library at 570-253-1220.",
+  "url": "https://www.facebook.com/events/1719469829607599",
+  "lat": 41.579438,
+  "lon": -75.259567
  },
  {
   "n": "ATC (Artist Trading Card) Club",
   "d0": "2026-12-30",
   "time": "4–5:30 pm",
   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
-  "note": "Make and trade miniature art cards; any skill level or medium, with a short technique demo. Three blank cards are provided each session.",
-  "url": "https://www.waynelibraries.org/event/artist-trading-card-atc-club-1289"
+  "note": "Make miniature artworks in the community meeting room. Three blank cards and shared supplies are provided. Trading is optional. Register by 4 pm on December 30 for reminders. The organizer also welcomes walk-ins.",
+  "url": "https://www.waynelibraries.org/event/artist-trading-card-atc-club-1289",
+  "lat": 41.306378,
+  "lon": -75.320611
+ },
+ {
+  "n": "Artist Meet Up",
+  "d0": "2026-12-30",
+  "time": "3–5 pm",
+  "where": "Hamlin Community Library, 518 Easton Turnpike, Lake Ariel",
+  "note": "Bring a craft project to work on alongside other local artists. Meet upstairs on the main floor. All ages welcome.",
+  "url": "https://www.waynelibraries.org/event/artist-meet-1238",
+  "lat": 41.398886,
+  "lon": -75.397384
+ },
+ {
+  "n": "Honesdale Library Knitting Group",
+  "d0": "2026-12-30",
+  "time": "10:30 am–1:30 pm",
+  "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
+  "note": "Bring needles and a project to work on with other knitters. Beginners are welcome. For teens and adults ages 12 and up.",
+  "url": "https://www.waynelibraries.org/event/knitting-414",
+  "lat": 41.579438,
+  "lon": -75.259567
+ },
+ {
+  "n": "Mah Jongg Meetup",
+  "d0": "2026-12-30",
+  "time": "10 am–noon",
+  "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+  "note": "Drop in for a game, with help for beginners and tables for experienced players. Ages 19 and up. Sets are available and no registration is needed.",
+  "url": "https://www.waynelibraries.org/event/mah-jongg-meetup-1360",
+  "lat": 41.306378,
+  "lon": -75.320611
+ },
+ {
+  "n": "Toddler Time",
+  "d0": "2026-12-30",
+  "time": "10–11:30 am",
+  "where": "Hamlin Community Library, 518 Easton Turnpike, Lake Ariel",
+  "note": "Toys and play tunnels fill the community room for unstructured play with other families. For children ages 0–5 with a caregiver.",
+  "url": "https://www.waynelibraries.org/event/toddler-time-1448",
+  "lat": 41.398886,
+  "lon": -75.397384
  },
  {
   "n": "Wine & Cheese Experience",
@@ -734,6 +810,26 @@
   "url": "https://www.facebook.com/events/2958480997847233/",
   "lat": 41.43196,
   "lon": -75.180243
+ },
+ {
+  "n": "Qigong at Newfoundland Library",
+  "d0": "2026-12-31",
+  "time": "10:30–11:30 am",
+  "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+  "note": "A certified instructor leads gentle movement and breathing exercises in the community meeting room. Ages 19 and up. The $10 class fee supports the library.",
+  "url": "https://www.waynelibraries.org/event/qigong-1426",
+  "lat": 41.306378,
+  "lon": -75.320611
+ },
+ {
+  "n": "Scrabble at Honesdale Library",
+  "d0": "2026-12-31",
+  "time": "2–4 pm",
+  "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
+  "note": "An afternoon of word games for ages 12 and up. All experience levels welcome. The library closes at 5 pm on New Year’s Eve.",
+  "url": "https://www.waynelibraries.org/event/scrabble-466",
+  "lat": 41.579438,
+  "lon": -75.259567
  },
  {
   "n": "Eager Beaver Hiking Challenge",
@@ -821,6 +917,26 @@
   "url": "https://thecooperageproject.org/events-news/acoustic-bluegrass-jam-422-433-454/?occurrence=2027-01-05",
   "lat": 41.57515,
   "lon": -75.25726
+ },
+ {
+  "n": "Artist Meet Up",
+  "d0": "2027-01-06",
+  "time": "3–5 pm",
+  "where": "Hamlin Community Library, 518 Easton Turnpike, Lake Ariel",
+  "note": "Bring a craft project to work on alongside other local artists. Meet upstairs on the main floor. All ages welcome.",
+  "url": "https://www.waynelibraries.org/event/artist-meet-1239",
+  "lat": 41.398886,
+  "lon": -75.397384
+ },
+ {
+  "n": "Honesdale Library Knitting Group",
+  "d0": "2027-01-06",
+  "time": "10:30 am–1:30 pm",
+  "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
+  "note": "Bring needles and a project to work on with other knitters. Beginners are welcome. For teens and adults ages 12 and up.",
+  "url": "https://www.waynelibraries.org/event/knitting-415",
+  "lat": 41.579438,
+  "lon": -75.259567
  },
  {
   "n": "Fireside Live with Greg Kondrat",

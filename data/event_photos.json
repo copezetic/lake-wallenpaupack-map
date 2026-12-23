@@ -499,6 +499,60 @@
    "page": "https://www.silverbirchesresortpa.com/restaurants-in-hawley-pa",
    "credit": "Silver Birches Resort",
    "alt": "Salmon at The Dock on Wallenpaupack"
+  },
+  "Art Under $100 & More Holiday Sale": {
+   "src": "https://images.unsplash.com/photo-1658301720419-d1c963f7993b?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "Jennie Razumnaya / Unsplash",
+   "page": "https://unsplash.com/photos/paintbrushes-on-colorful-wooden-palette-rixN0q0IamQ",
+   "alt": "Paintbrushes on a wooden palette covered with bright colors"
+  },
+  "Qigong at Newfoundland Library": {
+   "src": "https://images.unsplash.com/photo-1765418933129-706f2e31c78e?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "ARTO SURAJ / Unsplash",
+   "page": "https://unsplash.com/photos/man-with-arms-outstretched-on-a-misty-mountain-gwggPCNurl0",
+   "alt": "A person stretches both arms toward misty green hills"
+  },
+  "Baby Rave": {
+   "src": "https://images.unsplash.com/photo-1763584926319-df13fed1238d?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "Sam Farallon / Unsplash",
+   "page": "https://unsplash.com/photos/a-pile-of-sparkling-disco-balls-p4Gpvqa7xNQ",
+   "alt": "A cluster of sparkling gold mirror balls"
+  },
+  "Toddler Time": {
+   "src": "https://images.unsplash.com/photo-1777351396220-9a3801de44df?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "Jason Leung / Unsplash",
+   "page": "https://unsplash.com/photos/a-basket-filled-with-colorful-wooden-building-blocks-DJSJVSTOHp0",
+   "alt": "Colorful wooden buildings and toys in a basket"
+  },
+  "Mah Jongg Meetup": {
+   "src": "https://images.unsplash.com/photo-1779738193207-ea8066057c6c?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "Jason Leung / Unsplash",
+   "page": "https://unsplash.com/photos/mahjong-tiles-scattered-on-a-blue-game-mat-AbxDOijiXJs",
+   "alt": "Green and white mah jongg tiles on a blue game mat"
+  },
+  "Honesdale Library Knitting Group": {
+   "src": "https://images.unsplash.com/photo-1773747203069-50170091264e?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "Yuliia Pakhomova / Unsplash",
+   "page": "https://unsplash.com/photos/knitting-with-orange-yarn-and-metal-needles-bX5AIwxPTUs",
+   "alt": "Orange yarn and knitting needles seen close up"
+  },
+  "Artist Meet Up": {
+   "src": "https://images.unsplash.com/photo-1773499129486-8b5895e048c1?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "Tasha Kostyuk / Unsplash",
+   "page": "https://unsplash.com/photos/a-collection-of-assorted-paintbrushes-in-a-container-sjsT8VDkN28",
+   "alt": "A collection of paintbrushes in different sizes"
+  },
+  "ATC (Artist Trading Card) Club": {
+   "src": "https://images.unsplash.com/photo-1787580116825-2e83592457ad?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "Lucas George Wendt / Unsplash",
+   "page": "https://unsplash.com/photos/colored-pencils-in-rainbow-gradient-jvM-HZ78SRk",
+   "alt": "Rows of colored pencils arranged in a rainbow"
+  },
+  "Scrabble at Honesdale Library": {
+   "src": "https://images.unsplash.com/photo-1621243545234-a6b0bae02a68?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "Freysteinn G. Jonsson / Unsplash",
+   "page": "https://unsplash.com/photos/yellow-and-blue-lego-blocks-LI03w3L-PxU",
+   "alt": "Scrabble tiles scattered on a game board beside the tile bag"
   }
  },
  "venues": {

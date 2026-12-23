@@ -317,7 +317,7 @@ body.vg-open #vgTab{display:none}
 @media (prefers-reduced-motion:reduce){#vg{transition:none}}
 </style>
 <link rel="stylesheet" href="/theme.css">
-<link rel="stylesheet" href="/map-ui.css?v=3">
+<link rel="stylesheet" href="/map-ui.css?v=4">
 </head>
 <body class="far">
 <noscript><div style="max-width:640px;margin:40px auto;padding:0 16px;font:18px Georgia,serif"><h1>Lake Wallenpaupack map</h1><p>This 3D map of Lake Wallenpaupack needs JavaScript. The same places are listed in plain pages: <a href="/guide/">guides to the lake</a>, <a href="/guide/marinas.html">marinas</a>, <a href="/guide/public-access.html">public beaches and boat launches</a>, <a href="/guide/restaurants.html">restaurants</a>, <a href="/guide/places-to-stay.html">places to stay</a>, <a href="/guide/fishing.html">fishing</a>, <a href="/guide/real-estate.html">real estate market</a>.</p></div></noscript>
@@ -333,6 +333,13 @@ body.vg-open #vgTab{display:none}
       <h1>Lake Wallenpaupack</h1>
       <p>The Whole Lake in 3D · Pike &amp; Wayne Counties, Pennsylvania</p>
     </div>
+    <button id="rideShortcut" type="button" hidden aria-controls="panel" aria-label="Ride the map" title="Explore by bike, boat, train or car">
+      <svg width="24" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="6" cy="16.5" r="4.6"/><circle cx="22" cy="16.5" r="4.6"/>
+        <path d="M6 16.5 10.5 8H19l-5.4 8.5H6m7.6 0L9 5.2H7.3m15 11.3L17.5 3h3.2M8 5.2h3.5"/>
+      </svg>
+      <span>Take a ride</span><span>Ride</span>
+    </button>
     <div class="tools">
       <div class="find">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
@@ -394,7 +401,7 @@ import { initExtras, openNow } from './extras.js?v=46';
 import { initVisitor } from './visitor.js?v=20';
 import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=6';
 import { lakeFrame, lakeMaterials } from './lake-view.js?v=1';
-import { initImmersive } from './immersive.js?v=6';
+import { initImmersive } from './immersive.js?v=7';
 
 const EX = 2.0;            // vertical exaggeration
 const WASH = '241,234,219', WASH_A = .56, FADE = 1300;   // the ground pales toward the edge of the detailed map and runs on, faded, past it

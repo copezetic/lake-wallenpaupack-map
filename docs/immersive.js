@@ -35,15 +35,15 @@ body.riding #rideBar{display:flex}
     const at = s => { s = Math.max(0, Math.min(L, s)); while (k>1 && cum[k-1] > s) k--; while (k < p.length - 1 && cum[k] < s) k++; const f = (s - cum[k-1]) / (cum[k] - cum[k-1] || 1); return [p[k-1][0] + (p[k][0] - p[k-1][0]) * f, p[k-1][1] + (p[k][1] - p[k-1][1]) * f]; };
     return {id, n, kind, L, at}; };
   const ROUTES = [], findRoute = id => ROUTES.find(r => r.id === id) || SPOTS.find(r => r.id === id);
-  if (RD.boat) ROUTES.push({...route(RD.boat.p, RD.boat.n, 'boat', 'boat'), sub: 'From the dam to Ledgedale, down the middle of the lake', speed: 60});
-  for (const d of RD.drives || []) ROUTES.push({...route(d.p, d.n, d.id, 'car'), sub: d.id === '507' ? 'From Route 6 at the dam to Greentown' : 'Along the Lackawaxen and the old canal', speed: 55});
+  if (RD.boat) ROUTES.push({...route(RD.boat.p, RD.boat.n, 'boat', 'boat'), sub: 'From the dam to Ledgedale', speed: 60});
+  for (const d of RD.drives || []) ROUTES.push({...route(d.p, d.n, d.id, 'car'), sub: d.id === '507' ? 'Drive or bike to Greentown' : 'Drive or bike by the river', speed: 55});
   let railFull = null;
   if (RD.rail){ const full = route(RD.rail.p, RD.rail.n, 'train', 'train'), depot = D.pois.find(p => p.id === 'ov-3549c7a4-e87') || D.towns.find(t => t.n === 'Hawley');
     railFull = full; D.railLine = RD.rail.p.map(q => toXZ(q[0],q[1])); c.refreshRailTiles?.();
     let sh = full.L; if (depot){ let bd = 1e9; for (let q = 0; q <= full.L; q += 20){ const [x, z] = full.at(q), d = Math.hypot(x - depot.x, z - depot.z); if (d < bd){ bd = d; sh = q; } } }
     const part = (a, b) => ({railOffset: a, L: b - a, at: q => full.at(a + Math.max(0, Math.min(b - a, q)))});                // the track is one line from Honesdale east past Hawley; the train and the rail bikes each use their own stretch
-    ROUTES.push({...part(0, sh), id: 'train', n: 'The Stourbridge Line', kind: 'train', sub: 'The excursion train\'s run from Honesdale down the Lackawaxen to Hawley', speed: 42});
-    const out = Math.min(full.L - sh, 8047); if (out > 1500) ROUTES.push({...part(sh, sh + out), id: 'railbike', n: 'Rail bike along the Lackawaxen', kind: 'bike', sub: 'Pedal the track east from Hawley depot to the turnaround', speed: 15}); }
+    ROUTES.push({...part(0, sh), id: 'train', n: 'The Stourbridge Line', kind: 'train', sub: 'Train from Honesdale to Hawley', speed: 42});
+    const out = Math.min(full.L - sh, 8047); if (out > 1500) ROUTES.push({...part(sh, sh + out), id: 'railbike', n: 'Lackawaxen rail bike', kind: 'bike', sub: 'Pedal east from Hawley depot', speed: 15}); }
   const miles = m => (m / 1609.34).toFixed(1) + ' mi';
   /* fishing: the boat sits at a spot on the lake's centreline and you cast from it. A game, with the lake's real species. */
   const boatR = ROUTES.find(r => r.id === 'boat');
@@ -295,15 +295,26 @@ body.riding #rideBar{display:flex}
       if (f.t <= 0){ f.st = 'idle'; f.msg += ' Cast again.'; drawBar(); } }
     floatM.position.set(fx, wy + .3 + dip, fz); const P = lineG.attributes.position; P.setXYZ(0, x + Math.cos(h) * 6, wy + 5.5, z - Math.sin(h) * 6); P.setXYZ(1, fx, wy + 1.4 + dip, fz); P.needsUpdate = true; }
   function rideSheet(){
-    openSheet('Go for a ride', 'Ride the map', `<p>Ride at eye level or choose Follow for a view from above. Drag to look around, or slide along the route to jump ahead. On either road, choose Bike to cycle.</p>
-      <div class="rides">${[...ROUTES].sort((a,b)=>(b.kind==='bike')-(a.kind==='bike')).map(r => `<button data-r="${esc(r.id)}">${esc(r.n)}<small>${esc(r.sub)} · ${miles(r.L)}</small></button>`).join('')}</div>
+    openSheet('Virtual tours', 'Ride the map', `<p>Drag to look around. Tap Follow for an aerial view.</p>
+      <div class="rides">${[...ROUTES].sort((a,b)=>(b.kind==='bike')-(a.kind==='bike')).map(r => `<button data-r="${esc(r.id)}" class="ride-option">${esc(r.n)}<small>${esc(r.sub)} · ${miles(r.L)}</small></button>`).join('')}</div>
       ${SPOTS.length ? `<div class="sec">Go fishing</div><div class="rides">${SPOTS.map(r => `<button data-r="${esc(r.id)}">${esc(r.spot)}<small>Anchor up and cast a line</small></button>`).join('')}</div>
       <p class="fine">Fishing here is a game. The fish are the species the Fish and Boat Commission lists for the lake, but the sizes and your luck are made up, and everything goes back. Real seasons and limits are under Fishing.</p>` : ''}
       <p class="fine">The rail bikes are a real outing: Pennsylvania Rail Bike runs them from Hawley depot, Memorial Day weekend to Halloween, about five miles out along the river and back. The turnaround here is placed at five miles, as their site describes it.</p>
       <p class="fine">This is a virtual tour. Speeds are simulated and scenery is illustrative. Follow posted rules on the water, roads and railroad. The boat route ignores buoys and no-wake areas.</p>`);
     panel.querySelectorAll('button[data-r]').forEach(b => b.onclick = () => startRide(b.dataset.r));
   }
-  if (ROUTES.length) addChip('Ride', rideSheet);
+  if (ROUTES.length){
+    const menuRide=addChip('Ride',rideSheet);
+    const shortcut=document.getElementById('rideShortcut');
+    if(shortcut){
+      shortcut.hidden=false;
+      // Follow the same path as Map → Ride, including dismissal of the guide.
+      shortcut.onclick=e=>{
+        menuRide.click();
+        if(!e.detail)panel.querySelector('button[data-r]')?.focus({preventScroll:true});
+      };
+    }
+  }
 
   /* ---------- moving water and cloud shadows: a second skin over the ground that sparkles on the lakes and drifts shade across the hills ---------- */
   let skin = null, skinOn = store.get('lake-water') !== 'off' && !still;

@@ -132,3 +132,37 @@ body.vg-open:has(#panel.open) #credit{max-width:calc(100vw - var(--vgw) - 480px)
 #panel .community-link{display:block;font-weight:700;margin-top:10px}
 #panel .community-link img{display:block;width:100%;height:auto;border-radius:13px;margin-bottom:10px}
 #panel #allComs{margin-top:4px}
+
+/* Keep Ride beside the lake name, independent of the search field and guide. */
+#rideShortcut:not([hidden]){
+  display:inline-flex;align-items:center;justify-content:center;flex:none;gap:7px;
+  min-height:42px;padding:0 15px 0 12px;white-space:nowrap;border-radius:99px;
+  background:#f6c568;color:#183b31;border:1px solid #7b531c32;
+  font:700 14px/1 var(--sans);pointer-events:auto;cursor:pointer;
+  box-shadow:0 1px 3px #13251f20,inset 0 1px #ffffff50;
+}
+#rideShortcut:hover{background:#ffda8a}
+#rideShortcut:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#rideShortcut span:last-child{display:none}
+body:is(.riding,.tour,.embed) #rideShortcut{display:none!important}
+@media(max-width:1290px){
+  #rideShortcut span:first-of-type{display:none}
+  #rideShortcut span:last-child{display:inline}
+  #rideShortcut:not([hidden]){gap:5px;padding:0 12px}
+}
+@media(max-width:760px){
+  #rideShortcut:not([hidden]){margin-left:auto;min-height:39px;padding:0 11px;font-size:13px}
+  #rideShortcut svg{width:21px}
+  .mast:has(#rideShortcut:not([hidden])) .title h1{font-size:clamp(17px,5.75vw,26px)}
+}
+@media(max-width:355px){
+  #rideShortcut:not([hidden]){padding:0 8px;gap:3px}
+  #rideShortcut svg{width:18px}
+  .mast:has(#rideShortcut:not([hidden])) .mono img{height:28px}
+}
+#panel .rides button.ride-option{position:relative;padding:10px 22px 10px 5px;font-size:18px;line-height:1.12}
+#panel .rides button.ride-option small{font:500 13px/1.35 var(--sans);margin-top:4px}
+#panel .rides button.ride-option::after{
+  content:"";position:absolute;top:50%;right:6px;transform:translateY(-50%);
+  border-block:6px solid transparent;border-left:9px solid var(--sun);
+}

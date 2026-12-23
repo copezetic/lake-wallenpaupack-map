@@ -591,6 +591,14 @@
   "lon": -75.2041924
  },
  {
+  "n": "Holiday Ornament Making Class",
+  "d0": "2026-12-23",
+  "time": "5:30–6:30 pm",
+  "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+  "note": "Last of four free ornament-making classes; supplies provided and registration required to guarantee them.",
+  "url": "https://www.waynelibraries.org/event/holiday-ornament-making-class-series-1296"
+ },
+ {
   "n": "Christmas Candlelight Services",
   "d0": "2026-12-24",
   "time": "6 pm",
@@ -656,12 +664,28 @@
   "lon": -75.18353
  },
  {
+  "n": "Baby Rave",
+  "d0": "2026-12-28",
+  "time": "10–10:45 am",
+  "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+  "note": "Before-hours dance party at the library for children up to age 5 with a caregiver.",
+  "url": "https://www.waynelibraries.org/event/baby-rave-1362"
+ },
+ {
   "n": "Eric Mintel Investigates: Paranormal Talk",
   "d0": "2026-12-29",
   "time": "5:30 pm",
   "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
   "note": "Ghosts, UFOs, Bigfoot and regional folklore, including cases in the Poconos. Free, but space is limited, so register with the library.",
   "url": "https://www.facebook.com/events/1719469829607599"
+ },
+ {
+  "n": "ATC (Artist Trading Card) Club",
+  "d0": "2026-12-30",
+  "time": "4–5:30 pm",
+  "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+  "note": "Make and trade miniature art cards; any skill level or medium, with a short technique demo. Three blank cards are provided each session.",
+  "url": "https://www.waynelibraries.org/event/artist-trading-card-atc-club-1289"
  },
  {
   "n": "Wine & Cheese Experience",
@@ -845,6 +869,16 @@
   "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-590"
  },
  {
+  "n": "Teen Open Mic + Karaoke",
+  "d0": "2027-01-09",
+  "time": "7–9 pm",
+  "where": "The Cooperage Project, 1030 Main St, Honesdale",
+  "note": "Free drop-in open mic and karaoke night for 9th to 12th graders from any school.",
+  "url": "https://thecooperageproject.org/events-news/teen-open-mic-karaoke-3-466/?occurrence=2027-01-09&time=1799521200",
+  "lat": 41.57515,
+  "lon": -75.25726
+ },
+ {
   "n": "Trail to Trail guided hike",
   "d0": "2027-01-09",
   "time": "10 am",
@@ -853,6 +887,16 @@
   "url": "https://lacawac.org/programs-and-events/nature-programs/",
   "lat": 41.37928,
   "lon": -75.29157
+ },
+ {
+  "n": "Senior Gathering",
+  "d0": "2027-01-14",
+  "time": "1:30–3:30 pm",
+  "where": "The Cooperage Project, 1030 Main St, Honesdale",
+  "note": "Free drop-in afternoon for adults 60 and over with light refreshments and a programme, held on the 2nd and 4th Thursdays.",
+  "url": "https://thecooperageproject.org/events-news/seniorgathering-161-940/?occurrence=2027-01-14&time=1799933400",
+  "lat": 41.57515,
+  "lon": -75.25726
  },
  {
   "n": "Fireside Live with Johnny D",
@@ -891,6 +935,16 @@
   "url": "https://www.ledgeshotel.com/things-to-do-in-hawley-pa",
   "lat": 41.472244,
   "lon": -75.17133
+ },
+ {
+  "n": "Teen Art Lounge",
+  "d0": "2027-01-16",
+  "time": "6–8 pm",
+  "where": "The Cooperage Project, 1030 Main St, Honesdale",
+  "note": "Free artist-led workshop and open art time for 6th to 12th graders; pre-registration required. January's session is in the main building.",
+  "url": "https://thecooperageproject.org/events-news/teen-art-lounge-2-961-604-932/?occurrence=2027-01-16&time=1800122400",
+  "lat": 41.57515,
+  "lon": -75.25726
  },
  {
   "n": "Supper Club Unplugged",
@@ -938,6 +992,16 @@
   "url": "https://threehammerswinery.com/events",
   "lat": 41.5042,
   "lon": -75.09093
+ },
+ {
+  "n": "Senior Gathering",
+  "d0": "2027-01-28",
+  "time": "1:30–3:30 pm",
+  "where": "The Cooperage Project, 1030 Main St, Honesdale",
+  "note": "Free drop-in afternoon for adults 60 and over with light refreshments and a programme, held on the 2nd and 4th Thursdays.",
+  "url": "https://thecooperageproject.org/events-news/seniorgathering-161-940/?occurrence=2027-01-28&time=1801143000",
+  "lat": 41.57515,
+  "lon": -75.25726
  },
  {
   "n": "Fireside Live with Sean O'Flynn",

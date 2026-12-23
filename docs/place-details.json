@@ -6722,6 +6722,221 @@
           "url": "https://schoolhouse-yoga.square.site/"
         }
       ]
+    },
+    {
+      "id": "mountain-laurel-pilates-studio",
+      "name": "Mountain Laurel Pilates Studio",
+      "cat": "shops",
+      "kind": "Pilates studio",
+      "dlat": 41.47188,
+      "dlon": -75.1721,
+      "zip": "18428",
+      "facts": [
+        [
+          "Address",
+          "8 Silk Mill Drive, Hawley"
+        ],
+        [
+          "Phone",
+          "570-857-1707"
+        ]
+      ],
+      "url": "https://www.mountainlaurelpilates.com/",
+      "blurb": "Classical Pilates studio in the Hawley Silk Mill offering private, semi-private and group instruction.",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Mountain Laurel Pilates Studio",
+          "url": "https://www.mountainlaurelpilates.com/"
+        }
+      ]
+    },
+    {
+      "id": "carmella-sarah-salon",
+      "name": "Carmella Sarah Salon",
+      "cat": "shops",
+      "kind": "Hair salon",
+      "dlat": 41.47194,
+      "dlon": -75.17203,
+      "zip": "18428",
+      "facts": [
+        [
+          "Address",
+          "8 Silk Mill Drive, Hawley"
+        ],
+        [
+          "Phone",
+          "570-390-7790"
+        ]
+      ],
+      "blurb": "Salon in the Hawley Silk Mill.",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Hawley Silk Mill tenant directory",
+          "url": "https://www.hawleysilkmill.com/hawley-silk-mill-hawley-pa"
+        }
+      ]
+    },
+    {
+      "id": "salt-shakers-spa",
+      "name": "Salt Shakers Spa",
+      "cat": "shops",
+      "kind": "Spa",
+      "dlat": 41.457846,
+      "dlon": -75.181307,
+      "zip": "18428",
+      "facts": [
+        [
+          "Address",
+          "2575 Route 6, Hawley"
+        ],
+        [
+          "Phone",
+          "570-390-3338"
+        ]
+      ],
+      "url": "https://saltshakersspa.com/",
+      "blurb": "Spa with a salt cave for dry salt therapy and other treatments. Call for current hours.",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Salt Shakers Spa",
+          "url": "https://saltshakersspa.com/"
+        }
+      ]
+    },
+    {
+      "id": "sculpted-ice-works",
+      "name": "Sculpted Ice Works",
+      "cat": "nature",
+      "kind": "Attraction",
+      "dlat": 41.432581,
+      "dlon": -75.280087,
+      "zip": "18438",
+      "facts": [
+        [
+          "Address",
+          "311 Purdytown Turnpike, Lakeville"
+        ],
+        [
+          "Phone",
+          "570-503-6122"
+        ]
+      ],
+      "url": "https://www.sculptediceworks.com/",
+      "blurb": "Ice sculpture maker with a seasonal factory tour and the Natural Ice Harvest Museum. Check that the tour is open before going.",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Sculpted Ice Works",
+          "url": "https://www.sculptediceworks.com/"
+        }
+      ]
+    },
+    {
+      "id": "soulworks-collective",
+      "name": "SoulWorks Collective",
+      "cat": "shops",
+      "kind": "Yoga studio and wellness center",
+      "dlat": 41.402611,
+      "dlon": -75.399372,
+      "zip": "18427",
+      "facts": [
+        [
+          "Address",
+          "454 Cemetery Road, Hamlin"
+        ]
+      ],
+      "url": "https://soulworkscollective.com/",
+      "blurb": "Wellness center with a yoga studio, sauna, spa days and independent massage and skin-care practitioners under one roof.",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "SoulWorks Collective",
+          "url": "https://soulworkscollective.com/"
+        }
+      ]
+    },
+    {
+      "id": "the-tea-room-and-lounge-at-soulworks",
+      "name": "The Tea Room & Lounge at SoulWorks",
+      "cat": "food",
+      "kind": "Tea room",
+      "dlat": 41.402641,
+      "dlon": -75.399332,
+      "zip": "18427",
+      "facts": [
+        [
+          "Address",
+          "454 Cemetery Road, Hamlin"
+        ]
+      ],
+      "url": "https://soulworkscollective.com/the-tea-room",
+      "blurb": "Tea lounge serving tea, coffee, tea sandwiches and pastries, with no reservations needed.",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "The Tea Room & Lounge at SoulWorks",
+          "url": "https://soulworkscollective.com/the-tea-room"
+        }
+      ]
+    },
+    {
+      "id": "get-flexy-fitness-studio",
+      "name": "Get Flexy Fitness Studio",
+      "cat": "shops",
+      "kind": "Fitness studio",
+      "dlat": 41.570087,
+      "dlon": -75.253073,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "525 Church Street, Suite 2, Honesdale"
+        ],
+        [
+          "Phone",
+          "570-390-3171"
+        ]
+      ],
+      "url": "https://www.getflexyhonesdale.com/",
+      "blurb": "Fitness studio in downtown Honesdale.",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Get Flexy Fitness Studio",
+          "url": "https://www.getflexyhonesdale.com/"
+        }
+      ]
+    },
+    {
+      "id": "dessin-animal-shelter",
+      "name": "Dessin Animal Shelter",
+      "cat": "shops",
+      "kind": "Animal shelter",
+      "dlat": 41.606879,
+      "dlon": -75.272825,
+      "zip": "18431",
+      "facts": [
+        [
+          "Address",
+          "138 Miller Dr, Honesdale"
+        ],
+        [
+          "Phone",
+          "570-253-4037"
+        ]
+      ],
+      "url": "https://dessinanimalshelter.org/",
+      "blurb": "Animal shelter. Check its site before visiting.",
+      "checked": "2026-12-22",
+      "sources": [
+        {
+          "name": "Dessin Animal Shelter",
+          "url": "https://dessinanimalshelter.org/"
+        }
+      ]
     }
   ]
 }

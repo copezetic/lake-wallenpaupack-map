@@ -1,6 +1,6 @@
 {
-  "version": "ae42e01df2cb61b6",
-  "bytes": 123015793,
+  "version": "b59aa2e5fe983257",
+  "bytes": 123058722,
   "files": [
     "./",
     "404.html",
@@ -3062,6 +3062,8 @@
     "profiles.json",
     "realtors.json",
     "recover.js",
+    "ride-view.css",
+    "ride-view.js",
     "rides.json",
     "sale-communities.json",
     "sale-media.json",

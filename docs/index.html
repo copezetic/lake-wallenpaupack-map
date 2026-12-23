@@ -381,7 +381,7 @@ import { initAreas } from './areas.js?v=1';
 import { initExtras, openNow } from './extras.js?v=46';
 import { initVisitor } from './visitor.js?v=20';
 import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=6';
-import { initImmersive } from './immersive.js?v=4';
+import { initImmersive } from './immersive.js?v=5';
 
 const EX = 2.0;            // vertical exaggeration
 const WASH = '241,234,219', WASH_A = .56, FADE = 1300;   // the ground pales toward the edge of the detailed map and runs on, faded, past it
@@ -684,14 +684,14 @@ const farMat = (() => {
 
 /* houses: little extruded blocks, built tile by tile */
 function housesMesh(list){
-  const pos = [], col = [], idx = [];
+  const pos = [], col = [], idx = [], facade = [];
   const roof = new THREE.Color('#f3ecd9'), roofB = new THREE.Color('#d9c9a8');
   for (const b of list){
     const p = b.p; if (p.length < 3) continue;
     let lo = Infinity, hi = -Infinity; for (const q of p){ const y = Y(q[0], q[1]); if (y < lo) lo = y; if (y > hi) hi = y; }
     const topY = hi + Math.min(8, Math.max(4, b.h)) * 1.25, o = pos.length / 3, n = p.length;
     const rc = ((p[0][0]*7 + p[0][1]*13) % 5 + 5) % 5 < 2 ? roofB : roof;
-    for (const q of p){ pos.push(q[0], topY, q[1]); col.push(rc.r, rc.g, rc.b); }
+    for (const q of p){ pos.push(q[0], topY, q[1]); col.push(rc.r, rc.g, rc.b); facade.push(.06,.55); }
     const tris = THREE.ShapeUtils.triangulateShape(p.map(q => new THREE.Vector2(q[0], q[1])), []);
     for (const t of tris) idx.push(o + t[0], o + t[1], o + t[2]);
     for (let i = 0; i < n; i++){
@@ -700,6 +700,8 @@ function housesMesh(list){
       const lit = Math.abs(nxn * -0.6 + nzn * -0.8), s = 0.50 + 0.32 * lit;
       pos.push(a[0], topY, a[1], c[0], topY, c[1], a[0], lo - 1, a[1], c[0], lo - 1, c[1]);
       for (let k = 0; k < 4; k++) col.push(.86*s, .80*s, .68*s);
+      const bays=Math.max(1,Math.round(l/4.8)), floors=Math.max(1,Math.round((topY-lo+1)/4));
+      facade.push(0,floors,bays,floors,0,0,bays,0);
       idx.push(w, w+2, w+1, w+1, w+2, w+3);
     }
   }
@@ -707,8 +709,9 @@ function housesMesh(list){
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(facade,2));
   g.setIndex(idx);
-  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide})); m.userData.own = true; return m;
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, side: THREE.DoubleSide})); m.userData.rideHouse = true; m.userData.own = true; return m;
 }
 
 /* close-up detail: the tiles nearest the point you are looking at get a sharp painting, their houses, trees and wildlife; the rest stay as the overview */
@@ -1533,6 +1536,7 @@ const life = (() => {
     const path = (r, close) => { r.forEach((p, i) => i ? x.lineTo(X(p[0]), Z(p[1])) : x.moveTo(X(p[0]), Z(p[1]))); if (close) x.closePath(); };
     x.lineCap = x.lineJoin = 'round'; x.strokeStyle = x.fillStyle = '#00f';                                   // blue: roads and pins (no trees, but deer may cross)
     for (const r of D.roads) if (hits(r.bb, t.x0, t.z0, t.x1, t.z1, 20)){ x.beginPath(); path(r.p); x.lineWidth = (r.k === 'street' ? 17 : 24) / MP; x.stroke(); }
+    if (D.railLine){ x.beginPath(); path(D.railLine); x.lineWidth = 28 / MP; x.stroke(); } // keep tree crowns off the railroad
     for (const q of D.pois) if (q.x > t.x0 && q.x < t.x1 && q.z > t.z0 && q.z < t.z1){ x.beginPath(); x.arc(X(q.x), Z(q.z), 14 / MP, 0, 6.3); x.fill(); }
     for (const f of D.features) if ((f.k === 'golf' || f.k === 'beach') && hits(f.bb, t.x0, t.z0, t.x1, t.z1)){ x.beginPath(); path(f.p, true); if (f.h) f.h.forEach(r => path(r, true)); x.fill('evenodd'); if (f.k === 'golf'){ x.lineWidth = 30 / MP; x.stroke(); } }   // fairways and sand stay open, with the tree line set back 15 m so crowns do not hang over the grass; woods a course wraps round keep their trees
     x.globalCompositeOperation = 'lighter'; x.strokeStyle = x.fillStyle = '#f00';                              // red: water and roofs (nothing goes here)
@@ -1547,7 +1551,7 @@ const life = (() => {
     for (let z = t.z0; z < t.z1; z += STEP) for (let px = t.x0; px < t.x1; px += STEP){ const tx = px + rnd(0, STEP), tz = z + rnd(0, STEP); if (open(tx, tz) && inside(tx, tz)) spots[Math.random() < .55 ? 0 : 1].push([tx, tz]); }
     const dummy = new THREE.Object3D(), col = new THREE.Color();
     [[pineG, PINE, 4.2, 6.8], [leafG, LEAF, 4.6, 7]].forEach(([geo, pal, s0, s1], k) => { if (!spots[k].length) return;
-      const im = new THREE.InstancedMesh(geo, treeMat, spots[k].length);
+      const im = new THREE.InstancedMesh(geo, treeMat, spots[k].length); im.userData.rideTree=k;
       spots[k].forEach(([tx, tz], i) => { const sc = rnd(s0, s1); dummy.position.set(tx, Y(tx, tz) - .5, tz); dummy.scale.set(sc, sc * rnd(.9, 1.25), sc); dummy.rotation.y = rnd(0, 6.28); dummy.updateMatrix(); im.setMatrixAt(i, dummy.matrix); im.setColorAt(i, col.set(pickOne(pal))); });
       im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.frustumCulled = false; t.group.add(im); });
     // wildlife
@@ -1637,7 +1641,7 @@ function frame(now){
   tilesUpdate(controls.target.x, controls.target.z, camD);
   life.update(now, camD); sky.update(now);
   renderer.render(scene, camera);
-  layout();
+  if(!document.body.classList.contains("scenic")) layout();
   hooks.paintSales?.();
   requestAnimationFrame(frame);
 }
@@ -1645,7 +1649,7 @@ requestAnimationFrame(frame);
 { const ld = document.getElementById('load'); ld.classList.add('done'); setTimeout(() => ld.remove(), 900); }
 window.__lake = {sky, life, tiles, camera, controls, flyTo, place, HOME, THREE, routeTo, gotFix, D, renderer};
 hooks.scene = {sky, setSeason, season: () => SEASON};   // the tour's later shots change the hour
-if (!EMBED && !LITE) initImmersive({THREE, scene, camera, controls, canvas, renderer, D, M, Y, terrain, tiles, flyTo, panel, openSheet, esc, chips, say, addLabel, items, sky, setSeason, season: () => SEASON, getCamD: () => camD, stopFly: () => { fly = null; }, small}).then(o => Object.assign(imm, o)).catch(e => console.error(e));
+if (!EMBED && !LITE) initImmersive({THREE, scene, camera, controls, canvas, renderer, D, M, Y, terrain, tiles, flyTo, panel, openSheet, esc, chips, say, addLabel, items, sky, setSeason, season: () => SEASON, getCamD: () => camD, stopFly: () => { fly = null; }, small, farMat, groundMeshes: [terrain.children[0], ...patchMeshes], refreshRailTiles: () => { for(const t of tiles) if(t.state === 2) sleepTile(t); }}).then(o => Object.assign(imm, o)).catch(e => console.error(e));
 if(!EMBED) initVisitor({D,CATS,hooks,panel,esc,closePanel,openSheet,openPlace,flyTo,say,share,pinEls,LITE,hidden,getOrigin:()=>me || [controls.target.x,controls.target.z],hasLocation:()=>!!me,setSearchIds:ids=>{for(const [id,el] of pinEls)el.classList.toggle('search-off',!!ids&&!ids.has(id));}});
 // ---- the visitor guide panel: open on a plain visit, put away for any link that asks for something on the map
 if (!EMBED) { const vg = document.getElementById('vg'), fr = document.getElementById('vgFrame'), tab = document.getElementById('vgTab'), narrow = () => innerWidth <= 760;

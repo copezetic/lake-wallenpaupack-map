@@ -10,19 +10,21 @@ export async function initImmersive(c){
   const RD = await fetch('rides.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   const store = {get: k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch(e){} }};
   const css = document.createElement('style');
-  css.textContent = `body.riding header .tools,body.riding #chips,body.riding #zoom,body.riding #locate,body.riding #compass,body.riding #hint,body.riding #credit .long,body.riding #panel{display:none!important}
+  css.textContent = `body.riding header .tools,body.riding #chips,body.riding #zoom,body.riding #locate,body.riding #compass,body.riding #hint,body.riding #credit .long,body.riding #panel,body.riding #vgTab{display:none!important}
 body.riding #labels .pin.minor,body.riding #labels .lb.town.com{display:none}
-#rideBar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:94vw;
-  background:rgba(247,242,230,.94);border:1px solid var(--ink);padding:8px 10px;box-shadow:5px 5px 0 rgba(34,48,58,.16)}
+#rideBar{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;width:min(680px,calc(100vw - 24px));box-sizing:border-box;
+  background:var(--card);border:1px solid rgba(141,154,151,.45);border-radius:22px;padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,.16)}
 body.riding #rideBar{display:flex}
 #rideBar b{font:600 18px var(--serif);margin:0 6px 0 2px}#rideBar small{font:700 10.5px var(--sc);letter-spacing:.13em;color:var(--ink-soft);min-width:74px}
-#rideBar button{font:700 11px var(--sc);letter-spacing:.13em;color:var(--ink);background:none;border:1px solid var(--ink);padding:7px 10px 6px;cursor:pointer}
+#rideBar button{font:700 11px var(--sc);letter-spacing:.13em;color:var(--ink);background:none;border:1px solid var(--ink);padding:9px 12px;border-radius:16px;min-height:40px;cursor:pointer}
 #rideBar button[aria-pressed="true"],#rideBar button.pri{background:var(--ink);color:var(--card)}
-#panel .rides button{display:block;width:100%;text-align:left;font:600 19px var(--serif);background:none;border:0;border-bottom:1px solid rgba(141,154,151,.55);padding:10px 0;cursor:pointer;color:var(--ink)}
+#panel .rides button{display:block;width:100%;text-align:left;font:600 19px var(--serif);background:none;border:0;border-bottom:1px solid rgba(141,154,151,.55);padding:16px 12px;border-radius:12px;cursor:pointer;color:var(--ink)}
+#panel .rides button:hover,#panel .rides button:focus-visible{background:rgba(141,154,151,.14)}
 #panel .rides button small{display:block;font:500 14.5px var(--serif);color:var(--ink-soft)}
 #panel .seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}#panel .seg button{font:700 11.5px var(--sc);letter-spacing:.13em;padding:7px 11px 6px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
 #panel .seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}`;
   document.head.appendChild(css);
+  const rideStyle=document.createElement('link');rideStyle.rel='stylesheet';rideStyle.href='/ride-view.css?v=1';
   const addChip = (label, fn) => { const b = document.createElement('button'); b.className = 'chip sky'; b.textContent = label; b.onclick = fn; chips.insertBefore(b, chips.querySelector('.chip:not(.sky)')); return b; };
   const mat = new Map(), M3 = col => mat.get(col) || mat.set(col, new THREE.MeshBasicMaterial({color: col})).get(col);
   const bx = (w, h, d, col, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M3(col)); m.position.set(x, y, z); return m; };
@@ -30,14 +32,16 @@ body.riding #rideBar{display:flex}
   /* ---------- routes ---------- */
   const route = (ll, n, id, kind) => { const p = ll.map(q => toXZ(q[0], q[1])), cum = [0]; for (let i = 1; i < p.length; i++) cum.push(cum[i-1] + Math.hypot(p[i][0] - p[i-1][0], p[i][1] - p[i-1][1]));
     let k = 1; const L = cum[cum.length - 1];
-    const at = s => { s = Math.max(0, Math.min(L, s)); if (cum[k-1] > s) k = 1; while (k < p.length - 1 && cum[k] < s) k++; const f = (s - cum[k-1]) / (cum[k] - cum[k-1] || 1); return [p[k-1][0] + (p[k][0] - p[k-1][0]) * f, p[k-1][1] + (p[k][1] - p[k-1][1]) * f]; };
+    const at = s => { s = Math.max(0, Math.min(L, s)); while (k>1 && cum[k-1] > s) k--; while (k < p.length - 1 && cum[k] < s) k++; const f = (s - cum[k-1]) / (cum[k] - cum[k-1] || 1); return [p[k-1][0] + (p[k][0] - p[k-1][0]) * f, p[k-1][1] + (p[k][1] - p[k-1][1]) * f]; };
     return {id, n, kind, L, at}; };
   const ROUTES = [], findRoute = id => ROUTES.find(r => r.id === id) || SPOTS.find(r => r.id === id);
   if (RD.boat) ROUTES.push({...route(RD.boat.p, RD.boat.n, 'boat', 'boat'), sub: 'From the dam to Ledgedale, down the middle of the lake', speed: 60});
   for (const d of RD.drives || []) ROUTES.push({...route(d.p, d.n, d.id, 'car'), sub: d.id === '507' ? 'From Route 6 at the dam to Greentown' : 'Along the Lackawaxen and the old canal', speed: 55});
+  let railFull = null;
   if (RD.rail){ const full = route(RD.rail.p, RD.rail.n, 'train', 'train'), depot = D.pois.find(p => p.id === 'ov-3549c7a4-e87') || D.towns.find(t => t.n === 'Hawley');
+    railFull = full; D.railLine = RD.rail.p.map(q => toXZ(q[0],q[1])); c.refreshRailTiles?.();
     let sh = full.L; if (depot){ let bd = 1e9; for (let q = 0; q <= full.L; q += 20){ const [x, z] = full.at(q), d = Math.hypot(x - depot.x, z - depot.z); if (d < bd){ bd = d; sh = q; } } }
-    const part = (a, b) => ({L: b - a, at: q => full.at(a + Math.max(0, Math.min(b - a, q)))});                // the track is one line from Honesdale east past Hawley; the train and the rail bikes each use their own stretch
+    const part = (a, b) => ({railOffset: a, L: b - a, at: q => full.at(a + Math.max(0, Math.min(b - a, q)))});                // the track is one line from Honesdale east past Hawley; the train and the rail bikes each use their own stretch
     ROUTES.push({...part(0, sh), id: 'train', n: 'The Stourbridge Line', kind: 'train', sub: 'The excursion train\'s run from Honesdale down the Lackawaxen to Hawley', speed: 42});
     const out = Math.min(full.L - sh, 8047); if (out > 1500) ROUTES.push({...part(sh, sh + out), id: 'railbike', n: 'Rail bike along the Lackawaxen', kind: 'bike', sub: 'Pedal the track east from Hawley depot to the turnaround', speed: 15}); }
   const miles = m => (m / 1609.34).toFixed(1) + ' mi';
@@ -49,32 +53,156 @@ body.riding #rideBar{display:flex}
   const pickFish = () => { let t = Math.random() * FISH.reduce((a, f) => a + f[3], 0); for (const f of FISH){ t -= f[3]; if (t <= 0) return f; } return FISH[0]; };
 
   /* ---------- the things you ride ---------- */
-  function boatModel(){ const g = new THREE.Group(); g.add(bx(9, 1.4, 3.2, '#f4f1ea', 0, .8, 0), bx(3, 1.2, 2.6, '#f4f1ea', 5.2, .9, 0), bx(9.2, .3, 3.4, '#8a3b30', 0, 1.6, 0), bx(2.4, 1.3, 2.4, '#33506f', .6, 2.3, 0), bx(.3, 1.6, 2.6, '#cfe0e2', 1.9, 2.5, 0), bx(1.2, 1.4, 1.2, '#2f3d46', -4.6, 1.2, 0));
-    const wk = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-4.5, .12, 0, -13, .12, 2.3, -13, .12, -2.3], 3)), new THREE.MeshBasicMaterial({color: '#f4f8f8', transparent: true, opacity: .4, depthWrite: false, side: THREE.DoubleSide})); g.add(wk); g.scale.setScalar(1.7); return g; }
-  function carModel(){ const g = new THREE.Group(); g.add(bx(8.6, 1.5, 3.6, '#7a3b2e', 0, 1.5, 0), bx(4.6, 1.4, 3.2, '#7a3b2e', -.6, 2.9, 0), bx(4.2, 1, 3.3, '#cfe0e2', -.6, 3, 0));
-    for (const [x, z] of [[2.7, 1.8], [2.7, -1.8], [-2.7, 1.8], [-2.7, -1.8]]) g.add(bx(1.5, 1.5, .5, '#22303a', x, .75, z)); return g; }
-  function carriage(col, loco){ const g = new THREE.Group();
-    if (loco) g.add(bx(15, 3.2, 3.4, '#22303a', 0, 3.2, 0), bx(5, 2.6, 3.6, '#7a3b2e', -5, 5.9, 0), bx(1, 2.2, 1, '#22303a', 4.5, 5.8, 0), bx(1.8, 1.2, 3.6, '#c2622d', 7.9, 2, 0));
-    else g.add(bx(17, 4.2, 3.4, col, 0, 3.7, 0), bx(17.4, .5, 3.7, '#f3ecd9', 0, 6, 0), bx(15.5, 1.3, 3.5, '#f3ecd9', 0, 4.4, 0));
-    for (const x of [-5, 5]) g.add(bx(3.4, 1.4, 3.6, '#2a2522', x, .8, 0)); return g; }
-  function bikeModel(){ const g = new THREE.Group(); g.add(bx(6.4, .35, 3.6, '#2f3d46', 0, 1.1, 0), bx(.3, 1.6, 3.4, '#c2622d', 2.9, 1.9, 0));
-    for (const [x, z] of [[2.2, 1.9], [2.2, -1.9], [-2.2, 1.9], [-2.2, -1.9]]) g.add(bx(1.5, 1.5, .3, '#22303a', x, .75, z));
-    for (const [z, col] of [[.95, '#3f7f8c'], [-.95, '#e0a52c']]) g.add(bx(1.2, .5, 1.1, '#8a3b30', -.9, 1.6, z), bx(.9, 1.7, 1, col, -1.2, 2.6, z), bx(.75, .75, .75, '#e2c9a8', -1.1, 3.8, z), bx(1.9, .45, .5, col, -.1, 2, z));
-    return g; }
+  // Low-poly silhouettes with baked face shading: one opaque draw per vehicle.
+  // Parts are merged once on first use; no lights, textures or per-frame geometry.
+  const vehicleMaterial = new THREE.MeshBasicMaterial({vertexColors: true});
+  function finishModel(parts){
+    const positions = [], colors = [], light = new THREE.Vector3(-.4, 1, .6).normalize();
+    for (const part of parts){
+      part.updateMatrix(); const source = part.geometry;
+      const geo = source.index ? source.toNonIndexed() : source.clone(); geo.applyMatrix4(part.matrix);
+      const p = geo.attributes.position, n = geo.attributes.normal, color = part.material.color;
+      for (let i = 0; i < p.count; i++){
+        positions.push(p.getX(i), p.getY(i), p.getZ(i));
+        const shade = .72 + .28 * Math.max(0, n.getX(i)*light.x + n.getY(i)*light.y + n.getZ(i)*light.z);
+        colors.push(color.r*shade, color.g*shade, color.b*shade);
+      }
+      geo.dispose(); source.dispose();
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3)); geo.computeBoundingSphere();
+    const g = new THREE.Group(); g.add(new THREE.Mesh(geo, vehicleMaterial)); return g;
+  }
+  function profile(points, depth, col, z = 0){
+    const shape = new THREE.Shape(); points.forEach(([x,y],i) => i ? shape.lineTo(x,y) : shape.moveTo(x,y)); shape.closePath();
+    const geo = new THREE.ExtrudeGeometry(shape, {depth, bevelEnabled:false, steps:1, curveSegments:4});
+    geo.translate(0,0,z-depth/2); return new THREE.Mesh(geo,M3(col));
+  }
+  function wheel(x,z,r=.78){
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r,r,.42,12),M3('#22303a'));
+    m.rotation.x = Math.PI/2; m.position.set(x,r,z); return m;
+  }
+  function boatModel(){
+    // A tapered plan-view hull with a pointed bow, open cockpit and low windscreen.
+    const outline = [[-4.6,-1.5],[1.6,-1.6],[4,-1.1],[6,0],[4,1.1],[1.6,1.6],[-4.6,1.5]];
+    const hull = profile(outline,1.25,'#f4f1ea'); hull.rotation.x=Math.PI/2; hull.position.y=1;
+    const deck = profile(outline.map(([x,z])=>[x*.98,z*.98]),.2,'#8a3b30'); deck.rotation.x=Math.PI/2; deck.position.y=1.7;
+    const parts=[hull,deck,bx(4.4,.2,2.2,'#263b43',-.8,1.83),bx(1.4,.65,1.8,'#e6d8bc',-2,2),
+      profile([[.7,1.8],[1.5,2.8],[2,2.8],[2.4,1.8]],2.4,'#9abcc3'),bx(1,1.2,.9,'#2f3d46',-4.8,1.1)];
+    const g=finishModel(parts);
+    const wakeGeo=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([-4.5,.12,0,-13,.12,2.3,-13,.12,-2.3],3));
+    g.add(new THREE.Mesh(wakeGeo,new THREE.MeshBasicMaterial({color:'#f4f8f8',transparent:true,opacity:.32,depthWrite:false,side:THREE.DoubleSide})));
+    g.scale.setScalar(1.7); return g;
+  }
+  function carModel(){
+    const parts=[profile([[-4.3,1],[-4.3,1.7],[-3.5,2.05],[2.6,2.05],[4.3,1.6],[4.3,1]],3.5,'#8f4939'),
+      profile([[-2.9,2],[-1.9,3.2],[.9,3.2],[2.3,2]],3,'#9abcc3'),bx(2.8,.18,3.1,'#8f4939',-.5,3.25),
+      bx(.2,1.15,3.1,'#8f4939',-.5,2.6),bx(.14,.4,2.8,'#e9d8ab',4.32,1.5),bx(.14,.35,2.8,'#a83e2e',-4.32,1.5)];
+    for (const x of [-2.7,2.7]) for(const z of [-1.8,1.8]) parts.push(wheel(x,z));
+    return finishModel(parts);
+  }
+  function carriage(col,loco){
+    const parts=[];
+    if(loco){
+      parts.push(profile([[-7.5,1.5],[-7.5,4.8],[5.8,4.8],[7.6,3.8],[7.6,1.5]],3.4,'#32464c'),
+        profile([[-7.4,4],[-7.4,6.5],[-6.8,6.9],[-3.1,6.9],[-2.6,6.5],[-2.6,4]],3.6,'#8f4939'),
+        bx(3.5,1.2,3.68,'#9abcc3',-5,5.9),bx(15,.35,3.5,'#d5b26c',0,2.2));
+    } else {
+      parts.push(profile([[-8.5,1.5],[-8.5,5.5],[-8,6.2],[-7.5,6.45],[7.5,6.45],[8,6.2],[8.5,5.5],[8.5,1.5]],3.4,col),bx(17,.22,3.5,'#d5b26c',0,3));
+      for(const x of [-6,-3,0,3,6]) parts.push(bx(1.9,1.3,3.44,'#a3c0c3',x,4.6));
+    }
+    for(const x of [-5.8,-4.2,4.2,5.8]) for(const z of [-1.8,1.8]) parts.push(wheel(x,z,.8));
+    return finishModel(parts);
+  }
+  function bikeModel(){
+    const parts=[bx(6.4,.3,3.6,'#617477',0,1.1),bx(.2,1.4,3.4,'#c2622d',2.9,1.8)];
+    for(const x of [-2.2,2.2]) for(const z of [-1.8,1.8]) parts.push(wheel(x,z));
+    for(const [z,col] of [[.95,'#3f7f8c'],[-.95,'#e0a52c']]){
+      parts.push(bx(1.2,.4,1.1,'#8a3b30',-.9,1.6,z),profile([[-1.7,1.8],[-1.5,3.25],[-.9,3.3],[-.5,2.1]],.85,col,z),bx(1.9,.35,.45,col,-.1,2,z));
+      const head=new THREE.Mesh(new THREE.SphereGeometry(.43,8,6),M3('#e2c9a8'));head.position.set(-1.1,3.8,z);parts.push(head);
+    }
+    return finishModel(parts);
+  }
   const VEH = {};
   const veh = kind => { if (!VEH[kind]){ const g = new THREE.Group(); g.visible = false;
       if (kind === 'train'){ g.userData.cars = [carriage('', true), carriage('#3f5a4a'), carriage('#3f5a4a'), carriage('#7a3b2e')]; g.userData.cars.forEach(o => g.add(o)); }
       else g.add(kind === 'boat' ? boatModel() : kind === 'bike' ? bikeModel() : carModel());
       scene.add(g); VEH[kind] = g; } return VEH[kind]; };
   const hd = (r, s) => { const a = r.at(s - 4), b = r.at(s + 4); return Math.atan2(-(b[1] - a[1]), b[0] - a[0]); };
-  const setTrain = (r, s) => { const g = veh('train'); g.userData.cars.forEach((o, i) => { const q = s - i * 20, [x, z] = r.at(q); o.position.set(x, Y(x, z) + .4, z); o.rotation.y = hd(r, q); }); };
-  const setVeh = (r, s) => { if (r.kind === 'train') return setTrain(r, s); const g = veh(r.kind), [x, z] = r.at(s); g.position.set(x, Y(x, z) + (r.kind === 'boat' ? .6 : r.kind === 'bike' ? .9 : .5), z); g.rotation.y = hd(r, s); };
+  /* Visible track uses exactly the same centreline as both rail rides.
+     A bounded, reusable window costs three instanced draws, not one mesh per tie. */
+  const TRACK_HALF_GAUGE = 1.8, TRACK_TOP = .72;
+  // Sample the rendered triangles, not the finer DEM: otherwise rails sink into
+  // the coarser visible terrain. Patch meshes use the same grid diagonal.
+  const groundGrids = (c.groundMeshes || terrain.children.slice(0,1)).map(mesh => {
+    const p=mesh.geometry.attributes.position; let nx=1;
+    while(nx<p.count && Math.abs(p.getZ(nx)-p.getZ(0))<.01)nx++;
+    return {p,nx,nz:p.count/nx,x0:p.getX(0),z0:p.getZ(0),x1:p.getX(nx-1),z1:p.getZ(p.count-1)};
+  });
+  function groundY(x,z){
+    let top=-Infinity;
+    for(const g of groundGrids){
+      if(x<g.x0||x>g.x1||z<g.z0||z>g.z1)continue;
+      const u=(x-g.x0)/(g.x1-g.x0)*(g.nx-1),v=(z-g.z0)/(g.z1-g.z0)*(g.nz-1);
+      const i=Math.min(g.nx-2,Math.floor(u)),j=Math.min(g.nz-2,Math.floor(v)),fx=u-i,fz=v-j,k=j*g.nx+i;
+      const a=g.p.getY(k),b=g.p.getY(k+1),d=g.p.getY(k+g.nx),e=g.p.getY(k+g.nx+1);
+      top=Math.max(top,fx+fz<=1?a+(b-a)*fx+(d-a)*fz:e+(d-e)*(1-fx)+(b-e)*(1-fz));
+    }
+    return Number.isFinite(top)?top:Y(x,z);
+  }
+  function railGround(s){
+    const sample=q=>{const [x,z]=railFull.at(q),h=hd(railFull,q),dx=Math.sin(h)*2.9,dz=Math.cos(h)*2.9;
+      return Math.max(groundY(x,z),groundY(x+dx,z+dz),groundY(x-dx,z-dz));};
+    const q=Math.floor(s/4)*4, f=(s-q)/4;
+    return sample(q)*(1-f)+sample(q+4)*f;
+  }
+  let track = null, trackBucket = -1;
+  function showTrack(s){
+    if (!railFull) return;
+    if (!track){
+      const make = (name, color, count) => { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1), M3(color), count);
+        m.name = name; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; return m; };
+      track = new THREE.Group(); track.name = 'Railroad track';
+      track.add(make('Ballast', '#8b8270', 400), make('Railroad ties', '#55483a', 640), make('Steel rails', '#b9b9ae', 800)); scene.add(track);
+    }
+    track.visible = true;
+    const bucket = Math.floor(s / 80); if (bucket === trackBucket) return; trackBucket = bucket;
+    const start = Math.max(0, bucket*80 - 240), end = Math.min(railFull.L, start + 1600);
+    const [bed,ties,rails] = track.children, dummy = new THREE.Object3D(); let nb=0, nt=0, nr=0;
+    const put = (mesh,i,x,y,z,length,height,width,heading,pitch=0) => {
+      dummy.position.set(x,y,z); dummy.rotation.set(0,heading,pitch,'YXZ'); dummy.scale.set(length,height,width); dummy.updateMatrix(); mesh.setMatrixAt(i,dummy.matrix);
+    };
+    for(let q=start;q<end;q+=4){
+      const a=railFull.at(q), b=railFull.at(Math.min(q+4,end)), dx=b[0]-a[0], dz=b[1]-a[1], len=Math.hypot(dx,dz);
+      if(len<.001)continue;
+      const ya=railGround(q), yb=railGround(Math.min(q+4,end)), x=(a[0]+b[0])/2, z=(a[1]+b[1])/2, y=(ya+yb)/2;
+      const heading=Math.atan2(-dz,dx), pitch=Math.atan2(yb-ya,len), length=Math.hypot(len,yb-ya)+.06;
+      put(bed,nb++,x,y+.12,z,length,.24,5.8,heading,pitch);
+      for(const side of [-1,1]) put(rails,nr++,x+dz/len*TRACK_HALF_GAUGE*side,y+.56,z-dx/len*TRACK_HALF_GAUGE*side,length,.32,.18,heading,pitch);
+    }
+    for(let q=Math.ceil(start/2.5)*2.5;q<end;q+=2.5){
+      const [x,z]=railFull.at(q);put(ties,nt++,x,railGround(q)+.31,z,.48,.18,4.7,hd(railFull,q));
+    }
+    for(const [mesh,count] of [[bed,nb],[ties,nt],[rails,nr]]){mesh.count=count;mesh.instanceMatrix.needsUpdate=true;}
+  }
+  function railPose(o,r,s){
+    const [x,z]=r.at(s), a=r.at(s-4), b=r.at(s+4);
+    const absolute=r.railOffset+s; o.position.set(x,railGround(absolute)+TRACK_TOP,z);
+    o.rotation.set(0,hd(r,s),Math.atan2(railGround(absolute+4)-railGround(absolute-4),Math.hypot(b[0]-a[0],b[1]-a[1])),'YXZ');
+  }
+  const setTrain = (r, s) => { const g = veh('train'); g.userData.cars.forEach((o, i) => { const q = s - i * 20; railPose(o,r,q); }); };
+  const setVeh = (r, s) => { if (r.kind === 'train') return setTrain(r, s); const g = veh(r.kind); if(r.kind === 'bike'){ railPose(g,r,s); return; } const [x, z] = r.at(s); g.position.set(x, Y(x, z) + (r.kind === 'boat' ? .6 : r.kind === 'bike' ? .9 : .5), z); g.rotation.y = hd(r, s); };
   /* the train keeps running on its own when nobody is riding it */
   const rail = ROUTES.find(r => r.kind === 'train'); let railS = rail ? rail.L * .3 : 0, railDir = 1;
 
   /* ---------- riding ---------- */
   const bar = document.createElement('div'); bar.id = 'rideBar'; document.body.appendChild(bar);
   let ride = null, last = 0;
+  const viewName = (r,v)=>v==='follow'?'Follow':v==='cycle'?'Bike':({car:'Drive',boat:'Bow',bike:'Rider',train:'Cab'})[r.kind];
+  function switchView(v){
+    ride.scenery.change(v);veh(ride.r.kind).visible = v==='follow';drawBar();
+  }
   const cam = new THREE.Vector3(), look = new THREE.Vector3(), tmp = new THREE.Vector3();
   function drawBar(){ if (!ride) return; const r = ride.r;
     if (ride.fish){ const f = ride.fish;
@@ -85,9 +213,16 @@ body.riding #rideBar{display:flex}
         else if (f.st === 'wait'){ f.st = 'idle'; f.msg = 'Reeled in early. Cast again.'; }
         drawBar(); };
     } else {
-    bar.innerHTML = `<b>${esc(r.n)}</b><small id="rdProg"></small><button id="rdPause" aria-pressed="${ride.paused}">${ride.paused ? 'Go' : 'Pause'}</button>` +
+    const views=r.kind==='car'?['seat','cycle','follow']:['seat','follow'];
+    const viewButtons=views.map(v=>`<button data-view="${v}" aria-pressed="${ride.view===v}">${viewName(r,v)}</button>`).join('');
+    const nav=ride.scenery?`<input type="range" aria-label="Ride position" id="rdSeek" min="0" max="${r.L}" value="${ride.s}" step="1">${viewButtons}`:`<b>${esc(r.n)}</b><small id="rdProg"></small>`;
+    bar.innerHTML = nav+`<button id="rdPause" aria-pressed="${ride.paused}">${ride.paused ? 'Go' : 'Pause'}</button>` +
       [1, 2, 4].map(m => `<button data-m="${m}" aria-pressed="${ride.mult === m}">${m}×</button>`).join('') + `<button id="rdLook" aria-pressed="${!!ride.gyro}">Tilt to look</button><button id="rdEnd" class="pri">End</button>`;
-    bar.querySelector('#rdPause').onclick = () => { ride.paused = !ride.paused; drawBar(); }; }
+    bar.querySelector('#rdPause').onclick = () => { ride.paused = !ride.paused; drawBar(); };
+    bar.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+    const seek=bar.querySelector('#rdSeek');
+    if(seek)seek.oninput=()=>{ride.s=Math.min(+seek.value,r.L-.1);ride.first=true;};
+    }
     bar.querySelectorAll('button[data-m]').forEach(b => b.onclick = () => { ride.mult = +b.dataset.m; drawBar(); });
     bar.querySelector('#rdEnd').onclick = () => endRide();
     bar.querySelector('#rdLook').onclick = async () => { if (ride.gyro){ ride.gyro = null; drawBar(); return; }
@@ -98,31 +233,53 @@ body.riding #rideBar{display:flex}
     let da = e.alpha - g.a0; if (da > 180) da -= 360; if (da < -180) da += 360; ride.yaw = da * Math.PI / 180; ride.pitch = Math.max(-.5, Math.min(.6, (e.beta - g.b0) * Math.PI / 180 * .8)); });
   { let dn = null; canvas.addEventListener('pointerdown', e => { if (ride) dn = [e.clientX, e.clientY, ride.yaw, ride.pitch]; });
     addEventListener('pointermove', e => { if (!ride || !dn || ride.gyro) return; ride.yaw = dn[2] + (e.clientX - dn[0]) * .006; ride.pitch = Math.max(-.5, Math.min(.6, dn[3] + (e.clientY - dn[1]) * .004)); });
-    addEventListener('pointerup', () => dn = null); }
+    addEventListener('pointerup', () => dn = null);
+    addEventListener('pointercancel', () => dn = null);
+    canvas.addEventListener('dblclick',()=>{if(ride){ride.yaw=ride.pitch=0;if(ride.gyro)ride.gyro.a0=null;}}); }
   function startRide(id, from){ const r = findRoute(id); if (!r) return; if (from == null) from = r.fixed != null ? r.fixed : r.kind === 'train' ? 90 : 0; if (ride) endRide(true);
+    if (VEH.train) VEH.train.visible = false;
     c.stopFly(); panel.classList.remove('open');
     ride = {r, s: from, mult: 1, paused: false, yaw: 0, pitch: 0, fov: camera.fov, near: camera.near, far: camera.far, first: true, fish: r.fixed != null ? {st: 'idle', t: 0, n: 0, msg: 'Cast your line.', best: null} : null};
     camera.fov = 50; camera.near = 4; camera.far = 70000; camera.updateProjectionMatrix(); controls.enabled = false;
-    document.body.classList.add('riding'); veh(r.kind).visible = true; drawBar(); audio.sync(); }
+    document.body.classList.add('riding'); veh(r.kind).visible = true; drawBar(); audio.sync();
+    if(!ride.fish){
+      if(!rideStyle.isConnected)document.head.append(rideStyle);
+      const current=ride;
+      current.view=Q.get('view')==='follow'?'follow':r.kind==='car'&&Q.get('view')==='bike'?'cycle':'seat';
+      // Keep the normal map and the fishing game free of close-up assets.
+      import('./ride-view.js?v=1').then(({makeRideView})=>{
+        if(ride!==current)return;
+        ride.scenery=makeRideView(c,ride,groundY,skin);
+        veh(r.kind).visible=ride.view==='follow';drawBar();
+      }).catch(e=>console.warn('Using classic ride view',e));
+    }
+  }
   function endRide(quiet){ if (!ride) return; const r = ride.r, [x, z] = r.at(ride.s);
+    ride.scenery?.destroy();
     camera.fov = ride.fov; camera.near = ride.near; camera.far = ride.far; camera.updateProjectionMatrix(); controls.enabled = true;
     if (ride.fish && ride.fish.n) say(`${ride.fish.n} caught and released. Biggest: ${ride.fish.best[0]}, ${ride.fish.best[1].toFixed(1)} in.`);
     tackle.visible = false; document.body.classList.remove('riding'); if (r.kind !== 'train') veh(r.kind).visible = false; ride = null; audio.sync();
     if (!quiet){ controls.target.set(x, Y(x, z), z); camera.position.set(x + 500, Y(x, z) + 1500, z + 1600); flyTo(x, z, 3000); } }
-  addEventListener('keydown', e => { if (ride && e.key === 'Escape') endRide(); });
+  addEventListener('keydown', e => { if(!ride)return;
+    if(e.key==='Escape')endRide();
+    else if(e.code==='Space'&&!e.repeat&&!e.target.closest('button,input')&&!ride.fish){
+      e.preventDefault();ride.paused=!ride.paused;drawBar();
+    } });
   const DIST = {boat: [48, 15], car: [40, 14], train: [112, 30], bike: [30, 11]};
   function rideFrame(dt){ const r = ride.r;
-    if (!ride.paused && !ride.fish) ride.s += r.speed * ride.mult * dt;
+    if (!ride.paused && !ride.fish) ride.s += (ride.scenery?.speed()??r.speed) * ride.mult * dt;
     if (ride.fish) fishFrame(dt);
     if (ride.s >= r.L){ ride.s = r.L; say('End of the line.'); return endRide(); }
+    if(ride.scenery&&ride.view!=='follow')return ride.scenery.update(dt);
     setVeh(r, ride.s);
-    const [x, z] = r.at(ride.s), h = hd(r, ride.s) , [back, up] = DIST[r.kind], a = h + Math.PI + ride.yaw, y0 = Y(x, z);
+    const [x, z] = r.at(ride.s), h = hd(r, ride.s) , [back, up] = DIST[r.kind], a = h + Math.PI + ride.yaw, y0 = r.railOffset != null ? railGround(r.railOffset+ride.s) : Y(x, z);
     tmp.set(x + Math.cos(a) * back, 0, z - Math.sin(a) * back); tmp.y = Math.max(y0 + up + ride.pitch * 40, Y(tmp.x, tmp.z) + 7);
     if (ride.first){ cam.copy(tmp); ride.first = false; } else cam.lerp(tmp, Math.min(1, dt * 3.2));
     const ahead = r.at(ride.s + 90); look.set(ahead[0] + (ride.yaw ? (x - ahead[0]) * Math.min(1, Math.abs(ride.yaw) / 1.2) : 0), y0 + 5 - ride.pitch * 30, ahead[1] + (ride.yaw ? (z - ahead[1]) * Math.min(1, Math.abs(ride.yaw) / 1.2) : 0));
     const far = r.at(ride.s + 520); controls.target.set(far[0], Y(far[0], far[1]), far[1]);         // the map dresses the ground ahead of you
     camera.position.copy(cam); camera.lookAt(look);
-    if (ride.fish) return; const pr = bar.querySelector('#rdProg'); if (pr) pr.textContent = `${miles(ride.s)} of ${miles(r.L)}`;
+    ride.scenery?.update(dt);
+    if (ride.fish || ride.scenery) return; const pr = bar.querySelector('#rdProg'); if (pr) pr.textContent = `${miles(ride.s)} of ${miles(r.L)}`;
   }
   /* the float, the line and the fish that comes up */
   const tackle = new THREE.Group(); tackle.visible = false; scene.add(tackle);
@@ -138,12 +295,12 @@ body.riding #rideBar{display:flex}
       if (f.t <= 0){ f.st = 'idle'; f.msg += ' Cast again.'; drawBar(); } }
     floatM.position.set(fx, wy + .3 + dip, fz); const P = lineG.attributes.position; P.setXYZ(0, x + Math.cos(h) * 6, wy + 5.5, z - Math.sin(h) * 6); P.setXYZ(1, fx, wy + 1.4 + dip, fz); P.needsUpdate = true; }
   function rideSheet(){
-    openSheet('Go for a ride', 'Ride the map', `<p>See the lake from down in it. Drag to look around; the bar at the bottom pauses, speeds up or ends the ride.</p>
-      <div class="rides">${ROUTES.map(r => `<button data-r="${esc(r.id)}">${esc(r.n)}<small>${esc(r.sub)} · ${miles(r.L)}</small></button>`).join('')}</div>
+    openSheet('Go for a ride', 'Ride the map', `<p>Ride at eye level or choose Follow for a view from above. Drag to look around, or slide along the route to jump ahead. On either road, choose Bike to cycle.</p>
+      <div class="rides">${[...ROUTES].sort((a,b)=>(b.kind==='bike')-(a.kind==='bike')).map(r => `<button data-r="${esc(r.id)}">${esc(r.n)}<small>${esc(r.sub)} · ${miles(r.L)}</small></button>`).join('')}</div>
       ${SPOTS.length ? `<div class="sec">Go fishing</div><div class="rides">${SPOTS.map(r => `<button data-r="${esc(r.id)}">${esc(r.spot)}<small>Anchor up and cast a line</small></button>`).join('')}</div>
       <p class="fine">Fishing here is a game. The fish are the species the Fish and Boat Commission lists for the lake, but the sizes and your luck are made up, and everything goes back. Real seasons and limits are under Fishing.</p>` : ''}
       <p class="fine">The rail bikes are a real outing: Pennsylvania Rail Bike runs them from Hawley depot, Memorial Day weekend to Halloween, about five miles out along the river and back. The turnaround here is placed at five miles, as their site describes it.</p>
-      <p class="fine">Rides follow the map's own lines and run faster than life. They are a way to look around, not directions: the boat keeps to the middle of the lake and ignores other boats, buoys and no-wake areas.</p>`);
+      <p class="fine">This is a virtual tour. Speeds are simulated and scenery is illustrative. Follow posted rules on the water, roads and railroad. The boat route ignores buoys and no-wake areas.</p>`);
     panel.querySelectorAll('button[data-r]').forEach(b => b.onclick = () => startRide(b.dataset.r));
   }
   if (ROUTES.length) addChip('Ride', rideSheet);
@@ -274,8 +431,9 @@ body.riding #rideBar{display:flex}
 
   return { riding: () => !!ride,
     update(now){ const dt = Math.min(.1, (now - last) / 1000 || 0); last = now; const camD = c.getCamD(), dk = sky.dark();
-      if (ride) rideFrame(dt);
-      else if (rail){ const show = camD < 9000; veh('train').visible = show; if (show){ railS += railDir * 26 * dt; if (railS > rail.L - 90){ railS = rail.L - 90; railDir = -1; } if (railS < 90){ railS = 90; railDir = 1; } setTrain(rail, railS); } }
+      if (track) track.visible = false;
+      if (ride){ rideFrame(dt); if(ride && !ride.scenery && ride.r.railOffset != null) showTrack(ride.r.railOffset+ride.s); }
+      else if (rail){ const show = camD < 9000; veh('train').visible = show; if (show){ railS += railDir * 26 * dt; if (railS > rail.L - 90){ railS = rail.L - 90; railDir = -1; } if (railS < 90){ railS = 90; railDir = 1; } setTrain(rail, railS); showTrack(railS); } }
       if (skin && skin.visible){ const u = skin.material.uniforms; u.t.value = now / 1000; u.dark.value = dk; u.near.value = Math.max(0, Math.min(1, 1.25 - camD / 9000)); u.cloud.value = .35 + .65 * ((sky.W && sky.W.cover) || 0); }
       drawLights(dk); audio.frame(now, camD, dk); } };
 }

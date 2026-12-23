@@ -359,6 +359,7 @@ for k, xs in _evg.items():
     up = _eup(xs); yr = [x for x in xs if x.get('usual')]
     if up or yr: _EVP[k] = f'event/{k}.html'
 _nxt = sorted(((min(x['d0'] for x in _eup(xs)), k, xs[0]['n']) for k, xs in _evg.items() if _eup(xs)))
+exec(open('seo_calendar.py').read())    # calendar pages by weekend, month, holiday and venue; built below by _cal_build()
 for k, xs in _evg.items():
     if k not in _EVP: continue
     up = sorted(_eup(xs), key=lambda x: x['d0']); x0 = (up or xs)[0]
@@ -387,7 +388,7 @@ for k, xs in _evg.items():
             + holiday.guide_links(_EVP[k], TODAY)
             + (f'<h2>Places to eat nearby</h2>{nl(pt, FOOD, 6)}<h2>Places to stay nearby</h2>{nl(pt, STAY, 3)}' if pt['x'] is not None else '')
             + ('<h2>Also coming up</h2><ul class="l">' + ''.join(f'<li><a href="/{_EVP[k2]}">{e(n2)}</a><small>{_Dt(d0).strftime("%a, %b %-d")}</small></li>' for d0, k2, n2 in more) + '</ul>' if more else '')
-            + '<p><a href="/guide/this-weekend.html">This weekend at the lake →</a></p>'
+            + '<p><a href="/guide/this-weekend.html">This weekend at the lake →</a>' + (' · ' + _cal_mlink(up[0]['d0']) if up and _cal_mlink(up[0]['d0']) else '') + '</p>'
             + f'<p class="fine">From the organiser’s own listing, checked {e(_EV["updated"])}. WallyMap is not the organiser; dates, times and prices can change, so confirm on the organiser’s page before you go.</p>')
     page(_EVP[k], f'{x0["n"]}{yr} · {_ewhen(up[0]).split(" · ")[0] if up else "Lake Wallenpaupack"} | WallyMap', lead, body, ld, kick='')
 # this weekend: Friday to Sunday, the current one from Friday on, otherwise the next
@@ -422,7 +423,7 @@ _twd = f'What is on around Lake Wallenpaupack this weekend, {_rng}: events, mark
 _twb = (f'<div class="cx" id="twold" style="display:none"><b>This page is for the weekend of {_rng}.</b> It is refreshed every Thursday; see <a href="/guide/events.html">all upcoming events</a>.</div>'
         + f'<script>(()=>{{const n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");if(t>"{_sun.isoformat()}")document.getElementById("twold").style.display="block"}})()</script>'
         + ('' if _n else '<p>Nothing dated is listed yet for this weekend. See <a href="/guide/events.html">all upcoming events</a>.</p>')
-        + '<p><a href="/guide/events.html">All upcoming events →</a> · <a href="/guide/restaurants.html">Where to eat →</a> · <a href="/guide/winter.html">Winter at the lake →</a></p>'
+        + '<p><a href="/guide/next-weekend.html">Next weekend →</a> · <a href="/guide/weekends-at-lake-wallenpaupack.html">Weekends ahead →</a> · <a href="/guide/events.html">All upcoming events →</a> · <a href="/guide/restaurants.html">Where to eat →</a> · <a href="/guide/winter.html">Winter at the lake →</a></p>'
         + f'<p class="fine">Events and music come from the organisers’ and venues’ own pages, checked {e(_EV["updated"])}. Weekly music is listed when the venue says it plays every week; confirm before you go. Page refreshed {TODAY}.</p>')
 import weekend
 _wkhtml = weekend.build(_days, _wk, _all, _rng, _card, hero)
@@ -430,6 +431,7 @@ _warn, _tail = _twb.split('</script>', 1)
 _twb = _warn + '</script>' + _wkhtml + holiday.guide_links('guide/this-weekend.html', TODAY) + _tail
 guide('this-weekend', f'This weekend at Lake Wallenpaupack ({_rng})', _twd, _twb, top=lambda _: '', mapq='?outing=all', mapw='Map this weekend', ptitle=f'This weekend at Lake Wallenpaupack, {_rng} | WallyMap')
 if ('this-weekend', 'This weekend') not in NAV: NAV.insert(next((i for i, (s, t) in enumerate(NAV) if s == 'events'), len(NAV)), ('this-weekend', 'This weekend'))
+_cal_build()
 # an event that has passed keeps its page for 13 months: Google goes on listing it, and a dead link there loses the visitor.
 # past_events.json holds every dated event ever listed; this adds today's, so one dropped from events.json later is already here.
 _past = {(x['n'], x['d0']): x for x in json.load(open('past_events.json'))}

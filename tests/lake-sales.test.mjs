@@ -1,10 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {filtered} from '../docs/lake-sales.js';
+import {filtered,lakeInventory} from '../docs/lake-sales.js';
 const a={addr:'1 Main St, Testville',town:'Testville',zip:'18428',mls:'AB12',type:'Single Family',beds:3,price:450000,mi:1,listed:'2026-10-01'};
 const b={...a,addr:'2 Main St, Testville',mls:'CD34',type:'Land',beds:null,price:45000,mi:2,listed:'2026-11-14'};
 const c={...a,addr:'3 Main St, Testville',mls:'EF56',type:'Condo',beds:1,price:300000,mi:4.5,listed:'2026-10-05'};
 const rows=[b,c,a];
+test("the verified Maple Ridge parcel is outside the five-mile sale area",()=>{
+  const misplaced={...b,mls:"PW-260886",id:"145-Maple-Ridge-Dr,-Hawley,-PA-18428",
+    lat:41.429893,lon:-75.227829,mi:.0455};
+  const relisted={...misplaced,mls:"PW-999999"};
+  const other={...misplaced,id:"another-id"};
+  for(const feed of [[a,misplaced,b,relisted,other],[a,{...misplaced,mi:.04},b,relisted,other]]){
+    assert.deepEqual(lakeInventory(feed),[a,b,relisted,other]);
+  }
+  assert.equal(misplaced.mi,.0455);
+});
 test('shoreline limits include their boundary',()=>{
   assert.deepEqual(filtered(rows,{range:'2'}),[a,b]);
   assert.deepEqual(filtered(rows,{range:'1'}),[a]);

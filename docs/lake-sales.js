@@ -99,6 +99,18 @@ const originLabel=a=>a.src==='broker'?'Broker link':a.src==='census'?'Census are
 const profile=a=>a.src==='broker'&&!a.guide?esc(a.name):`<a href="/community/${esc(a.slug)}.html">${esc(a.name)} guide →</a>`;
 const communityParam=slug=>slug?'&community='+encodeURIComponent(slug):'';
 
+// Pike County GIS parcel 120.01-03-66, Blooming Grove Township (Hemlock Farms).
+// Apply the verified parcel point to this MLS + listing ID on every load, so a
+// provider refresh cannot reintroduce the wrong pin or shoreline distance.
+const mapleRidgeParcel={lat:41.318217,lon:-75.066538,mi:9.6694};
+export function lakeInventory(rows){
+  return rows.flatMap(h=>{
+    if(h.mls!=="PW-260886" || h.id!=="145-Maple-Ridge-Dr,-Hawley,-PA-18428")return [h];
+    const corrected={...h,...mapleRidgeParcel};
+    return corrected.mi<=5?[corrected]:[];
+  });
+}
+
 let cached;
 async function inventory(geometry){
   if(cached && Date.now()-cached.at<300000)return cached.data;
@@ -111,6 +123,7 @@ async function inventory(geometry){
   if(!res.ok)throw Error('Unavailable');
   const data=await res.json();
   if(!data.listings?.length || !(Date.now()-Date.parse(data.updated)<72*3600000))throw Error('Stale');
+  data.listings=lakeInventory(data.listings);
   for(const h of data.listings){
     Object.assign(h,saleMedia(h,index));
     const lead=brokerPhoto(h,leads);

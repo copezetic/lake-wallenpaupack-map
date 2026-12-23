@@ -281,7 +281,7 @@ if os.path.exists('../docs/gas.json'):
 if os.path.exists('../docs/services.json'):
     _SV = J('services'); _PW = J('outages')
     _fph = lambda v: (lambda d: f'({d[-10:-7]}) {d[-7:-4]}-{d[-4:]}' if len(d) >= 10 else v)(re.sub(r'\D', '', v))
-    _SI = {'Emergency': '🚒', 'Plumbing': '🚿', 'Electric': '⚡', 'Septic': '💧', 'Trash': '♻️', 'Propane': '🔥', 'Property': '🧹', 'Builders': '🔨', 'Excavation': '🚜', 'Yard': '🌳', 'Pests': '🔐', 'Towing': '🛻', 'Veterinar': '🐾', 'Banks': '🏦', 'Attorneys': '⚖️'}
+    _SI = {'Emergency': '🚒', 'Plumbing': '🚿', 'Electric': '⚡', 'Septic': '💧', 'Trash': '♻️', 'Propane': '🔥', 'Property': '🧹', 'Builders': '🔨', 'Excavation': '🚜', 'Yard': '🌳', 'Pests': '🔐', 'Towing': '🛻', 'Veterinar': '🐾', 'Banks': '🏦', 'Attorneys': '⚖️', 'Walk-in': '🩺', 'Primary care': '🩺', 'Land surveyors': '📐'}
     def _svc(it, gi, ii, ic, kd):
         if it['n'] in service_pages: return service_pages[it['n']]
         path=service_paths.get(service_key(it),it.get('url',''))

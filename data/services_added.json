@@ -1,0 +1,121 @@
+{
+ "_note": "Trades and health centers added by hand for the Utilities & services panel. Each was read on its own website on 2026-12-22 (phone and address or home town as that site states them). Map points: street addresses from the US Census geocoder; Pike Family Health Center from the point on its own page; firms whose site gives only a town sit at the town's centre with the town as the address. Ridgeview Lawncare has no phone here because its own site shows none. Left out: Assurance Home Watch NEPA (its site names a service area but no home town).",
+ "services": [
+  {
+   "g": "Primary care and health centers",
+   "n": "The Wright Center for Community Health Hawley",
+   "a": "103 Spruce St, Hawley",
+   "ph": "570-576-8081",
+   "url": "https://thewrightcenter.org/locations/hawley/",
+   "lat": 41.4819,
+   "lon": -75.1824
+  },
+  {
+   "g": "Primary care and health centers",
+   "n": "Hamlin Family Health Center",
+   "a": "543 Easton Turnpike, Hamlin",
+   "ph": "570-689-9965",
+   "url": "https://wmchc.net/locations/",
+   "lat": 41.40114,
+   "lon": -75.39848
+  },
+  {
+   "g": "Primary care and health centers",
+   "n": "Pike Family Health Center",
+   "a": "750 Route 739, Lords Valley",
+   "ph": "570-775-7100",
+   "url": "https://wmchc.net/locations/pike-family-health-center-tick-borne-disease-wellness-center/",
+   "lat": 41.34349,
+   "lon": -75.03461
+  },
+  {
+   "g": "Land surveyors",
+   "n": "Kiley Associates",
+   "a": "240 Main Ave, Lower Level, Hawley",
+   "ph": "570-226-5810",
+   "url": "https://www.kileyassoc.com/",
+   "lat": 41.4768,
+   "lon": -75.18368
+  },
+  {
+   "g": "Builders, roofers and repairs",
+   "n": "SNI Construction",
+   "a": "314 Saw Mill Rd, Greentown",
+   "ph": "570-676-9477",
+   "url": "https://sniconstruction.com/",
+   "lat": 41.30376,
+   "lon": -75.27381
+  },
+  {
+   "g": "Builders, roofers and repairs",
+   "n": "Ann's Construction",
+   "a": "105 Bear Trap Mountain Terrace, Greentown",
+   "ph": "570-470-4139",
+   "url": "https://annsconstruction.com/",
+   "lat": 41.36441,
+   "lon": -75.23069
+  },
+  {
+   "g": "Builders, roofers and repairs",
+   "n": "Timbercrest Builders",
+   "a": "1361 Route 507, Greentown",
+   "ph": "570-576-0540",
+   "url": "https://www.timbercrestbuilders.com/",
+   "lat": 41.34907,
+   "lon": -75.30753
+  },
+  {
+   "g": "Excavation and paving",
+   "n": "Panther Trucking & Excavating",
+   "a": "Newfoundland",
+   "ph": "570-983-6831",
+   "url": "https://panthertexcavating.com/",
+   "lat": 41.30731,
+   "lon": -75.3199
+  },
+  {
+   "g": "Pests, locks and damage repair",
+   "n": "A Hold On Mold",
+   "a": "Greentown",
+   "ph": "570-689-7109",
+   "url": "https://www.aholdonmold.com/",
+   "lat": 41.32176,
+   "lon": -75.30546
+  },
+  {
+   "g": "Property management and cleaning",
+   "n": "Dan Wagner Window Cleaning",
+   "a": "640 Bethany Tpke, Honesdale",
+   "ph": "570-630-0326",
+   "url": "https://danwagnerwindowcleaning.com/",
+   "lat": 41.62815,
+   "lon": -75.29743
+  },
+  {
+   "g": "Yard, trees and lawn",
+   "n": "Ridgeview Lawncare",
+   "a": "Honesdale",
+   "url": "https://ridgeviewlawncare.com/",
+   "lat": 41.5771,
+   "lon": -75.25802
+  },
+  {
+   "g": "Electricians and generators",
+   "n": "Wood Duck Electric",
+   "a": "Honesdale",
+   "ph": "570-209-4424",
+   "url": "https://woodduckelectric.com/",
+   "lat": 41.5771,
+   "lon": -75.25802
+  },
+  {
+   "g": "Propane and heating fuel",
+   "n": "Highhouse Energy",
+   "a": "333 Erie Street, Honesdale",
+   "ph": "570-253-3520",
+   "url": "https://highhouseenergy.com/",
+   "lat": 41.56435,
+   "lon": -75.25259
+  }
+ ]
+}

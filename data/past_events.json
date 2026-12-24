@@ -891,6 +891,14 @@
   "lon": -75.20573
  },
  {
+  "n": "Restaurant Month in Hawley & Honesdale",
+  "d0": "2027-01-01",
+  "d1": "2027-01-31",
+  "where": "Restaurants across Hawley and Honesdale",
+  "note": "A month of dining specials at restaurants, cafés and breweries in both towns, run by the Downtown Hawley Partnership and the Greater Honesdale Partnership; organiser-listed, with each place's offer on the page.",
+  "url": "https://www.poconomountains.com/hawley/events/restaurant-month/"
+ },
+ {
   "n": "Newfoundland Indoor Farmers & Artisans Market",
   "d0": "2027-01-02",
   "time": "11 am–1:30 pm",

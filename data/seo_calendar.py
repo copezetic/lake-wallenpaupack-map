@@ -14,7 +14,7 @@ _cal_rng = lambda a, b: a.strftime('%B %-d') + '–' + (b.strftime('%-d') if b.m
 def _cal_span(x):
     a = _Dt(x['d0']); return a, (_Dt(x['d1']) if x.get('d1') else a)
 def _cal_market_season(m, day):
-    if (_jd(day) != m['dow']) or (m.get('d1') and not (m.get('d0', '') <= day.isoformat() <= m['d1'])): return None
+    if day.isoformat() in m.get('skip',[]) or (_jd(day) != m['dow']) or (m.get('d1') and not (m.get('d0', '') <= day.isoformat() <= m['d1'])): return None
     return next((q for q in m['seasons'] if 'm0' not in q or (q['m0'] <= day.month <= q['m1'] if q['m0'] <= q['m1'] else day.month >= q['m0'] or day.month <= q['m1'])), None)
 def _cal_weekly_on(g, day): return _jd(day) == g['dow'] and g.get('d0', '') <= day.isoformat() <= g.get('d1', '9') and day.isoformat() not in g.get('skip', [])
 def _cal_day(day, pre):
@@ -23,7 +23,7 @@ def _cal_day(day, pre):
     for x in _EV['events']:
         if not x.get('d0'): continue
         a, b = _cal_span(x)
-        if not a <= day <= b: continue
+        if not a <= day <= b or (x.get('dates') and iso not in x['dates']): continue
         k = sl(x['n'])
         out.append(_pp(f'{pre}{iso}-e-{k}', x['n'], x.get('time') or 'See schedule', x.get('lat'), x.get('lon'), cat='nature', sub=x.get('where', ''), note=x.get('note', ''),
                        href='/' + _EVP[k] if k in _EVP else x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page', badge='<span class="ico">🎟️</span>', ph=_EPH.get(x['n'])))
@@ -31,7 +31,7 @@ def _cal_day(day, pre):
         se = _cal_market_season(m, day)
         if se: out.append(_pp(f'{pre}{iso}-m-{i}', m['n'], 'Market · ' + m['time'], se.get('lat'), se.get('lon'), cat='food', sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page', badge='<span class="ico">🧺</span>', ph=_EPH.get(m['n'])))
     for i, g in enumerate(_MU.get('gigs', [])):
-        if g['d'] == iso: out.append(_pp(f'{pre}{iso}-g-{i}', f'{g["act"]} at {g["venue"]}', 'Live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>', ph=_EPH.get(g['act']) or _vph(g['venue'])))
+        if g['d'] == iso and not cal.booking(g,_EV['events']): out.append(_pp(f'{pre}{iso}-g-{i}', f'{g["act"]} at {g["venue"]}', 'Live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>', ph=_EPH.get(g['act']) or _vph(g['venue'])))
     for i, g in enumerate(_MU.get('weekly', [])):
         if _cal_weekly_on(g, day): out.append(_pp(f'{pre}{iso}-w-{i}', f'{g["act"]} · {g["venue"]}', 'Weekly live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>', ph=_EPH.get(g['act']) or _vph(g['venue'])))
     return sorted(out, key=lambda c: _wkmod.minutes(c['kind'].split(' · ', 1)[-1]))
@@ -90,8 +90,8 @@ def _cal_build():
     h, n = _cal_cards(nd, 'nw-')
     _cal_guide('next-weekend', f'Next weekend at Lake Wallenpaupack ({nr})',
                f'What is on around Lake Wallenpaupack next weekend, {nr}: events, markets and live music in Hawley, Honesdale and around the lake, each linked to the organiser.',
-               (h or '<p>Nothing dated is listed yet for next weekend. See <a href="/guide/events.html">all upcoming events</a>.</p>')
-               + f'<p>{_cal_mlink(nd[0].isoformat())}</p>' + _cal_links('next-weekend') + _CAL_FINE(), f'Next weekend at Lake Wallenpaupack, {nr} | WallyMap')
+               f'<div id="next-dates" data-until="{_sun.isoformat()}">' + (h or '<p>Nothing dated is listed yet for next weekend. See <a href="/guide/events.html">all upcoming events</a>.</p>')
+               + f'<p>{_cal_mlink(nd[0].isoformat())}</p></div>' + _cal_links('next-weekend') + _CAL_FINE(), f'Next weekend at Lake Wallenpaupack, {nr} | WallyMap')
     # ---- the weekends ahead, on one page
     body = ''; tot = 0
     for w in range(0, 8):
@@ -110,7 +110,7 @@ def _cal_build():
         for i, x in enumerate(dated):
             a, b = _cal_span(x); day = f'{a.day}' if b == a else (f'{a.day}–{b.day}' if b.month == a.month else f'{a.day}+')
             k = sl(x['n']); c = _evc(x, f'{first.month}-{i}', f'<span class="dtb"><i>{a.strftime("%b")}</i><b>{day}</b><u>{a.strftime("%a") if b == a else "to " + b.strftime("%b %-d")}</u></span>', _when(x), ' · '.join(v for v in (x.get('time'), x.get('where')) if v))
-            if k in _EVP: c['href'] = '/' + _EVP[k]
+            if k in _EVP: c['href'] = cal.MAP if x['n']==cal.RESTAURANT else '/' + _EVP[k]
             cards.append(c)
         ycards = [_evc(x, f'y{first.month}-{i}', f'<span class="dtb"><i>Usually</i><b>{first.strftime("%b")}</b><u>date to come</u></span>', 'Usually: ' + x['usual'], ' · '.join(v for v in (('Last held ' + x['last']) if x.get('last') else '', x.get('where')) if v)) for i, x in enumerate(yearly)]
         for c, x in zip(ycards, yearly):
@@ -119,17 +119,23 @@ def _cal_build():
         for m in _EV.get('markets', []):
             days = [d for d in span(max(first, _td), (last - max(first, _td)).days + 1) if _cal_market_season(m, d)] if last >= _td else []
             if days: mk.append(f'<li>{(f"""<a href="{e(m["url"])}" rel="nofollow noopener">{e(m["n"])}</a>""" if m.get("url") else "<b>" + e(m["n"]) + "</b>")}<small>{_DOW[m["dow"]]}s · {e(m["time"])} · {e(_cal_market_season(m, days[0])["where"])}</small></li>')
-        gl = [f'<li><a href="{e(g.get("url", ""))}" rel="nofollow noopener">{e(g["act"])} at {e(g["venue"])}</a><small>{_Dt(g["d"]).strftime("%a, %b %-d")}' + (f' · {e(g["time"])}' if g.get('time') else '') + '</small></li>' for g in gigs]
-        wl = [f'<li><b>{e(g["act"])} · {e(g["venue"])}</b><small>Every {_DOW[g["dow"]]}' + (f' · {e(g["time"])}' if g.get('time') else '') + '</small></li>' for g in _MU.get('weekly', []) if any(_cal_weekly_on(g, d) for d in span(max(first, _td), max((last - max(first, _td)).days + 1, 0)))]
+        gl,wl=[],[]
+        for i,g in enumerate(gigs):
+            day=_Dt(g['d'])
+            badge=f'<span class="dtb"><i>{day.strftime("%b")}</i><b>{day.day}</b><u>{day.strftime("%a")}</u></span>'
+            gl.append(_card(_pp(f'gig-{i}',cal.title(g),'Live music · '+g.get('time',''),g.get('lat'),g.get('lon'),start=g['d'],end=g['d'],music=True,sub=g.get('where'),note=g.get('what'),href=g['url'],url=g['url'],urlw='Venue’s page',maph=None,badge=badge,ph=_EPH.get(g['act']) or _vph(g['venue']))))
+        for i,g in enumerate(_MU.get('weekly',[])):
+            if any(_cal_weekly_on(g, d) for d in span(max(first,_td),max((last-max(first,_td)).days+1,0))):
+                wl.append(_card(_pp(f'weekly-{i}',cal.title(g),f'Every {_DOW[g["dow"]]} · '+g.get('time',''),sub=g.get('where'),href=g['url'],maph=None,ph=_EPH.get(g['act']) or _vph(g['venue']))))
         i = order.index(first); pn = ''.join(f'<a href="/guide/{_cal_mslug(o)}.html">{"← " if o < first else ""}{o.strftime("%B %Y")}{" →" if o > first else ""}</a>' for o in order[max(i - 1, 0):i] + order[i + 1:i + 2])
         parts = [f'{len(dated)} dated event' + ('' if len(dated) == 1 else 's')] * bool(dated) + [f'{len(gl)} music night' + ('' if len(gl) == 1 else 's')] * bool(gl) + [f'{len(yearly)} yearly event' + ('' if len(yearly) == 1 else 's') + ' usually held this month'] * bool(yearly)
         body = ((f'<h2 id="dated">Events in {e(my)}</h2><ul class="fg">' + ''.join(_card(c) for c in cards) + '</ul>') if cards else '')
         body += (f'<h2 id="yearly">Usually in {e(mn)}, date to come</h2><ul class="fg">' + ''.join(_card(c) for c in ycards) + '</ul>') if ycards else ''
-        body += (f'<h2 id="music">Live music in {e(my)}</h2><ul class="l">' + ''.join(gl + wl) + '</ul><p><a href="/guide/live-music-near-lake-wallenpaupack.html">All live music →</a></p>') if gl or wl else ''
+        body += (f'<h2 id="music">Live music in {e(my)}</h2><ul class="fg">' + ''.join(gl + wl) + '</ul><p><a href="/guide/live-music-near-lake-wallenpaupack.html">All live music →</a></p>') if gl or wl else ''
         body += (f'<h2 id="markets">Farmers markets in {e(mn)}</h2><ul class="l">' + ''.join(mk) + '</ul>') if mk else ''
         _cal_guide(_cal_mslug(first), f'Lake Wallenpaupack events in {my}',
                    f'What is on around Lake Wallenpaupack in {my}: ' + ', '.join(parts) + ' in Hawley, Honesdale and around the lake, each linked to the organiser.',
-                   body + (f'<p class="snl">{pn}</p>' if pn else '') + _cal_links() + _CAL_FINE(), f'Lake Wallenpaupack events in {my}: what’s on in Hawley and Honesdale | WallyMap')
+                   (_RLINK if first.isoformat()=='2027-01-01' else '') + body + (f'<p class="snl">{pn}</p>' if pn else '') + _cal_links() + _CAL_FINE(), f'Lake Wallenpaupack events in {my}: what’s on in Hawley and Honesdale | WallyMap')
     # ---- holiday weekends, once close enough to have a real line-up
     for slug, name, a, b in sorted(_cal_holidays(_td.year) + _cal_holidays(_td.year + 1), key=lambda r: r[2]):
         if b < _td or a > _td + datetime.timedelta(days=60) or f'guide/{slug}.html' in _cal_made: continue

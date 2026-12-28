@@ -53,6 +53,7 @@ _EPH = event_photos(json.load(open('../docs/events.json')), json.load(open('even
 EVS = {}                                            # event name -> [its page, picture, credit]
 for n_ in sorted(_EPH):
     h_ = f'/event/{_sl(n_)}.html'; p_ = _EPH.get(n_, {}); EVS[n_] = [h_ if os.path.exists('../docs' + h_) else '', p_.get('src', ''), p_.get('credit', '')]
+EVS['Restaurant Month in Hawley & Honesdale'][0]='/guide/restaurant-month.html'
 DATA = json.dumps({'ev': EVS, 'pool': POOL, 'plans': plans, 'fine': PLANS.get('fine', '')}, separators=(',', ':')).replace('</', '<\\/')
 credit = lambda k: f'{e(CR[k]["artist"].split(" from ")[0])}, {e(CR[k]["licence"])}'
 import sitenav, weekly
@@ -113,6 +114,7 @@ def build():
 <aside class="estate-feature" aria-label="Real estate"><div><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11 12 3l10 8M5 10v10h5v-6h4v6h5V10"/></svg><span><strong>Homes &amp; land for sale</strong><small>Search by price, bedrooms and distance to the lake.</small></span></div><nav aria-label="Property search"><a href="/guide/homes-for-sale.html">Browse listings</a><a href="/?homes">View on map <span aria-hidden="true">→</span></a></nav></aside>
 {explore()}
 <a class="lake-stories" href="/guide/discover-the-lake.html"><img src="/img/history/wilsonville.jpg" alt="" loading="lazy"><span><strong>Discover the Lake</strong>16 photo stories and interactive maps, with fresh picks for each season.</span><b aria-hidden="true">→</b></a>
+<a class="lake-stories" id="restaurantMonth" href="/guide/restaurant-month.html" hidden><img src="{e(_EPH['Restaurant Month in Hawley & Honesdale']['src'])}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="eventPhotoFallback(this)"><span><strong>Restaurant Month</strong>18 January specials in Hawley and Honesdale · Explore the map →</span></a>
 <section id="events"><div class="sh"><h2 class="calendar-title">Coming up</h2><a class="more" href="/guide/events.html">Events calendar</a></div>
 <p class="sr-only" id="evn">Upcoming events around the lake.</p><div class="strip" id="sEv"></div>
 <button id="expand" class="disclose" type="button" hidden aria-expanded="false" aria-controls="sEv">More events</button></section>
@@ -133,7 +135,7 @@ def build():
 <p>Lake photographs: {credits}.</p><p><a href="/guide/">All guides</a> · <a href="https://www.facebook.com/wallymap" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/wallymapcom/" rel="noopener">Instagram</a> · Page built {TODAY}.</p></footer>
 </main>
 <aside class="pop" id="pop" aria-label="Sponsored message"><button class="x" type="button" aria-label="Close">×</button><span class="lb">Sponsored</span><b></b><p></p><a class="btn sm" href="#">Learn more</a></aside>
-<script type="application/json" id="vd">{DATA}</script><script src="/visit/guide.js"></script>
+<script type="application/json" id="vd">{DATA}</script><script src="/visit/guide.js?v=2"></script>
 <!-- Cloudflare Web Analytics: page views only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "671646e84d3f4599956f46f296fa6530"}}'></script></body></html>"""
     import os; os.makedirs('../docs/visit', exist_ok=True); open('../docs/visit/index.html', 'w').write(doc)
     print('visit page', len(doc) // 1024, 'KB;', n)

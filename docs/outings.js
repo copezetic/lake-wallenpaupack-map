@@ -1,15 +1,19 @@
 // The dated guide and the map use the same build. Old shared links must never land on a different gig.
 export async function showOutings(key, {panel, esc, openSheet, items, addLabel, frameOn, frameEvents, controls, D}) {
   const guide = '<a href="/guide/this-weekend.html">Weekend guide →</a>';
+  const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
   let data;
   try {
     data = await (await fetch('/outings.json', {cache:'no-cache'})).json();
+    if(today>data.end){
+      const weeks = await (await fetch('/rolling-weekends.json',{cache:'no-cache'})).json();
+      data = Object.values(weeks).find(w=>w.end>=today) || data;
+    }
   } catch {
     openSheet('Weekend guide', 'Events unavailable', '<p>Check your connection and try again.</p>'+guide);
     return;
   }
   if (panel.classList.contains('open')) return;
-  const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
   const points = data.events.filter(e => Number.isFinite(e.x) && Number.isFinite(e.z));
   const selected = points.find(e=>e.key===key);
   if (today > data.end || !points.length || (key !== 'all' && !selected)) {

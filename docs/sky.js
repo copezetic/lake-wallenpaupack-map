@@ -226,16 +226,27 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   let EV = {events: []};
   const toXZ = (lat, lon) => [(lon - M.lon0) * M.kx, -(lat - M.lat0) * M.kz];
   const fmt = (ymd, o) => new Date(ymd + 'T12:00:00').toLocaleDateString('en-US', o);
-  function upcoming(){ const today = lakeDate().ymd; return EV.events.filter(e => (e.d1 || e.d0 || '9999') >= today || !e.d0).sort((a, b) => (a.d0 || a.sort || '9999').localeCompare(b.d0 || b.sort || '9999')); }
+  const eventImage = key=>{
+    const photo=EV.pictures?.[key];
+    if(!photo)return '';
+    return `<div style="margin-bottom:6px"><img src="${esc(photo[0])}" referrerpolicy="no-referrer" loading="lazy" alt="" style="width:100%;height:104px;object-fit:cover;border-radius:10px" onerror="this.parentElement.hidden=true"><small>${esc(photo[1])}</small></div>`;
+  };
+  function upcoming(){
+    const today = lakeDate().ymd, rows=EV.events.slice();
+    for(const g of MU.gigs||[]){
+      if(rows.some(e=>e.d0===g.d&&(e.n===g.act||e.note?.includes(g.act))))continue;
+      rows.push({...g,d0:g.d,n:(g.what?.startsWith('Fireside Live')?'Fireside Live · ':'')+g.act+' at '+g.venue,note:g.what});
+    }
+    return rows.filter(e => (e.d1 || e.d0 || '9999') >= today || !e.d0).sort((a, b) => (a.d0 || a.sort || '9999').localeCompare(b.d0 || b.sort || '9999')); }
   function eventsSheet(){
     const list = upcoming();
     const row = (e, i) => { const tba = !e.d0;
       const when = tba ? `<div class="when">${esc(e.usual || 'Date to come')}</div>` : `<div class="when">${fmt(e.d0, {month: 'short'}).toUpperCase()}<b>${+e.d0.slice(8)}</b>${e.d1 && e.d1 !== e.d0 ? 'to ' + fmt(e.d1, {month: 'short', day: 'numeric'}) : fmt(e.d0, {weekday: 'short'}).toUpperCase()}</div>`;
       const name = e.lat ? `<button data-ev="${i}">${esc(e.n)}</button>` : esc(e.n);
-      return `<div class="ev">${when}<div><h3>${name}</h3><div class="meta">${esc([e.time, e.where].filter(Boolean).join(' · '))}</div>${e.note ? `<p>${esc(e.note)}</p>` : ''}${tba && e.last ? `<p class="fine" style="margin:2px 0 0">Next date not announced yet. Last held ${esc(e.last)}.</p>` : ''}${e.url ? `<p><a href="${esc(e.url)}" target="_blank" rel="noopener">Details from the organiser</a></p>` : ''}</div></div>`; };
+      return `<div class="ev">${when}<div>${eventImage(e.act||e.n)}<h3>${name}</h3>${e.n==='Restaurant Month in Hawley & Honesdale'?'<a href="/guide/restaurant-month.html">Explore 18 specials on the map →</a>':''}<div class="meta">${esc([e.time, e.where].filter(Boolean).join(' · '))}</div>${e.note ? `<p>${esc(e.note)}</p>` : ''}${tba && e.last ? `<p class="fine" style="margin:2px 0 0">Next date not announced yet. Last held ${esc(e.last)}.</p>` : ''}${e.url ? `<p><a href="${esc(e.url)}" target="_blank" rel="noopener">Details from the organiser</a></p>` : ''}</div></div>`; };
     const mk = markets(), mrow = (m, i) => { const k = m.k, nx = m.nx, s = nx || (k.seasons || [])[0] || {};
       const when = nx ? `<div class="when">${fmt(nx.d, {month: 'short'}).toUpperCase()}<b>${+nx.d.slice(8)}</b>${fmt(nx.d, {weekday: 'short'}).toUpperCase()}</div>` : '<div class="when">Back in season</div>';
-      return `<div class="ev">${when}<div><h3>${s.lat ? `<button data-mk="${i}">${esc(k.n)}</button>` : esc(k.n)}</h3><div class="meta">${esc([DOW[k.dow] + 's ' + k.time, s.where].filter(Boolean).join(' · '))}</div><p>${esc(k.note)}</p>${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.by || 'Details')}</a>` : ''}</div></div>`; };
+      return `<div class="ev">${when}<div>${eventImage(k.n)}<h3>${s.lat ? `<button data-mk="${i}">${esc(k.n)}</button>` : esc(k.n)}</h3><div class="meta">${esc([DOW[k.dow] + 's ' + k.time, s.where].filter(Boolean).join(' · '))}</div><p>${esc(k.note)}</p>${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.by || 'Details')}</a>` : ''}</div></div>`; };
     const mkHtml = mk.length ? '<h3 class="mk">Farmers markets</h3>' + mk.map(mrow).join('') + (stands.length ? `<p class="fine" style="margin-top:8px">Also on the map: ${stands.length} farm stands and farm markets. <button class="lnk" data-stands>Show them</button></p>` : '') + '<h3 class="mk">Events</h3>' : '';
     openSheet('What’s on', 'Events and markets around the lake', mkHtml + (list.length ? list.map(row).join('') : '<p>No events listed yet.</p>') +
       `<p class="fine">Collected from the organisers' own pages${EV.updated ? ', last checked ' + fmt(EV.updated, {month: 'long', day: 'numeric', year: 'numeric'}) : ''}. Dates and times change: check with the organiser before you go.</p>`);
@@ -265,7 +276,7 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   function soon(){                             // the "Coming up" line under the menu: the next few dated events and market days
     document.getElementById('soon')?.remove();
     const today = lakeDate().ymd; if (store.get('lake-soon-off') === today) return;
-    const items = EV.events.filter(e => e.d0 && (e.d1 || e.d0) >= today && !(e.d0 < today && e.d1 > addDays(today, 6))).map(e => ({d: e.d0 < today ? today : e.d0, n: e.n})).filter(i => !(MU.gigs || []).some(g => g.d === i.d && g.act === i.n))
+    const items = EV.events.map(e=>e.dates?{...e,d0:e.dates.find(d=>d>=today)}:e).filter(e => e.d0 && (e.d1 || e.d0) >= today && !(e.d0 < today && e.d1 > addDays(today, 6))).map(e => ({d: e.d0 < today ? today : e.d0, n: e.n})).filter(i => !(MU.gigs || []).some(g => g.d === i.d && g.act === i.n))
       .concat(markets().filter(m => m.nx).map(m => ({d: m.nx.d, n: m.k.n}))).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 3);
     const nav = document.getElementById('nav'); if ((!items.length && !gigs(6).length) || !nav) return;
     const el = document.createElement('div'); el.id = 'soon'; el.setAttribute('aria-label', 'Coming up around the lake');
@@ -290,7 +301,7 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
     const list = gigs(), today = lakeDate().ymd; let day = '';
     const head = d => d === today ? 'Tonight' : d === addDays(today, 1) ? 'Tomorrow' : fmt(d, {weekday: 'long', month: 'long', day: 'numeric'});
     const row = (g, i) => (g.d !== day ? (day = g.d, `<h3 class="mk">${head(g.d)}</h3>`) : '') +
-      `<div class="ev"><div class="when">${esc(g.time || '')}</div><div><h3>${g.lat ? `<button data-gig="${i}">${esc(g.act || 'Live music')}</button>` : esc(g.act || 'Live music')}</h3><div class="meta">${esc([g.venue, g.where].filter(Boolean).join(' · '))}</div>${g.what || g.cover ? `<p>${esc([g.what, g.cover].filter(Boolean).join(' '))}</p>` : ''}${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${g.weekly ? 'Weekly, per the venue' : 'From the venue'}</a>` : ''}</div></div>`;
+      `<div class="ev"><div class="when">${esc(g.time || '')}</div><div>${eventImage(g.act)}<h3>${g.lat ? `<button data-gig="${i}">${esc(g.act || 'Live music')}</button>` : esc(g.act || 'Live music')}</h3><div class="meta">${esc([g.venue, g.where].filter(Boolean).join(' · '))}</div>${g.what || g.cover ? `<p>${esc([g.what, g.cover].filter(Boolean).join(' '))}</p>` : ''}${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener">${g.weekly ? 'Weekly, per the venue' : 'From the venue'}</a>` : ''}</div></div>`;
     openSheet('What’s on', 'Live music around the lake', (list.length ? (list[0].d !== today ? '<p>Nothing listed for tonight. Here is what is coming up.</p>' : '') + list.map(row).join('') : '<p>No live music listed for the next few weeks.</p>') +
       `<p class="fine">Collected by hand from the venues' own pages${MU.updated ? ', last checked ' + fmt(MU.updated, {month: 'long', day: 'numeric', year: 'numeric'}) : ''}. Many bars only post on social media, so this is not every gig. Line-ups change: check with the venue before you go.</p>
        <p class="fine">Run a venue? <a href="mailto:info@wallymap.com?subject=Live%20music%20at%20our%20venue">Send your schedule</a> and it goes on the map.</p>`);
@@ -421,7 +432,8 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
     if (fx === 'santa' || now.md === '12-24' || (now.md === '12-25' && now.h < 7)) startSanta();
   }
 
-  fetch('events.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : EV).then(j => { EV = j; if (bEv) bEv.hidden = !upcoming().length && !(j.markets || []).length; soon(); if (Q.has('events')) setTimeout(eventsSheet, 800); season(); }).catch(() => season());
+  Promise.all([fetch('events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():EV),
+    fetch('calendar.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,media])=>{ EV={...j,...media}; if (bEv) bEv.hidden = !upcoming().length && !(j.markets || []).length; soon(); if (Q.has('events')) setTimeout(eventsSheet, 800); season(); }).catch(() => season());
   load(); setInterval(load, 15 * 60e3); setInterval(season, 60e3);
 
   let last = 0;

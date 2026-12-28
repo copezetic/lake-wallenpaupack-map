@@ -20,7 +20,7 @@ def minutes(label):
     return (hour + 12 * pm) * 60 + int(mins or 0)
 
 
-def build(days, groups, continuous, dates, card, hero):
+def build(days, groups, continuous, dates, card, hero, future=None):
     esc = html.escape
     tabs, sections, entries = [], [], []
     for day, cards in [(d, groups[d]) for d in days] + [(None, continuous)]:
@@ -51,12 +51,20 @@ def build(days, groups, continuous, dates, card, hero):
             block = card(dict(c, id='wk-'+key, kind=time, note='', maph=url, urlw='Details ↗'), extra=details)
             blocks.append(block.replace('class="cr">Photo: ', 'class="cr">').replace('>3D map</a>', '>View on map</a>' if located else '>Find address ↗</a>'))
         sections.append(f'<section class="wk-day" id="{slug}"><h2>{title}</h2><ul class="fg">{"".join(blocks)}</ul></section>')
-    with open('../docs/outings.json', 'w') as out:
-        json.dump(dict(dates=dates, end=days[-1].isoformat(), events=entries), out, ensure_ascii=False, indent=2)
+    data=dict(dates=dates, end=days[-1].isoformat(), events=entries)
+    if future is None:
+        with open('../docs/outings.json', 'w') as out:
+            json.dump(data, out, ensure_ascii=False, indent=2)
+    else:
+        future[data['end']]=data
     count = len({c['id'] for c in continuous + [c for cs in groups.values() for c in cs]})
     if any(c['x'] is not None for c in entries):
         tabs.append('<a class="wk-map" href="/?outing=all">Map all</a>')
     head = hero('lake-mist', 'Lake Wallenpaupack', 'This weekend', f'{dates}  ·  {count} event' + ('' if count == 1 else 's'), '')
-    return ('<div id="wk">' + head + '<nav aria-label="Weekend dates">' + ''.join(tabs) + '</nav>'
+    result = ('<div id="wk">' + head + '<nav aria-label="Weekend dates">' + ''.join(tabs) + '</nav>'
             + '<a class="wk-sub" href="#weekly">Get next weekend’s picks by email ↓</a>'
             + ''.join(sections) + '</div>')
+
+    if future is not None:
+        data['html']=result
+    return result

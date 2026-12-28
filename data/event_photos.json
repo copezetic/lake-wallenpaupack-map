@@ -1,6 +1,6 @@
 {
  "_note": "Event and venue photos are shown from their source with credit. Use the organizer, venue or a licensed local photo first. Unsplash images illustrate an activity, not a specific performance. No flyers, logos alone or identifiable people. Keep source pages and credits with each image.",
- "checked": "2026-12-18",
+ "checked": "2026-12-28",
  "photos": {
   "Santa Christmas Tree Express": {
    "src": "https://img1.wsimg.com/isteam/ip/b62fb450-2aba-4138-8b70-48c94085a058/Website%20cover%20christmas-d348bc9.jpg",
@@ -33,9 +33,10 @@
    "credit": "lacawac.org"
   },
   "First Day Hike": {
-   "src": "https://lacawac.org/wp-content/uploads/2025/11/Hero-01-scaled.jpg",
-   "page": "https://lacawac.org/programs-and-events/",
-   "credit": "lacawac.org"
+   "page": "https://unsplash.com/photos/snowy-path-through-a-winter-forest-with-bare-trees-6SgNlPaRMBQ",
+   "src": "https://images.unsplash.com/photo-1766837774799-4d25916b1a8d?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@alinsontf · Unsplash",
+   "alt": "snowy path through a winter forest with bare trees"
   },
   "Wildflower Concert Series": {
    "src": "https://dorflinger.org/wp-content/uploads/2023/03/Wildlife_Sanctuary_Geese.png",
@@ -48,14 +49,14 @@
    "credit": "silverbirchesresortpa.com"
   },
   "Greene-Dreher-Sterling Fair": {
-   "src": "https://zdu.qah.mybluehost.me/wp-content/uploads/2025/03/HOME-WELCOME-GDS-FAIR-1000X665.jpg",
-   "page": "https://gdsfair.org/",
-   "credit": "gdsfair.org"
+   "src": "https://waynecountyfair.com/site/wp-content/uploads/2026/05/slidelights.jpg",
+   "page": "https://waynecountyfair.com/site/",
+   "credit": "waynecountyfair.com"
   },
   "GDS Fall Flea Market & Craft Show": {
-   "src": "https://zdu.qah.mybluehost.me/wp-content/uploads/2025/03/HOME-WELCOME-GDS-FAIR-1000X665.jpg",
-   "page": "https://gdsfair.org/",
-   "credit": "gdsfair.org"
+   "src": "https://dorflinger.org/wp-content/uploads/2025/05/dorflingerfactorymuseum-1024x656.jpg",
+   "page": "https://dorflinger.org/historic-white-mills-landing-page/",
+   "credit": "dorflinger.org"
   },
   "Summer Concert Series in Central Park": {
    "src": "https://honesdaleborough.com/wp-content/uploads/2022/03/IMG_9122.jpg",
@@ -153,9 +154,10 @@
    "credit": "ledgeshotel.com"
   },
   "Acoustic Bluegrass Jam": {
-   "src": "https://thecooperageproject.org/wp-content/uploads/2023/10/DSCF5140-min-1024x683.png",
-   "page": "https://thecooperageproject.org/programs/markets/main-street-farmers-market/",
-   "credit": "thecooperageproject.org"
+   "page": "https://unsplash.com/photos/a-close-up-of-a-guitar-strings-and-strings-Snj-0z7gAnM",
+   "src": "https://images.unsplash.com/photo-1731316130639-a6263f45b84b?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@xeriss · Unsplash",
+   "alt": "Acoustic guitar strings"
   },
   "Candlelit Brass Madrigals Holiday Concert": {
    "src": "https://thecooperageproject.org/wp-content/uploads/2023/10/DSCF5140-min-1024x683.png",
@@ -213,9 +215,10 @@
    "credit": "lacawac.org"
   },
   "Trail to Trail guided hike": {
-   "src": "https://lacawac.org/wp-content/uploads/2025/11/Hero-01-scaled.jpg",
-   "page": "https://lacawac.org/programs-and-events/",
-   "credit": "lacawac.org"
+   "page": "https://unsplash.com/photos/snowy-path-through-a-winter-forest-with-bare-trees-6SgNlPaRMBQ",
+   "src": "https://images.unsplash.com/photo-1766837774799-4d25916b1a8d?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@alinsontf · Unsplash",
+   "alt": "snowy path through a winter forest with bare trees"
   },
   "Hawley Farmers Market": {
    "src": "https://images.squarespace-cdn.com/content/v1/6849f218d2d48d4f17e9e89e/23e3ab84-223b-448b-97f6-a20c7c8f9d9c/Hawley-PA-West-Side-of-Main-Ave-c1910.jpg?format=2500w",
@@ -323,9 +326,10 @@
    "credit": "thestourbridgeline.net"
   },
   "New Year's Eve Bash": {
-   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-homepage-topreasonstostay-seethesunset-68068a4e19a5c.jpg",
-   "page": "https://www.silverbirchesresortpa.com/",
-   "credit": "silverbirchesresortpa.com"
+   "src": "https://images.unsplash.com/photo-1763584926319-df13fed1238d?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "Sam Farallon / Unsplash",
+   "page": "https://unsplash.com/photos/a-pile-of-sparkling-disco-balls-p4Gpvqa7xNQ",
+   "alt": "A cluster of sparkling gold mirror balls"
   },
   "Christmas Eve at the Brewery": {
    "src": "https://wallenpaupackbrewingco.com/wp-content/uploads/2026/05/IMG_4636-copy-1.webp",
@@ -343,9 +347,10 @@
    "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
   },
   "ABBA Candlelight Concert": {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Grace_Episcopal_Church_%28Honesdale%2C_Pennsylvania%29_%2812%29.jpg/960px-Grace_Episcopal_Church_%28Honesdale%2C_Pennsylvania%29_%2812%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Grace_Episcopal_Church_(Honesdale,_Pennsylvania)_(12).jpg",
-   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+   "src": "https://images.unsplash.com/photo-1776717240605-c1ea706f2e39?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/rows-of-lit-candles-in-a-church-sanctuary-VnqRCsA4fl0",
+   "credit": "Tomás Robertson · Unsplash",
+   "alt": "Rows of candles in a church"
   },
   "Run to Read 5K": {
    "src": "https://img1.wsimg.com/isteam/ip/46229aa1-7582-4bc2-9ca2-a5cd2123d0c6/spring%20bandstand.jpg/:/rs=w:1000",
@@ -411,16 +416,16 @@
    "alt": "Wings at Runaway Train Brewery"
   },
   "Line Dance Night at Runaway Train Brewery": {
-   "src": "https://static.wixstatic.com/media/026b7f_aff4afa8844b469c836e570654668db8~mv2.jpg/v1/crop/x_0%2Cy_0%2Cw_1279%2Ch_565/fill/w_980%2Ch_433%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/wings%20for%20webpage_1280_570.jpg",
-   "page": "https://www.runawaytrainbrewery.com/",
-   "credit": "runawaytrainbrewery.com",
-   "alt": "Wings at Runaway Train Brewery"
+   "page": "https://unsplash.com/photos/red-vinyl-record-playing-on-turntable-hGh5DZVARNk",
+   "src": "https://images.unsplash.com/photo-1766932016783-37b15138e477?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@thiagoz · Unsplash",
+   "alt": "red vinyl record playing on turntable"
   },
   "Open Mic Night at Cocoon": {
+   "name": "Cocoon Coffeehouse",
    "src": "https://symphony.cdn.tambourine.com/_fusion/hawleys-silk-mill/media/untitled-design---2025-05-06t163021_083-681a7258951b7.png",
    "page": "https://www.hawleysilkmill.com/hawley-silk-mill-hawley-pa",
-   "credit": "hawleysilkmill.com",
-   "alt": "Hawley Silk Mill"
+   "credit": "hawleysilkmill.com"
   },
   "Vertical Library Tasting: Grenache": {
    "src": "https://cdn.grapegears.net/public/media/2024/12/website1-lQus5.jpg",
@@ -553,6 +558,389 @@
    "credit": "Freysteinn G. Jonsson / Unsplash",
    "page": "https://unsplash.com/photos/yellow-and-blue-lego-blocks-LI03w3L-PxU",
    "alt": "Scrabble tiles scattered on a game board beside the tile bag"
+  },
+  "New Year's Day Brunch at The Settlers Inn": {
+   "page": "https://unsplash.com/photos/baked-pancake-with-blueberry-and-slice-of-banan-qp7WA8AV2x0",
+   "src": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "baked pancake with blueberry and slice of banan",
+   "credit": "@nikldn · Unsplash"
+  },
+  "Newfoundland Indoor Farmers & Artisans Market": {
+   "src": "https://images.unsplash.com/photo-1776074060963-b300c40d0d34?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/fresh-tomatoes-and-dill-at-a-market-stall-KGBBdP2Wgjw",
+   "credit": "Lauren Smith · Unsplash",
+   "alt": "Fresh tomatoes at a farm stand"
+  },
+  "Poses & Pours": {
+   "page": "https://unsplash.com/photos/two-rolled-yoga-mats-stand-against-a-wall-YmaOkRjoBVc",
+   "src": "https://images.unsplash.com/photo-1763004871583-4183d64096b1?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "Two rolled yoga mats stand against a wall",
+   "credit": "@tuaans_ · Unsplash"
+  },
+  "Romping Radishes": {
+   "page": "https://unsplash.com/photos/bunches-of-fresh-radishes-with-green-leaves-jvn6Dd8Ow_w",
+   "src": "https://images.unsplash.com/photo-1769489023835-32a34398f5a6?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "Bunches of fresh radishes with green leaves",
+   "credit": "@ninjason · Unsplash"
+  },
+  "Second Saturday Book Sale": {
+   "page": "https://unsplash.com/photos/pile-of-open-paperback-books-LUGuCtvlk1Q",
+   "src": "https://images.unsplash.com/photo-1610116306796-6fea9f4fae38?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "pile of open paperback books",
+   "credit": "@gulfergin_01 · Unsplash"
+  },
+  "Winter Cocktail Class": {
+   "page": "https://unsplash.com/photos/blood-orange-cocktails-on-green-linen-vexxZA_JNso",
+   "src": "https://images.unsplash.com/photo-1657313666513-70770d329ef4?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "Blood orange cocktails with rosemary sprigs on a dark green linen tablecloth",
+   "credit": "@kekse_und_ich · Unsplash"
+  },
+  "Mary Poppins": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Hawley%2C_Pennsylvania_%284094601907%29.jpg/960px-Hawley%2C_Pennsylvania_%284094601907%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Hawley,_Pennsylvania_(4094601907).jpg",
+   "credit": "Doug Kerr, CC BY-SA 2.0, Wikimedia Commons"
+  },
+  "Vertical Library Tasting: Syrah": {
+   "page": "https://unsplash.com/photos/red-wine-being-poured-into-a-glass-4_tFEKumJWA",
+   "src": "https://images.unsplash.com/photo-1769140243164-b677642e9279?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "Red wine being poured into a glass",
+   "credit": "@kingsley0709 · Unsplash"
+  },
+  "Vertical Library Tasting: Cuvee red blend": {
+   "page": "https://unsplash.com/photos/two-glasses-of-wine-one-red-one-rose-_VyvWmlvxH0",
+   "src": "https://images.unsplash.com/photo-1765850258962-61c55ba2be3b?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "Two glasses of wine, one red, one rosé",
+   "credit": "@jvmarcilio · Unsplash"
+  },
+  "Chili & Wing Cookoff": {
+   "src": "https://static.wixstatic.com/media/026b7f_aff4afa8844b469c836e570654668db8~mv2.jpg/v1/crop/x_0%2Cy_0%2Cw_1279%2Ch_565/fill/w_980%2Ch_433%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_auto/wings%20for%20webpage_1280_570.jpg",
+   "page": "https://www.runawaytrainbrewery.com/",
+   "credit": "runawaytrainbrewery.com",
+   "alt": "Wings at Runaway Train Brewery"
+  },
+  "New Year's Eve Around the Globe": {
+   "page": "https://unsplash.com/photos/liquor-pours-in-wine-glass-PPneSBqfCCU",
+   "src": "https://images.unsplash.com/photo-1547595628-c61a29f496f0?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "liquor pours in wine glass",
+   "credit": "@shootervision · Unsplash"
+  },
+  "New Year's Eve Dinner at The Settlers Inn": {
+   "page": "https://unsplash.com/photos/seared-steak-on-green-salad-62XLglIrTJc",
+   "src": "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "A seared steak with a pink center resting on fresh green salad leaves",
+   "credit": "@justusmenke · Unsplash"
+  },
+  "Teen Open Mic + Karaoke": {
+   "src": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/silver-corded-microphone-in-shallow-focus-photography-LETdkk7wHQk",
+   "credit": "Kane Reinholdtsen · Unsplash",
+   "alt": "Karaoke microphone"
+  },
+  "Senior Gathering": {
+   "page": "https://unsplash.com/photos/tea-is-poured-from-a-floral-teapot-into-a-cup-oSChFpvOKUY",
+   "src": "https://images.unsplash.com/photo-1759530539862-5f8ce627d930?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "Tea is poured from a floral teapot into a cup",
+   "credit": "@dogsy · Unsplash"
+  },
+  "Speakeasy Night": {
+   "page": "https://unsplash.com/photos/a-dark-cocktail-with-a-cherry-and-orange-peel-fNmta9VJEpU",
+   "src": "https://images.unsplash.com/photo-1780963135009-af9baa72e035?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "A dark cocktail with a cherry and orange peel",
+   "credit": "@guille_velard · Unsplash"
+  },
+  "Teen Art Lounge": {
+   "src": "https://images.unsplash.com/photo-1658301720419-d1c963f7993b?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "Jennie Razumnaya / Unsplash",
+   "page": "https://unsplash.com/photos/paintbrushes-on-colorful-wooden-palette-rixN0q0IamQ",
+   "alt": "Paintbrushes on a wooden palette covered with bright colors"
+  },
+  "Supper Club Unplugged": {
+   "name": "The Settlers Inn",
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/settlersinn-gallery-01-67ec4ab79610a.jpg",
+   "page": "https://www.thesettlersinn.com/",
+   "credit": "thesettlersinn.com"
+  },
+  "Restaurant Month in Hawley & Honesdale": {
+   "page": "https://unsplash.com/photos/pasta-on-plate-with-fork-t8hTmte4O_g",
+   "src": "https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "pasta on plate with fork",
+   "credit": "@brunabranco · Unsplash"
+  },
+  "The Rootes Duo": {
+   "name": "Wallenpaupack Brewing Company",
+   "src": "https://wallenpaupackbrewingco.com/wp-content/uploads/2026/05/IMG_4636-copy-1.webp",
+   "page": "https://wallenpaupackbrewingco.com/",
+   "credit": "wallenpaupackbrewingco.com"
+  },
+  "Leo B.": {
+   "page": "https://unsplash.com/photos/a-close-up-of-a-guitar-strings-and-strings-Snj-0z7gAnM",
+   "src": "https://images.unsplash.com/photo-1731316130639-a6263f45b84b?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@xeriss · Unsplash",
+   "alt": "Acoustic guitar strings"
+  },
+  "Travis Rocco": {
+   "name": "Wallenpaupack Brewing Company",
+   "src": "https://wallenpaupackbrewingco.com/wp-content/uploads/2026/05/IMG_4636-copy-1.webp",
+   "page": "https://wallenpaupackbrewingco.com/",
+   "credit": "wallenpaupackbrewingco.com"
+  },
+  "Dan Bradley": {
+   "page": "https://unsplash.com/photos/piano-keys-C4wa08E0AXc",
+   "src": "https://images.unsplash.com/photo-1545873494-055618a61ab1?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@joshua_hoehne · Unsplash",
+   "alt": "piano keys"
+  },
+  "Greg Kondrat": {
+   "page": "https://unsplash.com/photos/black-and-white-electric-guitar-TW-wknV1oZo",
+   "src": "https://images.unsplash.com/photo-1625159510807-03f1d1b52bff?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@tyler_clemmensen · Unsplash",
+   "alt": "black and white electric guitar"
+  },
+  "Callie Gelderman": {
+   "src": "https://images.unsplash.com/photo-1793105175574-0bde44eb1f70?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/person-playing-acoustic-guitar-on-stage-ytglo0A_fZ8",
+   "credit": "Sasha Lerkhbaum · Unsplash",
+   "alt": "Acoustic guitar on stage"
+  },
+  "Billy Spanton": {
+   "src": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/silver-corded-microphone-in-shallow-focus-photography-LETdkk7wHQk",
+   "credit": "Kane Reinholdtsen · Unsplash",
+   "alt": "Karaoke microphone"
+  },
+  "Alyssa Goldstein": {
+   "src": "https://images.unsplash.com/photo-1793105175574-0bde44eb1f70?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/person-playing-acoustic-guitar-on-stage-ytglo0A_fZ8",
+   "credit": "Sasha Lerkhbaum · Unsplash",
+   "alt": "Acoustic guitar on stage"
+  },
+  "Smokin’ Buddie Steve": {
+   "page": "https://unsplash.com/photos/black-and-white-electric-guitar-TW-wknV1oZo",
+   "src": "https://images.unsplash.com/photo-1625159510807-03f1d1b52bff?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@tyler_clemmensen · Unsplash",
+   "alt": "black and white electric guitar"
+  },
+  "Zac Lawless": {
+   "src": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/silver-corded-microphone-in-shallow-focus-photography-LETdkk7wHQk",
+   "credit": "Kane Reinholdtsen · Unsplash",
+   "alt": "Karaoke microphone"
+  },
+  "Jase Mathews": {
+   "page": "https://unsplash.com/photos/a-close-up-of-a-guitar-strings-and-strings-Snj-0z7gAnM",
+   "src": "https://images.unsplash.com/photo-1731316130639-a6263f45b84b?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@xeriss · Unsplash",
+   "alt": "Acoustic guitar strings"
+  },
+  "Johnny D": {
+   "page": "https://unsplash.com/photos/black-and-white-electric-guitar-TW-wknV1oZo",
+   "src": "https://images.unsplash.com/photo-1625159510807-03f1d1b52bff?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@tyler_clemmensen · Unsplash",
+   "alt": "black and white electric guitar"
+  },
+  "Ostrich Hat Duo": {
+   "page": "https://unsplash.com/photos/a-blue-drum-kit-is-ready-to-be-played-xHWdRt4DpZs",
+   "src": "https://images.unsplash.com/photo-1742505709449-fa7df02e0164?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@dougbagg_ · Unsplash",
+   "alt": "a blue drum kit is ready to be played"
+  },
+  "Robert Kopec Trio": {
+   "page": "https://unsplash.com/photos/piano-keys-C4wa08E0AXc",
+   "src": "https://images.unsplash.com/photo-1545873494-055618a61ab1?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@joshua_hoehne · Unsplash",
+   "alt": "piano keys"
+  },
+  "Jake & Friendz": {
+   "page": "https://unsplash.com/photos/a-blue-drum-kit-is-ready-to-be-played-xHWdRt4DpZs",
+   "src": "https://images.unsplash.com/photo-1742505709449-fa7df02e0164?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@dougbagg_ · Unsplash",
+   "alt": "a blue drum kit is ready to be played"
+  },
+  "Erin McClelland": {
+   "page": "https://unsplash.com/photos/a-close-up-of-a-guitar-strings-and-strings-Snj-0z7gAnM",
+   "src": "https://images.unsplash.com/photo-1731316130639-a6263f45b84b?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@xeriss · Unsplash",
+   "alt": "Acoustic guitar strings"
+  },
+  "Andre Turan": {
+   "page": "https://unsplash.com/photos/piano-keys-C4wa08E0AXc",
+   "src": "https://images.unsplash.com/photo-1545873494-055618a61ab1?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@joshua_hoehne · Unsplash",
+   "alt": "piano keys"
+  },
+  "Bobby Ventura": {
+   "page": "https://unsplash.com/photos/black-and-white-electric-guitar-TW-wknV1oZo",
+   "src": "https://images.unsplash.com/photo-1625159510807-03f1d1b52bff?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@tyler_clemmensen · Unsplash",
+   "alt": "black and white electric guitar"
+  },
+  "Sean O’Flynn": {
+   "page": "https://unsplash.com/photos/a-close-up-of-a-guitar-strings-and-strings-Snj-0z7gAnM",
+   "src": "https://images.unsplash.com/photo-1731316130639-a6263f45b84b?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@xeriss · Unsplash",
+   "alt": "Acoustic guitar strings"
+  },
+  "Mr. Jones & Me": {
+   "page": "https://unsplash.com/photos/a-blue-drum-kit-is-ready-to-be-played-xHWdRt4DpZs",
+   "src": "https://images.unsplash.com/photo-1742505709449-fa7df02e0164?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@dougbagg_ · Unsplash",
+   "alt": "a blue drum kit is ready to be played"
+  },
+  "2 Chicks, 1 Guitar": {
+   "page": "https://unsplash.com/photos/a-close-up-of-a-guitar-strings-and-strings-Snj-0z7gAnM",
+   "src": "https://images.unsplash.com/photo-1731316130639-a6263f45b84b?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@xeriss · Unsplash",
+   "alt": "Acoustic guitar strings"
+  },
+  "Eric Langburg": {
+   "src": "https://images.unsplash.com/photo-1793105175574-0bde44eb1f70?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/person-playing-acoustic-guitar-on-stage-ytglo0A_fZ8",
+   "credit": "Sasha Lerkhbaum · Unsplash",
+   "alt": "Acoustic guitar on stage"
+  },
+  "Marc Von Em": {
+   "src": "https://images.unsplash.com/photo-1793105175574-0bde44eb1f70?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/person-playing-acoustic-guitar-on-stage-ytglo0A_fZ8",
+   "credit": "Sasha Lerkhbaum · Unsplash",
+   "alt": "Acoustic guitar on stage"
+  },
+  "Brian St John": {
+   "page": "https://unsplash.com/photos/black-and-white-electric-guitar-TW-wknV1oZo",
+   "src": "https://images.unsplash.com/photo-1625159510807-03f1d1b52bff?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@tyler_clemmensen · Unsplash",
+   "alt": "black and white electric guitar"
+  },
+  "Jazz Night": {
+   "page": "https://unsplash.com/photos/piano-keys-C4wa08E0AXc",
+   "src": "https://images.unsplash.com/photo-1545873494-055618a61ab1?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@joshua_hoehne · Unsplash",
+   "alt": "piano keys"
+  },
+  "Saturday live music": {
+   "page": "https://unsplash.com/photos/a-blue-drum-kit-is-ready-to-be-played-xHWdRt4DpZs",
+   "src": "https://images.unsplash.com/photo-1742505709449-fa7df02e0164?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@dougbagg_ · Unsplash",
+   "alt": "a blue drum kit is ready to be played"
+  },
+  "Author Signing at Bluebird Bookstore": {
+   "page": "https://unsplash.com/photos/bookshelves-filled-with-books-in-front-of-a-window-qClXY2o7Tl8",
+   "src": "https://images.unsplash.com/photo-1778088442532-2a3ed3767931?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "Bookshelves filled with books in front of a window",
+   "credit": "@taylor_friehl · Unsplash"
+  },
+  "Crystal Bowl Sound Bath": {
+   "page": "https://unsplash.com/photos/two-rolled-yoga-mats-stand-against-a-wall-YmaOkRjoBVc",
+   "src": "https://images.unsplash.com/photo-1763004871583-4183d64096b1?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "Two rolled yoga mats stand against a wall",
+   "credit": "@tuaans_ · Unsplash"
+  },
+  "Holiday Ornament Making Class": {
+   "src": "https://images.unsplash.com/photo-1773499129486-8b5895e048c1?fm=jpg&fit=crop&w=1000&q=80",
+   "credit": "Tasha Kostyuk / Unsplash",
+   "page": "https://unsplash.com/photos/a-collection-of-assorted-paintbrushes-in-a-container-sjsT8VDkN28",
+   "alt": "A collection of paintbrushes in different sizes"
+  },
+  "Hawley Public Library Winterfest Day": {
+   "page": "https://unsplash.com/photos/brown-wooden-book-shelf-with-books-BEEyeib-am8",
+   "src": "https://images.unsplash.com/photo-1588580000645-4562a6d2c839?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "brown wooden book shelf with books",
+   "credit": "@trnavskauni · Unsplash"
+  },
+  "Free Holiday Concert at St. Paul's": {
+   "page": "https://unsplash.com/photos/piano-keys-C4wa08E0AXc",
+   "src": "https://images.unsplash.com/photo-1545873494-055618a61ab1?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@joshua_hoehne · Unsplash",
+   "alt": "piano keys"
+  },
+  "Road to Bethlehem live nativity": {
+   "src": "https://images.unsplash.com/photo-1776717240605-c1ea706f2e39?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/rows-of-lit-candles-in-a-church-sanctuary-VnqRCsA4fl0",
+   "credit": "Tomás Robertson · Unsplash",
+   "alt": "Rows of candles in a church"
+  },
+  "Pet Photos with the Pike County Humane Society": {
+   "src": "https://images.unsplash.com/photo-1759661419832-5bb7d9324f4c?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/christmas-decorations-with-pine-cone-and-santa-hat-MRoicf-iaNA",
+   "credit": "Fer Troulik · Unsplash",
+   "alt": "Santa hat and Christmas decorations"
+  },
+  "Santa & His \"Reindeer\" Visit the Library": {
+   "src": "https://images.unsplash.com/photo-1670679189924-c730f000a3a6?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/a-christmas-decoration-of-a-santa-clause-holding-a-pine-branch-zy9sfHSzjyk",
+   "credit": "Edo · Unsplash",
+   "alt": "Santa decoration with a pine branch"
+  },
+  "Christmas Eve Specials at The Dock": {
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-heros-dining-winter-67f6da4103817.jpg",
+   "page": "https://www.silverbirchesresortpa.com/restaurants-in-hawley-pa",
+   "credit": "Silver Birches Resort",
+   "alt": "Salmon at The Dock on Wallenpaupack"
+  },
+  "Build a Blind Date with a Book Workshop": {
+   "page": "https://unsplash.com/photos/open-book-lot-Oaqk7qqNh_c",
+   "src": "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=1000&h=665&q=78",
+   "alt": "open book lot",
+   "credit": "@impatrickt · Unsplash"
+  },
+  "A Winterfest Ring & Sing Christmas": {
+   "src": "https://images.unsplash.com/photo-1576325879310-f8d3ad9fa9dc?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/selective-focus-photo-of-music-note-UPZ3PpDzk2Y",
+   "credit": "Annie Spratt · Unsplash",
+   "alt": "Sheet music on a piano stand"
+  },
+  "Fireside Live with Callie Gelderman": {
+   "src": "https://images.unsplash.com/photo-1793105175574-0bde44eb1f70?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/person-playing-acoustic-guitar-on-stage-ytglo0A_fZ8",
+   "credit": "Sasha Lerkhbaum · Unsplash",
+   "alt": "Acoustic guitar on stage"
+  },
+  "Winter Melodies with Billy Spanton": {
+   "src": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/silver-corded-microphone-in-shallow-focus-photography-LETdkk7wHQk",
+   "credit": "Kane Reinholdtsen · Unsplash",
+   "alt": "Karaoke microphone"
+  },
+  "Fireside Live with Greg Kondrat": {
+   "page": "https://unsplash.com/photos/black-and-white-electric-guitar-TW-wknV1oZo",
+   "src": "https://images.unsplash.com/photo-1625159510807-03f1d1b52bff?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@tyler_clemmensen · Unsplash",
+   "alt": "black and white electric guitar"
+  },
+  "Fireside Live with Johnny D": {
+   "page": "https://unsplash.com/photos/black-and-white-electric-guitar-TW-wknV1oZo",
+   "src": "https://images.unsplash.com/photo-1625159510807-03f1d1b52bff?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@tyler_clemmensen · Unsplash",
+   "alt": "black and white electric guitar"
+  },
+  "Fireside Live with Leo B": {
+   "page": "https://unsplash.com/photos/a-close-up-of-a-guitar-strings-and-strings-Snj-0z7gAnM",
+   "src": "https://images.unsplash.com/photo-1731316130639-a6263f45b84b?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@xeriss · Unsplash",
+   "alt": "Acoustic guitar strings"
+  },
+  "Fireside Live with Sean O'Flynn": {
+   "page": "https://unsplash.com/photos/a-close-up-of-a-guitar-strings-and-strings-Snj-0z7gAnM",
+   "src": "https://images.unsplash.com/photo-1731316130639-a6263f45b84b?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@xeriss · Unsplash",
+   "alt": "Acoustic guitar strings"
+  },
+  "Fireside Live with Eric Langburg": {
+   "src": "https://images.unsplash.com/photo-1793105175574-0bde44eb1f70?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/person-playing-acoustic-guitar-on-stage-ytglo0A_fZ8",
+   "credit": "Sasha Lerkhbaum · Unsplash",
+   "alt": "Acoustic guitar on stage"
+  },
+  "Fireside Live with Marc Von Em": {
+   "src": "https://images.unsplash.com/photo-1793105175574-0bde44eb1f70?auto=format&fit=crop&w=1100&h=720&q=78",
+   "page": "https://unsplash.com/photos/person-playing-acoustic-guitar-on-stage-ytglo0A_fZ8",
+   "credit": "Sasha Lerkhbaum · Unsplash",
+   "alt": "Acoustic guitar on stage"
+  },
+  "Fireside Live with Brian St John": {
+   "page": "https://unsplash.com/photos/black-and-white-electric-guitar-TW-wknV1oZo",
+   "src": "https://images.unsplash.com/photo-1625159510807-03f1d1b52bff?auto=format&fit=crop&w=1000&h=665&q=78",
+   "credit": "@tyler_clemmensen · Unsplash",
+   "alt": "black and white electric guitar"
   }
  },
  "venues": {
@@ -585,6 +973,35 @@
    "page": "https://unsplash.com/photos/a-microphone-on-a-stand-in-front-of-a-red-background-rAoQn6kwv64",
    "credit": "Allie Reefer · Unsplash",
    "alt": "Microphone in front of red seats"
+  },
+  "The Dock on Wallenpaupack": {
+   "name": "The Dock",
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/silverbirches-homepage-topreasonstostay-seethesunset-68068a4e19a5c.jpg",
+   "page": "https://www.silverbirchesresortpa.com/",
+   "credit": "silverbirchesresortpa.com"
+  },
+  "The Cooperage": {
+   "src": "https://thecooperageproject.org/wp-content/uploads/2023/10/DSCF5140-min-1024x683.png",
+   "page": "https://thecooperageproject.org/programs/markets/main-street-farmers-market/",
+   "credit": "thecooperageproject.org"
+  },
+  "Wallenpaupack Brewing Company": {
+   "name": "Wallenpaupack Brewing Company",
+   "src": "https://wallenpaupackbrewingco.com/wp-content/uploads/2026/05/IMG_4636-copy-1.webp",
+   "page": "https://wallenpaupackbrewingco.com/",
+   "credit": "wallenpaupackbrewingco.com"
+  },
+  "Glass – wine.bar.kitchen": {
+   "name": "Ledges Hotel",
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/ledgeshotel-homepage-herouvp-hero-image-summer-67f53544bca7d.jpg",
+   "page": "https://www.ledgeshotel.com/",
+   "credit": "ledgeshotel.com"
+  },
+  "The Settlers Inn": {
+   "name": "The Settlers Inn",
+   "src": "https://symphony.cdn.tambourine.com/plus_settlers/media/settlersinn-gallery-01-67ec4ab79610a.jpg",
+   "page": "https://www.thesettlersinn.com/",
+   "credit": "thesettlersinn.com"
   }
  }
 }

@@ -1,7 +1,10 @@
 const V=JSON.parse(document.getElementById('vd').textContent),P=V.pool,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,Q=new URLSearchParams(location.search);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const TD=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const lakeDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
+const TD=lakeDay();
+if(TD>'2027-01-31')$('#restaurantMonth')?.remove();else $('#restaurantMonth')?.removeAttribute('hidden');
+setInterval(()=>{if(TD!==lakeDay())location.reload()},15000);
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const pic=i=>i?`<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(i)}" onerror="const c=this.closest('.cd').querySelector('.ft span');if(c)c.textContent='';this.remove()">`:'';
 function card(o,tag){return `<article class="cd"><div class="im">${pic(o.i)}</div><div class="bd">${tag?`<span class="tag">${tag}</span>`:''}<h3><a href="${esc(o.h)}">${esc(o.n)}</a></h3><div class="mt">${esc([o.k,o.t].filter(Boolean).join(' · '))}</div>${o.s?`<div class="mt">Serves ${esc(o.s)}</div>`:''}<div class="ft"><span>Photo: ${esc(o.c)}</span><a href="${esc(o.m)}" aria-label="${esc(o.n)} on the 3D map">On the map</a></div></div></article>`}
@@ -60,8 +63,15 @@ const next=q=>{const o=q.shift();q.push(o);return o};
 function deal(){pk.innerHTML=[card(next(qe),'Eat here'),card(next(qd),'Do this'),qv.length?evCard(next(qv),'Go to this'):card(next(qd),'Or this')].join('')}
 deal();$('#more').onclick=deal;
 // events come straight from the map's own list, so this stays current between page builds
-fetch('/events.json').then(r=>r.json()).then(j=>{const t=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-  const st=v=>v.d0<t?t:v.d0,len=v=>v.d1?(new Date(v.d1)-new Date(v.d0))/864e5:0,EV=j.events.filter(v=>v.d0&&(v.d1||v.d0)>=t).sort((a,b)=>(len(a)>9)-(len(b)>9)||(st(a)<st(b)?-1:st(a)>st(b)?1:0));
+Promise.all([fetch('/events.json').then(r=>r.json()),fetch('/music.json').then(r=>r.json()).catch(()=>({gigs:[]}))]).then(([j,mu])=>{
+  const t=TD;
+  for(const g of mu.gigs){
+    if(j.events.some(e=>e.d0===g.d&&(e.n===g.act||e.note?.includes(g.act))))continue;
+    const n=(g.what?.startsWith('Fireside Live')?'Fireside Live · ':'')+g.act+' at '+g.venue;
+    V.ev[n]=['',...(V.ev[g.act]||['','/img/lake-mist.jpg','Lake Wallenpaupack']).slice(1)];
+    j.events.push({...g,n,d0:g.d});
+  }
+  const st=v=>v.d0<t?t:v.d0,len=v=>v.d1?(new Date(v.d1)-new Date(v.d0))/864e5:0,EV=j.events.map(v=>v.dates?{...v,d0:v.dates.find(d=>d>=t),d1:null}:v).filter(v=>v.d0&&(v.d1||v.d0)>=t).sort((a,b)=>(len(a)>9)-(len(b)>9)||(st(a)<st(b)?-1:st(a)>st(b)?1:0));
   const sun=plus(t,(7-new Date(t+'T12:00').getDay())%7),wk=EV.filter(v=>st(v)<=sun).length;qv=shuf(EV.slice(0,10));
   const el=$('#sEv');if(EV.length){el.innerHTML=EV.slice(0,8).map(v=>evCard(v)).join('');if (EV.length > 4) {
     const expand = $('#expand');

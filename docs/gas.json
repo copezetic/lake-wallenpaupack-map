@@ -1,18 +1,18 @@
 {
  "api": "https://api.wallymap.com/",
- "updated": "2026-12-17",
+ "updated": "2026-12-28",
  "avg": {
   "regular": {
-   "price": 3.704,
-   "week": "2026-12-07",
-   "lastWeek": 3.814,
-   "yearAgo": 3.035
+   "price": 3.518,
+   "week": "2026-12-21",
+   "lastWeek": 3.603,
+   "yearAgo": 2.964
   },
   "diesel": {
-   "price": 5.831,
-   "week": "2026-12-07",
-   "lastWeek": 5.945,
-   "yearAgo": 3.948
+   "price": 5.469,
+   "week": "2026-12-21",
+   "lastWeek": 5.675,
+   "yearAgo": 3.892
   }
  },
  "area": "Central Atlantic states",

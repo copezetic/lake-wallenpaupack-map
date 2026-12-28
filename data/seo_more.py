@@ -271,10 +271,10 @@ if os.path.exists('../docs/gas.json'):
         p = BY.get(row['poi'])
         if not p: continue
         _stations.append(dict(p, sub=dict(p.get('facts', [])).get('Fuel', '')))
-    cardguide('gas-prices', 'Gas prices and gas stations around Lake Wallenpaupack', f'This week\'s average gas price for the region and the {len(_G["stations"])} gas stations around Lake Wallenpaupack, plus the locations with a gas dock.',
+    cardguide('gas-prices', 'Gas prices and gas stations around Lake Wallenpaupack', f'Regional fuel prices by reporting week and the {len(_G["stations"])} gas stations around Lake Wallenpaupack, plus the locations with a gas dock.',
           [('stations', 'Gas stations', _stations), ('docks', 'Fuel on the water', [BY[x['poi']] for x in _G['docks'] if x['poi'] in BY])], 'Search stations',
           '<p class="fine">Station list from OpenStreetMap and Overture Maps. No station\'s own price is shown here.</p>', mapq='?gas', notes={x['poi']: 'Says it has a gas dock. Docks close for the winter.' for x in _G['docks']},
-          pre=f'<div class="st"><div><b>${_ga["regular"]["price"]:.2f}</b><span>Regular, regional average</span><em>{_yy("regular")}</em></div><div><b>${_ga["diesel"]["price"]:.2f}</b><span>Diesel, regional average</span><em>{_yy("diesel")}</em></div></div>'
+          pre=f'<p data-fuel-week="{_ga["regular"]["week"]}" role="status"></p><script defer src="/fuel-age.js"></script><div class="st"><div><b>${_ga["regular"]["price"]:.2f}</b><span>Regular, regional average</span><em>{_yy("regular")}</em></div><div><b>${_ga["diesel"]["price"]:.2f}</b><span>Diesel, regional average</span><em>{_yy("diesel")}</em></div></div>'
               f'<p class="fine" style="margin-top:8px">Week of {e(_ga["regular"]["week"])}, averaged across the {e(_G["area"])}, which include Pennsylvania. Source: <a href="{e(_G["source"]["u"])}" rel="nofollow noopener">{e(_G["source"]["n"])}</a>. A regional average, not any one station\'s price.</p>')
 
 # ---- utilities and services directory
@@ -385,7 +385,7 @@ for k, xs in _evg.items():
              else f'<h1>{e(x0["n"] + yr)}</h1><p>{e(lead)}</p>')
             + ('<h2>When</h2>' if up else '<h2>Usual timing</h2>') + dates + ''.join(dict.fromkeys(host_link(x) for x in (up or xs)))
             + (f'<p><a href="{e(org)}" rel="nofollow noopener">Tickets, times and details from the organiser →</a></p>' if org else '')
-            + holiday.guide_links(_EVP[k], TODAY)
+            + (_RLINK if x0['n']==cal.RESTAURANT else '') + holiday.guide_links(_EVP[k], TODAY)
             + (f'<h2>Places to eat nearby</h2>{nl(pt, FOOD, 6)}<h2>Places to stay nearby</h2>{nl(pt, STAY, 3)}' if pt['x'] is not None else '')
             + ('<h2>Also coming up</h2><ul class="l">' + ''.join(f'<li><a href="/{_EVP[k2]}">{e(n2)}</a><small>{_Dt(d0).strftime("%a, %b %-d")}</small></li>' for d0, k2, n2 in more) + '</ul>' if more else '')
             + '<p><a href="/guide/this-weekend.html">This weekend at the lake →</a>' + (' · ' + _cal_mlink(up[0]['d0']) if up and _cal_mlink(up[0]['d0']) else '') + '</p>'
@@ -393,42 +393,53 @@ for k, xs in _evg.items():
     page(_EVP[k], f'{x0["n"]}{yr} · {_ewhen(up[0]).split(" · ")[0] if up else "Lake Wallenpaupack"} | WallyMap', lead, body, ld, kick='')
 # this weekend: Friday to Sunday, the current one from Friday on, otherwise the next
 _fri = _td + datetime.timedelta(days=(4 - _td.weekday()) % 7 if _td.weekday() < 4 else -(_td.weekday() - 4))
-_days = [_fri + datetime.timedelta(days=i) for i in range(3)]; _sun = _days[-1]
-_jd = lambda d: (d.weekday() + 1) % 7                # events.json and music.json count Sunday as 0
-_wk = {d: [] for d in _days}; _all = []
-for x in _EV['events']:
-    if not x.get('d0'): continue
-    a = _Dt(x['d0']); b = _Dt(x['d1']) if x.get('d1') else a
-    if b < _fri or a > _sun: continue
-    k = sl(x['n']); c = _pp('tw-' + k + x['d0'], x['n'], _ewhen(x), x.get('lat'), x.get('lon'), cat='nature', sub=x.get('where', ''), note=x.get('note', ''),
-                            href='/' + _EVP[k] if k in _EVP else x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page', badge='<span class="ico">🎟️</span>', ph=_EPH.get(x['n']))
-    if (b - a).days >= 1 and a <= _fri and b >= _sun: _all.append(c)
-    else:
+_jd = lambda d: (d.weekday() + 1) % 7
+def _week_data(_fri):
+    _days = [_fri + datetime.timedelta(days=i) for i in range(3)]; _sun = _days[-1]
+    _jd = lambda d: (d.weekday() + 1) % 7                # events.json and music.json count Sunday as 0
+    _wk = {d: [] for d in _days}; _all = []
+    for x in _EV['events']:
+        if not x.get('d0'): continue
+        a = _Dt(x['d0']); b = _Dt(x['d1']) if x.get('d1') else a
+        if b < _fri or a > _sun: continue
+        k = sl(x['n']); c = _pp('tw-' + k + x['d0'], x['n'], _ewhen(x), x.get('lat'), x.get('lon'), cat='nature', sub=x.get('where', ''), note=x.get('note', ''),
+                                href='/' + _EVP[k] if k in _EVP else x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page', badge='<span class="ico">🎟️</span>', ph=_EPH.get(x['n']))
+        if (b - a).days >= 1 and a <= _fri and b >= _sun and not x.get('dates'): _all.append(c)
+        else:
+            for d in _days:
+                if a <= d <= b and (not x.get('dates') or d.isoformat() in x['dates']): _wk[d].append(c)
+    for i, m in enumerate(_EV.get('markets', [])):
         for d in _days:
-            if a <= d <= b: _wk[d].append(c)
-for i, m in enumerate(_EV.get('markets', [])):
-    for d in _days:
-        if _jd(d) != m['dow'] or (m.get('d1') and not (m.get('d0', '') <= d.isoformat() <= m['d1'])): continue
-        se = next((q for q in m['seasons'] if 'm0' not in q or (q['m0'] <= d.month <= q['m1'] if q['m0'] <= q['m1'] else d.month >= q['m0'] or d.month <= q['m1'])), None)
-        if se: _wk[d].append(_pp(f'twm-{i}', m['n'], 'Market · ' + m['time'], se.get('lat'), se.get('lon'), cat='food', sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page', badge='<span class="ico">🧺</span>', ph=_EPH.get(m['n'])))
-for i, g in enumerate(_MU.get('gigs', [])):
-    d = _Dt(g['d'])
-    if d in _wk: _wk[d].append(_pp(f'twg-{i}', f'{g["act"]} at {g["venue"]}', 'Live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>', ph=_EPH.get(g['act']) or _vph(g['venue'])))
-for i, g in enumerate(_MU.get('weekly', [])):
-    for d in _days:
-        if _jd(d) == g['dow'] and g.get('d0', '') <= d.isoformat() <= g.get('d1', '9') and d.isoformat() not in g.get('skip', []): _wk[d].append(_pp(f'tww-{i}', f'{g["act"]} · {g["venue"]}', 'Weekly live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>', ph=_EPH.get(g['act']) or _vph(g['venue'])))
-_rng = _fri.strftime('%B %-d') + '–' + (_sun.strftime('%-d') if _sun.month == _fri.month else _sun.strftime('%B %-d'))
-_n = len({c['id'] for c in _all + [c for rows in _wk.values() for c in rows]})
+            if d.isoformat() in m.get('skip',[]) or _jd(d) != m['dow'] or (m.get('d1') and not (m.get('d0', '') <= d.isoformat() <= m['d1'])): continue
+            se = next((q for q in m['seasons'] if 'm0' not in q or (q['m0'] <= d.month <= q['m1'] if q['m0'] <= q['m1'] else d.month >= q['m0'] or d.month <= q['m1'])), None)
+            if se: _wk[d].append(_pp(f'twm-{i}', m['n'], 'Market · ' + m['time'], se.get('lat'), se.get('lon'), cat='food', sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page', badge='<span class="ico">🧺</span>', ph=_EPH.get(m['n'])))
+    for i, g in enumerate(_MU.get('gigs', [])):
+        d = _Dt(g['d'])
+        if d in _wk and not cal.booking(g,_EV['events']): _wk[d].append(_pp(f'twg-{i}', f'{g["act"]} at {g["venue"]}', 'Live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>', ph=_EPH.get(g['act']) or _vph(g['venue'])))
+    for i, g in enumerate(_MU.get('weekly', [])):
+        for d in _days:
+            if _jd(d) == g['dow'] and g.get('d0', '') <= d.isoformat() <= g.get('d1', '9') and d.isoformat() not in g.get('skip', []): _wk[d].append(_pp(f'tww-{i}', f'{g["act"]} · {g["venue"]}', 'Weekly live music · ' + g.get('time', ''), g.get('lat'), g.get('lon'), cat='food', sub=g.get('where', ''), note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page', badge='<span class="ico">🎸</span>', ph=_EPH.get(g['act']) or _vph(g['venue'])))
+    _rng = _fri.strftime('%B %-d') + '–' + (_sun.strftime('%-d') if _sun.month == _fri.month else _sun.strftime('%B %-d'))
+    _n = len({c['id'] for c in _all + [c for rows in _wk.values() for c in rows]})
+    return _days,_sun,_wk,_all,_rng,_n
+_days,_sun,_wk,_all,_rng,_n=_week_data(_fri)
 _twd = f'What is on around Lake Wallenpaupack this weekend, {_rng}: events, markets and live music in Hawley, Honesdale and around the lake, each linked to the organiser.'
-_twb = (f'<div class="cx" id="twold" style="display:none"><b>This page is for the weekend of {_rng}.</b> It is refreshed every Thursday; see <a href="/guide/events.html">all upcoming events</a>.</div>'
+_twb = (f'<div class="cx" id="twold" data-end="{_sun.isoformat()}" style="display:none"><b>This page is for the weekend of {_rng}.</b> New dates appear each Monday; see <a href="/guide/events.html">all upcoming events</a>.</div>'
         + f'<script>(()=>{{const n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");if(t>"{_sun.isoformat()}")document.getElementById("twold").style.display="block"}})()</script>'
         + ('' if _n else '<p>Nothing dated is listed yet for this weekend. See <a href="/guide/events.html">all upcoming events</a>.</p>')
         + '<p><a href="/guide/next-weekend.html">Next weekend →</a> · <a href="/guide/weekends-at-lake-wallenpaupack.html">Weekends ahead →</a> · <a href="/guide/events.html">All upcoming events →</a> · <a href="/guide/restaurants.html">Where to eat →</a> · <a href="/guide/winter.html">Winter at the lake →</a></p>'
         + f'<p class="fine">Events and music come from the organisers’ and venues’ own pages, checked {e(_EV["updated"])}. Weekly music is listed when the venue says it plays every week; confirm before you go. Page refreshed {TODAY}.</p>')
 import weekend
 _wkhtml = weekend.build(_days, _wk, _all, _rng, _card, hero)
+# Only fetch this small rolling schedule if a visitor is ahead of the static build.
+_future={}
+for _offset in range(1,14):
+    _dates,_,_group,_continuous,_label,_ = _week_data(_fri+datetime.timedelta(weeks=_offset))
+    weekend.build(_dates,_group,_continuous,_label,_card,hero,_future)
+with open('../docs/rolling-weekends.json','w') as _out:
+    json.dump(_future,_out,ensure_ascii=False,separators=(',',':'))
 _warn, _tail = _twb.split('</script>', 1)
-_twb = _warn + '</script>' + _wkhtml + holiday.guide_links('guide/this-weekend.html', TODAY) + _tail
+_twb = _warn + '</script>' + _wkhtml + _RLINK + holiday.guide_links('guide/this-weekend.html', TODAY) + _tail
 guide('this-weekend', f'This weekend at Lake Wallenpaupack ({_rng})', _twd, _twb, top=lambda _: '', mapq='?outing=all', mapw='Map this weekend', ptitle=f'This weekend at Lake Wallenpaupack, {_rng} | WallyMap')
 if ('this-weekend', 'This weekend') not in NAV: NAV.insert(next((i for i, (s, t) in enumerate(NAV) if s == 'events'), len(NAV)), ('this-weekend', 'This weekend'))
 _cal_build()
@@ -445,7 +456,7 @@ for x in sorted(_past.values(), key=lambda x: x['d0'], reverse=True):
     _arch_title = ('Woodloch Festival of Lights Public Night' if x['n'] == 'Festival of Lights Public Night'
                    and 'Woodloch' in x.get('where', '') else x['n'])
     _arch_header = (_phero(_EPH[x['n']], x['n'], 'Past event', _arch_title, _held, '')
-                    if _pu in holiday.ENTRY_POINTS and x['n'] in _EPH else f'<h1>{e(_arch_title)}</h1>')
+                    if x['n'] in _EPH else f'<h1>{e(_arch_title)}</h1>')
     page(_pu, f'{_arch_title}: held {_held.split(" · ")[0]} | WallyMap', _pl,
          _arch_header + f'<p class="cx"><b>This event has passed.</b> {e(_pl)}</p>' + (f'<p>{e(x["note"])}</p>' if x.get('note') else '')
          + (f'<p><a href="{e(x["url"])}" rel="nofollow noopener">Organiser’s page →</a></p>' if x.get('url') else '')

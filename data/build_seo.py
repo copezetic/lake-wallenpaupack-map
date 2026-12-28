@@ -12,6 +12,8 @@ J = lambda f: json.load(open(f'../docs/{f}.json'))
 e = lambda s: html.escape(str(s), quote=True)
 GUIDES = []   # (slug, title) filled as pages are written
 import weekly
+import shared_calendar as cal
+import restaurant_month as rm
 import holiday_guides as holiday
 from event_images import EVENT_PHOTO_SCRIPT, LAKE_PHOTO, event_photos
 import sitenav
@@ -63,7 +65,13 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
     if path in story_covers:
         share, sw, sh = story_covers[path]
         styles += '<link rel="stylesheet" href="/discover.css"><script defer src="/discover.js"></script>'
-    if path == 'guide/this-weekend.html': styles += '<link rel="stylesheet" href="/weekend.css">'
+    if path in ('guide/live-music-near-lake-wallenpaupack.html','guide/events.html','guide/this-weekend.html','guide/next-weekend.html') or path.startswith('guide/lake-wallenpaupack-events-in-'):
+        styles += '<link rel="stylesheet" href="/calendar-days.css"><script src="/calendar-days.js"></script>'
+    if path=='guide/index.html':
+        body=body.replace('<div class="ff">',_RLINK+'<div class="ff">',1) if '<div class="ff">' in body else body.replace('<h2>',_RLINK+'<h2>',1)
+    if path=='guide/restaurant-month.html':
+        styles += '<link rel="stylesheet" href="/restaurant-month.css">'
+    if path in ('guide/this-weekend.html','guide/next-weekend.html'): styles += '<link rel="stylesheet" href="/weekend.css">'
     if 'eventPhotoFallback(this)' in body:
         styles += EVENT_PHOTO_SCRIPT
     related = {
@@ -216,6 +224,9 @@ def _card(p, g=None, note='', extra=''):
     pic += business_logo(p['id'], p['name'])
     acts = (f'<a href="{e(maph)}">3D map</a>' if maph else '') + (f'<a href="tel:{e(re.sub(r"[^+0-9]", "", f["Phone"]))}">Call</a>' if f.get('Phone') else '') + (f'<a href="{e(p["url"])}" rel="nofollow noopener">{e(p.get("urlLabel") or p.get("urlw", "Website"))}</a>' if p.get('url') else '')
     geo = f' data-la="{p["dlat"]}" data-lo="{p["dlon"]}" data-x="{p["x"]:.0f}" data-z="{p["z"]:.0f}"' if has else ''
+    if p.get('start'):
+        geo += f' data-start="{e(p["start"])}" data-end="{e(p["end"])}" data-music="{int(bool(p.get("music")))}"'
+    if p.get('dates'): geo+=' data-dates="'+','.join(p['dates'])+'"'
     pcl = 'pic' + (' ph' if ph or p['id'] in _AREA_VIEWS else '') + ('' if has else ' np')
     return (f'<li class="fc" id="f-{e(p["id"])}" data-g="{g or ''}" data-t="{e(tw)}" data-n="{e((p["name"] + " " + p["kind"] + " " + f.get("Serves", "") + " " + f.get("Address", "") + " " + p.get("sub", "") + " " + tw).lower())}"{geo}{" data-b=1" if p["id"] in _BOAT else ""}>'
             + (f'<a class="{pcl}" href="{e(href)}"{rel} tabindex="-1" aria-hidden="true">{pic}</a>' if href else f'<span class="{pcl}">{pic}</span>')
@@ -337,24 +348,27 @@ const nb=$('#fnear');if(!navigator.geolocation)nb.hidden=true;nb.addEventListene
  S.forEach(s=>{const u=s.querySelector('ul');[...u.children].sort((a,b)=>a._d-b._d).forEach(c=>u.appendChild(c))});nb.textContent='Nearest first';nb.setAttribute('aria-pressed','true')},()=>{nb.textContent='Location not available'},{maximumAge:6e5,timeout:1e4})});
 const h=location.hash.slice(1),hb=h&&document.querySelector('#fch button[data-g="'+h+'"]');if(hb)hb.click();else run()})();"""
 def cardguide(sl, title, desc, groups, ask, fine, boat=False, mapq='', pre='', notes=None, noun='place|places', keep=False, **gk):
-    groups = [g for g in groups if g[2]]; allp = [p for g in groups for p in g[2]]; n = len(allp); tw = {}; notes = notes or {}
+    groups = [g for g in groups if g[2] or (sl=='events' and g[0]=='on-now')]; allp = [p for g in groups for p in g[2]]; n = len(allp); tw = {}; notes = notes or {}
     mapq = mapq or pinq(allp)
     if not mapq and sl == 'things-to-do': mapq = '?show=nature'      # too many, of mixed kinds, to list in a link: the parks and sights category covers most of them
     for i, g in enumerate(groups): _GC.setdefault(g[0], _PAL[i % len(_PAL)])
     for p in allp:
         if _tw(p): tw[_tw(p)] = tw.get(_tw(p), 0) + 1
     shopping_tip = '<p class="snl"><a href="/guide/antique-shops-near-lake-wallenpaupack.html">Follow the antique trail →</a><a href="/guide/route-6-artisan-trail.html">Route 6 Artisan Trail →</a><a href="/?shopping">See shops in 3D</a></p>'
+    filters = _FJS
+    if sl == 'events':
+        filters = filters.replace('(!g||c.dataset.g===g)', '!c.dataset.past&&(window.calendarMatches?window.calendarMatches(c,g):(!g||c.dataset.g===g))')
     guide(sl, title, desc, pre +
       f'<div class="ff"><input type="search" id="fq" placeholder="{e(ask)}" aria-label="Search"><select id="ft" aria-label="Town"{"" if len(tw) > 1 else " hidden"}><option value="">All towns</option>'
       + ''.join(f'<option value="{e(t)}">{e(t)} · {c}</option>' for t, c in sorted(tw.items(), key=lambda kv: (-kv[1], kv[0]))) + '</select><button type="button" id="fnear">Nearest to me</button></div>'
       f'<div class="fch" id="fch"><button type="button" data-g="" aria-pressed="true">All · {n}</button>' + (''.join(f'<button type="button" data-g="{s}" aria-pressed="false"><i style="background:{_GC[s]}"></i>{e(t)} · {len(l)}</button>' for s, t, l in groups) if len(groups) > 1 else '')
-      + (f'<button type="button" data-b aria-pressed="false">Arrive by boat · {sum(1 for p in allp if p["id"] in _BOAT)}</button>' if boat else '') + '</div>'
+      + (f'<button type="button" data-b aria-pressed="false">Arrive by boat · {sum(1 for p in allp if p["id"] in _BOAT)}</button>' if boat else '') + ('<button type="button" data-g="music" aria-pressed="false">Live music · 0</button>' if sl=='events' else '') + '</div>'
       f'<div class="fl"><div class="fmw"><svg id="fmap" viewBox="{_VB}" style="--fs:{_VW / 30:.0f}px" role="img" aria-label="Map of what is listed"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/>'
       + ''.join(f'<text x="{t["x"]:.0f}" y="{t["z"] - _VW / 60:.0f}">{e(t["n"])}</text>' for t in _TL)
       + '<g id="fd">' + ''.join(f'<circle data-id="{e(p["id"])}" data-n="{e(p["name"])}" cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="{_VW / 130:.0f}" fill="{_GC[s]}"><title>{e(p["name"])}</title></circle>' for s, t, l in groups for p in l if p.get('x') is not None) + '</g></svg>'
       f'<p id="fcount" data-w="{e(noun)}" aria-live="polite"></p><small><span id="ftip"></span></small> <button type="button" id="fx" hidden style="font:inherit;font-size:15px;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:0">Clear filters</button></div><div>'
       + ''.join(f'<section class="fs" data-g="{s}"><h2 id="{s}">{e(t)} · <span>{len(l)}</span></h2>{shopping_tip if sl == 'things-to-do' and s == 'shopping' else ''}<ul class="fg">{"".join(_card(p, s, notes.get(p["id"], "")) for p in (l if keep else sorted(l, key=lambda p: p["id"] not in _PH)))}</ul></section>' for s, t, l in groups) + '</div></div>'
-      + fine + f'<script>{_FJS}</script>', mapq, **gk)
+      + fine + f'<script>{filters}</script>', mapq, **gk)
 _PFINE = '<p class="fine">A photograph on a card is shown from that place\'s own website and belongs to them; the credit names the site. Run the place and want it changed or removed? Open it on the map and choose “Claim or correct it”. Other cards show a small map of where the place is. Places and their types come from OpenStreetMap and Overture Maps.</p>'
 _marina_call()
 # the lake's own coves, islands and points (docs/lake-areas.json, also used by docs/areas.js on the map)
@@ -362,10 +376,11 @@ _LA = J('lake-areas'); _lap = [(a, _pp('a-' + a['id'], a['n'], 'Upper end of the
 cardguide('coves-and-islands', 'Coves, islands and points on Lake Wallenpaupack', "Martin's Cove, Walt's Cove, Party Cove, the four islands and the points: where each one is on Lake Wallenpaupack, what it is known for, and a picture from the air.",
     [(s_, t_, [p for a, p in _lap if a['k'] in k_]) for s_, t_, k_ in (('coves', 'Coves', ('Cove',)), ('islands', 'Islands', ('Island',)), ('points', 'Points and the upper end', ('Point', 'Upper end')))], 'Search coves and islands',
     f'<p class="fine">{e(_LA["fine"])} Aerial photographs: US Department of Agriculture, 2022 (public domain), brightened.</p>' + srcs(_LA), mapq='?areas=1', mapw='See them on the map', noun='spot|spots', keep=True)
+_RLINK = '<p class="snl" data-event-end="2027-01-31"><a href="/guide/restaurant-month.html">Restaurant Month · Explore 18 specials on the map →</a></p>' if TODAY <= '2027-01-31' else ''
 _n = len(_food)
 cardguide('restaurants', 'Restaurants and bars around Lake Wallenpaupack', f'{_n} places to eat and drink around the lake, in Hawley, Honesdale, Greentown, Lake Ariel and along Route 507 and Route 6. Search by name or food, filter by type or town, and tap a dot on the map to find a place.',
       _fg, 'Search by name or food, e.g. pizza',
-      '<p class="fine">A photograph on a card is shown from that restaurant\'s own website and belongs to them; the credit names the site. Run the place and want it changed or removed? Open it on the map and choose “Claim or correct it”. Other cards show a small map of where the place is. Grouped by the type each place is listed under in OpenStreetMap and Overture Maps. A place listed only as "Restaurant" is sorted by what the map data says it serves or by its name, and stays under Restaurants when neither says.</p>', boat=True)
+      '<p class="fine">A photograph on a card is shown from that restaurant\'s own website and belongs to them; the credit names the site. Run the place and want it changed or removed? Open it on the map and choose “Claim or correct it”. Other cards show a small map of where the place is. Grouped by the type each place is listed under in OpenStreetMap and Overture Maps. A place listed only as "Restaurant" is sorted by what the map data says it serves or by its name, and stays under Restaurants when neither says.</p>', boat=True, pre=_RLINK)
 def _bykind(ps, G):
     out = [(s, t, [p for p in ps if re.search(r, p['kind'])]) for s, t, r in G]; used = {p['id'] for g in out for p in g[2]}
     seen = set(); out = [(s, t, [p for p in l if not (p['id'] in seen or seen.add(p['id']))]) for s, t, l in out]
@@ -490,23 +505,33 @@ guide('history', 'The history of Lake Wallenpaupack',
 _event_media = json.load(open('event_photos.json'))
 d = J('events')
 _EPH = event_photos(d, _event_media)
+_music = J('music')
+_combined = cal.merge(d, _music)
+cal.export(_combined, _EPH, _event_media['venues'])
+guide('restaurant-month','Restaurant Month in Hawley and Honesdale, January 2027',
+      'Explore 18 dining specials across Hawley and Honesdale with an interactive map, prices and directions for January 2027.',
+      rm.render(BY, M, TODAY),top=lambda _: '',ptitle='Hawley & Honesdale Restaurant Month 2027 | Map and menus | WallyMap')
+if _RLINK: NAV.append(('restaurant-month','Restaurant Month'))
 _D = datetime.date.fromisoformat; _DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 def _when(x):
     a = _D(x['d0']); b = _D(x['d1']) if x.get('d1') else None
     if not b or b == a: return a.strftime('%A, %B %-d, %Y')
     return a.strftime('%B %-d') + ' to ' + b.strftime('%B %-d, %Y' if b.month != a.month else '%-d, %Y')
 def _evc(x, i, badge, kind, sub):
-    return _pp(f'ev-{i}', x['n'], kind, x.get('lat'), x.get('lon'), cat='nature', badge=badge, sub=sub, note=x.get('note', ''), href=x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page', ph=_EPH.get(x['n']))
-_now, _mon, _yr = [], {}, []
-for i, x in enumerate(sorted(d['events'], key=lambda x: x.get('d0') or x.get('sort') or '9')):
+    music=x.get('artist')
+    if music: kind='Live music · ' + kind
+    if music and not x.get('gig') and music!=x['n']: sub=music+' · '+sub
+    return _pp(f'ev-{i}', x['n'], kind, x.get('lat'), x.get('lon'), cat='nature', start=x.get('d0'), end=x.get('d1') or x.get('d0'), music=music, dates=x.get('dates'), badge=badge, sub=sub, note=x.get('note', ''), href=cal.MAP if x['n']==cal.RESTAURANT else x.get('url', ''), maph=None, url=x.get('url'), urlw='Organiser’s page', ph=_EPH.get(x['n']))
+_mon, _yr = {}, []
+for i, x in enumerate(sorted(_combined, key=lambda x: x.get('d0') or x.get('sort') or '9')):
     wh = ' · '.join(v for v in (x.get('time'), x.get('where')) if v)
     if x.get('d0'):
         if (x.get('d1') or x['d0']) < TODAY: continue
         a = _D(x['d0']); b = _D(x['d1']) if x.get('d1') else a
         day = f'{a.day}' if b == a else (f'{a.day}–{b.day}' if b.month == a.month else f'{a.day}+')
         c = _evc(x, i, f'<span class="dtb"><i>{a.strftime("%b")}</i><b>{day}</b><u>{a.strftime("%a") if b == a else a.strftime("%a") + "–" + b.strftime("%a") if (b - a).days < 7 else "to " + b.strftime("%b %-d")}</u></span>', _when(x), wh)
-        if x['d0'] <= TODAY: _now.append(c)
-        else: _mon.setdefault(a.strftime('%Y-%m'), (a.strftime('%B %Y'), []))[1].append(c)
+        bucket=max(a,_D(TODAY))
+        _mon.setdefault(bucket.strftime('%Y-%m'), (bucket.strftime('%B %Y'), []))[1].append(c)
     elif x.get('usual'):
         a = _D(x['sort']) if x.get('sort') else None
         _yr.append(_evc(x, i, f'<span class="dtb"><i>Usually</i><b>{a.strftime("%b") if a else "Yearly"}</b><u>date to come</u></span>', 'Usually: ' + x['usual'], ' · '.join(v for v in (('Last held ' + x['last']) if x.get('last') else '', wh) if v)))
@@ -517,9 +542,14 @@ for i, m in enumerate(d.get('markets', [])):
     on = not m.get('d1') or (m.get('d0', '') <= TODAY <= m['d1'])
     _mk.append(_pp(f'mkt-{i}', m['n'], (f'Every {_DOW[m["dow"]]}' if on else f'{_DOW[m["dow"]]}s in season') + ' · ' + m['time'], se.get('lat'), se.get('lon'), cat='food', badge=f'<span class="dtb"><i>{"Every" if on else "In season"}</i><b>{_DOW[m["dow"]][:3]}</b><u>{"market" if on else "closed now"}</u></span>',
                    sub=se['where'], note=m.get('note', ''), href=m.get('url', ''), maph=None, url=m.get('url'), urlw='Organiser’s page', ph=_EPH.get(m['n'])))
-cardguide('events', 'Events around Lake Wallenpaupack', 'What is on in Hawley, Honesdale and around the lake: dated events by month, the weekly farmers markets, and the yearly events whose next date is not out yet. Each links to its organiser.',
-    ([('on-now', 'On now', _now)] if _now else []) + [('m' + k, t, l) for k, (t, l) in sorted(_mon.items())] + [('weekly', 'Every week', _mk), ('yearly', 'Every year, date to come', _yr)],
-    'Search events, e.g. market, Santa, concert', f'<p class="fine">Dates come from the organisers\' own listings, checked {e(d["updated"])}. A card with "date to come" is a yearly event whose next date has not been published; the usual timing and the last date held are shown. Confirm before you travel. Pictures come from organisers, venues and credited Wikimedia Commons photographers. Unsplash photos illustrate the activity. The event page links to the source.</p>', noun='event|events', pre=holiday.guide_links('guide/events.html', TODAY), keep=True, mapq='?open=events', mapw='See events on the map')
+for i,g in enumerate(_music.get('weekly',[])):
+    if g.get('d1','9')<TODAY:continue
+    _mk.append(_pp(f'weekly-music-{i}',cal.title(g),'Weekly live music · '+_DOW[g['dow']]+' · '+g.get('time',''),
+                   g.get('lat'),g.get('lon'),music=True,cat='food',sub=g['where'],note=g.get('what',''),
+                   href=g['url'],maph=None,url=g['url'],urlw='Venue’s page',ph=_EPH.get(g['act'])))
+cardguide('events', 'Events around Lake Wallenpaupack', 'Find concerts, festivals and farmers markets in Hawley, Honesdale and around the lake. Search by artist, venue or town.',
+    [('on-now', 'On now', [])] + [('m' + k, t, l) for k, (t, l) in sorted(_mon.items())] + [('weekly', 'Every week', _mk), ('yearly', 'Every year, date to come', _yr)],
+    'Search events, artists and venues', f'<p class="fine">Dates come from the organisers\' own listings, checked {e(d["updated"])}. A card with "date to come" is a yearly event whose next date has not been published; the usual timing and the last date held are shown. Confirm before you travel. Pictures come from organisers, venues and credited Wikimedia Commons photographers. Unsplash photos illustrate the activity. The event page links to the source.</p>', noun='event|events', pre=_RLINK+holiday.guide_links('guide/events.html', TODAY), keep=True, mapq='?open=events', mapw='See events on the map')
 d = J('beer-wine')
 _bs = {t['poi']: t for t in d['stops']}
 body = ''.join('<h2>' + e(o['title']) + '</h2><p>' + e(o['note']) + '</p><ul class="fg">' + ''.join(_card(BY[pid], None, _bs[pid]['note'], '<p class="nt"><a href="' + e(_bs[pid]['url']) + '" rel="nofollow noopener">Official site and current hours</a></p>') for pid in o['stops'] if pid in BY) + '</ul>' for o in d['outings'])

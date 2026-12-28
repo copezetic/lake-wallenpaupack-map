@@ -394,10 +394,10 @@ body.vg-open #vgTab{display:none}
 <script type="module">
 import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
-import { initSky } from './sky.js?v=12';
+import { initSky } from './sky.js?v=13';
 import { initFishing } from './fishing.js?v=1';
 import { initAreas } from './areas.js?v=1';
-import { initExtras, openNow } from './extras.js?v=47';
+import { initExtras, openNow } from './extras.js?v=48';
 import { initVisitor } from './visitor.js?v=20';
 import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=6';
 import { lakeFrame, lakeMaterials } from './lake-view.js?v=1';
@@ -1764,7 +1764,7 @@ if (!EMBED) { const vg = document.getElementById('vg'), fr = document.getElement
   let was = ''; try { was = sessionStorage.getItem('wm-vg') || ''; } catch {}
   document.getElementById('browseMap').onclick = () => hooks.searchList();
   const outing = new URLSearchParams(location.search).get('outing');
-  if (outing) import('./outings.js').then(m => m.showOutings(outing, {panel, esc, openSheet, items, addLabel, frameOn, frameEvents, controls, D}))
+  if (outing) import('./outings.js?v=2').then(m => m.showOutings(outing, {panel, esc, openSheet, items, addLabel, frameOn, frameEvents, controls, D}))
     .catch(() => say('Could not open this weekend. Please reload.'));
   const deepLink = [...new URLSearchParams(location.search).keys()].some(k=>!/^utm_|^(src|fbclid|gclid)$/.test(k));
   if (!narrow() && !deepLink && !location.hash && was !== 'min') setVg(true); }

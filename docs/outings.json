@@ -1,10 +1,46 @@
 {
-  "dates": "December 25–27",
-  "end": "2026-12-27",
+  "dates": "January 1–3",
+  "end": "2027-01-03",
   "events": [
     {
-      "key": "d5c0b0a572aa4e98",
-      "day": "Friday, December 25",
+      "key": "d87c3bfc0fec61d3",
+      "day": "Friday, January 1",
+      "time": "11 am",
+      "name": "Paupack Polar Plunge",
+      "where": "1st Klas Marina, Tafton",
+      "x": 4529.755225186134,
+      "z": 1109.0572200000472,
+      "url": null,
+      "note": "New Year’s Day plunge into the lake. Listed as a public event on Facebook.",
+      "map": "/?outing=d87c3bfc0fec61d3"
+    },
+    {
+      "key": "9c4ed5d2cc12afe7",
+      "day": "Friday, January 1",
+      "time": "11 am",
+      "name": "First Day Hike",
+      "where": "Chatlos Environmental Education Center, Lacawac Sanctuary, 94 Sanctuary Rd, Lake Ariel",
+      "x": -2635.0538503605094,
+      "z": 5331.878280000066,
+      "url": "https://lacawac.org/programs-and-events/nature-programs/",
+      "note": "New Year’s Day hike at the sanctuary. Free; registration required.",
+      "map": "/?outing=9c4ed5d2cc12afe7"
+    },
+    {
+      "key": "48b358ba872ff2e0",
+      "day": "Friday, January 1",
+      "time": "11:30 am–2:30 pm",
+      "name": "New Year's Day Brunch at The Settlers Inn",
+      "where": "The Settlers Inn, 4 Main Avenue, Hawley",
+      "x": 6412.604283040577,
+      "z": -5975.197811999831,
+      "url": "https://www.thesettlersinn.com/things-to-do-in-hawley-pa",
+      "note": "New Year's Day brunch that includes a mimosa. $49 plus tax and service.",
+      "map": "/?outing=48b358ba872ff2e0"
+    },
+    {
+      "key": "20c92ff67b9ad358",
+      "day": "Friday, January 1",
       "time": "2–5 pm",
       "name": "Hawley Farmers Market",
       "where": "The Hawley Hub, 318 Main Ave, Hawley",
@@ -12,11 +48,47 @@
       "z": -5353.993080000015,
       "url": "https://www.poconomountains.com/hawley/events/farmers-market/",
       "note": "Normally Fridays in Bingham Park from May through October and at The Hawley Hub from November through April. Confirm holiday dates with the market before visiting, especially Christmas and New Year’s Day.",
-      "map": "/?outing=d5c0b0a572aa4e98"
+      "map": "/?outing=20c92ff67b9ad358"
     },
     {
-      "key": "5ad4d22bdab7c49f",
-      "day": "Saturday, December 26",
+      "key": "a634dc1827bcd9a5",
+      "day": "Friday, January 1",
+      "time": "6–9 pm",
+      "name": "Callie Gelderman at The Dock on Wallenpaupack",
+      "where": "Silver Birches, 205 Route 507, Hawley",
+      "x": 6657.329588370426,
+      "z": -493.1600399994006,
+      "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+      "note": "Fireside Live: music by the fire in the pub.",
+      "map": "/?outing=a634dc1827bcd9a5"
+    },
+    {
+      "key": "d59664a7f195b34d",
+      "day": "Friday, January 1",
+      "time": "7–9 pm",
+      "name": "Open Mic Night at Cocoon",
+      "where": "Cocoon Coffeehouse & Bakery, Hawley Silk Mill, Hawley",
+      "x": 7304.199000480203,
+      "z": -4929.38891999959,
+      "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa",
+      "note": "Community open mic, held on the first and third Friday of the month.",
+      "map": "/?outing=d59664a7f195b34d"
+    },
+    {
+      "key": "2c4e38950fa3bf1c",
+      "day": "Saturday, January 2",
+      "time": "11 am–1:30 pm",
+      "name": "Newfoundland Indoor Farmers & Artisans Market",
+      "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
+      "x": null,
+      "z": null,
+      "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1513",
+      "note": "Winter indoor version of the Newfoundland market, held in the library on the first Saturday of the month from November through April. It moves to the second Saturday in bad weather.",
+      "map": "https://www.google.com/maps/search/?api=1&query=Newfoundland%20Area%20Public%20Library%2C%20954%20Main%20St%2C%20Newfoundland%2C%20PA"
+    },
+    {
+      "key": "b39d38b1ed01d9ef",
+      "day": "Saturday, January 2",
       "time": "11 am–1 pm",
       "name": "Main Street Farmers Market",
       "where": "The Cooperage, 1030 Main St, Honesdale",
@@ -24,23 +96,11 @@
       "z": -16504.2752399998,
       "url": "https://thecooperageproject.org/programs/markets/main-street-farmers-market/",
       "note": "The winter market in Honesdale: Saturdays from November 7, 2026 until April 24, 2027.",
-      "map": "/?outing=5ad4d22bdab7c49f"
+      "map": "/?outing=b39d38b1ed01d9ef"
     },
     {
-      "key": "b2daac7e868e77dd",
-      "day": "Saturday, December 26",
-      "time": "1 pm",
-      "name": "Runaway Train Beer Tasting Experience",
-      "where": "Stourbridge Line, Honesdale Station",
-      "x": null,
-      "z": null,
-      "url": "https://www.thestourbridgeline.net/",
-      "note": "Train ride along the Lackawaxen River with pints from Runaway Train Brewery.",
-      "map": "https://www.google.com/maps/search/?api=1&query=Stourbridge%20Line%2C%20Honesdale%20Station%2C%20PA"
-    },
-    {
-      "key": "900f1d832d4a0ebc",
-      "day": "Saturday, December 26",
+      "key": "d8021a31fad695c1",
+      "day": "Saturday, January 2",
       "time": "1 pm",
       "name": "Pocono Winter Wonderland Express",
       "where": "Stourbridge Line, Honesdale Station",
@@ -51,32 +111,32 @@
       "map": "https://www.google.com/maps/search/?api=1&query=Stourbridge%20Line%2C%20Honesdale%20Station%2C%20PA"
     },
     {
-      "key": "ed8f1d5b01344e24",
-      "day": "Saturday, December 26",
+      "key": "6cff4e7760eb0397",
+      "day": "Saturday, January 2",
+      "time": "1–4 pm",
+      "name": "Billy Spanton at Three Hammers Winery",
+      "where": "877 Welcome Lake Rd, Hawley",
+      "x": 14111.76922650096,
+      "z": -8481.025799999483,
+      "url": "https://threehammerswinery.com/events",
+      "note": "Winter Melodies: acoustic set in the enclosed, fire-table pavilion; dress warmly.",
+      "map": "/?outing=6cff4e7760eb0397"
+    },
+    {
+      "key": "e122547439aa706a",
+      "day": "Saturday, January 2",
       "time": "4 pm",
-      "name": "The Rootes Duo at Wallenpaupack Brewing Company",
+      "name": "Alyssa Goldstein at Wallenpaupack Brewing Company",
       "where": "73 Welwood Ave, Hawley",
       "x": 6633.124152303821,
       "z": -4226.1382799995,
-      "url": "https://www.facebook.com/events/1063365010127353",
-      "note": "Live music at the brewery. The band’s own page says 5 pm, so check first.",
-      "map": "/?outing=ed8f1d5b01344e24"
+      "url": "https://www.facebook.com/events/1388406429929119",
+      "note": "Live music at the brewery.",
+      "map": "/?outing=e122547439aa706a"
     },
     {
-      "key": "1a5daf9f8c9a3ee9",
-      "day": "Saturday, December 26",
-      "time": "4–7 pm",
-      "name": "Leo B. at Runaway Train Brewery",
-      "where": "2 Chapel St, Honesdale",
-      "x": 161.9260205801006,
-      "z": -16282.021499999963,
-      "url": "https://www.facebook.com/events/1133932092776253",
-      "note": "Live music the day after Christmas.",
-      "map": "/?outing=1a5daf9f8c9a3ee9"
-    },
-    {
-      "key": "3b07a55f2260c33d",
-      "day": "Saturday, December 26",
+      "key": "53a0c756e560d218",
+      "day": "Saturday, January 2",
       "time": "6 pm",
       "name": "Saturday live music · Here & Now Brewing",
       "where": "645 Main St, Honesdale",
@@ -84,55 +144,43 @@
       "z": -15899.435459999519,
       "url": "https://www.hereandnowbrewing.com/events",
       "note": "Curated by percussionist Tyler Dempsey; the line-up is posted on the brewery’s social pages.",
-      "map": "/?outing=3b07a55f2260c33d"
+      "map": "/?outing=53a0c756e560d218"
     },
     {
-      "key": "ba4beb49996b700c",
-      "day": "Sunday, December 27",
-      "time": "11 am–4 pm",
-      "name": "Art Under $100 & More Holiday Sale",
-      "where": "WCAA Gallery & Artisan Shop, 959 Main St, Honesdale",
-      "x": 287.7942881235998,
-      "z": -16213.133897999467,
-      "url": "https://waynecountyartsalliance.org/artists/au100/",
-      "note": "Browse paintings, ceramics, jewelry and prints by more than 40 local artists across two floors. Admission is free. The sale ends Sunday, December 27.",
-      "map": "/?outing=ba4beb49996b700c"
-    },
-    {
-      "key": "658febd79d42264e",
-      "day": "Sunday, December 27",
+      "key": "a6ce743fc6535adb",
+      "day": "Sunday, January 3",
       "time": "Noon",
-      "name": "Travis Rocco at Wallenpaupack Brewing Company",
+      "name": "Smokin’ Buddie Steve at Wallenpaupack Brewing Company",
       "where": "73 Welwood Ave, Hawley",
       "x": 6633.124152303821,
       "z": -4226.1382799995,
-      "url": "https://www.facebook.com/events/1148236184796060",
+      "url": "https://www.facebook.com/events/1180369351141658",
       "note": "Live music at the brewery.",
-      "map": "/?outing=658febd79d42264e"
+      "map": "/?outing=a6ce743fc6535adb"
     },
     {
-      "key": "e0dd6dc806de98af",
-      "day": "Sunday, December 27",
-      "time": "1 pm",
-      "name": "Pocono Winter Wonderland Express",
-      "where": "Stourbridge Line, Honesdale Station",
+      "key": "750a23cd8964f677",
+      "day": "All weekend",
+      "time": "See schedule",
+      "name": "Eager Beaver Hiking Challenge",
+      "where": "Lacawac Sanctuary and Browning Beaver Meadow Sanctuary",
+      "x": -2635.0538503605094,
+      "z": 5331.878280000066,
+      "url": "https://lacawac.org/programs-and-events/nature-programs/",
+      "note": "A self-paced January challenge to hike the trails at Lacawac's two preserves; small registration fee.",
+      "map": "/?outing=750a23cd8964f677"
+    },
+    {
+      "key": "be47b2777890dfb2",
+      "day": "All weekend",
+      "time": "See schedule",
+      "name": "Restaurant Month in Hawley & Honesdale",
+      "where": "Restaurants across Hawley and Honesdale",
       "x": null,
       "z": null,
-      "url": "https://www.thestourbridgeline.net/",
-      "note": "Ninety-minute round trip through the winter countryside. The railroad's calendar lists Dec 26, 27, 28 and 30 and Jan 2.",
-      "map": "https://www.google.com/maps/search/?api=1&query=Stourbridge%20Line%2C%20Honesdale%20Station%2C%20PA"
-    },
-    {
-      "key": "df00fec443e44715",
-      "day": "Sunday, December 27",
-      "time": "3–5 pm",
-      "name": "Sunday Music Bingo at Crazy Country Club",
-      "where": "Crazy Country Club, 215 Main Ave, Hawley",
-      "x": 6382.723089551687,
-      "z": -5452.072217999876,
-      "url": "https://www.facebook.com/events/1124283607227274/",
-      "note": "Pink Jennifer hosts Sunday music bingo during winter afternoon hours. Listen for the songs on your card and play for prizes.",
-      "map": "/?outing=df00fec443e44715"
+      "url": "https://www.poconomountains.com/hawley/events/restaurant-month/",
+      "note": "A month of dining specials at restaurants, cafés and breweries in both towns, run by the Downtown Hawley Partnership and the Greater Honesdale Partnership; organiser-listed, with each place's offer on the page.",
+      "map": "https://www.google.com/maps/search/?api=1&query=Restaurants%20across%20Hawley%20and%20Honesdale%2C%20PA"
     }
   ]
 }

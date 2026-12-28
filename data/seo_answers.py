@@ -280,7 +280,7 @@ answer('hospital-and-pharmacy-near-lake-wallenpaupack', 'Where is the nearest ho
 _gigs = sorted((g for g in _mu['gigs'] if g['d'] >= TODAY), key=lambda g: (g['d'], g.get('t24', '')))
 def _gc(g, i):
     a = _D(g['d'])
-    return _pp(f'gig-{i}', g['act'], a.strftime('%A, %B %-d') + (' · ' + g['time'] if g.get('time') else ''), g.get('lat'), g.get('lon'), cat='nature', sub=g['venue'] + ' · ' + g['where'], note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page',
+    return _pp(f'gig-{i}', g['act'],  a.strftime('%A, %B %-d') + (' · ' + g['time'] if g.get('time') else ''), g.get('lat'), g.get('lon'), start=g['d'], end=g['d'], music=True,cat='nature', sub=g['venue'] + ' · ' + g['where'], note=g.get('what', ''), href=g.get('url', ''), maph=None, url=g.get('url'), urlw='Venue’s page',
                badge=f'<span class="dtb"><i>{a.strftime("%b")}</i><b>{a.day}</b><u>{a.strftime("%a")}</u></span>', ph=_EPH.get(g['act']) or _vph(g['venue']))
 _wk = _mu.get('weekly', [])
 _wkc = [_pp(f'wk-{i}', w['act'], f'Every {_DOW[w["dow"]]} · {w["time"]}', w.get('lat'), w.get('lon'), cat='nature', sub=w['venue'] + ' · ' + w['where'], note=w.get('what', ''), href=w.get('url', ''), maph=None, url=w.get('url'), urlw='Venue’s page',

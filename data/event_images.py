@@ -15,7 +15,7 @@ def event_photos(events, media):
 EVENT_PHOTO_SCRIPT = '''<script>
 function eventPhotoFallback(img) {
   img.onerror = null;
-  const box = img.closest('.hero,.pic,.cd');
+  const box = img.closest('.hero,.pic,.cd,.rmhero');
   const credit = box && box.querySelector('.pc,.cr,.ft span');
   if (credit) {
     credit.textContent = %s;

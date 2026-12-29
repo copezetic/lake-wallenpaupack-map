@@ -15,16 +15,31 @@ ENTRY_POINTS = {
 }
 
 
+def calendar_row(today):
+    """Links from the Events guide to the weekend, month and live-music pages, so they are one tap away."""
+    import datetime, os
+    first = datetime.date.fromisoformat(today).replace(day=1)
+    links = [('this-weekend', 'This weekend'), ('next-weekend', 'Next weekend'), ('weekends-at-lake-wallenpaupack', 'Weekends ahead')]
+    for _ in range(3):
+        slug = 'lake-wallenpaupack-events-in-' + first.strftime('%B').lower()
+        if os.path.exists(f'../docs/guide/{slug}.html'):
+            links.append((slug, first.strftime('%B')))
+        first = (first.replace(day=28) + datetime.timedelta(days=4)).replace(day=1)
+    links.append(('live-music-near-lake-wallenpaupack', 'Live music'))
+    return '<p class="snl">' + ''.join(f'<a href="/guide/{s}.html">{t}</a>' for s, t in links) + '</p>'
+
+
 def guide_links(path, today):
+    row = calendar_row(today) if path == 'guide/events.html' else ''
     if path not in ENTRY_POINTS or not '2026-12-20' <= today <= '2027-01-01':
-        return ''
+        return row
     links = []
     if path == 'event/santa-christmas-tree-express.html' and today <= '2026-12-24':
         links.append('<a href="/event/santa-christmas-tree-express-from-honesdale.html">Christmas Eve train from Honesdale · 10 am and 1 pm</a>')
     if today <= '2026-12-30':
         links.append(f'<a href="{CHRISTMAS_PATH}">Christmas week in Hawley &amp; Honesdale</a>')
     links.append(f'<a href="{NEW_YEAR_PATH}">New Year’s Eve at Lake Wallenpaupack</a>')
-    return '<p class="snl">' + ''.join(links) + '</p>'
+    return '<p class="snl">' + ''.join(links) + '</p>' + row
 
 
 def planner(slug, today):

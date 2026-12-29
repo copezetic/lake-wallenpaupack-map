@@ -80,11 +80,11 @@
       "time": "11 am–1:30 pm",
       "name": "Newfoundland Indoor Farmers & Artisans Market",
       "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
-      "x": null,
-      "z": null,
+      "x": -5059.019604822534,
+      "z": 13392.94402799997,
       "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1513",
       "note": "Winter indoor version of the Newfoundland market, held in the library on the first Saturday of the month from November through April. It moves to the second Saturday in bad weather.",
-      "map": "https://www.google.com/maps/search/?api=1&query=Newfoundland%20Area%20Public%20Library%2C%20954%20Main%20St%2C%20Newfoundland%2C%20PA"
+      "map": "/?outing=2c4e38950fa3bf1c"
     },
     {
       "key": "b39d38b1ed01d9ef",
@@ -92,8 +92,8 @@
       "time": "11 am–1 pm",
       "name": "Main Street Farmers Market",
       "where": "The Cooperage, 1030 Main St, Honesdale",
-      "x": 100.99509531005494,
-      "z": -16504.2752399998,
+      "x": 228.6996373138448,
+      "z": -16326.25109999986,
       "url": "https://thecooperageproject.org/programs/markets/main-street-farmers-market/",
       "note": "The winter market in Honesdale: Saturdays from November 7, 2026 until April 24, 2027.",
       "map": "/?outing=b39d38b1ed01d9ef"
@@ -104,11 +104,11 @@
       "time": "1 pm",
       "name": "Pocono Winter Wonderland Express",
       "where": "Stourbridge Line, Honesdale Station",
-      "x": null,
-      "z": null,
+      "x": 341.6305166157889,
+      "z": -16042.51821599968,
       "url": "https://www.thestourbridgeline.net/",
       "note": "Ninety-minute round trip through the winter countryside. The railroad's calendar lists Dec 26, 27, 28 and 30 and Jan 2.",
-      "map": "https://www.google.com/maps/search/?api=1&query=Stourbridge%20Line%2C%20Honesdale%20Station%2C%20PA"
+      "map": "/?outing=d8021a31fad695c1"
     },
     {
       "key": "6cff4e7760eb0397",

@@ -530,7 +530,9 @@
   "time": "10 am and 1 pm; also 4 pm on Dec 19",
   "where": "Stourbridge Line, Honesdale Station",
   "note": "Two-hour round-trip Santa train with a layover, leaving from Honesdale. The railroad's calendar lists Dec 19, 20 and 24.",
-  "url": "https://www.thestourbridgeline.net/"
+  "url": "https://www.thestourbridgeline.net/",
+  "lat": 41.572584,
+  "lon": -75.255907
  },
  {
   "n": "Christkindl Market",
@@ -662,7 +664,9 @@
   "where": "Stourbridge Line, Honesdale Station",
   "note": "Ninety-minute round trip through the winter countryside. The railroad's calendar lists Dec 26, 27, 28 and 30 and Jan 2.",
   "url": "https://www.thestourbridgeline.net/",
-  "d1": "2027-01-02"
+  "d1": "2027-01-02",
+  "lat": 41.572584,
+  "lon": -75.255907
  },
  {
   "n": "Runaway Train Beer Tasting Experience",
@@ -670,7 +674,9 @@
   "time": "1 pm",
   "where": "Stourbridge Line, Honesdale Station",
   "note": "Train ride along the Lackawaxen River with pints from Runaway Train Brewery.",
-  "url": "https://www.thestourbridgeline.net/"
+  "url": "https://www.thestourbridgeline.net/",
+  "lat": 41.572584,
+  "lon": -75.255907
  },
  {
   "n": "Art Under $100 & More Holiday Sale",
@@ -776,7 +782,9 @@
   "time": "1 pm",
   "where": "Stourbridge Line, Honesdale Station",
   "note": "Afternoon train ride from Honesdale with wine and cheese on board.",
-  "url": "https://www.thestourbridgeline.net/"
+  "url": "https://www.thestourbridgeline.net/",
+  "lat": 41.572584,
+  "lon": -75.255907
  },
  {
   "n": "New Year's Eve Around the Globe",
@@ -911,7 +919,9 @@
   "time": "11 am–1:30 pm",
   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
   "note": "Winter indoor version of the Newfoundland market, held in the library on the first Saturday of the month from November through April. It moves to the second Saturday in bad weather.",
-  "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1513"
+  "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1513",
+  "lat": 41.306378,
+  "lon": -75.320611
  },
  {
   "n": "Winter Melodies with Billy Spanton",
@@ -989,7 +999,9 @@
   "time": "10–11 am",
   "where": "Wayne County Public Library, 1406 Main Street, Honesdale",
   "note": "Hands-on healthy living class for children in preschool through second grade and their caregivers. Free, $5 per child suggested; both January sessions are at the library instead of The Cooperage.",
-  "url": "https://thecooperageproject.org/events-news/romping-radishes-2026-370-340-250-754-825-803/?occurrence=2027-01-09&time=1799488800"
+  "url": "https://thecooperageproject.org/events-news/romping-radishes-2026-370-340-250-754-825-803/?occurrence=2027-01-09&time=1799488800",
+  "lat": 41.579438,
+  "lon": -75.259567
  },
  {
   "n": "Second Saturday Book Sale",
@@ -997,7 +1009,9 @@
   "time": "9 am–3 pm",
   "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
   "note": "Used book sale at $3 plus tax per bag, benefiting the library. DVDs are not included.",
-  "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-590"
+  "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-590",
+  "lat": 41.579438,
+  "lon": -75.259567
  },
  {
   "n": "Teen Open Mic + Karaoke",
@@ -1055,7 +1069,9 @@
   "time": "Sittings at 4, 6 and 8 pm",
   "where": "Grace Episcopal Church, 827 Church St, Honesdale",
   "note": "An ABBA tribute concert by candlelight from Lumos Experiences. Each sitting lasts an hour and needs a ticket.",
-  "url": "https://www.lumos-experiences.com/event/an-abba-candlelight-experience-in-honesdale-pa-saturday-january-16th"
+  "url": "https://www.lumos-experiences.com/event/an-abba-candlelight-experience-in-honesdale-pa-saturday-january-16th",
+  "lat": 41.57283,
+  "lon": -75.25461
  },
  {
   "n": "Speakeasy Night",
@@ -1113,7 +1129,9 @@
   "time": "10–11 am",
   "where": "Wayne County Public Library, 1406 Main Street, Honesdale",
   "note": "Hands-on healthy living class for children in preschool through second grade and their caregivers. Free, $5 per child suggested; both January sessions are at the library instead of The Cooperage.",
-  "url": "https://thecooperageproject.org/events-news/romping-radishes-2026-370-340-250-754-825-803/?occurrence=2027-01-23&time=1800698400"
+  "url": "https://thecooperageproject.org/events-news/romping-radishes-2026-370-340-250-754-825-803/?occurrence=2027-01-23&time=1800698400",
+  "lat": 41.579438,
+  "lon": -75.259567
  },
  {
   "n": "Vertical Library Tasting: Grenache",
@@ -1180,16 +1198,20 @@
   "time": "11 am–1:30 pm",
   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
   "note": "Winter indoor version of the Newfoundland market, held in the library on the first Saturday of the month from November through April. It moves to the second Saturday in bad weather.",
-  "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1514"
+  "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1514",
+  "lat": 41.306378,
+  "lon": -75.320611
  },
  {
   "n": "Wally Ice Fest",
   "d0": "2027-02-06",
   "d1": "2027-02-07",
-  "where": "875 Main St, Newfoundland (south of the map)",
+  "where": "875 Main St, Newfoundland",
   "note": "Pond hockey weekend with skating, keg curling, bonfire, bands and food. Depends on the ice, so it is sometimes moved.",
   "url": "https://wallyicefest.com/",
-  "time": "Music tent Sat 10 am–8 pm · Sun 11 am–3 pm"
+  "time": "Music tent Sat 10 am–8 pm · Sun 11 am–3 pm",
+  "lat": 41.30148,
+  "lon": -75.32403
  },
  {
   "n": "Fireside Live with Marc Von Em",
@@ -1208,7 +1230,9 @@
   "time": "Fri 7 pm; Sat 1 pm and 7 pm",
   "where": "Honesdale Performing Arts Center, 459 Terrace Street, Honesdale",
   "note": "Honesdale High School's musical, three performances over two days. Recommended for ages 5 and up; everyone needs a ticket.",
-  "url": "https://honesdalepac.com/OnStage/archive/2026-2027/marypoppins"
+  "url": "https://honesdalepac.com/OnStage/archive/2026-2027/marypoppins",
+  "lat": 41.56158,
+  "lon": -75.2591
  },
  {
   "n": "Second Saturday Book Sale",
@@ -1216,7 +1240,9 @@
   "time": "9 am–3 pm",
   "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
   "note": "Used book sale at $3 plus tax per bag, benefiting the library. DVDs are not included.",
-  "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-591"
+  "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-591",
+  "lat": 41.579438,
+  "lon": -75.259567
  },
  {
   "n": "Trail to Trail guided hike",
@@ -1273,7 +1299,9 @@
   "time": "11 am–1:30 pm",
   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
   "note": "Winter indoor version of the Newfoundland market, held in the library on the first Saturday of the month from November through April. It moves to the second Saturday in bad weather.",
-  "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1515"
+  "url": "https://www.waynelibraries.org/event/indoor-winter-farmers-artisans-market-1515",
+  "lat": 41.306378,
+  "lon": -75.320611
  },
  {
   "n": "Second Saturday Book Sale",
@@ -1281,7 +1309,9 @@
   "time": "9 am–3 pm",
   "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
   "note": "Used book sale at $3 plus tax per bag, benefiting the library. DVDs are not included.",
-  "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-592"
+  "url": "https://www.waynelibraries.org/event/second-saturday-book-sale-592",
+  "lat": 41.579438,
+  "lon": -75.259567
  },
  {
   "n": "Trail to Trail guided hike",

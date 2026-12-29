@@ -1412,8 +1412,8 @@
     },
     "ov-761e3405-3a0": {
       "url": "https://elementscafepa.com/",
-      "checked": "2026-12-16",
-      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "checked": "2026-12-29",
+      "checkedNote": "Address and map position checked against the linked website on 2026-12-29. Confirm seasonal changes before visiting.",
       "sources": [
         {
           "url": "https://elementscafepa.com/",
@@ -1421,8 +1421,12 @@
         }
       ],
       "facts": {
-        "Hours": "Th-Mo 08:00-15:00; Tu-We off"
-      }
+        "Hours": "Th-Mo 08:00-15:00; Tu-We off",
+        "Address": "510 Main Street, Childs"
+      },
+      "dlat": 41.55693,
+      "dlon": -75.52514,
+      "zip": "18407"
     },
     "ov-9778315f-ab2": {
       "url": "https://www.fourseasonsforfun.com/",
@@ -2076,7 +2080,9 @@
     "ov-590e3f92-d5f": {
       "facts": {
         "Address": "1446 Lake Ariel Hwy, Lake Ariel"
-      }
+      },
+      "dlat": 41.45454,
+      "dlon": -75.37885
     },
     "ov-5a93625c-c26": {
       "facts": {
@@ -2098,7 +2104,17 @@
       "facts": {
         "Address": "564 Bethany Turnpike, Honesdale"
       },
-      "kind": "Plumbing and heating"
+      "kind": "Plumbing and heating",
+      "dlat": 41.62365,
+      "dlon": -75.29624,
+      "checked": "2026-12-29",
+      "sources": [
+        {
+          "name": "L H Reed & Sons",
+          "url": "http://www.lhreedandsonsinc.com"
+        }
+      ],
+      "checkedNote": "Address checked against the business website on 2026-12-29 and the map position moved to match it."
     },
     "ov-73ac73b2-978": {
       "facts": {
@@ -3714,7 +3730,10 @@
           "name": "Tablespoons Kitchen",
           "url": "https://www.tablespoons.kitchen/"
         }
-      ]
+      ],
+      "dlat": 41.57855,
+      "dlon": -75.27664,
+      "checkedNote": "Pickup address and days checked against the linked website on 2026-12-29. The map position was moved from Main Street to the pickup address."
     },
     "waymart-hotel-7717482309": {
       "url": "https://www.waymarthotel.com/homeCustom",
@@ -5331,7 +5350,12 @@
       }
     },
     "ov-969162dd-70e": {
-      "kind": "Christmas tree farm"
+      "kind": "Christmas tree farm",
+      "dlat": 41.63062,
+      "dlon": -75.10016,
+      "facts": {
+        "Address": "111 Mohn Road, Beach Lake"
+      }
     },
     "ov-be7cad66-dde": {
       "kind": "Newspaper publisher"
@@ -6536,6 +6560,22 @@
       ],
       "cat": "food",
       "kind": "Karaoke bar and restaurant"
+    },
+    "ov-5d3ac59c-b72": {
+      "dlat": 41.61326,
+      "dlon": -75.11247
+    },
+    "ov-076ea188-77e": {
+      "dlat": 41.4696,
+      "dlon": -75.17458
+    },
+    "ov-08790624-a96": {
+      "dlat": 41.58869,
+      "dlon": -75.408857,
+      "facts": {
+        "Address": "403 Belmont Street, Waymart"
+      },
+      "zip": "18472"
     }
   },
   "pageAliases": {
@@ -6792,6 +6832,11 @@
       "reason": "The property at 664 Blooming Grove Road is listed for sale as the former Blooming Grove Tavern. It is no longer listed here as an active restaurant.",
       "background": true,
       "source": "https://pikewaynerealtors.org/idx/664-Blooming-Grove-Road-Hawley-PA-18428-mls_PW-264027/"
+    },
+    "ov-6f161085-15a": {
+      "name": "Christmas Trees",
+      "reason": "This unnamed seasonal listing gave an address in Clifford Township, outside the area the map covers, and was placed in Carbondale by mistake.",
+      "slug": "christmas-trees"
     }
   },
   "additional": [

@@ -55,8 +55,17 @@ test('photo and tour filters combine with existing property filters',()=>{
 test('brokerage gallery destinations match their MLS numbers',()=>{
   const entries=JSON.parse(readFileSync(new URL('../docs/sale-media.json',import.meta.url)));
   for(const [mls,m] of Object.entries(entries)){
-    const result=saleMedia({mls,id:m.id},entries);
-    assert(result.gallery || result.photos.length>0 || result.tour);
+    const zip=m.id.match(/-PA-(\d{5})$/)?.[1];
+    const result=saleMedia({mls,id:m.id,zip},entries);
+    if(m.brokerPage){
+      assert.equal(m.brokerPage.mls,mls);
+      assert.equal(m.brokerPage.zip,zip);
+      const destination=m.brokerPage.detailsOnly?result.brokerDetails:result.gallery;
+      if(m.brokerPage.detailsOnly)assert(!result.gallery);
+      assert.equal(new URL(destination).pathname,m.brokerPage.path);
+      assert.equal(new URL(destination).protocol,'https:');
+    }
+    assert(result.gallery || result.brokerDetails || result.photos.length>0 || result.tour);
     if(m.gallery)assert(result.gallery.toLowerCase().replaceAll('-','').includes(mls.toLowerCase().replaceAll('-','')));
     if(m.tour)assert.equal(result.tour,m.tour);
   }
@@ -112,6 +121,7 @@ test('a brokerage lead photo needs the permitted office, its own page, the match
   assert.equal(lead.href,photo.page);
   assert.equal(lead.credit,'Photo: Agent Name · Iron Valley Real Estate Innovate');
   assert.equal(brokerPhoto({...h,firm:'Chant Hawley'},index(photo)),null);
+  assert.equal(brokerPhoto({...h,firm:'Iron Valley RE Elevate Pocono LLC'},index(photo)),null);
   assert.equal(brokerPhoto({...h,mls:'PW-263703'},index(photo)),null);
   assert.equal(brokerPhoto(h,index({...photo,src:'https://elsewhere.example/509_PW263702_01.jpg'})),null);
   assert.equal(brokerPhoto(h,index({...photo,page:'https://www.geldermangroup.com/property-search/detail/509/PW263702/"><script>'})),null);
@@ -126,4 +136,60 @@ test('the published lead photo file only holds brokerage photo and page links ke
     assert.match(p.src,new RegExp('^https://cdn\\.listingphotos\\.sierrastatic\\.com/[a-z]+/v\\d+/509/509_'+code+'_\\d+\\.jpg$'));
     assert(p.page.startsWith('https://www.geldermangroup.com/property-search/detail/509/'+code+'/'));
   }
+});
+
+import {saleParams, fullAddress, listingContact} from '../docs/lake-sales.js';
+test('the guide and map share only active listing filters, with encoded search text',()=>{
+  const values={kind:'homes',community:'the-hideout',range:'5',order:'photos',beds:'3',q:'  Mill & 6 #2 ',utm_campaign:'ignore',sale:'one'};
+  assert.equal(saleParams(values),'kind=homes&beds=3&q=Mill+%26+6+%232&community=the-hideout');
+  assert.equal(saleParams({order:'photos',range:5,q:' '}),'');
+});
+test('route, unit and lot titles keep the original listing and photo IDs',()=>{
+  const h={...a,id:'original',t:'930 Route',town:'Greentown',zip:'18426',addr:'930 Route, 390 Unit 19C201, Greentown, PA 18426'};
+  assert.equal(fullAddress(h).t,'930 Route 390, Unit 19C201');
+  assert.equal(fullAddress(h).id,'original');
+  assert.equal(h.t,'930 Route');
+  assert.equal(fullAddress({...h,t:'Oak Dr',addr:'Oak Dr, Lot 15, Greentown, PA 18426'}).t,'Oak Dr, Lot 15');
+  assert.equal(fullAddress({...h,town:'Select One',addr:'930 Route, 390, Select One, PA 18426'}).addr,'930 Route 390, PA 18426');
+  assert.equal(fullAddress({...h,addr:'A different street, Greentown, PA 18426'}).t,'930 Route');
+  assert.equal(fullAddress(b),b);
+});
+test('MLS punctuation, agent names and community searches work without ZIP false positives',()=>{
+  const item={...a,mls:'PW-18436',by:'Terry Test',area:{name:'The Hideout'}};
+  for(const q of ['pw18436','Terry','The Hideout','18428'])assert.deepEqual(filtered([item],{q}),[item]);
+  assert.deepEqual(filtered([item],{q:'18436'}),[]);
+  assert.deepEqual(filtered([item],{media:'cover'}),[]);
+  assert.deepEqual(filtered([{...item,photos:[{}]},item],{media:'cover'}).length,1);
+});
+test('the incorrect Summit Woods and Route 390 locations are scoped to exact feed records',()=>{
+  const summit={mls:'26-6340',id:'58-Summit-Woods-Rd,-Roaring-Brook-Township,-PA-18444',lat:41.386081,lon:-75.271539};
+  const cabin={mls:'PM-145947',id:'914-Pennsylvania,---390,-Greentown,-PA-18426',lat:41.336116,lon:-75.247429};
+  assert.deepEqual(lakeInventory([summit,cabin]),[{...cabin,lat:41.328432,lon:-75.205033,mi:3.8237,estimatedPin:true}]);
+  for(const change of [{mls:'new'},{id:'other'},{lat:41.42}]){
+    const input=[{...summit,...change},{...cabin,...change}];
+    assert.deepEqual(lakeInventory(input),input);
+  }
+});
+test('a listing phone link requires one matching name, firm and valid phone number',()=>{
+  const h={by:'Terry Test',firm:'Iron Valley R E Innovate'};
+  const r={k:'agent',n:'Terry Test',f:'Iron Valley Real Estate Innovate',ph:'+15705550121'};
+  assert.equal(listingContact(h,[r]),r);
+  for(const v of [[r,r],[{...r,ph:'123'}],[{...r,k:'office'}],[{...r,f:'Iron Valley Other'}],[{...r,n:'Terry T.'}],[]])
+    assert.equal(listingContact(h,v),null);
+});
+
+test('broker galleries are scoped to the confirmed MLS, property ID and ZIP',()=>{
+  const h={mls:'PM-100234',id:'lot',zip:'18428'};
+  const link={mls:h.mls,zip:h.zip,path:'/pa/hawley-pike-county/test-road/pid_12345678/'};
+  const check=(brokerPage,home=h)=>saleMedia(home,{[h.mls]:{id:h.id,brokerPage}}).gallery;
+  assert.equal(check(link),'https://www.coldwellbankerhomes.com'+link.path);
+  for(const patch of [{mls:'PM-100235'},{zip:'18436'},{path:'//other.example'},{path:link.path+'?next=bad'}])
+    assert.equal(check({...link,...patch}),'');
+  assert(!check(link,{...h,id:'other'}));
+  assert(!check(link,{...h,zip:'18436'}));
+  const gallery='https://www.poconoshousehunting.com/property-search/detail/334/PM-100234/lot-hawley-pa-18428/';
+  const lookup=url=>saleMedia(h,{[h.mls]:{id:h.id,gallery:url}}).gallery;
+  assert.equal(lookup(gallery),gallery);
+  assert.equal(lookup(gallery.replace('100234','100235')),'');
+  assert.equal(lookup(gallery.replace('18428','18426')),'');
 });

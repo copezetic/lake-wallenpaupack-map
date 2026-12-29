@@ -3,295 +3,295 @@
  "source_url": "https://www.realtor.com/research/data/",
  "counties": [
   {
-   "n": "Pike County",
-   "price": 331500.0,
-   "price_yy": -0.0501,
-   "active": 690.0,
-   "active_yy": 0.1755,
-   "days": 82.0,
-   "days_yy": 0.2331,
-   "new": 136.0,
-   "reduced_share": 0.1675,
-   "ppsf": 197.0,
-   "sqft": 1688.0,
-   "pending": 215.0
+   "n": "Wayne County",
+   "price": 392425.0,
+   "price_yy": 0.0609,
+   "active": 324.0,
+   "active_yy": 0.2045,
+   "days": 74.0,
+   "days_yy": -0.1453,
+   "new": 80.0,
+   "reduced_share": 0.1235,
+   "ppsf": 205.0,
+   "sqft": 1877.0,
+   "pending": 102.0
   },
   {
-   "n": "Wayne County",
-   "price": 385250.0,
-   "price_yy": 0.0395,
-   "active": 347.0,
-   "active_yy": 0.1158,
-   "days": 74.0,
-   "days_yy": -0.039,
-   "new": 76.0,
-   "reduced_share": 0.1618,
-   "ppsf": 208.0,
-   "sqft": 1909.0,
-   "pending": 114.0
+   "n": "Pike County",
+   "price": 332425.0,
+   "price_yy": -0.0475,
+   "active": 646.0,
+   "active_yy": 0.1779,
+   "days": 91.0,
+   "days_yy": 0.2466,
+   "new": 112.0,
+   "reduced_share": 0.1322,
+   "ppsf": 195.0,
+   "sqft": 1714.0,
+   "pending": 185.0
   }
  ],
  "zips": [
   {
    "zip": "18428",
    "n": "Hawley",
-   "price": 359000.0,
-   "price_yy": -0.0477,
-   "active": 166.0,
-   "active_yy": 0.0957,
-   "days": 78.0,
-   "days_yy": 0.0909,
-   "new": 32.0,
-   "reduced_share": 0.1368,
-   "ppsf": 209.0,
-   "sqft": 1728.0,
-   "pending": 51.0
+   "price": 350375.0,
+   "price_yy": -0.0657,
+   "active": 159.0,
+   "active_yy": 0.1917,
+   "days": 84.0,
+   "days_yy": 0.0737,
+   "new": 22.0,
+   "reduced_share": 0.1665,
+   "ppsf": 206.0,
+   "sqft": 1720.0,
+   "pending": 30.0
   },
   {
    "zip": "18464",
    "n": "Tafton",
-   "price": 489000.0,
-   "price_yy": 0.0032,
-   "active": 19.0,
-   "active_yy": -0.1556,
-   "days": 87.0,
-   "days_yy": 0.0679,
-   "new": 4.0,
-   "reduced_share": 0.0,
-   "ppsf": 247.0,
-   "sqft": 1966.0,
-   "pending": 5.0
+   "price": 489833.0,
+   "price_yy": 0.0101,
+   "active": 16.0,
+   "active_yy": 0.0,
+   "days": 100.0,
+   "days_yy": -0.1474,
+   "new": 0.0,
+   "reduced_share": 0.2,
+   "ppsf": 248.0,
+   "sqft": 2041.0,
+   "pending": 6.0
   },
   {
    "zip": "18426",
    "n": "Greentown",
-   "price": 369000.0,
-   "price_yy": 0.0634,
-   "active": 53.0,
-   "active_yy": 0.0495,
-   "days": 86.0,
-   "days_yy": 0.1316,
-   "new": 4.0,
-   "reduced_share": 0.08,
-   "ppsf": 219.0,
-   "sqft": 1773.0,
-   "pending": 22.0
+   "price": 359000.0,
+   "price_yy": 0.0287,
+   "active": 45.0,
+   "active_yy": -0.0326,
+   "days": 96.0,
+   "days_yy": 0.3007,
+   "new": 8.0,
+   "reduced_share": 0.1209,
+   "ppsf": 211.0,
+   "sqft": 1852.0,
+   "pending": 15.0
   },
   {
    "zip": "18451",
    "n": "Paupack",
-   "price": 469900.0,
-   "price_yy": 0.2564,
+   "price": 477175.0,
+   "price_yy": 0.2759,
    "active": 6.0,
-   "active_yy": -0.1429,
-   "days": 68.0,
-   "days_yy": -0.343,
+   "active_yy": 0.375,
+   "days": 98.0,
+   "days_yy": -0.1901,
    "new": 0.0,
-   "reduced_share": 0.0,
-   "ppsf": 278.0,
-   "sqft": 2039.0,
-   "pending": 1.0
+   "reduced_share": 0.3333,
+   "ppsf": 273.0,
+   "sqft": 2041.0,
+   "pending": null
   },
   {
    "zip": "18438",
    "n": "Lakeville",
-   "price": 570000.0,
-   "price_yy": -0.0147,
-   "active": 12.0,
-   "active_yy": -0.4419,
-   "days": 87.0,
-   "days_yy": 0.3488,
+   "price": 613675.0,
+   "price_yy": 0.0608,
+   "active": 13.0,
+   "active_yy": -0.0385,
+   "days": 101.0,
+   "days_yy": 0.3065,
    "new": 4.0,
-   "reduced_share": 0.1481,
-   "ppsf": 245.0,
-   "sqft": 1930.0,
-   "pending": 7.0
+   "reduced_share": 0.1333,
+   "ppsf": 255.0,
+   "sqft": 2118.0,
+   "pending": 4.0
   },
   {
    "zip": "18436",
    "n": "Lake Ariel",
-   "price": 369900.0,
-   "price_yy": 0.0879,
-   "active": 147.0,
-   "active_yy": 0.225,
-   "days": 73.0,
-   "days_yy": -0.1705,
-   "new": 24.0,
-   "reduced_share": 0.2115,
-   "ppsf": 199.0,
-   "sqft": 2002.0,
-   "pending": 47.0
+   "price": 374600.0,
+   "price_yy": 0.1199,
+   "active": 139.0,
+   "active_yy": 0.2944,
+   "days": 74.0,
+   "days_yy": -0.2128,
+   "new": 34.0,
+   "reduced_share": 0.1185,
+   "ppsf": 193.0,
+   "sqft": 1993.0,
+   "pending": 41.0
   },
   {
    "zip": "18445",
    "n": "Newfoundland",
-   "price": 452450.0,
-   "price_yy": 0.1798,
-   "active": 25.0,
-   "active_yy": 0.1628,
-   "days": 105.0,
-   "days_yy": 0.8829,
+   "price": 447475.0,
+   "price_yy": 0.1503,
+   "active": 22.0,
+   "active_yy": 0.1944,
+   "days": 117.0,
+   "days_yy": 0.5533,
    "new": 4.0,
-   "reduced_share": 0.1212,
-   "ppsf": 224.0,
-   "sqft": 1848.0,
-   "pending": 3.0
+   "reduced_share": 0.0667,
+   "ppsf": 222.0,
+   "sqft": 1861.0,
+   "pending": 5.0
   },
   {
    "zip": "18431",
    "n": "Honesdale",
-   "price": 320000.0,
-   "price_yy": -0.129,
-   "active": 30.0,
-   "active_yy": 0.0526,
-   "days": 53.0,
-   "days_yy": -0.124,
-   "new": 8.0,
-   "reduced_share": 0.1633,
-   "ppsf": 188.0,
-   "sqft": 1530.0,
-   "pending": 11.0
+   "price": 330925.0,
+   "price_yy": -0.0808,
+   "active": 35.0,
+   "active_yy": 0.3269,
+   "days": 62.0,
+   "days_yy": -0.1079,
+   "new": 16.0,
+   "reduced_share": 0.1315,
+   "ppsf": 187.0,
+   "sqft": 1670.0,
+   "pending": 13.0
   }
  ],
  "history": {
-  "Pike County": [
-   {
-    "y": 2016,
-    "price": 159900.0,
-    "active": 1388.0,
-    "days": 113.0
-   },
-   {
-    "y": 2017,
-    "price": 165725.0,
-    "active": 1159.0,
-    "days": 106.0
-   },
-   {
-    "y": 2018,
-    "price": 173500.0,
-    "active": 1045.0,
-    "days": 93.0
-   },
-   {
-    "y": 2019,
-    "price": 193568.0,
-    "active": 980.0,
-    "days": 99.0
-   },
-   {
-    "y": 2020,
-    "price": 258765.0,
-    "active": 407.0,
-    "days": 45.0
-   },
-   {
-    "y": 2021,
-    "price": 278000.0,
-    "active": 424.0,
-    "days": 63.0
-   },
-   {
-    "y": 2022,
-    "price": 299450.0,
-    "active": 422.0,
-    "days": 72.0
-   },
-   {
-    "y": 2023,
-    "price": 349900.0,
-    "active": 373.0,
-    "days": 68.0
-   },
-   {
-    "y": 2024,
-    "price": 344850.0,
-    "active": 497.0,
-    "days": 61.0
-   },
-   {
-    "y": 2025,
-    "price": 349000.0,
-    "active": 587.0,
-    "days": 67.0
-   },
-   {
-    "y": 2026,
-    "price": 331500.0,
-    "active": 690.0,
-    "days": 82.0
-   }
-  ],
   "Wayne County": [
    {
     "y": 2016,
-    "price": 169999.0,
-    "active": 933.0,
+    "price": 169000.0,
+    "active": 857.0,
+    "days": 125.0
+   },
+   {
+    "y": 2017,
+    "price": 172425.0,
+    "active": 695.0,
+    "days": 122.0
+   },
+   {
+    "y": 2018,
+    "price": 189950.0,
+    "active": 677.0,
+    "days": 119.0
+   },
+   {
+    "y": 2019,
+    "price": 199000.0,
+    "active": 578.0,
+    "days": 114.0
+   },
+   {
+    "y": 2020,
+    "price": 284900.0,
+    "active": 219.0,
+    "days": 72.0
+   },
+   {
+    "y": 2021,
+    "price": 298225.0,
+    "active": 196.0,
+    "days": 64.0
+   },
+   {
+    "y": 2022,
+    "price": 349450.0,
+    "active": 292.0,
+    "days": 81.0
+   },
+   {
+    "y": 2023,
+    "price": 349725.0,
+    "active": 234.0,
+    "days": 66.0
+   },
+   {
+    "y": 2024,
+    "price": 349900.0,
+    "active": 269.0,
+    "days": 78.0
+   },
+   {
+    "y": 2025,
+    "price": 369900.0,
+    "active": 269.0,
+    "days": 86.0
+   },
+   {
+    "y": 2026,
+    "price": 392425.0,
+    "active": 324.0,
+    "days": 74.0
+   }
+  ],
+  "Pike County": [
+   {
+    "y": 2016,
+    "price": 159700.0,
+    "active": 1275.0,
     "days": 122.0
    },
    {
     "y": 2017,
-    "price": 179350.0,
-    "active": 759.0,
-    "days": 115.0
+    "price": 165000.0,
+    "active": 1049.0,
+    "days": 110.0
    },
    {
     "y": 2018,
-    "price": 189225.0,
-    "active": 731.0,
-    "days": 103.0
-   },
-   {
-    "y": 2019,
-    "price": 195089.0,
-    "active": 649.0,
+    "price": 174950.0,
+    "active": 1004.0,
     "days": 101.0
    },
    {
+    "y": 2019,
+    "price": 194700.0,
+    "active": 874.0,
+    "days": 107.0
+   },
+   {
     "y": 2020,
-    "price": 275000.0,
-    "active": 242.0,
-    "days": 49.0
+    "price": 274250.0,
+    "active": 348.0,
+    "days": 54.0
    },
    {
     "y": 2021,
-    "price": 295000.0,
-    "active": 225.0,
-    "days": 60.0
+    "price": 278000.0,
+    "active": 364.0,
+    "days": 68.0
    },
    {
     "y": 2022,
-    "price": 349000.0,
-    "active": 306.0,
+    "price": 300000.0,
+    "active": 408.0,
     "days": 75.0
    },
    {
     "y": 2023,
-    "price": 359750.0,
-    "active": 235.0,
-    "days": 59.0
+    "price": 348500.0,
+    "active": 389.0,
+    "days": 69.0
    },
    {
     "y": 2024,
-    "price": 354500.0,
-    "active": 299.0,
+    "price": 335000.0,
+    "active": 473.0,
     "days": 72.0
    },
    {
     "y": 2025,
-    "price": 370600.0,
-    "active": 311.0,
-    "days": 77.0
+    "price": 349000.0,
+    "active": 548.0,
+    "days": 73.0
    },
    {
     "y": 2026,
-    "price": 385250.0,
-    "active": 347.0,
-    "days": 74.0
+    "price": 332425.0,
+    "active": 646.0,
+    "days": 91.0
    }
   ]
  },
- "month": "202610",
+ "month": "202611",
  "seasonal": [
   {
    "n": "Palmyra Township, Pike County",

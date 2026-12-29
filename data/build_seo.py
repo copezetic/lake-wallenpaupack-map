@@ -42,6 +42,12 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
         styles += '<link rel="stylesheet" href="/community.css">'
     if path.startswith('community/'):
         share, sw, sh = ld['image'], 896, 504
+    if path in ('guide/real-estate.html','guide/homes-for-sale.html'):
+        styles += '<link rel="stylesheet" href="/estate.css">'
+        if path == 'guide/homes-for-sale.html':
+            styles += '<link rel="stylesheet" href="/lake-sales.css?v=5">'
+        else:
+            styles += '<script defer src="/estate-agents.js"></script>'
     if path.startswith('service/'): styles += '<link rel="stylesheet" href="/profile.css">'
     if path in retired: styles += '<meta name="robots" content="noindex">'
     elif path != canonical: styles += f'<meta http-equiv="refresh" content="0; url=/{canonical}">'
@@ -622,7 +628,7 @@ page('guide/index.html', 'Guides to Lake Wallenpaupack | WallyMap', _idesc,
      + '<ul class="fg">' + ''.join(f'<li class="fc"><a class="pic" href="/guide/{s}.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/{_HIMG[i % len(_HIMG)]}.jpg" alt=""><span class="ico">{_GE.get(s, "🗺️")}</span></a><div class="bd"><h3><a href="/guide/{s}.html">{e(t)}</a></h3><p class="k">{e(GDESC.get(s, ""))}</p></div></li>' for i, (s, t) in enumerate(NAV)) + '</ul>'
      + '<p class="fine">Lake photographs: ' + '; '.join(f'<a href="{e(c["source"])}" rel="noopener">{e(c["title"])}</a> by {e(c["artist"].split(" from ")[0])}, {e(c["licence"])}' for k, c in _CRD.items() if k in _HIMG) + '.</p>', kick='')
 # drop pages for places that no longer exist
-live = set(URLS) | set(retired) | {'place/'+name+'.html' for name,target in DETAILS.get('pageAliases',{}).items() if target in slugs}
+live = set(URLS) | provider_redirects | set(retired) | {'place/'+name+'.html' for name,target in DETAILS.get('pageAliases',{}).items() if target in slugs}
 for f in glob.glob('../docs/service/*.html') + glob.glob('../docs/place/*.html') + glob.glob('../docs/guide/*.html') + glob.glob('../docs/community/*.html') + glob.glob('../docs/town/*.html'):
     if f[len('../docs/'):] not in live: os.remove(f)
 # lastmod only moves when a page's own content does: a site that claims every page changed every day is not believed

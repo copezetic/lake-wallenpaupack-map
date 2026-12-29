@@ -16,16 +16,30 @@ def row(r): return {'price': num(r['median_listing_price']), 'price_yy': num(r['
                     'days': num(r['median_days_on_market']), 'days_yy': num(r['median_days_on_market_yy']), 'new': num(r['new_listing_count']), 'reduced_share': num(r['price_reduced_share']),
                     'ppsf': num(r['median_listing_price_per_square_foot']), 'sqft': num(r['median_square_feet']), 'pending': num(r['pending_listing_count'])}
 out = {'source': 'Realtor.com® Economic Research', 'source_url': 'https://www.realtor.com/research/data/', 'counties': [], 'zips': [], 'history': {}}
+months = set()
 for r in csv.DictReader(open('market/rdc_county.csv')):
-    if r['county_fips'] in COUNTY: out['counties'].append({'n': COUNTY[r['county_fips']], **row(r)}); out['month'] = r['month_date_yyyymm']
+    if r['county_fips'] in COUNTY:
+        months.add(r['month_date_yyyymm'])
+        out['counties'].append({'n': COUNTY[r['county_fips']], **row(r)}); out['month'] = r['month_date_yyyymm']
 for r in csv.DictReader(open('market/rdc_zip.csv')):
-    if r['postal_code'] in ZIPS: out['zips'].append({'zip': r['postal_code'], 'n': ZIPS[r['postal_code']], **row(r)})
+    if r['postal_code'] in ZIPS:
+        months.add(r['month_date_yyyymm'])
+        out['zips'].append({'zip': r['postal_code'], 'n': ZIPS[r['postal_code']], **row(r)})
+# Never replace the last complete report with partial or mismatched downloads.
+if (len(months) != 1 or sorted(c['n'] for c in out['counties']) != sorted(COUNTY.values())
+        or sorted(z['zip'] for z in out['zips']) != sorted(ZIPS)):
+    raise ValueError('Incomplete ZIP/county coverage or inconsistent reporting month')
+if os.path.exists('../docs/market.json') and out['month'] < json.load(open('../docs/market.json'))['month']:
+    raise ValueError('Refusing to publish older market figures')
 out['zips'].sort(key=lambda z: list(ZIPS).index(z['zip']))
 mm = out['month'][-2:]
 for r in csv.DictReader(open('market/rdc_county_hist.csv')):
     if r['county_fips'] in COUNTY and r['month_date_yyyymm'][-2:] == mm:
         out['history'].setdefault(COUNTY[r['county_fips']], []).append({'y': int(r['month_date_yyyymm'][:4]), 'price': num(r['median_listing_price']), 'active': num(r['active_listing_count']), 'days': num(r['median_days_on_market'])})
 for k in out['history']: out['history'][k].sort(key=lambda h: h['y'])
+for county in COUNTY.values():
+    if not out['history'].get(county) or out['history'][county][-1]['y'] != int(out['month'][:4]):
+        raise ValueError('County history is out of sync for ' + county)
 # second homes: U.S. Census Bureau, American Community Survey 5-year estimates (share of housing units held for seasonal or occasional use), gathered 2026-11-26
 out['seasonal'] = [{'n': 'Palmyra Township, Pike County', 'share': 59.8}, {'n': 'Paupack Township, Wayne County', 'share': 57.5}, {'n': 'Pike County', 'share': 35.4}, {'n': 'Wayne County', 'share': 30.6}]
 json.dump(out, open('../docs/market.json', 'w'), indent=1); print(out['month'], len(out['counties']), len(out['zips']), {k: len(v) for k, v in out['history'].items()})

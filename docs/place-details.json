@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-29",
   "_note": "Only stated fields were checked. Source links do not imply a site visit, complete verification, or permission to reproduce photography. Redirects preserve old shared place links.",
   "redirects": {
     "ov-6c5646b6-638": "ov-e63a2448-6c9",
@@ -58,7 +58,8 @@
     "ov-d699ce72-061": "ov-7da0dbdf-f47",
     "ov-4ea2acac-7e7": "ov-e6ee0aaa-04f",
     "wilson-campground-7802210334": "ov-8baf5cca-3bc",
-    "sunoco-7837509258": "mirabito-7837509259"
+    "sunoco-7837509258": "mirabito-7837509259",
+    "ov-0cacbc3b-091": "ov-371b63c6-169"
   },
   "places": {
     "ov-8bc6c4fe-91d": {
@@ -590,8 +591,8 @@
       ]
     },
     "boat-launch-2670938738": {
-      "checked": "2026-12-16",
-      "checkedNote": "Description and the details listed here checked online; not a site visit. Confirm seasonal and holiday changes.",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact the campground for seasonal launch access.",
       "sources": [
         {
           "name": "Wilsonville Recreation and Camping Area",
@@ -604,7 +605,9 @@
       ],
       "blurb": "Wilsonville lists boating from the first weekend in May through the second Sunday in October. Stop at the store for a vehicle pass. Call 570-226-4382 to confirm launch access.",
       "url": "https://www.wilsonvillecampground1.com/contact/3690931",
-      "facts": {},
+      "facts": {
+        "Phone": "570-226-4382"
+      },
       "keywords": [
         "boat launch",
         "camping",
@@ -833,17 +836,21 @@
       "cat": "nature"
     },
     "camp-timber-tops-1238474388": {
-      "checked": "2026-12-10",
-      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
       "sources": [
         {
-          "name": "Official website",
-          "url": "https://www.timbertops.com/"
+          "name": "Camp Timber Tops office",
+          "url": "https://www.timbertops.com/contact.php"
         }
       ],
-      "url": "https://www.timbertops.com/",
+      "url": "https://www.timbertops.com/contact.php",
       "kind": "Summer camp",
-      "cat": "nature"
+      "cat": "nature",
+      "facts": {
+        "Address": "1620 Route 6, Greeley",
+        "Phone": "570-226-1955"
+      }
     },
     "ov-30a0ba84-318": {
       "checked": "2026-12-10",
@@ -857,15 +864,19 @@
       "url": "https://centralhouseresort.com/"
     },
     "cove-haven-resort-964210110": {
-      "checked": "2026-12-10",
-      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "checked": "2026-12-29",
+      "checkedNote": "Reservations number and address checked on the resort website.",
       "sources": [
         {
-          "name": "Official website",
+          "name": "Cove Haven Resort",
           "url": "https://www.covepoconoresorts.com/cove-haven-resort"
         }
       ],
-      "url": "https://www.covepoconoresorts.com/cove-haven-resort"
+      "url": "https://www.covepoconoresorts.com/cove-haven-resort",
+      "facts": {
+        "Phone": "800-233-4141"
+      },
+      "zip": "18438"
     },
     "ov-ba8e76db-e97": {
       "checked": "2026-12-10",
@@ -890,15 +901,7 @@
       "url": "https://honesdaleborough.com/departments-and-services/park-rules/gibbons-park/"
     },
     "ov-9294ac68-b5a": {
-      "checked": "2026-12-10",
-      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
-      "sources": [
-        {
-          "name": "Official website",
-          "url": "https://gpsr.nepabsa.org/"
-        }
-      ],
-      "url": "https://gpsr.nepabsa.org/",
+      "url": "",
       "kind": "Scout camp",
       "cat": "nature"
     },
@@ -914,30 +917,37 @@
       "url": "https://lhva.org/blog/lackawanna-river-heritage-trail-trailheads-and-trail-parking/"
     },
     "lake-adventure-community-association-4577380596": {
-      "checked": "2026-12-10",
-      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "checked": "2026-12-29",
+      "checkedNote": "Administration office number checked with the association.",
       "sources": [
         {
-          "name": "Official website",
+          "name": "Lake Adventure administration",
           "url": "https://lakeadventure.net/"
         }
       ],
       "url": "https://lakeadventure.net/",
       "kind": "Private camping community",
-      "cat": "nature"
+      "cat": "nature",
+      "facts": {
+        "Phone": "570-686-2800"
+      }
     },
     "lake-owego-camp-7873685640": {
-      "checked": "2026-12-10",
-      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
       "sources": [
         {
-          "name": "Official website",
-          "url": "https://www.lakeowego.com/"
+          "name": "Lake Owego Camp office",
+          "url": "https://lakeowego.com/contact.php"
         }
       ],
-      "url": "https://www.lakeowego.com/",
+      "url": "https://lakeowego.com/contact.php",
       "kind": "Summer camp",
-      "cat": "nature"
+      "cat": "nature",
+      "facts": {
+        "Address": "1687 Route 6, Greeley",
+        "Phone": "570-226-3636"
+      }
     },
     "ov-6d00a37d-8d4": {
       "checked": "2026-12-10",
@@ -984,26 +994,37 @@
       "url": "https://honesdaleborough.com/departments-and-services/park-rules/the-tony-and-marie-berris-memorial-park/"
     },
     "woodloch-pines-resort-5739918293": {
-      "checked": "2026-12-10",
-      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "checked": "2026-12-29",
+      "checkedNote": "Use the resort’s published GPS address for check-in. The map pin shows the resort.",
       "sources": [
         {
-          "name": "Official website",
-          "url": "https://www.woodloch.com/"
+          "name": "Woodloch Resort directions",
+          "url": "https://www.woodloch.com/view-directions/"
         }
       ],
-      "url": "https://www.woodloch.com/"
+      "url": "https://www.woodloch.com/view-directions/",
+      "facts": {
+        "Address": "731 Welcome Lake Road, Hawley",
+        "Phone": "570-685-8000",
+        "Arrival": "Follow signs for Woodloch Pines guest registration."
+      },
+      "zip": "18428"
     },
     "promised-land-inn-7802372923": {
-      "checked": "2026-12-10",
-      "checkedNote": "Website found by search and matched on name and town on this date; hours and other details were not checked.",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
       "sources": [
         {
-          "name": "Official website",
-          "url": "https://thepromisedlandinn.com"
+          "name": "Promised Land Inn",
+          "url": "https://thepromisedlandinn.com/"
         }
       ],
-      "url": "https://thepromisedlandinn.com"
+      "url": "https://thepromisedlandinn.com/",
+      "facts": {
+        "Address": "1045 Route 390, Greentown",
+        "Phone": "570-676-8790"
+      },
+      "zip": "18426"
     },
     "ov-f6ec1159-0d1": {
       "sources": [
@@ -1136,15 +1157,7 @@
         "Address": "1415 North Main Street, Honesdale",
         "Phone": "570-253-4533"
       },
-      "url": "https://wayneonmain.com/",
-      "checked": "2026-12-16",
-      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
-      "sources": [
-        {
-          "url": "https://wayneonmain.com/",
-          "name": "Business website"
-        }
-      ],
+      "url": "",
       "name": "Wayne on Main",
       "kind": "Bed and breakfast",
       "zip": "18431",
@@ -1460,14 +1473,23 @@
     },
     "ov-371b63c6-169": {
       "url": "https://harmonyinthewoods.org/",
-      "checked": "2026-12-16",
-      "checkedNote": "Contact details checked against the linked website. Confirm seasonal changes before visiting.",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
       "sources": [
         {
-          "url": "https://harmonyinthewoods.org/",
-          "name": "Business website"
+          "name": "Harmony In The Woods",
+          "url": "https://harmonyinthewoods.org/"
+        },
+        {
+          "name": "Venue history",
+          "url": "https://harmonyinthewoods.org/our-history/"
         }
-      ]
+      ],
+      "facts": {
+        "Address": "19 Imagination Way, Hawley",
+        "Phone": "570-503-6685"
+      },
+      "zip": "18428"
     },
     "ov-7667c49e-6f5": {
       "url": "https://www.heartyhillfarm.com/",
@@ -2036,16 +2058,20 @@
     },
     "ov-77b59afc-570": {
       "facts": {
-        "Address": "1223 Main Street, Honesdale"
+        "Address": "1223 Main Street, Honesdale",
+        "Phone": "570-352-3060"
       },
       "kind": "Pizza restaurant",
       "sources": [
         {
-          "name": "locations.papajohns.com",
+          "name": "Papa Johns · Main Street",
           "url": "https://locations.papajohns.com/united-states/pa/18431/honesdale/1223-main-st"
         }
       ],
-      "checked": "2026-12-17"
+      "checked": "2026-12-29",
+      "zip": "18431",
+      "url": "https://locations.papajohns.com/united-states/pa/18431/honesdale/1223-main-st",
+      "checkedNote": "Contact details checked on the business website."
     },
     "ov-590e3f92-d5f": {
       "facts": {
@@ -2649,19 +2675,21 @@
     },
     "ov-5e7a6b9e-48e": {
       "facts": {
-        "Winter hours": "Tuesday through Saturday, 9 am to 4 pm. Check the marina schedule for seasonal changes.",
-        "Address": "136 Route 507, Hawley"
+        "Winter hours": "Thursday through Saturday, 9 am to 2 pm. Closed Sunday through Wednesday. Confirm seasonal hours before visiting.",
+        "Address": "136 Route 507, Hawley",
+        "Phone": "570-226-2220"
       },
       "zip": "18428",
-      "url": "https://www.pcmpa.com/locations",
+      "url": "https://www.pcmpa.com/",
       "name": "Pirates Cove Marina",
       "sources": [
         {
-          "name": "Pirates Cove Marina",
-          "url": "https://www.pcmpa.com/locations"
+          "name": "Pirate’s Cove Marina",
+          "url": "https://www.pcmpa.com/"
         }
       ],
-      "checked": "2026-12-16"
+      "checked": "2026-12-29",
+      "checkedNote": "Winter schedule and contact details checked on the marina website."
     },
     "ov-79f4ac97-e71": {
       "facts": {
@@ -2873,7 +2901,8 @@
       "facts": {
         "Location": "Inside The Hawley Hub.",
         "Address": "318 Main Avenue, Hawley",
-        "Hours": "Mo-Fr 07:00-16:00; Sa-Su 09:00-16:00"
+        "Hours": "Mo-Fr 07:00-16:00; Sa-Su 09:00-16:00",
+        "Phone": "570-947-7063"
       },
       "zip": "18428",
       "url": "https://www.queenofcupshawley.com/",
@@ -2885,9 +2914,14 @@
         {
           "name": "The Hawley Hub",
           "url": "https://www.thehawleyhub.com/coffee-shop"
+        },
+        {
+          "name": "Queen of Cups online store",
+          "url": "https://queenofcupshawley.square.site/"
         }
       ],
-      "checked": "2026-12-16"
+      "checked": "2026-12-29",
+      "checkedNote": "Phone and street address matched to the shop’s online store."
     },
     "ov-e749a3be-767": {
       "facts": {
@@ -2926,7 +2960,8 @@
     },
     "john-s-italian-restaurant-837382087": {
       "facts": {
-        "Address": "1406 Route 507, Greentown"
+        "Address": "1406 Route 507, Greentown",
+        "Phone": "570-676-9830"
       },
       "zip": "18426",
       "url": "https://johnsitalianrestaurant.e-tab.com/johns",
@@ -2937,8 +2972,9 @@
           "url": "https://johnsitalianrestaurant.e-tab.com/johns"
         }
       ],
-      "checked": "2026-12-16",
-      "urlLabel": "Order online"
+      "checked": "2026-12-29",
+      "urlLabel": "Order online",
+      "checkedNote": "Phone number checked against the Greentown ordering page."
     },
     "ov-a97580d6-89e": {
       "facts": {
@@ -3734,21 +3770,22 @@
       ]
     },
     "ov-909530ea-f4a": {
-      "url": "https://www.wejoarts.com/",
+      "url": "https://discovernepa.com/listing/the-grains-at-voglers-feed-store/",
       "name": "WeJo Arts at The Grains",
       "kind": "Bookstore and gift shop",
       "facts": {
         "Address": "305 Penn Avenue, Hawley",
         "Location": "Inside The Grains at Vogler’s Feed Store."
       },
-      "checked": "2026-12-16",
+      "checked": "2026-12-29",
       "zip": "18428",
       "sources": [
         {
-          "name": "WeJo Arts at The Grains",
-          "url": "https://www.wejoarts.com/"
+          "name": "DiscoverNEPA · The Grains",
+          "url": "https://discovernepa.com/listing/the-grains-at-voglers-feed-store/"
         }
-      ]
+      ],
+      "checkedNote": "Location matched with DiscoverNEPA. Check current opening hours directly."
     },
     "ov-eff97f61-5d2": {
       "url": "https://www.mansionatnoblelane.com/",
@@ -4387,16 +4424,22 @@
     },
     "nature-s-grace-1681589960": {
       "kind": "Health food store",
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "sources": [
         {
           "name": "Nature’s Grace on Loc8NearMe",
           "url": "https://www.loc8nearme.com/pennsylvania/honesdale/natures-grace-health-foods-and-deli/2456658/"
+        },
+        {
+          "name": "Nature’s Grace · Honesdale",
+          "url": "https://www.yellowpages.com/honesdale-pa/mip/natures-grace-health-foods-deli-11708183"
         }
       ],
       "facts": {
-        "Address": "947 Main Street, Honesdale"
-      }
+        "Address": "947 Main Street, Honesdale",
+        "Phone": "570-253-3469"
+      },
+      "checkedNote": "Public phone number matched to this street address. Check hours directly."
     },
     "ov-48f3cbfe-f04": {
       "kind": "Convenience store",
@@ -4461,42 +4504,60 @@
     },
     "turkey-hill-1231457219": {
       "kind": "Convenience store",
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "sources": [
         {
           "name": "Turkey Hill",
           "url": "https://www.turkeyhillcstores.com/stores-directory/pa/honesdale/1050-main-st/"
+        },
+        {
+          "name": "Honesdale store listing",
+          "url": "https://www.yellowpages.com/honesdale-pa/mip/turkey-hill-minit-market-7096821"
         }
       ],
       "facts": {
-        "Fuel": "Gas station on site"
-      }
+        "Fuel": "Gas station on site",
+        "Phone": "570-251-2570"
+      },
+      "checkedNote": "Public phone number matched to this street address. Check hours directly."
     },
     "turkey-hill-440676908": {
       "kind": "Convenience store",
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "sources": [
         {
           "name": "Turkey Hill on Loc8NearMe",
           "url": "https://www.loc8nearme.com/pennsylvania/hawley/turkey-hill/2306507/"
+        },
+        {
+          "name": "Hawley store listing",
+          "url": "https://www.yellowpages.com/hawley-pa/mip/turkey-hill-minit-market-473802335"
         }
       ],
       "facts": {
         "Address": "2551 Route 6, Hawley",
-        "Fuel": "Gas station on site"
-      }
+        "Fuel": "Gas station on site",
+        "Phone": "570-226-3028"
+      },
+      "checkedNote": "Public phone number matched to this street address. Check hours directly."
     },
     "clark-s-sunrise-market-9193986169": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "sources": [
         {
           "name": "The Market Report",
           "url": "https://www.marketreportblog.com/2023/11/look-inside-clark-sunrise-market.html"
+        },
+        {
+          "name": "Local grocery directory",
+          "url": "https://www.yahoo.com/lifestyle/grocery-stores-wayne-pike-area-201820942.html"
         }
       ],
       "facts": {
-        "Address": "133 Sunrise Avenue, Honesdale"
-      }
+        "Address": "133 Sunrise Avenue, Honesdale",
+        "Phone": "570-253-0690"
+      },
+      "checkedNote": "Public phone number matched to this street address. Check hours directly."
     },
     "ov-6161764e-8d3": {
       "checked": "2026-12-17",
@@ -4602,12 +4663,18 @@
       "cat": "nature",
       "sources": [
         {
-          "name": "ladore.org",
-          "url": "https://ladore.org/"
+          "name": "Ladore front desk",
+          "url": "https://ladore.org/contact-us/"
         }
       ],
-      "checked": "2026-12-17",
-      "url": "https://ladore.org/"
+      "checked": "2026-12-29",
+      "url": "https://ladore.org/contact-us/",
+      "facts": {
+        "Address": "398 South Street, Waymart",
+        "Phone": "570-488-6129"
+      },
+      "zip": "18472",
+      "checkedNote": "Contact details checked on the business website."
     },
     "ov-36537ed4-424": {
       "kind": "Youth organization",
@@ -4689,7 +4756,11 @@
           "url": "https://www.bbb.org/us/pa/greentown/profile/boat-dealers/all-american-marine-0241-235971730"
         }
       ],
-      "checked": "2026-12-17"
+      "checked": "2026-12-29",
+      "facts": {
+        "Phone": "570-676-9705"
+      },
+      "checkedNote": "Public number for A&D Marine, also listed as All American Marine. Confirm hours directly."
     },
     "ov-a6cdb177-fbb": {
       "kind": "Farm equipment dealer",
@@ -4740,7 +4811,11 @@
           "url": "https://www.restaurantji.com/pa/hawley/panda-garden-/"
         }
       ],
-      "checked": "2026-12-17"
+      "checked": "2026-12-29",
+      "facts": {
+        "Phone": "570-775-0414"
+      },
+      "checkedNote": "Phone and address matched to the local restaurant directory. Confirm hours directly."
     },
     "subway-7815303231": {
       "kind": "Sandwich shop",
@@ -4807,12 +4882,19 @@
       "kind": "Auto repair service",
       "sources": [
         {
-          "name": "automarxinc.com",
+          "name": "AutoMarx",
           "url": "https://automarxinc.com/contact/"
         }
       ],
-      "checked": "2026-12-17",
-      "url": "https://automarxinc.com/contact/"
+      "checked": "2026-12-29",
+      "url": "https://automarxinc.com/contact/",
+      "facts": {
+        "Address": "477 Route 739, Lords Valley",
+        "Phone": "570-775-6834"
+      },
+      "zip": "18428",
+      "checkedNote": "Contact details checked on the business website.",
+      "name": "AutoMarx"
     },
     "dean-fowler-service-station-1372183388": {
       "kind": "Auto repair service",
@@ -4839,7 +4921,18 @@
       "checked": "2026-12-17"
     },
     "agway-7813024630": {
-      "kind": "Farm and garden store"
+      "kind": "Farm and garden store",
+      "facts": {
+        "Phone": "570-676-9860"
+      },
+      "checked": "2026-12-29",
+      "checkedNote": "Public phone number matched to this street address. Check hours directly.",
+      "sources": [
+        {
+          "name": "Agway · Greentown",
+          "url": "https://www.yellowpages.com/greentown-pa/mip/agway-521690968"
+        }
+      ]
     },
     "tobacco-road-7835181356": {
       "kind": "Tobacco shop"
@@ -4987,12 +5080,18 @@
       "kind": "Heating oil and fuel delivery",
       "sources": [
         {
-          "name": "poconofuels.com",
+          "name": "Pocono Fuels",
           "url": "https://poconofuels.com/"
         }
       ],
-      "checked": "2026-12-17",
-      "url": "https://poconofuels.com/"
+      "checked": "2026-12-29",
+      "url": "https://poconofuels.com/",
+      "facts": {
+        "Address": "2203 US Route 6, Hawley",
+        "Phone": "570-226-4501"
+      },
+      "zip": "18428",
+      "checkedNote": "Contact details checked on the business website."
     },
     "ov-e407d1be-266": {
       "kind": "Hardware store",
@@ -5086,7 +5185,21 @@
       "kind": "Self storage"
     },
     "storage-king-7836352322": {
-      "kind": "Self storage"
+      "kind": "Self storage",
+      "facts": {
+        "Address": "663 Route 739, Lords Valley",
+        "Phone": "570-285-9534"
+      },
+      "zip": "18428",
+      "url": "https://www.storagekingonline.com/self-storage-lords-valley-pa-f7349",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
+      "sources": [
+        {
+          "name": "Storage King · Lords Valley",
+          "url": "https://www.storagekingonline.com/self-storage-lords-valley-pa-f7349"
+        }
+      ]
     },
     "beauty-creations-salon-spa-7851463926": {
       "kind": "Salon and spa"
@@ -5101,7 +5214,21 @@
       "kind": "Hair salon"
     },
     "84-lumber-7851463933": {
-      "kind": "Lumber store"
+      "kind": "Lumber store",
+      "facts": {
+        "Address": "507 Route 739, Lords Valley",
+        "Phone": "570-775-9784"
+      },
+      "zip": "18428",
+      "url": "https://www.84lumber.com/store-locator/store-detail?storeId=267",
+      "checked": "2026-12-29",
+      "checkedNote": "The Lords Valley store uses Hawley as its mailing city.",
+      "sources": [
+        {
+          "name": "84 Lumber · Lords Valley",
+          "url": "https://www.84lumber.com/store-locator/store-detail?storeId=267"
+        }
+      ]
     },
     "amystika-spa-7836352342": {
       "kind": "Spa"
@@ -5231,7 +5358,8 @@
       "kind": "Musical instrument repair service"
     },
     "ov-dc4e6e78-324": {
-      "kind": "Contractor"
+      "kind": "Contractor",
+      "url": ""
     },
     "deer-processing-7870562477": {
       "kind": "Meat processing service"
@@ -5255,16 +5383,22 @@
       "cat": "water",
       "sources": [
         {
-          "name": "boatandstore.com",
+          "name": "24-7 Innovations",
           "url": "https://www.boatandstore.com/"
         }
       ],
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "url": "https://www.boatandstore.com/",
       "keywords": [
         "marine repair",
         "boat storage"
-      ]
+      ],
+      "facts": {
+        "Phone": "570-676-8888",
+        "GPS": "The operator recommends 174 Old Schoolhouse Road for navigation."
+      },
+      "zip": "18426",
+      "checkedNote": "Contact details checked on the business website."
     },
     "bonnie-lyn-mccaffery-quilts-7870767357": {
       "kind": "Quilt artist",
@@ -5878,7 +6012,7 @@
       }
     },
     "sunoco-2676262157": {
-      "checked": "2026-12-17",
+      "checked": "2026-12-29",
       "sources": [
         {
           "name": "Hawley station listing",
@@ -5892,8 +6026,10 @@
       "kind": "Gas station",
       "zip": "18428",
       "facts": {
-        "Address": "54 Main Avenue, Hawley"
-      }
+        "Address": "54 Main Avenue, Hawley",
+        "Phone": "570-226-2541"
+      },
+      "checkedNote": "Public phone number matched to this street address. Check hours directly."
     },
     "ov-04e490b6-b6c": {
       "checked": "2026-12-17",
@@ -6108,6 +6244,263 @@
           "url": "https://discovernepa.com/things-to-do/arts-and-culture/tour-nepas-iconic-murals/"
         }
       ]
+    },
+    "roadside-bistro-1218051537": {
+      "facts": {
+        "Address": "1026 Main Street, Newfoundland",
+        "Phone": "570-878-5043",
+        "Dining": "Food truck and catering. Check the current schedule before visiting."
+      },
+      "zip": "18445",
+      "url": "https://www.bistroroadside.com/about/",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
+      "sources": [
+        {
+          "name": "Roadside Bistro",
+          "url": "https://www.bistroroadside.com/about/"
+        }
+      ]
+    },
+    "ov-dc14792f-492": {
+      "facts": {
+        "Phone": "570-226-4518"
+      },
+      "zip": "18428",
+      "url": "https://www.chantre.com/",
+      "checked": "2026-12-29",
+      "checkedNote": "Lake Wallenpaupack office number checked with the brokerage directory.",
+      "sources": [
+        {
+          "name": "Davis R. Chant Realtors",
+          "url": "https://www.chantre.com/"
+        }
+      ]
+    },
+    "ov-ed4c5005-65e": {
+      "facts": {
+        "Address": "650 Old Willow Avenue, Unit B, Honesdale",
+        "Phone": "618-819-1080"
+      },
+      "zip": "18431",
+      "url": "https://locations.dollartree.com/pa/honesdale/650-old-willow-ave-unit-b",
+      "checked": "2026-12-29",
+      "checkedNote": "Address and phone match the Route 6 Mall store page.",
+      "sources": [
+        {
+          "name": "Dollar Tree · Route 6 Mall",
+          "url": "https://locations.dollartree.com/pa/honesdale/650-old-willow-ave-unit-b"
+        }
+      ]
+    },
+    "ov-3bda388e-00b": {
+      "url": ""
+    },
+    "ov-2464d19c-632": {
+      "url": ""
+    },
+    "ov-3b65fdb8-2fd": {
+      "url": ""
+    },
+    "ov-d0b554bb-531": {
+      "facts": {
+        "Address": "1018 Beach Lake Highway, Beach Lake",
+        "Phone": "570-228-2029"
+      },
+      "zip": "18405",
+      "url": "https://carousel-icecream.com/fun-park/",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
+      "sources": [
+        {
+          "name": "Carousel Water & Fun Park",
+          "url": "https://carousel-icecream.com/fun-park/"
+        }
+      ]
+    },
+    "ov-046e4ef5-882": {
+      "facts": {
+        "Address": "179 Texas Palmyra Highway, Hawley",
+        "Phone": "570-253-3240",
+        "Contact": "Wayne County Historical Society"
+      },
+      "zip": "18428",
+      "url": "https://www.waynehistorypa.com/museums/canalparklock31",
+      "checked": "2026-12-29",
+      "checkedNote": "Park address and historical society contact checked with the Wayne County Historical Society.",
+      "sources": [
+        {
+          "name": "Wayne County Historical Society",
+          "url": "https://www.waynehistorypa.com/museums/canalparklock31"
+        },
+        {
+          "name": "Canal Park address",
+          "url": "https://www.waynehistorypa.com/news/archive/08292020a"
+        }
+      ],
+      "name": "Lock 31 House at D&H Canal Park"
+    },
+    "ov-110fc151-fe2": {
+      "facts": {
+        "Phone": "570-426-2452",
+        "Contact": "Delaware Water Gap National Recreation Area visitor information"
+      },
+      "url": "https://www.nps.gov/places/george-w-childs-park.htm",
+      "checked": "2026-12-29",
+      "checkedNote": "National Park Service trail page and park information number checked.",
+      "sources": [
+        {
+          "name": "George W. Childs Park",
+          "url": "https://www.nps.gov/places/george-w-childs-park.htm"
+        },
+        {
+          "name": "Park information",
+          "url": "https://www.nps.gov/dewa/contacts.htm"
+        }
+      ],
+      "name": "George W. Childs Park",
+      "kind": "Waterfall trail"
+    },
+    "lords-valley-country-club-7851355200": {
+      "facts": {
+        "Address": "1004 Hemlock Farms, Lords Valley",
+        "Phone": "570-775-7325",
+        "Access": "Private club. Confirm guest access before visiting."
+      },
+      "zip": "18428",
+      "url": "https://www.lordsvalleycountryclub.com/",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
+      "sources": [
+        {
+          "name": "Lords Valley Country Club",
+          "url": "https://www.lordsvalleycountryclub.com/"
+        }
+      ]
+    },
+    "wallenpaupack-self-storage-7815266262": {
+      "facts": {
+        "Address": "116 Ehrgood Road, Greentown",
+        "Phone": "570-226-1901"
+      },
+      "zip": "18426",
+      "url": "https://www.wallenpaupackselfstorage.com/",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
+      "sources": [
+        {
+          "name": "Wallenpaupack Self Storage",
+          "url": "https://www.wallenpaupackselfstorage.com/"
+        }
+      ]
+    },
+    "white-owl-7902913457": {
+      "facts": {
+        "Phone": "570-729-7000"
+      },
+      "checked": "2026-12-29",
+      "checkedNote": "Phone and street address matched to the restaurant’s public listing.",
+      "sources": [
+        {
+          "name": "White Owl Steakhouse listing",
+          "url": "https://www.restaurantji.com/pa/beach-lake/white-owl-/"
+        }
+      ],
+      "zip": "18405"
+    },
+    "ov-05f29550-421": {
+      "url": ""
+    },
+    "ov-dbd958cf-74c": {
+      "url": ""
+    },
+    "ov-fbe98c96-6d2": {
+      "url": ""
+    },
+    "ov-470de387-c70": {
+      "url": ""
+    },
+    "luhrs-true-value-hardware-7813408720": {
+      "facts": {
+        "Address": "1564 Route 507, Greentown",
+        "Phone": "570-676-9560"
+      },
+      "zip": "18426",
+      "url": "https://shopluhrs.com/contact-us/",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
+      "sources": [
+        {
+          "name": "Luhrs Hardware · Greentown",
+          "url": "https://shopluhrs.com/contact-us/"
+        }
+      ]
+    },
+    "rj-walker-co-7858996011": {
+      "facts": {
+        "Address": "2214 Route 6, Hawley",
+        "Phone": "570-390-5889"
+      },
+      "zip": "18428",
+      "url": "https://www.rjwalker.com/locations/",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
+      "sources": [
+        {
+          "name": "RJ Walker · Hawley",
+          "url": "https://www.rjwalker.com/locations/"
+        }
+      ]
+    },
+    "mobil-7813408720": {
+      "facts": {
+        "Address": "1564 Route 507, Greentown",
+        "Phone": "570-676-3373",
+        "Location": "At Dutch’s Market."
+      },
+      "zip": "18426",
+      "url": "https://www.exxonmobilfuels.com/en/find-gas-station/200319742",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
+      "sources": [
+        {
+          "name": "Mobil at Dutch’s Market",
+          "url": "https://www.exxonmobilfuels.com/en/find-gas-station/200319742"
+        }
+      ]
+    },
+    "greentown-post-office-7817456001": {
+      "facts": {
+        "Address": "1340 Route 507, Greentown",
+        "Phone": "570-676-3790"
+      },
+      "zip": "18426",
+      "url": "https://tools.usps.com/locations/details/1365635",
+      "checked": "2026-12-29",
+      "checkedNote": "Greentown post office contact matched by street address in public postal directories.",
+      "sources": [
+        {
+          "name": "USPS · Greentown",
+          "url": "https://tools.usps.com/locations/details/1365635"
+        },
+        {
+          "name": "Local postal directory",
+          "url": "https://www.postallocations.com/pa/greentown/greentown"
+        }
+      ]
+    },
+    "mirabito-7836352319": {
+      "facts": {
+        "Phone": "570-775-7080"
+      },
+      "checked": "2026-12-29",
+      "checkedNote": "Public phone number matched to this street address. Check hours directly.",
+      "sources": [
+        {
+          "name": "Pike County employer directory",
+          "url": "https://cms7files.revize.com/pikecountypa/Document%20Center/Living%20%26%20Working/Workforce/Directory%202026%20FINAL.pdf#page=39"
+        }
+      ]
     }
   },
   "pageAliases": {
@@ -6149,7 +6542,8 @@
     "exxon-jefferson-twp": "ov-7da0dbdf-f47",
     "exxon-honesdale": "ov-e6ee0aaa-04f",
     "wilson-campground": "ov-8baf5cca-3bc",
-    "sunoco-4": "mirabito-7837509259"
+    "sunoco-4": "mirabito-7837509259",
+    "harmony-presents": "ov-371b63c6-169"
   },
   "retired": {
     "ov-af4fbac9-1c5": {
@@ -6356,6 +6750,13 @@
     "ov-b85d5dd4-8df": {
       "name": "Northeastern Pennsylvania",
       "reason": "This regional or municipal label does not identify a specific historical landmark."
+    },
+    "blooming-grove-tavern-7851765157": {
+      "name": "Blooming Grove Tavern",
+      "slug": "blooming-grove-tavern",
+      "reason": "The property at 664 Blooming Grove Road is listed for sale as the former Blooming Grove Tavern. It is no longer listed here as an active restaurant.",
+      "background": true,
+      "source": "https://pikewaynerealtors.org/idx/664-Blooming-Grove-Road-Hawley-PA-18428-mls_PW-264027/"
     }
   },
   "additional": [

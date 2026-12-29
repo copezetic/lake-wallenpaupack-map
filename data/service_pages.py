@@ -47,7 +47,8 @@ def directory_profiles():
     for it,kind,city,street,path in records:
         office=kind=='Real estate office'
         name=it['n']
-        address=', '.join(v for v in (street,city,'PA') if v)
+        region = 'NY' if city == 'Narrowsburg' else 'PA'
+        address=', '.join(v for v in (street,city,region) if v)
         link='/guide/real-estate.html#agents' if office else '/guide/utilities-and-services.html#'+service_slug(kind)
         url=SITE+path
         ph=service_photos.get(path)
@@ -66,7 +67,7 @@ def directory_profiles():
         other=''.join(f'<a class="line" href="/place/{slugs[q["id"]]}.html"><i class="art {q["cat"]}" aria-hidden="true"></i><span>{e(q["name"])}<small>{e(q["kind"])} · {miles(q,p)}</small></span></a>' for q in near[:4])
         mapurl=('/?market=offices' if office else '/?services='+service_slug(kind))+'&provider='+path.split('/')[-1][:-5]
         body=f"""<article class="profile provider"><div class="intro">
-<div class="eyebrow"><i class="art {'homes' if office else 'shops'}" aria-hidden="true"></i><span><a href="{link}">{e(kind)}</a> / {e(city)}, PA</span></div>
+<div class="eyebrow"><i class="art {'homes' if office else 'shops'}" aria-hidden="true"></i><span><a href="{link}">{e(kind)}</a> / {e(city)}, {region}</span></div>
 <h1>{e(name)}</h1><p class="address">{e(address)}</p>
 <div class="actions">{actions}</div>
 <p class="notice">Confirm appointments and service area before traveling. The listed address may be a private office.</p>
@@ -77,14 +78,36 @@ def directory_profiles():
 <p class="fine">From WallyMap’s public directory and Overture Maps. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Listings are independent of sponsorship. Credentials and availability have not been verified. <a href="mailto:info@wallymap.com?subject={urllib.parse.quote('Listing correction '+name)}">Correct this listing</a></p></article>"""
         entity={'@context':'https://schema.org','@type':('RealEstateAgent' if office else 'LocalBusiness') if street else 'Place',
                 '@id':url+'#place','url':url,'name':name,'geo':{'@type':'GeoCoordinates','latitude':it['lat'],'longitude':it['lon']},
-                'address':{'@type':'PostalAddress','addressLocality':city,'addressRegion':'PA','addressCountry':'US'}}
+                'address':{'@type':'PostalAddress','addressLocality':city,'addressRegion':region,'addressCountry':'US'}}
         if street: entity['address']['streetAddress']=street
         if ph: entity['image']=ph['src']
         if web: entity['sameAs']=web
         if number: entity['telephone']=number
         desc=f'{name} · {kind} · {address}. '+(f'Call {number}. ' if number else '')+'View the location and compare nearby providers on WallyMap.'
-        page(path[1:],f'{name} – {street or city}, {city+", " if street else ""}PA | WallyMap',desc,body,entity,kick='',mapb=(mapurl[1:],'3D map'))
-    with open('../docs/service-index.json','w') as out:
-        json.dump(service_index,out,separators=(',',':'),ensure_ascii=False)
-
+        page(path[1:],f'{name} – {street or city}, {city+", " if street else ""}{region} | WallyMap',desc,body,entity,kick='',mapb=(mapurl[1:],'3D map'))
 directory_profiles()
+
+# Retain old inbound links when a branch moves or duplicate office records merge.
+# Serve a short redirect page, never a second indexable business listing.
+provider_aliases = {
+    'new-wave-custom-woodwkg-white-mills': 'new-wave-woodworking-white-mills',
+    'century-21-select-group-hawley': 'century-21-select-group-lake-ariel',
+    'century-21-select-group-salem-twp': 'century-21-select-group-lake-ariel',
+    'keller-williams-real-estate-palmyra-twp': 'keller-williams-real-estate-hawley',
+    'hemlock-realty-group-lords-valley': 'iron-valley-real-estate-innovate-lords-valley',
+    'pocono-real-estate-greentown': 'berkshire-hathaway-homeservices-pocono-real-estate-hawley',
+}
+provider_redirects = set()
+for old, target in provider_aliases.items():
+    source, dest = f'service/{old}.html', f'/service/{target}.html'
+    if source in URLS or dest not in service_index.values():
+        raise ValueError(f'Invalid provider alias {source} to {dest}')
+    provider_redirects.add(source)
+    service_index['alias:'+old] = dest
+    with open('../docs/'+source,'w') as output:
+        output.write(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Directory update | WallyMap</title>'
+                     f'<link rel="canonical" href="{SITE}{dest}"><meta http-equiv="refresh" content="0; url={dest}">'
+                     f'<p><a href="{dest}">View the current listing</a></p></html>')
+
+with open('../docs/service-index.json','w') as out:
+    json.dump(service_index,out,separators=(',',':'),ensure_ascii=False)

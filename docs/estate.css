@@ -1,0 +1,57 @@
+/* Housing guides share their masthead and section navigation. */
+main>.hero.estate{min-height:216px;justify-content:flex-start;text-align:left;margin-bottom:22px}
+.hero.estate:after{background:linear-gradient(90deg,#042522df,#052a298c 55%,#092b2c19 100%)}
+.hero.estate .in{width:min(92%,1320px);margin-inline:auto;max-width:none;padding:30px 16px}
+.hero.estate h1{max-width:950px;font-size:clamp(34px,3.7vw,52px);line-height:1.05}
+.hero.estate p{margin:9px 0;font-size:17px}
+.hero.estate .btn{margin:6px 9px 0 0}
+.estate-jumps{display:flex;gap:8px 22px;flex-wrap:wrap;font-weight:650}
+.estate-jumps a{text-decoration:none;padding-block:5px}
+.estate-jumps a:hover{text-decoration:underline}
+#agents,.estate-jumps~h2{scroll-margin-top:16px}
+.office-filter{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;margin-top:20px;align-items:end}
+.office-filter label{display:grid;gap:6px;font-size:14px;font-weight:650}
+.office-filter :is(input,select,button){appearance:auto;font:400 16px var(--sans);padding:9px 12px;min-width:0;width:100%;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px}
+.office-filter button{cursor:pointer;font-weight:650}
+.office-filter button:hover{border-color:var(--ink)}
+.agent-count{font-size:15px;margin-top:8px;color:var(--mut)}
+.agl li{display:flex;flex-direction:column}
+.agl li span:last-child{margin-top:auto;padding-top:12px}
+.office-filter[hidden],.agl [hidden],.agl[hidden]{display:none}
+.agl span:last-child a{display:inline-block;padding:6px 0;font-weight:600}
+.estate-trends summary{font:bold 19px var(--serif);cursor:pointer;padding:10px 0}
+.estate-trends{border-top:1px solid var(--line);margin-top:18px}
+.estate-zip th:first-child{text-align:left}
+.estate-zip tbody th a{display:block;font-weight:650}
+@media(max-width:760px){
+ main>.hero.estate{margin-bottom:13px;min-height:182px}
+ .hero.estate .in{padding:21px 0 29px}
+ .hero.estate .kick{font-size:11px}
+ .hero.estate h1{font-size:clamp(28px,7.4vw,34px)}
+ .hero.estate p{font-size:15px;margin:7px 0}
+ .hero.estate:after{background:linear-gradient(90deg,#062926e0,#06292676)}
+ .hero.estate .btn{font-size:14px;margin-right:6px;padding:10px 12px}
+ .office-filter{grid-template-columns:minmax(0,1fr) auto}
+ .office-filter label:first-child{grid-column:1/-1}
+ .estate-jumps{font-size:14px;gap:4px 16px}
+ .estate-zip tbody th{min-width:134px}
+}
+.estate-zip tbody th{position:sticky;left:0;background:var(--bg,#faf7ed)}
+.estate-graph{margin:28px 0 8px}
+.estate-graph h3{font-size:clamp(21px,4vw,27px);margin:0 0 16px}
+.estate-graph svg{display:block;max-width:760px;width:100%;margin:6px auto;touch-action:pan-y}
+.estate-graph path{fill:none;stroke:var(--line)}
+.estate-graph text{fill:var(--mut);font:15px var(--sans)}
+.estate-graph line{stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3}
+.estate-graph polyline{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.estate-graph .series-0{color:#146257}
+.estate-graph .series-1{color:#a9410b}
+.estate-graph polyline.series-1{stroke-dasharray:6 5}
+.trend-values{display:flex;justify-content:space-around;align-items:center;gap:6px;max-width:760px;margin:auto;font:600 clamp(12px,2.8vw,15px) var(--sans)}
+.trend-values b,.trend-values strong{display:block;font:700 clamp(19px,4vw,25px) var(--serif)}
+.estate-graph label:not([hidden]){display:flex;align-items:center;gap:14px;max-width:710px;margin:auto;font:600 14px var(--sans)}
+.estate-graph input{min-width:0;flex:1;height:40px;accent-color:var(--ink);cursor:pointer}
+@media(prefers-color-scheme:dark){
+ .estate-graph .series-0{color:var(--ink)}
+ .estate-graph .series-1{color:var(--acc)}
+}

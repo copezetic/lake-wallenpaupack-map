@@ -52,12 +52,13 @@ for g in out:
     out[g] = keep
 for it in json.load(open('caterers.json'))['caterers']:
     out['Caterers'].append({k: it[k] for k in ('n', 'a', 'ph', 'url', 'lat', 'lon') if it.get(k)})
-from service_categories import correct_services
+from service_categories import correct_services, review_contacts
 out = correct_services(out)
 # hand-checked trades and health centers (services_added.json), each read on its own site; kept apart from the Overture import
 for it in json.load(open('services_added.json'))['services']:
     if not any(x['n'] == it['n'] for x in out.setdefault(it['g'], [])): out[it['g']].append({k: v for k, v in it.items() if k != 'g'})
 groups = [{'t': g, 'items': sorted(v, key=lambda x: x['n'].lower())} for g, v in out.items() if v]
+review_contacts(groups)
 json.dump({'_note': 'Trades and services inside the map area, from Overture Maps place data. Not pins. Not checked, licensed-verified or recommended.',
            'intro': 'Who to call around the lake. These are listings from public map data, in alphabetical order: nobody has checked licences, insurance or quality, and being listed is not a recommendation.',
            'fine': 'From Overture Maps place data; phone numbers and addresses can be out of date. Run one of these businesses, or missing from the list? Email info@wallymap.com.',

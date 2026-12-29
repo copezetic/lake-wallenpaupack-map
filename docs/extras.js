@@ -17,6 +17,9 @@ export async function initExtras(c){
   css.textContent = `#panel .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px}
 #panel .tabs button{font:700 11.5px var(--sc);letter-spacing:.13em;padding:7px 11px 6px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
 #panel .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+#panel .tabs[data-market]{display:flex;gap:6px;flex-wrap:wrap}
+#panel .tabs[data-market] button{font:600 14px/1.25 system-ui;min-height:42px;letter-spacing:0;padding:8px 10px;border-radius:12px;flex:1 1 auto}
+#panel [data-market]~.acts .btn,#panel #saleBrowser .acts .btn{flex:1 1 42%;min-height:44px;display:flex;align-items:center;justify-content:center;letter-spacing:0;font:600 14px/1.3 system-ui}
 #panel .plist button .sp{font:700 10px var(--sc);letter-spacing:.14em;color:#7a3b2e;border:1px solid #7a3b2e;padding:1px 5px 0;margin-left:7px}
 #panel .gi{padding:8px 0;border-bottom:1px solid rgba(141,154,151,.55)}#panel .gi h3{margin:0;font:600 18px var(--serif)}
 #panel .gi h3 button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(122,59,46,.5);text-underline-offset:3px}
@@ -525,7 +528,12 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   /* the housing market: listing statistics for the counties and ZIP codes around the lake (market.json, built by data/build_market.py) */
   const [MK,serviceIndex,brokerages]=await Promise.all(['market.json','service-index.json','realtors.json'].map(getJSON));
   const providerPath=it=>serviceIndex?.[[it.n,it.a,it.t||''].join('|')];
-  const requestedProvider=rows=>Q.get('provider')?rows.findIndex(it=>providerPath(it)==='/service/'+Q.get('provider')+'.html'):-1;
+  const requestedProvider=rows=>{
+    const slug=Q.get('provider');
+    if(!slug)return -1;
+    const target=serviceIndex?.['alias:'+slug]||'/service/'+slug+'.html';
+    return rows.findIndex(it=>providerPath(it)===target);
+  };
   function profileLink(it){
     const path=providerPath(it);
     return path?`<a class="btn" href="${esc(path)}">Full listing</a>`:'';
@@ -558,12 +566,12 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
         const root=panel.querySelector('#saleBrowser');
         panel.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>marketSheet(b.dataset.view));
         if(!document.querySelector('#saleStyle')){
-          const css=document.createElement('link');css.rel='stylesheet';css.id='saleStyle';css.href='/lake-sales.css?v=4';document.head.append(css);
+          const css=document.createElement('link');css.rel='stylesheet';css.id='saleStyle';css.href='/lake-sales.css?v=5';document.head.append(css);
         }
         const requested=active===-2?Q.get('sale'):null;
-        import('./lake-sales.js?v=5').then(({mount,salePins})=>{
+        import('./lake-sales.js?v=6').then(({mount,salePins})=>{
           if(root.isConnected && panel.classList.contains('open'))
-            return mount(root,{panel,agents:homes,requested,community:active===-2?Q.get("community"):null,geometry:c.D,share,pins:salePins(c)});
+            return mount(root,{panel,agents:homes,directory:brokerages?.items,requested,community:new URLSearchParams(location.search).get("community"),geometry:c.D,share,pins:salePins(c)});
         }).catch(()=>{root.textContent='Unable to load listings. Open the guide below or try again.';});
         return;
       }
@@ -572,7 +580,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       const describe=r=>isZip?[r.n+' '+r.zip,usd(r.price)+' median · '+n0(r.active)+' for sale · '+n0(r.days)+' days listed']
         :isHome?[r.t,[r.price,r.town,r.opens.length?'Open '+fmtDay(r.opens[0].d):'',r.free?'':'Sponsored'].filter(Boolean).join(' · ')]
         :[r.n,[r.a,r.t].filter(Boolean).join(', ')];
-      const detail=r=>isZip?`<a class="btn" href="/guide/homes-for-sale.html#z${esc(r.zip)}">Homes in ${esc(r.zip)} ↗</a>`:
+      const detail=r=>isZip?`<a class="btn" href="/guide/homes-for-sale.html?q=${esc(r.zip)}">Homes in ${esc(r.zip)} ↗</a>`:
         `${profileLink(r)}${r.ph?`<a class="btn" href="tel:${esc(r.ph)}">Call office</a>`:''}${r.url?`<a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Website ↗</a>`:''}<a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=${r.lat},${r.lon}">Directions</a>`;
       const prompt=isHome?'Select a home or its numbered pin. These listings were submitted by agents.':isZip?'Median asking prices for '+mon+'. Markers show towns within each ZIP code.':'Select an office for contact details and directions.';
       const row=(r,i)=>`<button class="map-choice" data-index="${i}" aria-pressed="${active===i}"><b>${i+1}</b><span>${esc(describe(r)[0])}<small>${esc(describe(r)[1])}</small></span></button>`;
@@ -779,7 +787,9 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       panel.querySelector('#svPwr').onclick = e => { e.preventDefault(); outSheet(); };
       panel.querySelectorAll('button[data-svg]').forEach(b => b.onclick = () => grpSheet(+b.dataset.svg)); };
     addChip('Utilities & services', svcSheet); if(Q.has('services'))setTimeout(()=>{
-      const i=SG.findIndex(g=>groupKey(g)===Q.get('services'));
+      // Previously shared links can refer to a provider's former category.
+      const index=SG.findIndex(g=>requestedProvider(g.items)>=0);
+      const i=index<0?SG.findIndex(g=>groupKey(g)===Q.get('services')):index;
       if(i<0)return svcSheet();
       const n=requestedProvider(SG[i].items);
       if(n<0)grpSheet(i);else grpSheet(i,Math.floor(n/12),n%12);

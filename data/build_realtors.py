@@ -94,7 +94,46 @@ for r in sorted(rows, key=lambda r: (-bool(r['url']), -r['c'])):        # of two
 names = {}
 for r in out: names.setdefault((r['n'].lower()), []).append(r)
 out = [r for r in out if not (len(names[r['n'].lower()]) > 1 and not r.get('url') and any(x.get('url') for x in names[r['n'].lower()]))]
-out.sort(key=lambda r: r['n'].lower())
+# December 2026 office review. Keep branch-specific fixes scoped to the
+# imported address. A stale Hawley branch and a Greentown duplicate both
+# point to Berkshire Hathaway's Hawley office number. The current office
+# directories are https://www.century21selectgroup.com/contact and
+# https://www.bhhspoconorealestate.com/contact.php .
+out = [r for r in out if (r['n'],r.get('a'),r.get('ph')) not in {
+    ('Century 21 Select Group','10 Roosevelt Dr','+15702261800'),
+    ('Pocono Real Estate','1361 Route 507','+15702261800'),
+}]
+iv_offices = 'https://www.ironvalleyrealestate.com/region/innovate/real-estate-offices'
+# Address points for the Hamlin Highway and Hemlock Farms moves are from
+# the Census address geocoder. Replicate the known Chant office for its agent.
+hamlin = dict(a='1226 Hamlin Hwy',t='Lake Ariel',lat=41.41109,lon=-75.34742)
+office_edits = {
+    ('Century 21 Select Group','606 Hamlin Hwy'): dict(**hamlin,url='https://www.century21selectgroup.com/contact'),
+    ('Jack Gomez (Go with Gomez)','1226 Hamlin Hwy'): hamlin,
+    ('Joe Sledzinski (Joe Sells The Poconos)','1226 Hamlin Hwy'): dict(**hamlin,url='https://www.joesellsthepoconos.com/meet-joe'),
+    ('Hemlock Realty Group','110 Hemlock Farms Rd Ste 1'): dict(n=IV,lat=IVO['L'][2],lon=IVO['L'][3],url=iv_offices),
+    ('Berkshire Hathaway HomeServices Pocono Real Estate','10 Roosevelt Dr'): dict(url='https://www.bhhspoconorealestate.com/contact.php'),
+    ('Maxwell Stevens','10 Roosevelt Dr'): dict(t='Hawley',url='https://www.bhhspoconorealestate.com/agent.php?agentid=1585590'),
+    ('Jessica A. Black','Route 6'): dict(a='2483 Route 6',lat=41.44619,lon=-75.17894,url='https://lakeregionhomes.com/'),
+    ('Pocono Mountain Lakes Realty','1446 Purdytown Turnpike'): dict(url='https://poconomountainlakes.com/meet-pmlr-hawley-office',lat=41.4657,lon=-75.19558),
+    ('Lewith & Freeman Real Estate','Silk Mill Bldg, 8 Silk Mill Drive Ste 101'): dict(a='8 Silk Mill Drive, Suite 101',url='https://www.lewith-freeman.com/hawleyoffice'),
+    ('RE/MAX of Lake Wallenpaupack','1361 Route 507'): dict(url='https://www.lakewallenpaupack.biz/pages/about-us'),
+    ('James Hoot','1345 Pennsylvania 507'): dict(a='1361 Route 507',url='https://jimhoot.remax.com/',ph='+16108583292',lat=41.3492,lon=-75.30779),
+    ('David and Marie The Kovaleski Team','100 Moore Rd'): dict(a='1200 Hamlin Hwy',lat=41.41012,lon=-75.34939),
+    ("Bill O'Neill",'416 Main St'): dict(ph='+15705758897',url='https://www.billoneill.net/'),
+    ('Keller Williams Real Estate','2515 US-6'): dict(a='2515 Route 6',t='Hawley',ph='+15702260500'),
+    ('Anne Marie Bartlett Team','2515 US-6 Ste b'): dict(a='2515 Route 6, Suite B',t='Hawley'),
+    ('Anne McCausland','2515 US-6'): dict(a='2515 Route 6',t='Hawley',url='https://www.yourmovemymissionpa.com/'),
+    ('Wendy Schurgot','289 Maple Lane'): dict(ph='+15708730695'),
+}
+for r in out:
+    r.update(office_edits.get((r['n'], r.get('a')), {}))
+    if r.get('url','').rstrip('/') == 'http://www.chantre.com':
+        r['url']='https://www.chantre.com/'
+if not any(r['k']=='office' and r.get('ph')=='+15702511721' for r in out):
+    out.append(dict(n=IV,k='office',a=IVO['N'][0],t=IVO['N'][1],lat=IVO['N'][2],lon=IVO['N'][3],
+                    ph='+15702511721',url=iv_offices))
+out.sort(key=lambda r: (r['n'].lower(),r.get('t','')))
 json.dump({'_note': 'Real estate agents and offices inside the map area, from Overture Maps place data. Not checked, licence-verified or recommended. Hand corrections in data/build_realtors.py.',
            'updated': datetime.date.today().isoformat(), 'items': out}, open('../docs/realtors.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 for r in out: print(r['n'], '|', r.get('f', '-'), '|', r.get('a', ''), r.get('t', ''), '|', r.get('ph', ''), '|', r.get('url', ''))

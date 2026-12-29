@@ -11,6 +11,439 @@
   "areaName": "Capri Estates",
   "areaSource": "https://www.chantre.com/sales/detail/581-l-585-22-3153/20-pine-street-capri-estates-lakeville-pa-18438"
  },
+ "26-6374": {
+  "id": "3778-Thornwood-Ter,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "26-6374",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/3778-thornwood-ter/lid-P00800000HLkBWAxNwq6FACEQuYFf4Di29f0kXBh",
+   "checked": "2026-12-29"
+  }
+ },
+ "777845": {
+  "id": "359L-Tink-Wig-Dr,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "777845",
+   "zip": "18428",
+   "path": "/pa/hawley-pike-county/359-tink-wig-dr/pid_71586936/",
+   "checked": "2026-12-29"
+  }
+ },
+ "783615": {
+  "id": "Club-House-Dr,-Unit-685,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "783615",
+   "zip": "18428",
+   "path": "/pa/hawley-pike-county/club-house-dr-685/pid_73500396/",
+   "checked": "2026-12-29"
+  }
+ },
+ "785091": {
+  "id": "20-Glenwood-Ln,-Lake,-PA-18436",
+  "brokerPage": {
+   "mls": "785091",
+   "zip": "18436",
+   "path": "/philadelphia-central-pa/20-glenwood-ln/pid_73896637/",
+   "checked": "2026-12-29"
+  }
+ },
+ "785181": {
+  "id": "589-Tamarack-Ln,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "785181",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/589-tamarack-ln/pid_73939451/",
+   "checked": "2026-12-29"
+  }
+ },
+ "786332": {
+  "id": "12-Dunhill-Ct,-Lake,-PA-18436",
+  "brokerPage": {
+   "mls": "786332",
+   "zip": "18436",
+   "path": "/philadelphia-central-pa/12-dunhill-ct/pid_74268665/",
+   "checked": "2026-12-29"
+  }
+ },
+ "788925": {
+  "id": "102-Heavenly-Valley-Dr,-Tafton,-PA-18464",
+  "brokerPage": {
+   "mls": "788925",
+   "zip": "18464",
+   "path": "/pa/tafton/102-heavenly-valley/pid_75007500/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PAPI2000926": {
+  "id": "114-Shore-Rd,-Tafton,-PA-18464",
+  "brokerPage": {
+   "mls": "PAPI2000926",
+   "zip": "18464",
+   "path": "/pa/tafton/114-shore-rd/pid_71673838/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PAWN2000962": {
+  "id": "1458-Woodcrest-Ln,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PAWN2000962",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/1458-woodcrest-ln/pid_73231239/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PAWN2000970": {
+  "id": "4334-N-Fairway-Dr,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PAWN2000970",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/4334-n-fairway-dr/pid_74658174/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PAWN2000972": {
+  "id": "306-Columbus-Ave,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "PAWN2000972",
+   "zip": "18428",
+   "path": "/pa/hawley-wayne-county/306-columbus-ave/pid_74645194/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PAWN2001056": {
+  "id": "996-Goose-Pond-Rd,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PAWN2001056",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/996-goose-pond-rd/lid-P00800000HKT5LtydJHJ40F4BUp1KzFMAyFn5CcH",
+   "checked": "2026-12-29"
+  }
+ },
+ "PAWN2001058": {
+  "id": "1004-Goose-Pond-Rd,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PAWN2001058",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/1004-goose-pond-rd/pid_75104982/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PAWN2001060": {
+  "id": "18-Valley-View-Dr,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "PAWN2001060",
+   "zip": "18428",
+   "path": "/pa/hawley-wayne-county/18-valley-view-dr/pid_75036640/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PAWN2001062": {
+  "id": "1002-Bison-Trl,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PAWN2001062",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/1002-bison-trail/pid_75190763/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PAWN2001064": {
+  "id": "0-Sheridan-Rd,-Lots-152-&-154,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "PAWN2001064",
+   "zip": "18428",
+   "path": "/pa/hawley-wayne-county/0-sheridan-rd-lot-152-and-154/pid_75136501/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-131292": {
+  "id": "43-Underwood-Ln,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-131292",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/43-underwood-ln/pid_64715527/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-132147": {
+  "id": "Hummingbird-Ln,-Lot-528,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "PM-132147",
+   "zip": "18428",
+   "path": "/pa/hawley-wayne-county/lot-528-hummingbird-ln/pid_65279683/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-133323": {
+  "id": "763-764-Mount-Snow-Cir,-Tafton,-PA-18464",
+  "brokerPage": {
+   "mls": "PM-133323",
+   "zip": "18464",
+   "path": "/pa/tafton/763-764-mount-snow-circle/pid_65987587/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-135973": {
+  "id": "117-Teak-Dr,-Greentown,-PA-18426",
+  "brokerPage": {
+   "mls": "PM-135973",
+   "zip": "18426",
+   "path": "/pa/greentown/117-teak-dr/pid_67602976/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-138634": {
+  "id": "Hawks-Nest-Dr,-Lot-74,-Hawley,-PA-18428",
+  "gallery": "https://www.poconoshousehunting.com/property-search/detail/334/PM-138634/lot-74-hawks-nest-dr-hawley-pa-18428/"
+ },
+ "PM-138948": {
+  "id": "2815-Jean-Danielson-Dr,-Greentown,-PA-18426",
+  "brokerPage": {
+   "mls": "PM-138948",
+   "zip": "18426",
+   "path": "/pa/greentown/2815-jean-danielson-dr/pid_69712006/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-140122": {
+  "id": "390-Creek-Ct,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "PM-140122",
+   "zip": "18428",
+   "path": "/pa/hawley-pike-county/390-creek-ct/pid_70528573/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-140129": {
+  "id": "020-Woodledge-Hills-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.poconoshousehunting.com/property-search/detail/334/PM-140129/020-woodledge-hills-dr-hawley-pa-18428/"
+ },
+ "PM-140131": {
+  "id": "130-Juneberry-Dr,-Hawley,-PA-18428",
+  "gallery": "https://www.poconoshousehunting.com/property-search/detail/334/PM-140131/130-juneberry-dr-hawley-pa-18428/"
+ },
+ "PM-140676": {
+  "id": "Fawn-Rd,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "PM-140676",
+   "zip": "18428",
+   "path": "/pa/hawley-wayne-county/fawn-rd/pid_70883915/",
+   "checked": "2026-12-29",
+   "detailsOnly": true
+  }
+ },
+ "PM-140710": {
+  "id": "Chipmunk-Trl,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "PM-140710",
+   "zip": "18428",
+   "path": "/pa/hawley-wayne-county/chipmunk-trail/pid_70897200/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-141622": {
+  "id": "Tink-Wig-Dr,-Lot-359L,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "PM-141622",
+   "zip": "18428",
+   "path": "/pa/hawley-pike-county/lot-359-l-tink-wig-dr/pid_71555174/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-141780": {
+  "id": "123-Wallenpaupack-Dr,-Greentown,-PA-18426",
+  "brokerPage": {
+   "mls": "PM-141780",
+   "zip": "18426",
+   "path": "/pa/greentown/123-wallenpaupack-dr/pid_71673787/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-141931": {
+  "id": "Song-Mountain-Dr,-Tafton,-PA-18464",
+  "gallery": "https://www.poconoshousehunting.com/property-search/detail/334/PM-141931/song-mountain-dr-tafton-pa-18464/"
+ },
+ "PM-142809": {
+  "id": "Tink-Wig-Dr,-Lot-359,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "PM-142809",
+   "zip": "18428",
+   "path": "/pa/hawley-pike-county/lot-359-tink-wig-dr/pid_72345831/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-143130": {
+  "id": "101-Antler-Ridge-Ct,-Hawley,-PA-18428",
+  "gallery": "https://www.poconoshousehunting.com/property-search/detail/334/PM-143130/101-antler-ridge-ct-hawley-pa-18428/"
+ },
+ "PM-143173": {
+  "id": "966-Route,-507,-Greentown,-PA-18426",
+  "gallery": "https://www.poconoshousehunting.com/property-search/detail/334/PM-143173/966-rt-507-greentown-pa-18426/"
+ },
+ "PM-143235": {
+  "id": "Hilltop-Dr,-Lot-23,-Newfoundland,-PA-18445",
+  "gallery": "https://www.poconoshousehunting.com/property-search/detail/334/PM-143235/hilltop-lot-23-dr-newfoundland-pa-18445/"
+ },
+ "PM-143407": {
+  "id": "13-Larch-Trl,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.poconoshousehunting.com/property-search/detail/334/PM-143407/13-larch-trl-lake-ariel-pa-18436/"
+ },
+ "PM-143430": {
+  "id": "Tink-Wig-Dr,-Lot-770,-Hawley,-PA-18428",
+  "gallery": "https://www.poconoshousehunting.com/property-search/detail/334/PM-143430/lot-770-tink-wig-dr-hawley-pa-18428/"
+ },
+ "PM-143484": {
+  "id": "216-N-Shore-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.poconoshousehunting.com/property-search/detail/334/PM-143484/216-north-shore-dr-greentown-pa-18426/"
+ },
+ "PM-143980": {
+  "id": "101-Gum-Ter,-Greentown,-PA-18426",
+  "brokerPage": {
+   "mls": "PM-143980",
+   "zip": "18426",
+   "path": "/pa/greentown/101-gum-terrace/pid_73107578/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-144182": {
+  "id": "1046-Rainbow-Dr,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-144182",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/1046-rainbow-dr/pid_73240201/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-144407": {
+  "id": "1152-Wallenpaupack-Dr,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-144407",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/1152-wallenpaupack-dr/pid_73397412/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-145009": {
+  "id": "20-Glenwood-Ln,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-145009",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/20-glenwood-ln/pid_73900715/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-145034": {
+  "id": "498-Northgate-Rd,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-145034",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/498-northgate-rd/pid_73915564/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-145089": {
+  "id": "12-Dunhill-Ct,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-145089",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/12-dunhill-ct/pid_73953516/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-145653": {
+  "id": "41-Deerfoot-Rd,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-145653",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/41-deerfoot-rd/pid_74269159/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-145947": {
+  "id": "914-Pennsylvania,---390,-Greentown,-PA-18426",
+  "brokerPage": {
+   "mls": "PM-145947",
+   "zip": "18426",
+   "path": "/pa/greentown/914-pennsylvania-390/pid_74457861/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-145985": {
+  "id": "26-N-Gate-Rd-S,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-145985",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/26-n-gate-rd/pid_74479350/",
+   "checked": "2026-12-29",
+   "detailsOnly": true
+  }
+ },
+ "PM-146242": {
+  "id": "45-Brookfield-Rd,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-146242",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/45-brookfield-rd/pid_74658916/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-146274": {
+  "id": "26-Forest-Ct,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-146274",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/26-forest-ct/pid_74684088/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-146593": {
+  "id": "664-Blooming-Grove-Rd,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "PM-146593",
+   "zip": "18428",
+   "path": "/pa/hawley-pike-county/664-blooming-grove-rd/pid_74895879/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-146644": {
+  "id": "115-Dirk-Rd,-Tafton,-PA-18464",
+  "brokerPage": {
+   "mls": "PM-146644",
+   "zip": "18464",
+   "path": "/pa/tafton/115-dirk-rd/pid_74918762/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-146789": {
+  "id": "67-Underwood-Ln,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-146789",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/67-underwood-ln/pid_74999347/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-146901": {
+  "id": "624-Lakeview-Dr-E,-Lot-1990,-Lake-Ariel,-PA-18436",
+  "brokerPage": {
+   "mls": "PM-146901",
+   "zip": "18436",
+   "path": "/pa/lake-ariel/624-lot-1990-lakeview-dr/pid_75071126/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-146969": {
+  "id": "19-6th-St,-Hawley,-PA-18428",
+  "brokerPage": {
+   "mls": "PM-146969",
+   "zip": "18428",
+   "path": "/pa/hawley-wayne-county/19-6th-st/pid_75110143/",
+   "checked": "2026-12-29"
+  }
+ },
+ "PM-147048": {
+  "id": "36-Maple-St,-Hawley,-PA-18428",
+  "gallery": "https://www.poconoshousehunting.com/property-search/detail/334/PM-147048/36-maple-st-hawley-pa-18428/"
+ },
  "PW-240447": {
   "id": "11-Briar-Hill-Rd-S,-Lakeville,-PA-18438",
   "gallery": "https://www.chantre.com/sales/detail/581-l-585-pw-240447/11-briar-hill-south-road-briar-hill-south-lakeville-pa-18438",
@@ -82,6 +515,10 @@
   "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW252216/22-highland-ln-hawley-pa-18428/",
   "areaName": "Paupackan Lake Estates",
   "areaSource": "https://www.chantre.com/sales/detail/581-l-583-pw-252216/22-highland-lane-paupackan-lake-estates-hawley-pa-18428"
+ },
+ "PW-252308": {
+  "id": "57-Woodcrest-Ln,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW252308/57-woodcrest-ln-lake-ariel-pa-18436/"
  },
  "PW-252535": {
   "id": "688-Elk-Mountain-Ter,-Tafton,-PA-18464",
@@ -328,6 +765,10 @@
   "areaName": "Paupackan Lake Estates",
   "areaSource": "https://www.chantre.com/sales/detail/581-l-583-pw-261507/240-w-shore-drive-paupackan-lake-estates-hawley-pa-18428"
  },
+ "PW-261518": {
+  "id": "Eastwood-Cir,-Lot-447,-Select-One,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261518/lot-447-eastwood-circle-select-one-pa-18428/"
+ },
  "PW-261558": {
   "id": "100-Splitrail-Ln,-Lake-Ariel,-PA-18436",
   "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261558/100-splitrail-ln-lake-ariel-pa-18436/"
@@ -377,6 +818,10 @@
   "areaName": "Paupack Gardens",
   "areaSource": "https://www.chantre.com/sales/detail/581-l-583-pw-261917/111-deer-xing-paupack-gardens-paupack-pa-18451"
  },
+ "PW-261922": {
+  "id": "Allanadale-Dr,-Lot-35-38,-Newfoundland,-PA-18445",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW261922/lots-35-38-allanadale-dr-newfoundland-pa-18445/"
+ },
  "PW-262009": {
   "id": "93-Cub-Rd,-Lake-Ariel,-PA-18436",
   "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262009/93-cub-rd-lake-ariel-pa-18436/",
@@ -388,6 +833,10 @@
   "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262025/88-blue-heron-way-hawley-pa-18428/",
   "areaName": "Blue Heron Woods",
   "areaSource": "https://www.chantre.com/sales/detail/581-l-585-pw-262025/88-blue-heron-way-blue-heron-woods-hawley-pa-18428"
+ },
+ "PW-262060": {
+  "id": "48-Thornwood-Ter,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262060/48-thornwood-terrace-lake-ariel-pa-18436/"
  },
  "PW-262085": {
   "id": "110-Blue-Heron-Way,-Hawley,-PA-18428",
@@ -453,6 +902,10 @@
  "PW-262337": {
   "id": "194-Windemere,-Lake-Ariel,-PA-18436",
   "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262337/194-windemere-lake-ariel-pa-18436/"
+ },
+ "PW-262342": {
+  "id": "559-Humming-Bird-Ln,-Hawley,-PA-18428",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW262342/559-hummingbird-ln-hawley-pa-18428/"
  },
  "PW-262343": {
   "id": "78-E-Shore-Dr,-Hawley,-PA-18428",
@@ -1228,6 +1681,10 @@
   "areaName": "Big Bear Campgrounds",
   "areaSource": "https://www.chantre.com/sales/detail/581-l-583-pw-264156/3-booboo-lane-big-bear-camp-grounds-hawley-pa-18428"
  },
+ "PW-264167": {
+  "id": "Bear-Tree-Rd,-Lot-442,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264167/lot-442-bear-tree-rd-lake-ariel-pa-18436/"
+ },
  "PW-264172": {
   "id": "37-Crestview-Rd,-Lake-Ariel,-PA-18436",
   "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264172/37-crestview-rd-lake-ariel-pa-18436/"
@@ -1239,6 +1696,34 @@
  "PW-264202": {
   "id": "1174-Beaver-Lake-Dr,-Lake-Ariel,-PA-18436",
   "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264202/1174-beaver-lake-dr-lake-ariel-pa-18436/"
+ },
+ "PW-264224": {
+  "id": "58-Ruffed-Grouse-Path,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264224/58-ruffed-grouse-path-lake-ariel-pa-18436/"
+ },
+ "PW-264227": {
+  "id": "209-Lake-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264227/209-lake-rd-lake-ariel-pa-18436/"
+ },
+ "PW-264230": {
+  "id": "25-Brookfield-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264230/25-brookfield-rd-lake-ariel-pa-18436/"
+ },
+ "PW-264234": {
+  "id": "124-Wallenpaupack-Dr,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264234/124-wallenpaupack-dr-greentown-pa-18426/"
+ },
+ "PW-264236": {
+  "id": "78-Cliffwood-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264236/78-cliffwood-rd-lake-ariel-pa-18436/"
+ },
+ "PW-264239": {
+  "id": "196-N-Gate-Rd,-Lake-Ariel,-PA-18436",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264239/196-n-gate-rd-lake-ariel-pa-18436/"
+ },
+ "PW-264245": {
+  "id": "860-Route,-507,-Greentown,-PA-18426",
+  "gallery": "https://www.geldermangroup.com/property-search/detail/509/PW264245/860-rt-507-greentown-pa-18426/"
  },
  "SC2371": {
   "id": "Myrtle-Ave,-Hawley,-PA-18428",

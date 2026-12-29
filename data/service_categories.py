@@ -57,6 +57,12 @@ def correct_essentials(groups):
 # replacement later it should pass through without altering the local listing.
 # First group failed DNS twice. Others returned unrelated content or 404s.
 STALE_SERVICE_URLS = {
+    # Active domain registrations displaying ads or parked-domain notices.
+    'https://claussconstruction.net',
+    'http://www.pearenterprisesinc.com',
+    'http://www.seelyvillefireco.com',
+    'http://www.walkerwalker.com',
+    'https://bordenlawfirm.com',
     'http://billpykus2802849-411538-sml-1.hibustudio.com/',
     'http://butlersdisposal.webs.com',
     'http://gouldsboroc52534396-372865.hibustudio.com/',
@@ -99,6 +105,23 @@ TROOP_R = 'https://www.pa.gov/agencies/psp/contact-psp/psp-troop-directory/troop
 # Routine office contacts. The emergency instructions remain separate.
 # Carbondale Township's new address was matched by the Census geocoder.
 SERVICE_CORRECTIONS = {
+    # The Wayne County office lists the local number separately from intake.
+    ('Northern Pa Legal Svc', '925 Court St, Honesdale'): dict(
+        n='North Penn Legal Services', ph='+18775157465', a='925 Court Street, Honesdale',
+        url='https://www.nplspa.org/who-we-are/locations/honesdale-office.html'),
+    ('Ridgeview Lawncare', 'Honesdale'): dict(
+        ph='+15702907563', url='https://ridgeviewlawncare.com/contact/'),
+    ('Walker and Walker', '364 Hamlin Hwy, Salem Twp'): dict(
+        url='https://www.padisciplinaryboard.org/for-the-public/find-attorney/attorney-detail/65485'),
+    ('Jamie Walsh Heating & Cooling', '58 Wayne St, Carbondale'): dict(
+        url='https://www.jamiewalshplumbing.com/'),
+    # https://www.bbb.org/us/pa/hawley/profile/home-builders/clauss-construction-llc-0241-235963373
+    ('Clauss Construction Llc', '2591 Route 6 Ste 201, Hawley'): dict(ph='+15702261355'),
+    # The firm's published Wayne County address is in the 1114 plaza.
+    # https://dlplaw.com/tag/wayne-county-attorney/ . Use the main contact line.
+    ('Dougherty Leventhal & Price', '25 Intervale Rd, Honesdale'): dict(
+        a='1114 Texas Palmyra Highway, Honesdale', lat=41.55188, lon=-75.21867,
+        ph='+15702255357', url='https://dlplaw.com/'),
     ('Gregory & Associates Pc', '307 Erie St, Honesdale'): dict(
         ph='+15702519960', url='https://www.padisciplinaryboard.org/for-the-public/find-attorney/attorney-detail/322692'),
     ('Law Offices Of Jeffrey S. Treat', '926 Court St, Honesdale'): dict(
@@ -147,6 +170,11 @@ def review_contacts(groups):
                     groups.append(target)
                 target['items'].append(it)
     for group in groups:
+        # No current contact or successor verified for this specific record.
+        # A future verified replacement at the same address can pass through.
+        group['items'] = [it for it in group['items'] if not (
+            it['n']=='Randolph T. Borden, Pc' and it.get('a')=='2543 Route 6 Ste 2, Hawley'
+            and not it.get('ph') and it.get('url','') in ('','https://bordenlawfirm.com'))]
         for item in group['items']:
             if item.get('url') in STALE_SERVICE_URLS:
                 item.pop('url')

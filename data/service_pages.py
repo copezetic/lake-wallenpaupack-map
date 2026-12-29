@@ -89,7 +89,13 @@ directory_profiles()
 
 # Retain old inbound links when a branch moves or duplicate office records merge.
 # Serve a short redirect page, never a second indexable business listing.
+if 'service/randolph-t-borden-pc-hawley.html' not in URLS:
+    retired['service/randolph-t-borden-pc-hawley.html'] = dict(
+        name='Randolph T. Borden, PC',
+        reason='We could not confirm current contact details for this office. It has been removed from the active directory pending verification.')
+
 provider_aliases = {
+    'northern-pa-legal-svc-honesdale': 'north-penn-legal-services-honesdale',
     'new-wave-custom-woodwkg-white-mills': 'new-wave-woodworking-white-mills',
     'century-21-select-group-hawley': 'century-21-select-group-lake-ariel',
     'century-21-select-group-salem-twp': 'century-21-select-group-lake-ariel',

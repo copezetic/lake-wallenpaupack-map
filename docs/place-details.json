@@ -3093,17 +3093,10 @@
     "ov-c93c1173-724": {
       "facts": {
         "Address": "823 Main Street, Honesdale",
-        "Hours": "Mo-Tu off; We-Su 07:00-14:00"
+        "Hours": null
       },
       "zip": "18431",
-      "url": "https://stourbridgebistro.com/contact-us",
-      "sources": [
-        {
-          "name": "Stourbridge Bistro",
-          "url": "https://stourbridgebistro.com/contact-us"
-        }
-      ],
-      "checked": "2026-12-16"
+      "url": ""
     },
     "ov-178b8ed9-4df": {
       "facts": {
@@ -3326,14 +3319,15 @@
         "Address": "602 Church Street, Hawley"
       },
       "zip": "18428",
-      "url": "https://pennylanecandies.com/contact-us/",
+      "url": "https://www.poconomountains.com/listing/penny-lane-candies-%26-candles/1609/",
       "sources": [
         {
-          "name": "Penny Lane Candies & Candles",
-          "url": "https://pennylanecandies.com/contact-us/"
+          "name": "Pocono Mountains Visitors Bureau",
+          "url": "https://www.poconomountains.com/listing/penny-lane-candies-%26-candles/1609/"
         }
       ],
-      "checked": "2026-12-16"
+      "checked": "2026-12-29",
+      "checkedNote": "Address checked against the Pocono Mountains Visitors Bureau listing."
     },
     "ritter-s-farm-market-443374626": {
       "facts": {
@@ -3755,19 +3749,13 @@
       ]
     },
     "ov-bf677977-314": {
-      "url": "https://wayneonhill.com/contact-us",
+      "url": "",
       "facts": {
         "Address": "5 Oregon Turnpike, Honesdale",
-        "Hours": "Mo-Tu off; We-Su 16:00-24:00"
+        "Hours": null,
+        "Season": "Call before visiting. The restaurant has operated seasonally."
       },
-      "checked": "2026-12-16",
-      "zip": "18431",
-      "sources": [
-        {
-          "name": "Wayne on the Hill",
-          "url": "https://wayneonhill.com/contact-us"
-        }
-      ]
+      "zip": "18431"
     },
     "ov-909530ea-f4a": {
       "url": "https://discovernepa.com/listing/the-grains-at-voglers-feed-store/",
@@ -6501,6 +6489,53 @@
           "url": "https://cms7files.revize.com/pikecountypa/Document%20Center/Living%20%26%20Working/Workforce/Directory%202026%20FINAL.pdf#page=39"
         }
       ]
+    },
+    "ov-dc185a93-60f": {
+      "url": ""
+    },
+    "ov-9af30a00-ef6": {
+      "url": ""
+    },
+    "ov-a3645a09-ecb": {
+      "url": ""
+    },
+    "ov-35b42321-272": {
+      "url": ""
+    },
+    "ov-d7a0efbb-3bc": {
+      "facts": {
+        "Address": "1174 Mount Cobb Road, Jefferson Township",
+        "Phone": "570-689-3900"
+      },
+      "zip": "18436",
+      "url": "https://locations.timhortons.com/en/pa/jefferson-township/1174-mount-cobb-rd/",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
+      "sources": [
+        {
+          "name": "Tim Hortons · Jefferson Township",
+          "url": "https://locations.timhortons.com/en/pa/jefferson-township/1174-mount-cobb-rd/"
+        }
+      ]
+    },
+    "ov-bcd85f9e-19c": {
+      "facts": {
+        "Address": "215 Main Avenue, Hawley",
+        "Phone": "570-390-7255",
+        "Entertainment": "Karaoke and comedy in downtown Hawley."
+      },
+      "zip": "18428",
+      "url": "https://crazycountryclub.com/",
+      "checked": "2026-12-29",
+      "checkedNote": "Contact details checked on the business website.",
+      "sources": [
+        {
+          "name": "Crazy Country Club",
+          "url": "https://crazycountryclub.com/"
+        }
+      ],
+      "cat": "food",
+      "kind": "Karaoke bar and restaurant"
     }
   },
   "pageAliases": {

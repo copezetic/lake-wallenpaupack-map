@@ -20,6 +20,8 @@ export async function initExtras(c){
 #panel .tabs[data-market]{display:flex;gap:6px;flex-wrap:wrap}
 #panel .tabs[data-market] button{font:600 14px/1.25 system-ui;min-height:42px;letter-spacing:0;padding:8px 10px;border-radius:12px;flex:1 1 auto}
 #panel [data-market]~.acts .btn,#panel #saleBrowser .acts .btn{flex:1 1 42%;min-height:44px;display:flex;align-items:center;justify-content:center;letter-spacing:0;font:600 14px/1.3 system-ui}
+#panel [data-svm]+.acts .btn{display:flex;align-items:center;justify-content:center;min-height:44px;letter-spacing:0;font:600 14px/1.25 system-ui}
+#panel [data-svm]+.acts a[href^="tel:"]{flex-basis:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
 #panel .plist button .sp{font:700 10px var(--sc);letter-spacing:.14em;color:#7a3b2e;border:1px solid #7a3b2e;padding:1px 5px 0;margin-left:7px}
 #panel .gi{padding:8px 0;border-bottom:1px solid rgba(141,154,151,.55)}#panel .gi h3{margin:0;font:600 18px var(--serif)}
 #panel .gi h3 button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(122,59,46,.5);text-underline-offset:3px}
@@ -763,8 +765,10 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       const g=SG[i];if(!g)return;
       const size=12, rows=g.items.slice(page*size,page*size+size);
       const row=(it,k)=>`<button class="map-choice" data-svm="${k}"><b>${k+1}</b><span>${esc(it.n)}<small>${esc(it.a||'')}</small></span></button>`;
-      const actions=it=>`<div class="acts">${profileLink(it)}
-        ${it.ph?`<a class="btn" href="tel:${esc(it.ph.replace(/[^0-9+]/g,''))}">Call ${esc(it.ph)}</a>`:''}
+      const phoneLabel=ph=>ph.replace(/[^0-9]/g,'').replace(/^1?(\d{3})(\d{3})(\d{4})$/,'($1) $2-$3');
+      const actions=it=>`<div class="acts">
+        ${it.ph?`<a class="btn pri" href="tel:${esc(it.ph.replace(/[^0-9+]/g,''))}">Call ${esc(phoneLabel(it.ph))}</a>`:''}
+        ${profileLink(it)}
         ${it.url?`<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener nofollow">Website</a>`:''}</div>`;
       const pages=Math.ceil(g.items.length/size);
       openSheet('Utilities & services',g.t,`<div class="acts"><button class="btn" id="svBack">← ${active<0?'All services':'Back to list'}</button>

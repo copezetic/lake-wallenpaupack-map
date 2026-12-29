@@ -20,7 +20,7 @@ test('emergency contacts and walk-in visits stay distinct across the map and gui
 });
 test('office moves keep inbound links and leave a single canonical destination',()=>{
   const sitemap=read('sitemap.xml');
-  for(const old of ['century-21-select-group-hawley','century-21-select-group-salem-twp','hemlock-realty-group-lords-valley','pocono-real-estate-greentown','keller-williams-real-estate-palmyra-twp','new-wave-custom-woodwkg-white-mills']){
+  for(const old of ['northern-pa-legal-svc-honesdale','century-21-select-group-hawley','century-21-select-group-salem-twp','hemlock-realty-group-lords-valley','pocono-real-estate-greentown','keller-williams-real-estate-palmyra-twp','new-wave-custom-woodwkg-white-mills']){
     const path='service/'+old+'.html',html=read(path);
     const dest=html.match(/content="0; url=\/(service\/[^"]+)"/)?.[1];
     assert.ok(dest&&html.includes('https://wallymap.com/'+dest));
@@ -37,4 +37,16 @@ test('moved and former venues resolve consistently across the directory and map'
   assert.match(read('place/harmony-presents.html'),/url=\/place\/harmony-in-the-woods.html/);
   assert.match(read('place/blooming-grove-tavern.html'),/noindex/);
   assert.doesNotMatch(read('sitemap.xml'),/blooming-grove-tavern|harmony-presents/);
+});
+
+test('directory links omit parked domains and distinguish legal aid reception from intake',()=>{
+  const lake=data('lake-data');
+  applyPlaceDetails(lake,data('place-details'));
+  const adDomains=/\b(stourbridgebistro|wayneonhill|pennylanecandies|dellwoodacres|paupackpowersports|roxannepuchalski|timelytreasures|seelyvillefireco|pearenterprisesinc|walkerwalker|bordenlawfirm)\.com|claussconstruction\.net/;
+  for(const row of [...lake.pois,...services])assert.doesNotMatch(row.url||'',adDomains);
+  assert.equal(services.find(r=>r.n==='North Penn Legal Services').ph,'+18775157465');
+  assert.doesNotMatch(read('sitemap.xml'),/randolph-t-borden-pc-hawley/);
+  assert.match(read('service/randolph-t-borden-pc-hawley.html'),/noindex/);
+  const seasonal=lake.pois.find(p=>p.id==='ov-bf677977-314');
+  assert(!new Map(seasonal.facts).has('Hours'));
 });

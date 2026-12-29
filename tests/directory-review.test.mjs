@@ -20,7 +20,7 @@ test('emergency contacts and walk-in visits stay distinct across the map and gui
 });
 test('office moves keep inbound links and leave a single canonical destination',()=>{
   const sitemap=read('sitemap.xml');
-  for(const old of ['northern-pa-legal-svc-honesdale','century-21-select-group-hawley','century-21-select-group-salem-twp','hemlock-realty-group-lords-valley','pocono-real-estate-greentown','keller-williams-real-estate-palmyra-twp','new-wave-custom-woodwkg-white-mills']){
+  for(const old of ['howell-and-howell-attorneys-at-law-honesdale','northern-pa-legal-svc-honesdale','century-21-select-group-hawley','century-21-select-group-salem-twp','hemlock-realty-group-lords-valley','pocono-real-estate-greentown','keller-williams-real-estate-palmyra-twp','new-wave-custom-woodwkg-white-mills']){
     const path='service/'+old+'.html',html=read(path);
     const dest=html.match(/content="0; url=\/(service\/[^"]+)"/)?.[1];
     assert.ok(dest&&html.includes('https://wallymap.com/'+dest));

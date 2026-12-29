@@ -95,6 +95,7 @@ if 'service/randolph-t-borden-pc-hawley.html' not in URLS:
         reason='We could not confirm current contact details for this office. It has been removed from the active directory pending verification.')
 
 provider_aliases = {
+    'howell-and-howell-attorneys-at-law-honesdale': 'howell-moran-pllc-honesdale',
     'northern-pa-legal-svc-honesdale': 'north-penn-legal-services-honesdale',
     'new-wave-custom-woodwkg-white-mills': 'new-wave-woodworking-white-mills',
     'century-21-select-group-hawley': 'century-21-select-group-lake-ariel',

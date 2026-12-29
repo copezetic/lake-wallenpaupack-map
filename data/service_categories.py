@@ -105,6 +105,9 @@ TROOP_R = 'https://www.pa.gov/agencies/psp/contact-psp/psp-troop-directory/troop
 # Routine office contacts. The emergency instructions remain separate.
 # Carbondale Township's new address was matched by the Census geocoder.
 SERVICE_CORRECTIONS = {
+    # https://waynecountypalawyers.com/mary-moran-esq/ and the firm's contact page
+    ('Howell and Howell Attorneys At Law', '109 9th St, Honesdale'): dict(
+        n='Howell Moran, PLLC', a='109 Ninth Street, Honesdale', url='https://www.moranlawnepa.com/'),
     # The Wayne County office lists the local number separately from intake.
     ('Northern Pa Legal Svc', '925 Court St, Honesdale'): dict(
         n='North Penn Legal Services', ph='+18775157465', a='925 Court Street, Honesdale',

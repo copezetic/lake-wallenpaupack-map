@@ -49,20 +49,35 @@ export function saleMedia(h,index){
 }
 const firmKey=s=>String(s||'').toLowerCase().replace(/real estate/g,'re').replace(/[^a-z0-9]/g,'');
 export function listingContact(h,directory=[]){
-  const match=directory.filter(r=>r.k==='agent'&&r.n&&r.n===h.by&&r.f&&firmKey(r.f)===firmKey(h.firm));
+  if(!Array.isArray(directory))return null;
+  const match=directory.filter(r=>r?.k==='agent'&&r.n&&r.n===h.by&&r.f&&firmKey(r.f)===firmKey(h.firm));
   return match.length===1&&/^\+?1?\d{10}$/.test(match[0].ph)?match[0]:null;
 }
 // Lead photos for Iron Valley Real Estate Innovate listings, which the brokerage agreed
 // to in writing (2026-12-22). A scheduled job reads each main photo from the brokerage's
 // own listing page into sale-photos.json; nothing is edited by hand. A photo shows only
 // while its listing is in the live feed, and not at all if the file has gone stale.
-export function brokerPhoto(h,index){
+const innovate='Iron Valley Real Estate Innovate';
+// The feed still calls the Lords Valley branch Elevate Pocono. The nightly
+// reader only publishes photos credited to Innovate by the listing page.
+// Require the office roster, exact address slug and MLS as independent checks.
+function lordsValleyMatch(h,p,index,directory,code){
+  if(index.credit!==innovate||typeof h.id!=='string'||!h.by)return false;
+  const agent=listingContact({...h,firm:innovate},directory);
+  if(agent?.t!=='Lords Valley')return false;
+  const slug=h.id.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  return slug.endsWith('-pa-'+h.zip)&&p.page==='https://www.geldermangroup.com/property-search/detail/509/'+code+'/'+slug+'/';
+}
+export function brokerPhoto(h,index,directory=[]){
   const code=String(h?.mls||'').replace('-',''), p=index?.photos?.[h?.mls];
-  if(!p||!(Date.now()-Date.parse(index.updated)<10*86400000))return null;
-  if(firmKey(h.firm)!=='ironvalleyreinnovate'||!/^PW\d{4,8}$/.test(code))return null;
+  if(!p||!h.by||!/^PW-\d{4,8}$/.test(h.mls))return null;
+  const age=Date.now()-Date.parse(index.updated);
+  if(!(age>=-300000&&age<10*86400000))return null;
+  const firm=firmKey(h.firm);
+  if(firm!=='ironvalleyreinnovate'&&!(firm==='ironvalleyreelevatepoconollc'&&lordsValleyMatch(h,p,index,directory,code)))return null;
   if(!new RegExp('^https://cdn\\.listingphotos\\.sierrastatic\\.com/[a-z]+/v\\d+/509/509_'+code+'_\\d+\\.jpg$').test(p.src))return null;
   if(typeof p.page!=='string'||!p.page.startsWith('https://www.geldermangroup.com/property-search/detail/509/'+code+'/')||!/^[\w:/.?=&%-]+$/.test(p.page))return null;
-  return {src:p.src,href:p.page,alt:'Listing photo of '+h.addr,credit:'Photo: '+[h.by,'Iron Valley Real Estate Innovate'].filter(Boolean).join(' · ')};
+  return {src:p.src,href:p.page,alt:'Listing photo of '+h.addr,credit:'Photo: '+h.by+' · '+innovate};
 }
 // Match the map's even-odd fill, including holes and disconnected sections.
 // A label without an outline, or a pin in two outlines, is not a match.
@@ -174,13 +189,14 @@ export function lakeInventory(rows){
 }
 
 let cached;
-async function inventory(geometry){
+async function inventory(geometry,directory){
   if(cached && Date.now()-cached.at<300000)return cached.data;
-  const [shapes,res,index,leads]=await Promise.all([
+  const [shapes,res,index,leads,agents]=await Promise.all([
     geometry||fetch('/sale-communities.json',{signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch(endpoint,{signal:AbortSignal.timeout(12000)}),
     fetch('/sale-media.json',{cache:'no-cache',signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():{}).catch(()=>({})),
-    fetch('/sale-photos.json',{cache:'no-cache',signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():null).catch(()=>null)
+    fetch('/sale-photos.json',{cache:'no-cache',signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():null).catch(()=>null),
+    directory||fetch('/realtors.json',{signal:AbortSignal.timeout(2500)}).then(r=>r.ok?r.json():null).then(d=>d?.items||[]).catch(()=>[])
   ]);
   if(!res.ok)throw Error('Unavailable');
   const data=await res.json();
@@ -188,8 +204,12 @@ async function inventory(geometry){
   data.listings=lakeInventory(data.listings).map(fullAddress);
   for(const h of data.listings){
     Object.assign(h,saleMedia(h,index));
-    const lead=brokerPhoto(h,leads);
-    if(lead){h.photos=[lead,...(h.photos||[])];h.gallery=lead.href;}
+    const lead=brokerPhoto(h,leads,agents);
+    if(lead){
+      h.firm=innovate;
+      h.photos=[lead,...(h.photos||[])];
+      h.gallery=lead.href;
+    }
   }
   data.meta=shapes?.meta;
   data.areas=shapes?assignCommunities(data.listings,shapes):null;
@@ -224,14 +244,14 @@ function aerial(h){
 }
 const areaPhoto=h=>`<figure class="sale-area"><img loading="lazy" decoding="async" width="512" height="288" referrerpolicy="no-referrer" src="${esc(aerial(h))}" alt="Aerial view of the area around ${esc(h.t)}"><figcaption>Area view · USDA 2024</figcaption></figure>`;
 const still=(p,linked)=>{
-  const img=`<img src="${esc(p.src)}" loading="lazy" decoding="async" width="512" height="288" alt="${esc(p.alt)}"${p.href?` onerror="this.closest('figure').remove()"`:''}>`;
+  const img=`<img src="${esc(p.src)}" loading="lazy" decoding="async" width="512" height="288" alt="${esc(p.alt)}">`;
   return `<figure class="sale-area">${linked===true&&p.href?`<a href="${esc(p.href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.alt)} (opens brokerage website)">${img}</a>`:img}<figcaption>${esc(p.credit)}</figcaption></figure>`;
 };
 const showcase=h=>'https://my.matterport.com/show/?m='+h.tour;
 const galleryButton=h=>h.gallery?`<a class="sale-gallery" href="${esc(h.gallery)}" target="_blank" rel="noopener noreferrer" aria-label="Listing photos for ${esc(h.addr)} (opens brokerage website)">View listing photos ↗</a>`:
   h.brokerDetails?`<a class="sale-gallery alt" href="${esc(h.brokerDetails)}" target="_blank" rel="noopener noreferrer" aria-label="Broker listing for ${esc(h.addr)} (opens brokerage website)">Broker listing ↗</a>`:'';
 const tourFrame=h=>h.walkthrough&&!h.tour?`<a class="sale-tour-link" href="${esc(h.walkthrough)}" target="_blank" rel="noopener noreferrer">Open Zillow 3D Home tour ↗</a>`:`<div class="sale-tour"><iframe loading="lazy" title="3D walk-through of ${esc(h.t)}" allow="fullscreen; xr-spatial-tracking" referrerpolicy="strict-origin-when-cross-origin" src="${showcase(h)}&amp;play=0"></iframe><a href="${showcase(h)}" target="_blank" rel="noopener">Open 3D tour in a new tab ↗</a></div>`;
-const photoRequest=h=>'mailto:info@wallymap.com?subject='+encodeURIComponent('Listing photos · '+h.mls+' · '+h.addr)+'&body='+encodeURIComponent('Property: '+h.addr+'\nMLS: '+h.mls+'\nAgent and brokerage: \nPhoto credit: \n\nPlease attach the photos you have permission to share. Confirm your rights to authorize WallyMap to display them while this listing is active.');
+export const photoRequest=h=>'mailto:info@wallymap.com?subject='+encodeURIComponent('Listing photos · '+h.mls+' · '+h.addr)+'&body='+encodeURIComponent('Property: '+h.addr+'\nMLS: '+h.mls+'\nListing link: \nYour name and brokerage: \nPhoto credit: \n\nPlease attach one lead photo. If you are authorized to grant permission, confirm below.\n\n[ ] I have the right to authorize WallyMap to show this photo with credit and a link to our listing while it is active.');
 const listingPage=h=>'https://www.zillow.com/homes/'+encodeURIComponent(h.addr)+'_rb/';
 const norm=s=>String(s).toLowerCase().replace(/\b(road|drive|lane|court|avenue|street|circle|trail|boulevard|place|way)\b/g,k=>({road:'rd',drive:'dr',lane:'ln',court:'ct',avenue:'ave',street:'st',circle:'cir',trail:'trl',boulevard:'blvd',place:'pl',way:'way'})[k]).replace(/[^0-9a-z]/g,'');
 function detail(h,agents,directory){
@@ -254,7 +274,7 @@ function detail(h,agents,directory){
   <button class="btn" type="button" data-share-sale>Share</button></div>
   <details data-aerial><summary>See the surrounding area</summary></details>
   <p class="fine">Street View opens the nearest available panorama and may show another address. The <a href="https://pasda.psu.edu/uci/FullMetadataDisplay.aspx?file=NAIP2024.xml">2024 USDA aerial</a> shows the vicinity of the listing pin. Buildings and boundaries may differ. Confirm availability, price and location with the listing agent.</p>
-  <a class="fine" href="${esc(photoRequest(h))}">Listing agent? Submit photos or a correction</a></div>`;
+  <a class="fine" href="${esc(photoRequest(h))}">Listing agent? Send a photo or correction</a></div>`;
 }
 
 const select=(name,label,options)=>`<label>${label}<select name="${name}">${options.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`;
@@ -284,7 +304,10 @@ function locator(h,meta){
 }
 function card(h,i,map,suffix,meta){
   const tag=map?'button':'a', action=map?`type="button" data-row="${i}"`:`href="${esc(link(h)+suffix)}"`;
-  const media=h.photos?.length?still(h.photos[0]):map?'':locator(h,meta);
+  // A photo opens the credited brokerage. Keep the map action separate.
+  const cover=h.photos?.[0];
+  const photoLink=cover?.href?still(cover,true):'';
+  const media=cover?(photoLink?'':still(cover)):map?'':locator(h,meta);
   const area=h.area?`<span class="sale-neighborhood">${esc(h.area.name)} · ${h.area.src==='broker'?'Brokerage':originLabel(h.area)}</span>`:'';
   const row=`<${tag} class="sale-row" ${action}>${media}<span class="sale-desc">
     <span class="sale-figures"><span class="sale-cost ${pinColor(h)}">${dollars(h.price)}</span><span class="sale-mi">${distance(h)} to shore</span></span>
@@ -292,17 +315,17 @@ function card(h,i,map,suffix,meta){
     <span class="sale-facts">${esc(facts(h))}</span>${area}
     ${map&&hasTour(h)?'<span class="sale-badge">3D tour</span>':''}${map?'':'<span class="sale-open">See details on map →</span>'}
     </span></${tag}>`;
-  if(map)return `<div class="sale-map-card">${row}${galleryButton(h)}</div>`;
+  if(map)return `<div class="sale-map-card">${photoLink}${row}${galleryButton(h)}</div>`;
   // Loading multiple WebGL viewers while scrolling makes the page expensive
   // on phones. Keep the embedded player in single-listing details only.
   const tour=hasTour(h)?`<a class="sale-tour-link" href="${esc(h.tour?showcase(h):h.walkthrough)}" target="_blank" rel="noopener noreferrer" aria-label="3D tour of ${esc(h.t)}">3D tour ↗</a>`:'';
-  return `<article class="sale-card">${row}<div class="sale-actions">${galleryButton(h)||`<a class="sale-gallery alt" href="${esc(listingPage(h))}" target="_blank" rel="noopener noreferrer">Search Zillow ↗</a>`}${tour}</div></article>`;
+  return `<article class="sale-card" data-result="${i}">${photoLink}${row}<div class="sale-actions">${galleryButton(h)||`<a class="sale-gallery alt" href="${esc(listingPage(h))}" target="_blank" rel="noopener noreferrer">Search Zillow ↗</a>`}${tour}</div></article>`;
 }
 export async function mount(root,map){
   root.classList.add('lake-sales');
   root.innerHTML='<p role="status">Finding homes and land near the lake…</p>';
   let data;
-  try{data=await inventory(map?.geometry);}catch{
+  try{data=await inventory(map?.geometry,map?.directory);}catch{
     root.innerHTML='<p>Daily listings are unavailable. You can still browse agent listings and ZIP searches.</p><button class="btn" data-retry>Try again</button>';
     root.querySelector('[data-retry]').onclick=()=>mount(root,map);
     return;
@@ -331,7 +354,9 @@ export async function mount(root,map){
     <details class="sale-options" ${map&&innerWidth>760?'open':''}><summary>Search, filter &amp; sort</summary>${form}</details>
     </div>
     ${map?'':'<div class="sale-active"></div>'}
-    <div class="sale-head"><span role="status" data-tally></span><button type="button" class="sale-back" data-reset>Reset filters</button>${map?'':'<a data-view-map href="/?homes">View map →</a>'}</div>
+    <div class="sale-head"><span role="status" data-tally></span>
+      <button type="button" data-photos aria-pressed="false" hidden></button>
+      <button type="button" class="sale-back" data-reset>Reset filters</button>${map?'':'<a data-view-map href="/?homes">View map →</a>'}</div>
     <div data-group></div>
     <div class="sale-info">${map?'Tap a count to explore nearby listings. ':''}RentCast · ${stale?'Refresh delayed · last checked':'Updated'} ${date(updated)} ET. Check price, availability and lake access with the agent.</div>
     <div class="sale-list"></div><div class="sale-pages"></div></section>
@@ -413,7 +438,14 @@ export async function mount(root,map){
     if(filters.elements.kind.value==='Land')filters.elements.beds.value='';
   }
   const top=()=>map?map.panel.scrollTop=0:root.scrollIntoView({block:'start'});
-  root.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.closest('figure')?.remove();},true);
+  root.addEventListener('error',e=>{
+    if(e.target.tagName!=='IMG')return;
+    const figure=e.target.closest('figure.sale-area');
+    const card=figure?.closest('.sale-card');
+    const h=card&&rows[card.dataset.result];
+    if(h)card.querySelector('.sale-row').insertAdjacentHTML('afterbegin',locator(h,meta));
+    figure?.remove();
+  },true);
   const display=h=>{
     if(!results.hidden)prevScroll=map.panel.scrollTop;
     syncLocation(h);
@@ -452,6 +484,12 @@ export async function mount(root,map){
     }
     rows=matches.filter(h=>(!group||group.has(h))&&inCommunity(h,f.community));
     find('[data-tally]').textContent=rows.length+' '+(rows.length===1?'listing':'listings');
+    const photos=find('[data-photos]'),showPhotos=f.media==='cover';
+    const withPhoto=rows.filter(r=>r.photos?.length).length;
+    photos.hidden=!showPhotos&&(!withPhoto||!!f.media||withPhoto===rows.length);
+    photos.setAttribute('aria-pressed',String(showPhotos));
+    photos.textContent=showPhotos?'Photos only ×':withPhoto+' with photos';
+    photos.setAttribute('aria-label',showPhotos?'Remove photos-only filter':'Show '+withPhoto+' listings with photos on WallyMap');
     find('[data-group]').innerHTML=group?'<button class="sale-back" data-ungroup>← All matching listings</button>':'';
     const applied=[map&&f.q?.trim(),f.media==='tour'?'3D tours':f.media==='cover'?'On-page photos':f.media?'Photo links':'',map&&(f.kind==='homes'?'Homes':f.kind),f.range!=='5'?f.range+' mi':'',f.min?'From '+small(+f.min):'',f.max?'Up to '+small(+f.max):'',f.beds?f.beds+'+ bd':'',f.order!=='photos'&&filters.elements.order.selectedOptions[0].text].filter(Boolean);
     find('.sale-options summary').textContent=map
@@ -464,6 +502,10 @@ export async function mount(root,map){
     const start=page*size;
     find('.sale-list').innerHTML=rows.slice(start,start+size).map((h,i)=>card(h,start+i,map,suffix,meta)).join('')||
       (invalid?'<p>Minimum price is above maximum price. Change a price or reset the filters.</p>':f.community?'<p>No matching listings in this area. Try another community or reset the filters.</p>':'<p>No listings match. Try a wider price range or reset the filters.</p>');
+    if(!map&&rows.length===1&&!rows[0].photos?.length){
+      find('.sale-list').querySelector('article').insertAdjacentHTML('beforeend',
+        `<a class="fine sale-submit" href="${esc(photoRequest(rows[0]))}">Listing agent? Add a photo for this property</a>`);
+    }
     find('.sale-pages').innerHTML=pages>1?`<button type="button" class="btn" data-page="-1" ${page?'':'disabled'}>Previous</button> ${page+1} / ${pages} <button type="button" class="btn" data-page="1" ${page+1<pages?'':'disabled'}>Next</button>`:'';
     map?.pins(rows,display,zoom,false);
   }
@@ -485,6 +527,11 @@ export async function mount(root,map){
   results.onclick=e=>{
     const b=e.target.closest('button');
     if(!b)return;
+    if(b.hasAttribute('data-photos')){
+      const media=filters.elements.media;
+      media.value=media.value==='cover'?'':'cover';
+      page=0;syncLocation();draw();return;
+    }
     if(b.hasAttribute('data-kind')){
       filters.elements.kind.value=b.dataset.kind;
       if(b.dataset.kind==='Land')filters.elements.beds.value='';

@@ -87,6 +87,7 @@
 #panel .sale-location select{padding-inline:3px}
 .sale-map-card{padding-bottom:10px;border-bottom:1px solid var(--line-sale)}
 #panel .sale-map-card .sale-row{border:0}
+#panel .lake-sales a.sale-gallery:not(.alt){color:white}
 #panel .sale-map-card .sale-gallery{margin:0;min-height:38px}
 .lake-sales .sale-tour-link{display:block;padding:15px;font:650 15px system-ui;color:var(--acc,#276155);background:color-mix(in srgb,currentColor 8%,transparent)}
 .sale-card:not(:has(.sale-tour,.sale-area,.sale-tour-link)){border-top:3px solid color-mix(in srgb,var(--acc,#276155) 55%,transparent)}
@@ -173,3 +174,15 @@
  #lake-sale-guide .sale-toolbar :is(select,input){padding-inline:8px}
  #lake-sale-guide .sale-options summary{font-size:14px}
 }
+
+/* Only actual lead images count toward the quick filter. */
+.lake-sales [data-photos]{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:5px 11px;border:1px solid var(--line-sale);border-radius:24px;background:transparent;color:inherit;font:600 14px/1.2 system-ui;cursor:pointer}
+.lake-sales [data-photos][aria-pressed=true]{background:#103d38;border-color:#103d38;color:white}
+.lake-sales [data-reset]:disabled{display:none}
+.lake-sales .sale-area a:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.lake-sales .sale-card>.sale-area,.lake-sales .sale-map-card>.sale-area{flex:none}
+@container(max-width:480px){
+  #lake-sale-guide [data-photos]{font-size:13px;padding-inline:8px}
+  #lake-sale-guide .sale-head:has([data-photos]:not([hidden])) [data-reset]{order:3}
+}
+.lake-sales .sale-card .sale-submit{display:block;padding:10px 12px;text-align:center;text-decoration:underline}

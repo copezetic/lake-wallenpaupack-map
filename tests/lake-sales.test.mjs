@@ -193,3 +193,39 @@ test('broker galleries are scoped to the confirmed MLS, property ID and ZIP',()=
   assert.equal(lookup(gallery.replace('100234','100235')),'');
   assert.equal(lookup(gallery.replace('18428','18426')),'');
 });
+
+test('Lords Valley photos require a credited source, one matching agent, MLS and property address',()=>{
+  const credit='Iron Valley Real Estate Innovate';
+  const h={id:'19-Polaris-Way,-Lake-Ariel,-PA-18436',addr:'19 Polaris Way, Lake Ariel, PA 18436',
+    mls:'PW-261442',zip:'18436',by:'Michele Talbot',firm:'Iron Valley RE Elevate Pocono LLC'};
+  const agent={n:h.by,k:'agent',f:credit,t:'Lords Valley',ph:'+15705550101'};
+  const photo={src:'https://cdn.listingphotos.sierrastatic.com/large/v1792457607/509/509_PW261442_01.jpg',
+    page:'https://www.geldermangroup.com/property-search/detail/509/PW261442/19-polaris-way-lake-ariel-pa-18436/'};
+  const index={updated:new Date().toISOString(),credit,photos:{[h.mls]:photo}};
+  const match=brokerPhoto(h,index,[agent]);
+  assert.equal(match.href,photo.page);
+  assert.equal(match.credit,'Photo: Michele Talbot · '+credit);
+  for(const changes of [{by:'Other Agent'},{firm:'Iron Valley Tri-State'},{zip:'18431'},{id:42},{id:h.id.replace('19','21')}]){
+    assert.equal(brokerPhoto({...h,...changes},index,[agent]),null);
+  }
+  for(const directory of [null,[],[agent,agent],[{...agent,f:'Other office'}],[{...agent,t:'Hawley'}],[{...agent,ph:''}]]){
+    assert.equal(brokerPhoto(h,index,directory),null);
+  }
+  for(const changes of [{credit:'Iron Valley'},{updated:null},{updated:new Date(Date.now()+86400000).toISOString()},
+    {photos:{[h.mls]:{...photo,page:photo.page.replace('261442','261443')}}}]){
+    assert.equal(brokerPhoto(h,{...index,...changes},[agent]),null);
+  }
+});
+
+import {photoRequest} from '../docs/lake-sales.js';
+test('agent photo requests identify one property and leave permission unchecked',()=>{
+  const addr='1 Hill & Dale #2, Hawley, PA 18428';
+  const url=new URL(photoRequest({addr,mls:'PW-123456'}));
+  assert.equal(url.protocol,'mailto:');
+  assert.equal(url.pathname,'info@wallymap.com');
+  for(const key of ['subject','body']){
+    assert.ok(url.searchParams.get(key).includes(addr));
+    assert.match(url.searchParams.get(key),/PW-123456/);
+  }
+  assert.match(url.searchParams.get('body'),/\[ \] I have the right.*while it is active/);
+});

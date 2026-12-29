@@ -45,7 +45,7 @@ def page(path, title, desc, body, ld=None, kick='Lake Wallenpaupack', mapb=None)
     if path in ('guide/real-estate.html','guide/homes-for-sale.html'):
         styles += '<link rel="stylesheet" href="/estate.css">'
         if path == 'guide/homes-for-sale.html':
-            styles += '<link rel="stylesheet" href="/lake-sales.css?v=5">'
+            styles += '<link rel="stylesheet" href="/lake-sales.css?v=6">'
         else:
             styles += '<script defer src="/estate-agents.js"></script>'
     if path.startswith('service/'): styles += '<link rel="stylesheet" href="/profile.css">'

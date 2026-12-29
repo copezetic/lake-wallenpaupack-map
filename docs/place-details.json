@@ -6576,6 +6576,24 @@
         "Address": "403 Belmont Street, Waymart"
       },
       "zip": "18472"
+    },
+    "ov-9948541a-32e": {
+      "name": "Al Dentes Pizzeria and Creamery",
+      "keywords": [
+        "Aldente's Pizzeria",
+        "Al Dente's"
+      ]
+    },
+    "ov-0fd11707-192": {
+      "name": "Smash Squared",
+      "keywords": [
+        "smash_squared"
+      ]
+    },
+    "ov-c7876369-013": {
+      "facts": {
+        "Address": "1127 Texas Palmyra Highway, Honesdale"
+      }
     }
   },
   "pageAliases": {

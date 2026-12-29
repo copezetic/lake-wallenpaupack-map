@@ -99,6 +99,6 @@ catch(e){{m.textContent='Could not reach the service. Please email info@wallymap
 <h2>Compare where a home sits</h2>
 <p><a href="/guide/communities.html">Every lake community, on the map →</a><br><a href="/guide/real-estate.html#agents">Real estate agents around the lake →</a><br><a href="/guide/real-estate.html">Asking prices and days on market, month by month →</a></p>'''
 guide('homes-for-sale', 'Homes for sale around Lake Wallenpaupack', f'Explore homes and land within five miles of Lake Wallenpaupack. Filter by community, asking price, bedrooms and distance to the shoreline.', _hbody, mapq='?homes', mapw='Open listing map',
-      top=lambda _:estate_hero('lake-dawn', 'Lake Wallenpaupack', 'Homes & land for sale',
+      top=lambda _:estate_hero('lake-mist', 'Lake Wallenpaupack', 'Homes & land for sale',
           'Explore listings within five miles of the shoreline.',
           [('/?homes','View on map'),('/guide/real-estate.html','Market trends')]))

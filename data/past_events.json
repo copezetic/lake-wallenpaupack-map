@@ -869,12 +869,12 @@
  {
   "n": "First Day Hike",
   "d0": "2027-01-01",
-  "time": "11 am",
-  "where": "Chatlos Environmental Education Center, Lacawac Sanctuary, 94 Sanctuary Rd, Lake Ariel",
-  "note": "New Year’s Day hike at the sanctuary. Free; registration required.",
+  "time": "11 am–noon",
+  "where": "Chatlos Environmental Education Center, Lacawac Sanctuary, 182 Sanctuary Rd, Lake Ariel",
+  "note": "Free guided hike, weather permitting. Register by 10 am on January 1. Use the Chatlos Center directions on the registration page.",
   "lat": 41.37928,
   "lon": -75.29157,
-  "url": "https://lacawac.org/programs-and-events/nature-programs/"
+  "url": "https://secure.qgiv.com/for/pafe/event/firstdayhike2027/"
  },
  {
   "n": "New Year's Day Brunch at The Settlers Inn",
@@ -899,11 +899,12 @@
  {
   "n": "Paupack Polar Plunge",
   "d0": "2027-01-01",
-  "time": "11 am",
-  "where": "1st Klas Marina, Tafton",
-  "note": "New Year’s Day plunge into the lake. Listed as a public event on Facebook.",
-  "lat": 41.41747,
-  "lon": -75.20573
+  "time": "11 am–1 pm",
+  "where": "1st Klas Marina, 387 Route 507, Tafton",
+  "note": "Reserve a plunge time for $25 at paupackpolarplunge.com. Spectators are free. Proceeds support the Tafton and Ledgedale volunteer dive teams.",
+  "lat": 41.417472,
+  "lon": -75.205734,
+  "url": "https://www.facebook.com/events/1588094156420714/"
  },
  {
   "n": "Restaurant Month in Hawley & Honesdale",
@@ -912,6 +913,16 @@
   "where": "Restaurants across Hawley and Honesdale",
   "note": "A month of dining specials at restaurants, cafés and breweries in both towns, run by the Downtown Hawley Partnership and the Greater Honesdale Partnership; organiser-listed, with each place's offer on the page.",
   "url": "https://www.poconomountains.com/hawley/events/restaurant-month/"
+ },
+ {
+  "n": "Yoga with Maryanne",
+  "d0": "2027-01-01",
+  "time": "8:30–9:30 am",
+  "where": "Lake Region Fitness, 8 Silk Mill Drive, Hawley",
+  "note": "Friday morning yoga at the Silk Mill. $10 per person, payable on site.",
+  "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa#events-filter",
+  "lat": 41.47208,
+  "lon": -75.17249
  },
  {
   "n": "Newfoundland Indoor Farmers & Artisans Market",
@@ -934,6 +945,26 @@
   "lon": -75.09093
  },
  {
+  "n": "Yoga with Diane",
+  "d0": "2027-01-02",
+  "time": "10–11 am",
+  "where": "Lake Region Fitness, 8 Silk Mill Drive, Hawley",
+  "note": "Saturday morning yoga at the Silk Mill. $10 per person, payable on site.",
+  "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa#events-filter",
+  "lat": 41.47208,
+  "lon": -75.17249
+ },
+ {
+  "n": "Sunday Music Bingo at Crazy Country Club",
+  "d0": "2027-01-03",
+  "time": "3–5 pm",
+  "where": "Crazy Country Club, 215 Main Ave, Hawley",
+  "note": "Pink Jennifer hosts Sunday music bingo during winter afternoon hours. Listen for the songs on your card and play for prizes.",
+  "url": "https://www.facebook.com/events/1124283607227274/1124283643893937/",
+  "lat": 41.476807,
+  "lon": -75.18353
+ },
+ {
   "n": "Acoustic Bluegrass Jam",
   "d0": "2027-01-05",
   "time": "7–9 pm",
@@ -942,6 +973,16 @@
   "url": "https://thecooperageproject.org/events-news/acoustic-bluegrass-jam-422-433-454/?occurrence=2027-01-05",
   "lat": 41.57515,
   "lon": -75.25726
+ },
+ {
+  "n": "Intermediate Flow with Maryanne",
+  "d0": "2027-01-05",
+  "time": "8:30–9:30 am",
+  "where": "Lake Region Fitness, 8 Silk Mill Drive, Hawley",
+  "note": "Intermediate Tuesday morning yoga at the Silk Mill. $10 per person, payable on site.",
+  "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa#events-filter",
+  "lat": 41.47208,
+  "lon": -75.17249
  },
  {
   "n": "Artist Meet Up",
@@ -1032,6 +1073,16 @@
   "url": "https://lacawac.org/programs-and-events/nature-programs/",
   "lat": 41.37928,
   "lon": -75.29157
+ },
+ {
+  "n": "Sunday Music Bingo at Crazy Country Club",
+  "d0": "2027-01-10",
+  "time": "3–5 pm",
+  "where": "Crazy Country Club, 215 Main Ave, Hawley",
+  "note": "Pink Jennifer hosts Sunday music bingo during winter afternoon hours. Listen for the songs on your card and play for prizes.",
+  "url": "https://www.facebook.com/events/1124283607227274/1124283613893940/",
+  "lat": 41.476807,
+  "lon": -75.18353
  },
  {
   "n": "Senior Gathering",
@@ -1360,6 +1411,16 @@
   "url": "https://lacawac.org/programs-and-events/",
   "lat": 41.37928,
   "lon": -75.29157
+ },
+ {
+  "n": "Pocono Dragon Boat Race",
+  "d0": "2027-06-19",
+  "time": "8 am start",
+  "where": "Palmyra Township Public Beach, 2512 Route 6, Hawley",
+  "note": "Paddle for Purpose has room for 24 crews. Register a team at paddleforpurpose.org for $900 through January 15 or $1,150 from January 16. Confirm check-in and finish times with the organizer.",
+  "url": "https://www.facebook.com/events/1159549256462089/",
+  "lat": 41.449199,
+  "lon": -75.179769
  },
  {
   "n": "Farm-to-Plate Dinner",

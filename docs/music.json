@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-30",
  "gigs": [
   {
    "d": "2026-12-26",
@@ -76,6 +76,18 @@
    "what": "Fireside Live: music by the fire in the pub."
   },
   {
+   "d": "2027-01-01",
+   "act": "Keith Newman",
+   "time": "6–9 pm",
+   "t24": "18",
+   "what": "Original songs and covers of the Beatles, Bob Dylan and the Grateful Dead. Check with the taproom for cover and age policies.",
+   "venue": "Log Tavern Brewing Co. - Tafton",
+   "where": "548 Route 390, Tafton",
+   "lat": 41.372129,
+   "lon": -75.196164,
+   "url": "https://www.facebook.com/events/1771072748360212/"
+  },
+  {
    "d": "2027-01-02",
    "act": "Billy Spanton",
    "time": "1–4 pm",
@@ -113,6 +125,18 @@
    "lon": -75.18053
   },
   {
+   "d": "2027-01-03",
+   "act": "The Crystal Band of Scranton",
+   "time": "3 pm",
+   "t24": "15",
+   "what": "The band closes its holiday concert season. Admission is free and donations are welcome.",
+   "venue": "Avoy Christian Church",
+   "where": "1060 Lake Henry Rd, Lake Ariel",
+   "lat": 41.429857,
+   "lon": -75.435457,
+   "url": "https://www.facebook.com/events/1813443489726952/"
+  },
+  {
    "d": "2027-01-05",
    "act": "Acoustic Bluegrass Jam",
    "time": "7–9 pm",
@@ -148,6 +172,18 @@
    "where": "73 Welwood Ave, Hawley",
    "lat": 41.46572,
    "lon": -75.18053
+  },
+  {
+   "d": "2027-01-09",
+   "act": "Kozmic Kidz",
+   "time": "8–11 pm",
+   "t24": "20",
+   "what": "Live trio on Main Street. Check with Leunes for cover and age policies.",
+   "venue": "Leunes’ Bar & Lounge",
+   "where": "913 Main St, Honesdale",
+   "lat": 41.573769,
+   "lon": -75.256286,
+   "url": "https://www.facebook.com/events/1286932486940430/"
   },
   {
    "d": "2027-01-10",

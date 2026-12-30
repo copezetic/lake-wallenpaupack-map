@@ -3,28 +3,40 @@
   "end": "2027-01-03",
   "events": [
     {
-      "key": "d87c3bfc0fec61d3",
+      "key": "50f5ca3b31011c1d",
       "day": "Friday, January 1",
-      "time": "11 am",
-      "name": "Paupack Polar Plunge",
-      "where": "1st Klas Marina, Tafton",
-      "x": 4529.755225186134,
-      "z": 1109.0572200000472,
-      "url": null,
-      "note": "New Year’s Day plunge into the lake. Listed as a public event on Facebook.",
-      "map": "/?outing=d87c3bfc0fec61d3"
+      "time": "8:30–9:30 am",
+      "name": "Yoga with Maryanne",
+      "where": "Lake Region Fitness, 8 Silk Mill Drive, Hawley",
+      "x": 7304.199000480203,
+      "z": -4929.38891999959,
+      "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa#events-filter",
+      "note": "Friday morning yoga at the Silk Mill. $10 per person, payable on site.",
+      "map": "/?outing=50f5ca3b31011c1d"
     },
     {
-      "key": "9c4ed5d2cc12afe7",
+      "key": "176f60e9e81a79b5",
       "day": "Friday, January 1",
-      "time": "11 am",
+      "time": "11 am–1 pm",
+      "name": "Paupack Polar Plunge",
+      "where": "1st Klas Marina, 387 Route 507, Tafton",
+      "x": 4529.421357102122,
+      "z": 1108.8360720006056,
+      "url": "https://www.facebook.com/events/1588094156420714/",
+      "note": "Reserve a plunge time for $25 at paupackpolarplunge.com. Spectators are free. Proceeds support the Tafton and Ledgedale volunteer dive teams.",
+      "map": "/?outing=176f60e9e81a79b5"
+    },
+    {
+      "key": "2d04693c26694c5b",
+      "day": "Friday, January 1",
+      "time": "11 am–noon",
       "name": "First Day Hike",
-      "where": "Chatlos Environmental Education Center, Lacawac Sanctuary, 94 Sanctuary Rd, Lake Ariel",
+      "where": "Chatlos Environmental Education Center, Lacawac Sanctuary, 182 Sanctuary Rd, Lake Ariel",
       "x": -2635.0538503605094,
       "z": 5331.878280000066,
-      "url": "https://lacawac.org/programs-and-events/nature-programs/",
-      "note": "New Year’s Day hike at the sanctuary. Free; registration required.",
-      "map": "/?outing=9c4ed5d2cc12afe7"
+      "url": "https://secure.qgiv.com/for/pafe/event/firstdayhike2027/",
+      "note": "Free guided hike, weather permitting. Register by 10 am on January 1. Use the Chatlos Center directions on the registration page.",
+      "map": "/?outing=2d04693c26694c5b"
     },
     {
       "key": "48b358ba872ff2e0",
@@ -39,18 +51,6 @@
       "map": "/?outing=48b358ba872ff2e0"
     },
     {
-      "key": "20c92ff67b9ad358",
-      "day": "Friday, January 1",
-      "time": "2–5 pm",
-      "name": "Hawley Farmers Market",
-      "where": "The Hawley Hub, 318 Main Ave, Hawley",
-      "x": 6500.411589045771,
-      "z": -5353.993080000015,
-      "url": "https://www.poconomountains.com/hawley/events/farmers-market/",
-      "note": "Normally Fridays in Bingham Park from May through October and at The Hawley Hub from November through April. Confirm holiday dates with the market before visiting, especially Christmas and New Year’s Day.",
-      "map": "/?outing=20c92ff67b9ad358"
-    },
-    {
       "key": "a634dc1827bcd9a5",
       "day": "Friday, January 1",
       "time": "6–9 pm",
@@ -63,6 +63,18 @@
       "map": "/?outing=a634dc1827bcd9a5"
     },
     {
+      "key": "20627e18c1cd4517",
+      "day": "Friday, January 1",
+      "time": "6–9 pm",
+      "name": "Keith Newman at Log Tavern Brewing Co. - Tafton",
+      "where": "548 Route 390, Tafton",
+      "x": 5328.200747282294,
+      "z": 6122.592954000104,
+      "url": "https://www.facebook.com/events/1771072748360212/",
+      "note": "Original songs and covers of the Beatles, Bob Dylan and the Grateful Dead. Check with the taproom for cover and age policies.",
+      "map": "/?outing=20627e18c1cd4517"
+    },
+    {
       "key": "d59664a7f195b34d",
       "day": "Friday, January 1",
       "time": "7–9 pm",
@@ -73,6 +85,18 @@
       "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa",
       "note": "Community open mic, held on the first and third Friday of the month.",
       "map": "/?outing=d59664a7f195b34d"
+    },
+    {
+      "key": "6ee95b761a6814ac",
+      "day": "Saturday, January 2",
+      "time": "10–11 am",
+      "name": "Yoga with Diane",
+      "where": "Lake Region Fitness, 8 Silk Mill Drive, Hawley",
+      "x": 7304.199000480203,
+      "z": -4929.38891999959,
+      "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa#events-filter",
+      "note": "Saturday morning yoga at the Silk Mill. $10 per person, payable on site.",
+      "map": "/?outing=6ee95b761a6814ac"
     },
     {
       "key": "2c4e38950fa3bf1c",
@@ -157,6 +181,30 @@
       "url": "https://www.facebook.com/events/1180369351141658",
       "note": "Live music at the brewery.",
       "map": "/?outing=a6ce743fc6535adb"
+    },
+    {
+      "key": "8957b7255d3361b7",
+      "day": "Sunday, January 3",
+      "time": "3–5 pm",
+      "name": "Sunday Music Bingo at Crazy Country Club",
+      "where": "Crazy Country Club, 215 Main Ave, Hawley",
+      "x": 6382.723089551687,
+      "z": -5452.072217999876,
+      "url": "https://www.facebook.com/events/1124283607227274/1124283643893937/",
+      "note": "Pink Jennifer hosts Sunday music bingo during winter afternoon hours. Listen for the songs on your card and play for prizes.",
+      "map": "/?outing=8957b7255d3361b7"
+    },
+    {
+      "key": "bb3f53adc51dff0c",
+      "day": "Sunday, January 3",
+      "time": "3 pm",
+      "name": "The Crystal Band of Scranton at Avoy Christian Church",
+      "where": "1060 Lake Henry Rd, Lake Ariel",
+      "x": -14644.873089099354,
+      "z": -260.6229179996008,
+      "url": "https://www.facebook.com/events/1813443489726952/",
+      "note": "The band closes its holiday concert season. Admission is free and donations are welcome.",
+      "map": "/?outing=bb3f53adc51dff0c"
     },
     {
       "key": "750a23cd8964f677",

@@ -1,6 +1,6 @@
 {
-  "version": "3d2d30ca711f9a79",
-  "bytes": 124678651,
+  "version": "5bb5d67f626f2e69",
+  "bytes": 124874391,
   "files": [
     "./",
     "404.html",
@@ -1108,6 +1108,7 @@
     "event/honesdale-roots-rhythm-music-arts-festival.html",
     "event/honesdale-sidewalk-sale-days.html",
     "event/images-of-hawley-exhibit.html",
+    "event/intermediate-flow-with-maryanne.html",
     "event/jake-and-friendz.html",
     "event/karaoke-and-ugly-sweater-party.html",
     "event/letters-to-santa.html",
@@ -1130,6 +1131,7 @@
     "event/pet-photos-with-the-pike-county-humane-society.html",
     "event/pick-your-own-christmas-tree.html",
     "event/pictures-with-santa-and-mrs-claus.html",
+    "event/pocono-dragon-boat-race.html",
     "event/pocono-winter-wonderland-express.html",
     "event/poses-pours.html",
     "event/q-ball-at-drafts-bar-grill.html",
@@ -1180,6 +1182,8 @@
     "event/winterfest-children-s-play.html",
     "event/winterfest-horse-and-carriage-rides.html",
     "event/winterfest-victorian-lighted-parade.html",
+    "event/yoga-with-diane.html",
+    "event/yoga-with-maryanne.html",
     "events.json",
     "explore-lake.svg",
     "extras.js",

@@ -151,6 +151,9 @@ SERVICE_CORRECTIONS = {
         url='https://honesdaleborough.com/departments-and-services/police-department/'),
     ('Lords Valley Towing', '500 Pennsylvania 739, Lords Valley'): dict(
         url='https://www.lordsvalleytowing.net/visit-us', ph='+15707757391'),
+    # The '- Wre' suffix is a data artefact, not part of the name.
+    ('Koberlein Environmental Services - Wre', '188 Beach Lake Hwy, Honesdale'): dict(
+        n='Koberlein Environmental Services'),
     ('Roadside Bistro', '1026 Main St, Newfoundland'): dict(
         ph='570-878-5043', url='https://www.bistroroadside.com/about/'),
 }

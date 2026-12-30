@@ -98,6 +98,7 @@ provider_aliases = {
     'howell-and-howell-attorneys-at-law-honesdale': 'howell-moran-pllc-honesdale',
     'northern-pa-legal-svc-honesdale': 'north-penn-legal-services-honesdale',
     'new-wave-custom-woodwkg-white-mills': 'new-wave-woodworking-white-mills',
+    'koberlein-environmental-services-wre-honesdale': 'koberlein-environmental-services-honesdale',
     'century-21-select-group-hawley': 'century-21-select-group-lake-ariel',
     'century-21-select-group-salem-twp': 'century-21-select-group-lake-ariel',
     'keller-williams-real-estate-palmyra-twp': 'keller-williams-real-estate-hawley',

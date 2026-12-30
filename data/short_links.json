@@ -1,0 +1,9 @@
+{
+ "_note": "Short addresses printed on social posts. Each becomes docs/<slug>/index.html, which is counted as a page view and then forwards to 'to'. Add one line per post; never reuse a slug for a different page.",
+ "links": [
+  {"slug": "weekend", "to": "/guide/this-weekend.html", "label": "this weekend's guide"},
+  {"slug": "nye", "to": "/guide/new-years-eve-at-lake-wallenpaupack.html", "label": "New Year's Eve at the lake"},
+  {"slug": "eats", "to": "/guide/restaurant-month.html", "label": "Restaurant Month"},
+  {"slug": "plunge", "to": "/event/paupack-polar-plunge.html", "label": "the Paupack Polar Plunge"}
+ ]
+}

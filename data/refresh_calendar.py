@@ -28,6 +28,7 @@ if '--fuel' in sys.argv:
 old={p:p.read_bytes() for p in root.rglob('*.html')}
 build('build_seo')
 build('build_visit')
+build('build_short_links')
 for path, prior in old.items():
     if not path.exists():continue
     new=path.read_bytes()

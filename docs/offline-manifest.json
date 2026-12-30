@@ -1,5 +1,5 @@
 {
-  "version": "4d4ffaab5753e022",
+  "version": "3d2d30ca711f9a79",
   "bytes": 124678651,
   "files": [
     "./",
@@ -3394,6 +3394,7 @@
     "sponsors.json",
     "tags.json",
     "theme.css",
+    "thisweekend/index.html",
     "tiles/b_0_0.json",
     "tiles/b_0_1.json",
     "tiles/b_0_10.json",
@@ -4100,7 +4101,6 @@
     "visit/index.html",
     "visitor.css",
     "visitor.js",
-    "weekend/index.html",
     "weekend.css",
     "weekend.html",
     "weekly.css",

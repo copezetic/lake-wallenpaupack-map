@@ -17,12 +17,14 @@ links = json.load(open('short_links.json'))['links']
 seen = set()
 for link in links:
     slug, to, label = link['slug'], link['to'], link['label']
-    if not re.fullmatch(r'[a-z0-9]{2,16}', slug) or slug in seen:
+    if not re.fullmatch(r'[a-z0-9]{2,16}', slug) or slug in seen:  # letters and digits only, easy to type
         raise ValueError(f'Bad or repeated short address: {slug}')
     seen.add(slug)
     if not re.fullmatch(r'/[a-z0-9/._-]+\.html', to) or not (ROOT / to[1:]).is_file():
         raise ValueError(f'Short address {slug} points to a page that does not exist: {to}')
     page = ROOT / slug / 'index.html'
+    if (ROOT / (slug + '.html')).exists():
+        raise ValueError(f'Short address {slug} is already answered by {slug}.html')
     if page.parent.exists() and not (page.is_file() and MARK in page.read_text()):
         raise ValueError(f'Short address {slug} would overwrite an existing section of the site')
     page.parent.mkdir(exist_ok=True)

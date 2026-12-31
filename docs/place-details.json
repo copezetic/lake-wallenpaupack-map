@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "_note": "Only stated fields were checked. Source links do not imply a site visit, complete verification, or permission to reproduce photography. Redirects preserve old shared place links.",
   "redirects": {
     "ov-6c5646b6-638": "ov-e63a2448-6c9",
@@ -2482,21 +2482,6 @@
         "Two Guys from Italy Express",
         "Lake Wallenpaupack"
       ]
-    },
-    "ov-164e5f05-b8e": {
-      "notice": "The restaurant no longer lists Waymart among its locations. Confirm before traveling.",
-      "facts": {
-        "Address": null
-      },
-      "sources": [
-        {
-          "name": "Current restaurant locations",
-          "url": "https://twoguyshonesdale.com/"
-        }
-      ]
-    },
-    "ov-4fcc68a0-ece": {
-      "notice": "We could not confirm that Alley Whey still operates at this address. Please check before visiting."
     },
     "ov-ee334860-b60": {
       "notice": "The phone number comes from business directories. Call before traveling. We could not confirm that the motel is taking reservations.",
@@ -6543,9 +6528,6 @@
         }
       ]
     },
-    "ov-dc185a93-60f": {
-      "url": ""
-    },
     "ov-9af30a00-ef6": {
       "url": ""
     },
@@ -6717,6 +6699,11 @@
           "url": "http://tsunamiasian.com/contact.php"
         }
       ]
+    },
+    "wle-rockledge": {
+      "facts": {
+        "Phone": null
+      }
     }
   },
   "pageAliases": {
@@ -6992,6 +6979,101 @@
       "reason": "The restaurant’s website no longer lists a Carbondale location.",
       "slug": "ninas-wing-bites-and-pizza",
       "source": "https://ninasbites.com/"
+    },
+    "ov-4fcc68a0-ece": {
+      "name": "Alley Whey",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "alley-whey"
+    },
+    "alpine-tavern-7801464022": {
+      "name": "Alpine Tavern",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "alpine-tavern"
+    },
+    "ov-791a21f3-02d": {
+      "name": "Beer Express Simpson",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "beer-express-simpson"
+    },
+    "ov-e9204656-147": {
+      "name": "Busters Cafe",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "busters-cafe"
+    },
+    "ov-d17882fc-4e4": {
+      "name": "Dabs Scoops And Treats",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "dabs-scoops-and-treats"
+    },
+    "ov-dc185a93-60f": {
+      "name": "Dellwood Acres",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "dellwood-acres"
+    },
+    "ov-03289763-b80": {
+      "name": "Double W Ranch Bed & Breakfast",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "double-w-ranch-bed-and-breakfast"
+    },
+    "ov-66374885-8af": {
+      "name": "Fare",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "fare"
+    },
+    "ov-312661ce-0f1": {
+      "name": "Fireside Inn At Dyberry",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "fireside-inn-at-dyberry"
+    },
+    "ov-ac1d67a2-933": {
+      "name": "Flat Rock Mountain Farm",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "flat-rock-mountain-farm"
+    },
+    "ov-39744847-c21": {
+      "name": "Jarrells Escape",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "jarrells-escape"
+    },
+    "little-nikki-s-7223169299": {
+      "name": "Little Nikki's",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "little-nikkis"
+    },
+    "ov-edf0b3b1-c79": {
+      "name": "Mary's Old Bar",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "marys-old-bar"
+    },
+    "ov-2a518eed-25d": {
+      "name": "Promise Land Junction",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "promise-land-junction"
+    },
+    "ov-f581389c-d17": {
+      "name": "The Barsati",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "the-barsati"
+    },
+    "ov-2ba1911b-ee9": {
+      "name": "The Lager Haus",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "the-lager-haus"
+    },
+    "ov-e9169b7b-1cd": {
+      "name": "TimberTops Retreat",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "timbertops-retreat"
+    },
+    "ov-164e5f05-b8e": {
+      "name": "Two Guys From Italy",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "two-guys-from-italy"
+    },
+    "ov-f917b381-4d6": {
+      "name": "Wallenpaupack Cafe And Restaurant",
+      "reason": "WallyMap could not confirm this listing in a December 2026 check, so it has been removed.",
+      "slug": "wallenpaupack-cafe-and-restaurant"
     }
   },
   "additional": [

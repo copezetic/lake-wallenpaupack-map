@@ -1085,6 +1085,16 @@
   "lon": -75.18353
  },
  {
+  "n": "Going More Plant Based",
+  "d0": "2027-01-14",
+  "time": "6–7:30 pm",
+  "where": "The Cooperage Project, 1030 Main St, Honesdale",
+  "note": "Free talk and slideshow by Jack Braunstein on eating more whole plant foods.",
+  "url": "https://thecooperageproject.org/events-news/plantbased/?occurrence=2027-01-14",
+  "lat": 41.57515,
+  "lon": -75.25726
+ },
+ {
   "n": "Senior Gathering",
   "d0": "2027-01-14",
   "time": "1:30–3:30 pm",
@@ -1286,6 +1296,17 @@
   "lon": -75.2591
  },
  {
+  "n": "Valentine's Weekend Specials at The Dock",
+  "d0": "2027-02-12",
+  "d1": "2027-02-14",
+  "time": "11:30 am–8 pm",
+  "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+  "note": "Valentine’s specials alongside the regular menu, Friday to Sunday, with the Big Game on in the pub on Sunday.",
+  "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+  "lat": 41.43196,
+  "lon": -75.180243
+ },
+ {
   "n": "Second Saturday Book Sale",
   "d0": "2027-02-13",
   "time": "9 am–3 pm",
@@ -1306,6 +1327,36 @@
   "lon": -75.29157
  },
  {
+  "n": "Valentine's Day Dinner at Glass",
+  "d0": "2027-02-13",
+  "time": "4:30–9 pm",
+  "where": "Glass-wine.bar.kitchen at Ledges Hotel, 119 Falls Avenue, Hawley",
+  "note": "Five-course dinner by the falls, served family style, with live music by Ben Yates from 6 to 9 pm; $99 per person and the only menu that night.",
+  "url": "https://www.ledgeshotel.com/things-to-do-in-hawley-pa",
+  "lat": 41.472244,
+  "lon": -75.17133
+ },
+ {
+  "n": "Valentine's Day Dinner at The Settlers Inn",
+  "d0": "2027-02-13",
+  "time": "5–9 pm",
+  "where": "The Settlers Inn, 4 Main Avenue, Hawley",
+  "note": "Valentine’s dinner with live piano music; $119 per person.",
+  "url": "https://www.thesettlersinn.com/things-to-do-in-hawley-pa",
+  "lat": 41.481538,
+  "lon": -75.183172
+ },
+ {
+  "n": "Romance or Revelry",
+  "d0": "2027-02-14",
+  "time": "4:30–9 pm",
+  "where": "Glass-wine.bar.kitchen at Ledges Hotel, 119 Falls Avenue, Hawley",
+  "note": "Valentine’s dinner in the dining room or a Big Game watch party with friends, both under one roof.",
+  "url": "https://www.ledgeshotel.com/things-to-do-in-hawley-pa",
+  "lat": 41.472244,
+  "lon": -75.17133
+ },
+ {
   "n": "Fireside Live with Brian St John",
   "d0": "2027-02-19",
   "time": "6–9 pm",
@@ -1314,6 +1365,16 @@
   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
   "lat": 41.43196,
   "lon": -75.180243
+ },
+ {
+  "n": "Winter Seed Swap & Sow",
+  "d0": "2027-02-20",
+  "time": "10 am",
+  "where": "Chatlos Environmental Education Center, Lacawac Sanctuary, 182 Sanctuary Rd, Lake Ariel",
+  "note": "Swap seeds and get an early start on a native plant garden. Free, with online registration required.",
+  "url": "https://lacawac.org/programs-and-events/nature-programs/",
+  "lat": 41.37928,
+  "lon": -75.29157
  },
  {
   "n": "Fireside Live with Sean O'Flynn",

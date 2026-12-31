@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "fireworks": {
   "lat": 41.4525,
   "lon": -75.187,
@@ -337,29 +337,14 @@
    "lon": -75.25879
   },
   {
-   "n": "Runaway Train Beer Tasting Experience",
-   "d0": "2026-12-26",
-   "time": "1 pm",
-   "where": "Stourbridge Line, Honesdale Station",
-   "note": "Train ride along the Lackawaxen River with pints from Runaway Train Brewery.",
-   "url": "https://www.thestourbridgeline.net/",
-   "lat": 41.572584,
-   "lon": -75.255907
-  },
-  {
-   "n": "Santa Christmas Tree Express from Honesdale",
-   "d0": "2026-12-19",
-   "d1": "2026-12-24",
-   "time": "10 am and 1 pm; also 4 pm on Dec 19",
-   "where": "Stourbridge Line, Honesdale Station",
-   "note": "Two-hour round-trip Santa train with a layover, leaving from Honesdale. The railroad's calendar lists Dec 19, 20 and 24.",
-   "url": "https://www.thestourbridgeline.net/",
-   "lat": 41.572584,
-   "lon": -75.255907
-  },
-  {
    "n": "Pocono Winter Wonderland Express",
-   "dates": ["2026-12-26", "2026-12-27", "2026-12-28", "2026-12-30", "2027-01-02"],
+   "dates": [
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-30",
+    "2027-01-02"
+   ],
    "d0": "2026-12-26",
    "time": "1 pm",
    "where": "Stourbridge Line, Honesdale Station",
@@ -400,16 +385,6 @@
    "lon": -75.29157
   },
   {
-   "n": "Wine & Cheese Experience",
-   "d0": "2026-12-30",
-   "time": "1 pm",
-   "where": "Stourbridge Line, Honesdale Station",
-   "note": "Afternoon train ride from Honesdale with wine and cheese on board.",
-   "url": "https://www.thestourbridgeline.net/",
-   "lat": 41.572584,
-   "lon": -75.255907
-  },
-  {
    "n": "New Year's Eve Bash",
    "d0": "2026-12-31",
    "time": "8:30 pm–1 am",
@@ -418,26 +393,6 @@
    "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
    "lat": 41.43196,
    "lon": -75.18024
-  },
-  {
-   "n": "Christmas Eve at the Brewery",
-   "d0": "2026-12-24",
-   "time": "Noon–5 pm",
-   "where": "Wallenpaupack Brewing Co., 73 Welwood Ave, Hawley",
-   "note": "The brewery is open for the afternoon with a short holiday menu of pretzels, flatbreads and beer.",
-   "url": "https://www.facebook.com/events/1672664027726159",
-   "lat": 41.46572,
-   "lon": -75.18053
-  },
-  {
-   "n": "Eric Mintel Investigates: Paranormal Talk",
-   "d0": "2026-12-29",
-   "time": "5:30–6:30 pm",
-   "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
-   "note": "A free talk about regional folklore and paranormal investigations for ages 19 and up. Registration is required by 5:30 pm on December 29. Call the library at 570-253-1220.",
-   "url": "https://www.facebook.com/events/1719469829607599",
-   "lat": 41.579438,
-   "lon": -75.259567
   },
   {
    "n": "Next Stop Comedy Night",
@@ -499,42 +454,12 @@
    "lon": -75.09093
   },
   {
-   "n": "Sunday Music Bingo at Crazy Country Club",
-   "d0": "2026-12-27",
-   "time": "3–5 pm",
-   "where": "Crazy Country Club, 215 Main Ave, Hawley",
-   "note": "Pink Jennifer hosts Sunday music bingo during winter afternoon hours. Listen for the songs on your card and play for prizes.",
-   "url": "https://www.facebook.com/events/1124283607227274/",
-   "lat": 41.476807,
-   "lon": -75.18353
-  },
-  {
-   "n": "Christmas Candlelight Services",
-   "d0": "2026-12-24",
-   "time": "6 pm",
-   "where": "Wallenpaupack Church, 1237 Purdytown Turnpike, Lakeville",
-   "note": "Choose either evening for an hour of candlelight and Christmas music. Children can join the service or attend WallyKids. First-time WallyKids families register at check-in.",
-   "url": "https://www.facebook.com/events/2208684866388174/",
-   "lat": 41.452878,
-   "lon": -75.2041924
-  },
-  {
    "n": "New Year’s Eve Specials at The Dock",
    "d0": "2026-12-31",
    "time": "11:30 am–8 pm",
    "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
    "note": "The lakeside restaurant serves its regular menu alongside holiday specials including lobster tail with filet mignon and lemon blueberry tiramisu. Check with The Dock for reservations.",
    "url": "https://www.facebook.com/events/2958480997847233/",
-   "lat": 41.43196,
-   "lon": -75.180243
-  },
-  {
-   "n": "Christmas Eve Specials at The Dock",
-   "d0": "2026-12-24",
-   "time": "11:30 am–6 pm",
-   "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
-   "note": "Lunch or early dinner with a Christmas Eve specials menu alongside the regular menu.",
-   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
    "lat": 41.43196,
    "lon": -75.180243
   },
@@ -718,26 +643,6 @@
    "lon": -75.18024
   },
   {
-   "n": "Baby Rave",
-   "d0": "2026-12-28",
-   "time": "10–10:45 am",
-   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
-   "note": "A morning dance party with music and lights for children ages 0–5. A caregiver must stay and participate. Register with the library by 10 am on December 28.",
-   "url": "https://www.waynelibraries.org/event/baby-rave-1362",
-   "lat": 41.306378,
-   "lon": -75.320611
-  },
-  {
-   "n": "ATC (Artist Trading Card) Club",
-   "d0": "2026-12-30",
-   "time": "4–5:30 pm",
-   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
-   "note": "Make miniature artworks in the community meeting room. Three blank cards and shared supplies are provided. Trading is optional. Register by 4 pm on December 30 for reminders. The organizer also welcomes walk-ins.",
-   "url": "https://www.waynelibraries.org/event/artist-trading-card-atc-club-1289",
-   "lat": 41.306378,
-   "lon": -75.320611
-  },
-  {
    "n": "New Year's Eve Around the Globe",
    "d0": "2026-12-31",
    "time": "5–10 pm",
@@ -816,76 +721,6 @@
    "url": "https://thecooperageproject.org/events-news/seniorgathering-161-940/?occurrence=2027-01-28&time=1801143000",
    "lat": 41.57515,
    "lon": -75.25726
-  },
-  {
-   "n": "Art Under $100 & More Holiday Sale",
-   "d0": "2026-12-24",
-   "time": "11 am–4 pm",
-   "where": "WCAA Gallery & Artisan Shop, 959 Main St, Honesdale",
-   "note": "Browse paintings, ceramics, jewelry and prints by more than 40 local artists across two floors. Admission is free. The sale ends Sunday, December 27.",
-   "url": "https://waynecountyartsalliance.org/artists/au100/",
-   "lat": 41.574127,
-   "lon": -75.256552
-  },
-  {
-   "n": "Qigong at Newfoundland Library",
-   "d0": "2026-12-24",
-   "time": "10:30–11:30 am",
-   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
-   "note": "A certified instructor leads gentle movement and breathing exercises in the community meeting room. Ages 19 and up. The $10 class fee supports the library.",
-   "url": "https://www.waynelibraries.org/event/qigong-1425",
-   "lat": 41.306378,
-   "lon": -75.320611
-  },
-  {
-   "n": "Art Under $100 & More Holiday Sale",
-   "d0": "2026-12-27",
-   "time": "11 am–4 pm",
-   "where": "WCAA Gallery & Artisan Shop, 959 Main St, Honesdale",
-   "note": "Browse paintings, ceramics, jewelry and prints by more than 40 local artists across two floors. Admission is free. The sale ends Sunday, December 27.",
-   "url": "https://waynecountyartsalliance.org/artists/au100/",
-   "lat": 41.574127,
-   "lon": -75.256552
-  },
-  {
-   "n": "Toddler Time",
-   "d0": "2026-12-30",
-   "time": "10–11:30 am",
-   "where": "Hamlin Community Library, 518 Easton Turnpike, Lake Ariel",
-   "note": "Toys and play tunnels fill the community room for unstructured play with other families. For children ages 0–5 with a caregiver.",
-   "url": "https://www.waynelibraries.org/event/toddler-time-1448",
-   "lat": 41.398886,
-   "lon": -75.397384
-  },
-  {
-   "n": "Mah Jongg Meetup",
-   "d0": "2026-12-30",
-   "time": "10 am–noon",
-   "where": "Newfoundland Area Public Library, 954 Main St, Newfoundland",
-   "note": "Drop in for a game, with help for beginners and tables for experienced players. Ages 19 and up. Sets are available and no registration is needed.",
-   "url": "https://www.waynelibraries.org/event/mah-jongg-meetup-1360",
-   "lat": 41.306378,
-   "lon": -75.320611
-  },
-  {
-   "n": "Honesdale Library Knitting Group",
-   "d0": "2026-12-30",
-   "time": "10:30 am–1:30 pm",
-   "where": "Wayne County Public Library, 1406 N Main St, Honesdale",
-   "note": "Bring needles and a project to work on with other knitters. Beginners are welcome. For teens and adults ages 12 and up.",
-   "url": "https://www.waynelibraries.org/event/knitting-414",
-   "lat": 41.579438,
-   "lon": -75.259567
-  },
-  {
-   "n": "Artist Meet Up",
-   "d0": "2026-12-30",
-   "time": "3–5 pm",
-   "where": "Hamlin Community Library, 518 Easton Turnpike, Lake Ariel",
-   "note": "Bring a craft project to work on alongside other local artists. Meet upstairs on the main floor. All ages welcome.",
-   "url": "https://www.waynelibraries.org/event/artist-meet-1238",
-   "lat": 41.398886,
-   "lon": -75.397384
   },
   {
    "n": "Qigong at Newfoundland Library",
@@ -994,6 +829,67 @@
    "url": "https://www.hawleysilkmill.com/things-to-do-in-hawley-pa#events-filter",
    "lat": 41.47208,
    "lon": -75.17249
+  },
+  {
+   "n": "Going More Plant Based",
+   "d0": "2027-01-14",
+   "time": "6–7:30 pm",
+   "where": "The Cooperage Project, 1030 Main St, Honesdale",
+   "note": "Free talk and slideshow by Jack Braunstein on eating more whole plant foods.",
+   "url": "https://thecooperageproject.org/events-news/plantbased/?occurrence=2027-01-14",
+   "lat": 41.57515,
+   "lon": -75.25726
+  },
+  {
+   "n": "Valentine's Weekend Specials at The Dock",
+   "d0": "2027-02-12",
+   "d1": "2027-02-14",
+   "time": "11:30 am–8 pm",
+   "where": "The Dock on Wallenpaupack, 205 Route 507, Hawley",
+   "note": "Valentine’s specials alongside the regular menu, Friday to Sunday, with the Big Game on in the pub on Sunday.",
+   "url": "https://www.silverbirchesresortpa.com/things-to-do-in-hawley-pa",
+   "lat": 41.43196,
+   "lon": -75.180243
+  },
+  {
+   "n": "Valentine's Day Dinner at The Settlers Inn",
+   "d0": "2027-02-13",
+   "time": "5–9 pm",
+   "where": "The Settlers Inn, 4 Main Avenue, Hawley",
+   "note": "Valentine’s dinner with live piano music; $119 per person.",
+   "url": "https://www.thesettlersinn.com/things-to-do-in-hawley-pa",
+   "lat": 41.481538,
+   "lon": -75.183172
+  },
+  {
+   "n": "Valentine's Day Dinner at Glass",
+   "d0": "2027-02-13",
+   "time": "4:30–9 pm",
+   "where": "Glass-wine.bar.kitchen at Ledges Hotel, 119 Falls Avenue, Hawley",
+   "note": "Five-course dinner by the falls, served family style, with live music by Ben Yates from 6 to 9 pm; $99 per person and the only menu that night.",
+   "url": "https://www.ledgeshotel.com/things-to-do-in-hawley-pa",
+   "lat": 41.472244,
+   "lon": -75.17133
+  },
+  {
+   "n": "Romance or Revelry",
+   "d0": "2027-02-14",
+   "time": "4:30–9 pm",
+   "where": "Glass-wine.bar.kitchen at Ledges Hotel, 119 Falls Avenue, Hawley",
+   "note": "Valentine’s dinner in the dining room or a Big Game watch party with friends, both under one roof.",
+   "url": "https://www.ledgeshotel.com/things-to-do-in-hawley-pa",
+   "lat": 41.472244,
+   "lon": -75.17133
+  },
+  {
+   "n": "Winter Seed Swap & Sow",
+   "d0": "2027-02-20",
+   "time": "10 am",
+   "where": "Chatlos Environmental Education Center, Lacawac Sanctuary, 182 Sanctuary Rd, Lake Ariel",
+   "note": "Swap seeds and get an early start on a native plant garden. Free, with online registration required.",
+   "url": "https://lacawac.org/programs-and-events/nature-programs/",
+   "lat": 41.37928,
+   "lon": -75.29157
   }
  ],
  "markets": [

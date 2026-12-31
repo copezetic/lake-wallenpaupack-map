@@ -1,42 +1,6 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "gigs": [
-  {
-   "d": "2026-12-26",
-   "act": "The Rootes Duo",
-   "time": "4 pm",
-   "t24": "16",
-   "what": "Live music at the brewery. The band’s own page says 5 pm, so check first.",
-   "url": "https://www.facebook.com/events/1063365010127353",
-   "venue": "Wallenpaupack Brewing Company",
-   "where": "73 Welwood Ave, Hawley",
-   "lat": 41.46572,
-   "lon": -75.18053
-  },
-  {
-   "d": "2026-12-26",
-   "act": "Leo B.",
-   "time": "4–7 pm",
-   "t24": "16",
-   "what": "Live music the day after Christmas.",
-   "url": "https://www.facebook.com/events/1133932092776253",
-   "venue": "Runaway Train Brewery",
-   "where": "2 Chapel St, Honesdale",
-   "lat": 41.57475,
-   "lon": -75.25806
-  },
-  {
-   "d": "2026-12-27",
-   "act": "Travis Rocco",
-   "time": "Noon",
-   "t24": "12",
-   "what": "Live music at the brewery.",
-   "url": "https://www.facebook.com/events/1148236184796060",
-   "venue": "Wallenpaupack Brewing Company",
-   "where": "73 Welwood Ave, Hawley",
-   "lat": 41.46572,
-   "lon": -75.18053
-  },
   {
    "d": "2026-12-31",
    "act": "Dan Bradley",
@@ -353,6 +317,19 @@
    "time": "6–9 pm",
    "t24": "18",
    "what": "Fireside Live: music by the fire in the pub."
+  },
+  {
+   "d": "2027-02-13",
+   "act": "Ben Yates",
+   "time": "6–9 pm",
+   "t24": "18",
+   "what": "Live music during the five-course Valentine’s Day Dinner by the falls (dinner 4:30–9 pm).",
+   "cover": "$99 per person.",
+   "venue": "Glass – wine.bar.kitchen",
+   "where": "Ledges Hotel, 119 Falls Ave, Hawley",
+   "lat": 41.47224,
+   "lon": -75.17133,
+   "url": "https://www.ledgeshotel.com/things-to-do-in-hawley-pa"
   },
   {
    "d": "2027-02-19",

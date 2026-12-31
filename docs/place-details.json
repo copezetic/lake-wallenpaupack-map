@@ -1089,7 +1089,10 @@
           "name": "507 Country Store on Tripadvisor",
           "url": "https://www.tripadvisor.com/Restaurant_Review-g53802-d855706-Reviews-507_Country_Store-Tafton_Pocono_Mountains_Region_Pennsylvania.html"
         }
-      ]
+      ],
+      "facts": {
+        "Phone": "570-226-2021"
+      }
     },
     "ov-a9d0806e-e87": {
       "name": "James Manning House",
@@ -1546,7 +1549,10 @@
           "url": "https://keenlake.com/",
           "name": "Business website"
         }
-      ]
+      ],
+      "facts": {
+        "Phone": "570-488-6161"
+      }
     },
     "ov-2f8e82df-4e5": {
       "url": "https://labyrinthgardenpa.com/",
@@ -1845,7 +1851,10 @@
           "url": "https://www.thenewfoundlandhotel.com/",
           "name": "Business website"
         }
-      ]
+      ],
+      "facts": {
+        "Phone": "570-676-8646"
+      }
     },
     "ov-ffb25bff-9fe": {
       "url": "https://paupackblueberryfarm.com/",
@@ -2105,10 +2114,6 @@
       "facts": {
         "Address": "377 PA-590, Lake Ariel"
       }
-    },
-    "ov-d00311b8-b39": {
-      "kind": "Distribution center",
-      "notice": "Confirm access before visiting. This is a distribution site."
     },
     "pines-camground-199581223": {
       "name": "Pines Campground at Promised Land State Park",
@@ -4587,7 +4592,8 @@
         }
       ],
       "facts": {
-        "Hours": null
+        "Hours": null,
+        "Phone": "570-251-9543"
       }
     },
     "weis-7835181354": {
@@ -4847,7 +4853,10 @@
           "url": "https://restaurants.subway.com/united-states/pa/hawley/604-route-739-&-i-84"
         }
       ],
-      "checked": "2026-12-17"
+      "checked": "2026-12-17",
+      "facts": {
+        "Phone": "570-775-6323"
+      }
     },
     "ov-607b2a10-0e2": {
       "kind": "Ice cream shop"
@@ -4872,12 +4881,12 @@
       }
     },
     "dunkin-donuts-7837509261": {
-      "kind": "Coffee shop"
+      "kind": "Coffee shop",
+      "facts": {
+        "Phone": "570-775-0203"
+      }
     },
     "bruno-pizza-7835181359": {
-      "kind": "Pizza restaurant"
-    },
-    "ov-ba98746b-f89": {
       "kind": "Pizza restaurant"
     },
     "auto-pros-7872950012": {
@@ -4930,7 +4939,10 @@
           "url": "https://www.stickmanbodycare.com/store-locations"
         }
       ],
-      "checked": "2026-12-17"
+      "checked": "2026-12-17",
+      "facts": {
+        "Phone": "570-390-3080"
+      }
     },
     "agway-7813024630": {
       "kind": "Farm and garden store",
@@ -5140,7 +5152,10 @@
       "kind": "Fireworks store"
     },
     "july-4-ever-fireworks-7858996009": {
-      "kind": "Fireworks store"
+      "kind": "Fireworks store",
+      "facts": {
+        "Phone": "570-390-1000"
+      }
     },
     "aj-s-automotive-7813389770": {
       "kind": "Auto repair service"
@@ -5195,7 +5210,10 @@
       "kind": "Vehicle dealer"
     },
     "cherry-ridge-self-storage-5783116994": {
-      "kind": "Self storage"
+      "kind": "Self storage",
+      "facts": {
+        "Phone": "570-251-4260"
+      }
     },
     "storage-king-7836352322": {
       "kind": "Self storage",
@@ -5486,7 +5504,10 @@
         }
       ],
       "checked": "2026-12-17",
-      "url": "https://www.musicandvideoexpress.com/"
+      "url": "https://www.musicandvideoexpress.com/",
+      "facts": {
+        "Phone": "570-253-1110"
+      }
     },
     "nanny-s-attic-7813323288": {
       "kind": "Gift shop",
@@ -5539,7 +5560,8 @@
       ],
       "checked": "2026-12-17",
       "facts": {
-        "Address": "2489 Route 6, Unit 4, Hawley"
+        "Address": "2489 Route 6, Unit 4, Hawley",
+        "Phone": "732-778-8284"
       }
     },
     "rodgers-care-care-1218350820": {
@@ -6638,6 +6660,63 @@
           "url": "https://huntervalleyrestaurant.com/"
         }
       ]
+    },
+    "a-taste-of-puerto-rico-14274554384": {
+      "facts": {
+        "Phone": "570-616-4223"
+      }
+    },
+    "bold-s-florist-gift-shop-1427895683": {
+      "facts": {
+        "Phone": "570-253-1630"
+      }
+    },
+    "fine-wine-good-spirits-7835181358": {
+      "facts": {
+        "Phone": "570-955-3932"
+      }
+    },
+    "hawley-post-office-417762896": {
+      "facts": {
+        "Phone": "570-226-4847"
+      }
+    },
+    "ov-c10dd0f1-1dd": {
+      "name": "Country Farmer Market"
+    },
+    "ov-443257ca-c3c": {
+      "name": "Vailland Farm Stand & Nursery"
+    },
+    "ov-7a3132d7-6d1": {
+      "name": "Wayne County Park"
+    },
+    "ov-843e4395-df1": {
+      "name": "KRS Events and Retreats"
+    },
+    "willow-picnic-grove-1218051539": {
+      "name": "Willow Picnic Grove"
+    },
+    "ov-390bd882-3a4": {
+      "name": "Cactus Man"
+    },
+    "ov-a71f6078-3fc": {
+      "facts": {
+        "Address": "US Highway 6, Hawley"
+      }
+    },
+    "ov-b8dc250a-7c7": {
+      "facts": {
+        "Address": "117 Twin Rocks Rd, Sterling Twp"
+      }
+    },
+    "ov-748eedfe-47f": {
+      "checked": "2026-12-30",
+      "sources": [
+        {
+          "name": "Tsunami Asian Restaurant",
+          "url": "http://tsunamiasian.com/contact.php"
+        }
+      ]
     }
   },
   "pageAliases": {
@@ -6901,6 +6980,18 @@
       "name": "Christmas Trees",
       "reason": "This unnamed seasonal listing gave an address in Clifford Township, outside the area the map covers, and was placed in Carbondale by mistake.",
       "slug": "christmas-trees"
+    },
+    "ov-d00311b8-b39": {
+      "name": "Costco",
+      "reason": "This is a Costco logistics depot, not a store open to shoppers. Costco’s list of Pennsylvania warehouses does not include Gouldsboro.",
+      "slug": "costco",
+      "source": "https://www.costco.com/sitemaps/warehouses-by-state/PA"
+    },
+    "ov-ba98746b-f89": {
+      "name": "Nina's Wing Bites & Pizza",
+      "reason": "The restaurant’s website no longer lists a Carbondale location.",
+      "slug": "ninas-wing-bites-and-pizza",
+      "source": "https://ninasbites.com/"
     }
   },
   "additional": [

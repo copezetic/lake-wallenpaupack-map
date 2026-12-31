@@ -2,6 +2,20 @@
    © 2026 DeWitt Hutchins. All rights reserved.
    Test switches: ?wx=snow|rain|storm|fog|cloudy|clear  ?night=1  ?fx=fireworks|santa */
 const TRAFFIC_KEY = '4eOfmF8XexLCSPsE5iGLfHHYVkbRUriY';      // TomTom key, restricted to this site's address; empty = no traffic layer
+export function lakeDate(d = new Date()){
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(d).map(x => [x.type, x.value]));
+  return {ymd: `${p.year}-${p.month}-${p.day}`, md: `${p.month}-${p.day}`, h: +p.hour + +p.minute / 60};
+}
+
+// The map uses the lake's Eastern clock even for visitors in other time zones.
+export function fireworksScheduled(now, darkness, {fireworksDates = ['07-04', '12-31'], events = []}){
+  if (darkness <= .85) return false;
+  // Include visitors opening the map just after the New Year countdown.
+  if (now.md === '01-01' && now.h < 1) return fireworksDates.includes('12-31');
+  return now.h > 12 && (fireworksDates.includes(now.md) ||
+    events.some(e => e.fx === 'fireworks' && e.d0 === now.ymd));
+}
+
 export function initSky(c){
   const {THREE, scene, camera, M, D, openSheet, flyTo, esc, chips, maxH, getCamD, panel, tiles} = c;
   const Q = new URLSearchParams(location.search);
@@ -55,10 +69,6 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
 
   /* ---------- time at the lake ---------- */
   const LAT = 41.42, LON = -75.22;
-  function lakeDate(d = new Date()){
-    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(d).map(x => [x.type, x.value]));
-    return {ymd: `${p.year}-${p.month}-${p.day}`, md: `${p.month}-${p.day}`, h: +p.hour + +p.minute / 60};
-  }
   let handHour = null;                               // an hour set by hand from the Time and season sheet, or null for the real time
   const nowD = () => { if (handHour == null) return new Date(); const d = new Date(), h = lakeDate(d).h; return new Date(d.getTime() + (handHour - h) * 36e5); };
   function sunAlt(d = nowD()){                    // degrees above the horizon, good to about a degree
@@ -351,14 +361,29 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   /* ---------- fireworks ---------- */
   const PAL = ['#ff5a4a', '#ffd257', '#7fd0ff', '#8dff9a', '#ff8ad8', '#ffffff', '#ffb04a', '#b79bff'];
   let show = null, sparks = [], shells = [], lastCam = '';
-  function startShow(x, z, label){
-    if (show) return; show = {x, z, y: c.Y(x, z) + 4, next: 0};
-    const b = document.createElement('button'); b.className = 'chip sky fx'; b.textContent = label || 'Fireworks tonight'; b.onclick = () => flyTo(x + 200, z + 700, 4200); chips.prepend(b);
+  function startShow(x, z, label, automatic = false){
+    if (show){
+      if (!automatic) show.automatic = false; // An explicit replay can outlast the schedule.
+      return;
+    }
+    const button = document.createElement('button');
+    button.className = 'chip sky fx';
+    button.textContent = label;
+    button.onclick = () => flyTo(x + 200, z + 700, 4200);
+    show = {x, z, y: c.Y(x, z) + 4, next: 0, button, automatic};
+    chips.prepend(button);
+  }
+  function stopScheduledShow(){
+    if (!show?.automatic) return;
+    show.button.remove();
+    show = null;
+    sparks.length = shells.length = 0;
+    fg.clearRect(0, 0, CW, CH);
   }
   function fireworks(t, dt, camD){
-    if (!show || still){ if (!show) return; }
+    if (!show || still) return;
     const K = Math.min(5, Math.max(1.5, camD / 3000));              // stand farther back and the bursts grow so you can still see them
-    if (!still && t > show.next){ show.next = t + (Math.random() < .12 ? .12 : .35 + Math.random() * 1.1);
+    if (t > show.next){ show.next = t + (Math.random() < .12 ? .12 : .35 + Math.random() * 1.1);
       shells.push({x: show.x + (Math.random() - .5) * 160, z: show.z + (Math.random() - .5) * 160, y: show.y, vy: 190 + Math.random() * 60, top: 300 + Math.random() * 220, col: PAL[Math.floor(Math.random() * PAL.length)], y0: show.y}); }
     for (const s of shells){ s.y += s.vy * dt; if (s.y - s.y0 > s.top){ s.done = true;
       const n = 70 + Math.floor(Math.random() * 60), sp = 105 + Math.random() * 85, two = Math.random() < .3 ? PAL[Math.floor(Math.random() * PAL.length)] : s.col, willow = Math.random() < .25;
@@ -427,14 +452,19 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   function season(){
     const now = lakeDate(), fx = Q.get('fx'), dk = dark();
     const site = EV.fireworks || {lat: 41.4585, lon: -75.1795};
-    const fwDay = (EV.fireworksDates || ['07-04']).includes(now.md) || EV.events.some(e => e.fx === 'fireworks' && e.d0 === now.ymd);
-    if (fx === 'fireworks' || (fwDay && dk > .85 && now.h > 12)){ const [x, z] = toXZ(site.lat, site.lon); startShow(x, z); }
+    const preview = fx === 'fireworks';
+    if (preview || (!still && fireworksScheduled(now, dk, EV))){
+      const [x, z] = toXZ(site.lat, site.lon);
+      const newYear = now.md === '12-31' || now.md === '01-01';
+      startShow(x, z, preview ? 'Fireworks' : newYear ? 'New Year’s fireworks' : 'Fireworks tonight', !preview);
+    } else stopScheduledShow();
     if (fx === 'santa' || now.md === '12-24' || (now.md === '12-25' && now.h < 7)) startSanta();
   }
 
   Promise.all([fetch('events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():EV),
     fetch('calendar.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,media])=>{ EV={...j,...media}; if (bEv) bEv.hidden = !upcoming().length && !(j.markets || []).length; soon(); if (Q.has('events')) setTimeout(eventsSheet, 800); season(); }).catch(() => season());
   load(); setInterval(load, 15 * 60e3); setInterval(season, 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) season(); });
 
   let last = 0;
   return { update(now){ const t = now / 1000, dt = Math.min(.05, t - last || 0); last = t; const camD = getCamD();

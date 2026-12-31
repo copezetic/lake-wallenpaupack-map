@@ -229,3 +229,31 @@ test('agent photo requests identify one property and leave permission unchecked'
   }
   assert.match(url.searchParams.get('body'),/\[ \] I have the right.*while it is active/);
 });
+
+import {chantPhoto} from '../docs/lake-sales.js';
+test('a Chant lead photo needs the Hawley office, the firm page, the matching MLS number and a fresh file',()=>{
+  const src='https://img-v2.gtsstatic.net/reno/imagereader.aspx?imageurl=https%3A%2F%2Fcdn-gabe.mlsgrid.com%2Fimages%2FPWB20250108175608030203000000%2F2a9fd20c-8b86-4cf2-b214-c4652a5e417b.jpeg&w=800&idlistings=581-l-585-pw-250033';
+  const photo={src,page:'https://www.chantre.com/sales/detail/581-l-585-pw-250033/101-rainbow-trout-terrace-rhinheimer-development-greentown-pa-18426'};
+  const index=(p=photo)=>({updated:new Date().toISOString(),credit:'Davis R. Chant Realtors',photos:{'PW-250033':p}});
+  const h={mls:'PW-250033',firm:'Chant Hawley',by:'Agent Name',addr:'101 Rainbow Trout Ter, Greentown, PA 18426'};
+  const lead=chantPhoto(h,index());
+  assert.equal(lead.href,photo.page);
+  assert.equal(lead.credit,'Photo: Agent Name · Davis R. Chant Realtors');
+  for(const changes of [{firm:'Davis R Chant Realtors Honesdale'},{firm:'Iron Valley R E Innovate'},{mls:'PW-250034'},{by:''}])
+    assert.equal(chantPhoto({...h,...changes},index()),null);
+  for(const p of [{...photo,src:'https://elsewhere.example/a.jpg'},{...photo,src:src.replace('250033','250034')},
+    {...photo,page:'https://www.chantre.com/sales/detail/581-l-585-pw-250034/x'},{...photo,page:photo.page+'"><script>'}])
+    assert.equal(chantPhoto(h,index(p)),null);
+  assert.equal(chantPhoto(h,{...index(),updated:new Date(Date.now()-11*86400000).toISOString()}),null);
+  assert.equal(chantPhoto(h,{...index(),credit:'Someone else'}),null);
+  assert.equal(chantPhoto(h,null),null);
+});
+test('the published Chant photo file passes the same checks the page applies',()=>{
+  const index=JSON.parse(readFileSync(new URL('../docs/sale-photos-chant.json',import.meta.url)));
+  assert.equal(index.credit,'Davis R. Chant Realtors');
+  assert(!Number.isNaN(Date.parse(index.updated)));
+  for(const [mls,p] of Object.entries(index.photos)){
+    assert.deepEqual(Object.keys(p).sort(),['page','src']);
+    assert(chantPhoto({mls,firm:'Chant Hawley',by:'x',addr:'x'},{...index,updated:new Date().toISOString()}),mls);
+  }
+});

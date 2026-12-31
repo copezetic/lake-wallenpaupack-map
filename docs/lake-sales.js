@@ -79,6 +79,21 @@ export function brokerPhoto(h,index,directory=[]){
   if(typeof p.page!=='string'||!p.page.startsWith('https://www.geldermangroup.com/property-search/detail/509/'+code+'/')||!/^[\w:/.?=&%-]+$/.test(p.page))return null;
   return {src:p.src,href:p.page,alt:'Listing photo of '+h.addr,credit:'Photo: '+h.by+' · '+innovate};
 }
+// Lead photos for Davis R. Chant Realtors' Hawley office, which the brokerage agreed to
+// in writing (2026-12-30). They live in their own file, sale-photos-chant.json, written
+// by a scheduled read of each listing's page on chantre.com; nothing is edited by hand.
+// The same rules apply: live listing, fresh file, matching MLS number, the firm's own page.
+const chant='Davis R. Chant Realtors';
+export function chantPhoto(h,index){
+  const p=index?.photos?.[h?.mls];
+  if(!p||!h.by||!/^PW-\d{4,8}$/.test(h.mls)||index.credit!==chant||firmKey(h.firm)!=='chanthawley')return null;
+  const age=Date.now()-Date.parse(index.updated);
+  if(!(age>=-300000&&age<10*86400000))return null;
+  const id='581-l-585-pw-'+h.mls.slice(3);
+  if(!new RegExp('^https://img-v2\\.gtsstatic\\.net/reno/imagereader\\.aspx\\?imageurl=https%3A%2F%2Fcdn-gabe\\.mlsgrid\\.com%2Fimages%2F[A-Za-z0-9]+%2F[a-f0-9-]+\\.jpe?g&w=800&idlistings='+id+'$').test(p.src))return null;
+  if(typeof p.page!=='string'||!p.page.startsWith('https://www.chantre.com/sales/detail/'+id+'/')||!/^[\w:/.-]+$/.test(p.page)||p.page.length>300)return null;
+  return {src:p.src,href:p.page,alt:'Listing photo of '+h.addr,credit:'Photo: '+h.by+' · '+chant};
+}
 // Match the map's even-odd fill, including holes and disconnected sections.
 // A label without an outline, or a pin in two outlines, is not a match.
 const areaSlug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -191,12 +206,14 @@ export function lakeInventory(rows){
 let cached;
 async function inventory(geometry,directory){
   if(cached && Date.now()-cached.at<300000)return cached.data;
-  const [shapes,res,index,leads,agents]=await Promise.all([
+  const [shapes,res,index,leads,agents,chantLeads]=await Promise.all([
     geometry||fetch('/sale-communities.json',{signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch(endpoint,{signal:AbortSignal.timeout(12000)}),
     fetch('/sale-media.json',{cache:'no-cache',signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():{}).catch(()=>({})),
     fetch('/sale-photos.json',{cache:'no-cache',signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():null).catch(()=>null),
     directory||fetch('/realtors.json',{signal:AbortSignal.timeout(2500)}).then(r=>r.ok?r.json():null).then(d=>d?.items||[]).catch(()=>[])
+,
+    fetch('/sale-photos-chant.json',{cache:'no-cache',signal:AbortSignal.timeout(4000)}).then(r=>r.ok?r.json():null).catch(()=>null)
   ]);
   if(!res.ok)throw Error('Unavailable');
   const data=await res.json();
@@ -209,6 +226,11 @@ async function inventory(geometry,directory){
       h.firm=innovate;
       h.photos=[lead,...(h.photos||[])];
       h.gallery=lead.href;
+    }
+    const own=chantPhoto(h,chantLeads);
+    if(own){
+      h.photos=[own,...(h.photos||[])];
+      h.gallery=own.href;
     }
   }
   data.meta=shapes?.meta;

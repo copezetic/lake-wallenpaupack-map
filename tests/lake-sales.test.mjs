@@ -231,7 +231,7 @@ test('agent photo requests identify one property and leave permission unchecked'
 });
 
 import {chantPhoto} from '../docs/lake-sales.js';
-test('a Chant lead photo needs the Hawley office, the firm page, the matching MLS number and a fresh file',()=>{
+test('a Chant lead photo needs a matching Chant office, the firm page, the matching MLS number and a fresh file',()=>{
   const src='https://img-v2.gtsstatic.net/reno/imagereader.aspx?imageurl=https%3A%2F%2Fcdn-gabe.mlsgrid.com%2Fimages%2FPWB20250108175608030203000000%2F2a9fd20c-8b86-4cf2-b214-c4652a5e417b.jpeg&w=800&idlistings=581-l-585-pw-250033';
   const photo={src,page:'https://www.chantre.com/sales/detail/581-l-585-pw-250033/101-rainbow-trout-terrace-rhinheimer-development-greentown-pa-18426'};
   const index=(p=photo)=>({updated:new Date().toISOString(),credit:'Davis R. Chant Realtors',photos:{'PW-250033':p}});
@@ -239,14 +239,31 @@ test('a Chant lead photo needs the Hawley office, the firm page, the matching ML
   const lead=chantPhoto(h,index());
   assert.equal(lead.href,photo.page);
   assert.equal(lead.credit,'Photo: Agent Name · Davis R. Chant Realtors');
-  for(const changes of [{firm:'Davis R Chant Realtors Honesdale'},{firm:'Iron Valley R E Innovate'},{mls:'PW-250034'},{by:''}])
+  for(const changes of [{firm:'Davis R Chant Realtors Honesdale'},{firm:'Iron Valley R E Innovate'},{mls:'PW-250034'},{by:''},{by:'  '},{firm:'Chant Hawley Partners'}])
     assert.equal(chantPhoto({...h,...changes},index()),null);
   for(const p of [{...photo,src:'https://elsewhere.example/a.jpg'},{...photo,src:src.replace('250033','250034')},
-    {...photo,page:'https://www.chantre.com/sales/detail/581-l-585-pw-250034/x'},{...photo,page:photo.page+'"><script>'}])
+    {...photo,page:'https://www.chantre.com/sales/detail/581-l-585-pw-250034/x'},{...photo,page:photo.page+'"><script>'},{...photo,page:photo.page+'/../../other'}])
     assert.equal(chantPhoto(h,index(p)),null);
   assert.equal(chantPhoto(h,{...index(),updated:new Date(Date.now()-11*86400000).toISOString()}),null);
   assert.equal(chantPhoto(h,{...index(),credit:'Someone else'}),null);
   assert.equal(chantPhoto(h,null),null);
+});
+const chantFirms={'584':'Davis R Chant Realtors Milford','585':'Chant Hawley','588':'Davis R Chant Realtors Honesdale'};
+test('Chant office and MLS must agree across the feed, photo and detail link, including older listings',()=>{
+  for(const [office,firm] of Object.entries(chantFirms)){
+    for(const mls of ['22-290','22-3153','PW-263598']){
+      const id='581-l-'+office+'-'+mls.toLowerCase();
+      const h={mls,firm,by:'Agent',addr:'Lake Ariel'};
+      const p={src:'https://img-v2.gtsstatic.net/reno/imagereader.aspx?imageurl=https%3A%2F%2Fcdn-gabe.mlsgrid.com%2Fimages%2FPWB20261014132458460830000000%2Fe38a8f13-e9fb-4c7c-98f3-598f7d5f3786.jpeg&w=800&idlistings='+id,
+        page:'https://www.chantre.com/sales/detail/'+id+'/lake-ariel'};
+      const index={credit:'Davis R. Chant Realtors',updated:new Date().toISOString(),photos:{[mls]:p}};
+      assert.equal(chantPhoto(h,index).href,p.page);
+      for(const other of Object.values(chantFirms).filter(f=>f!==firm))
+        assert.equal(chantPhoto({...h,firm:other},index),null);
+      p.src=p.src.replace(id,'581-l-999-'+mls.toLowerCase());
+      assert.equal(chantPhoto(h,index),null);
+    }
+  }
 });
 test('the published Chant photo file passes the same checks the page applies',()=>{
   const index=JSON.parse(readFileSync(new URL('../docs/sale-photos-chant.json',import.meta.url)));
@@ -254,6 +271,7 @@ test('the published Chant photo file passes the same checks the page applies',()
   assert(!Number.isNaN(Date.parse(index.updated)));
   for(const [mls,p] of Object.entries(index.photos)){
     assert.deepEqual(Object.keys(p).sort(),['page','src']);
-    assert(chantPhoto({mls,firm:'Chant Hawley',by:'x',addr:'x'},{...index,updated:new Date().toISOString()}),mls);
+    const firm=chantFirms[p.page.match(/581-l-([0-9]+)-/)?.[1]];
+    assert(chantPhoto({mls,firm,by:'x',addr:'x'},{...index,updated:new Date().toISOString()}),mls);
   }
 });

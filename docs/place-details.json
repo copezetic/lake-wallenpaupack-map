@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "_note": "Only stated fields were checked. Source links do not imply a site visit, complete verification, or permission to reproduce photography. Redirects preserve old shared place links.",
   "redirects": {
     "ov-6c5646b6-638": "ov-e63a2448-6c9",
@@ -59,7 +59,9 @@
     "ov-4ea2acac-7e7": "ov-e6ee0aaa-04f",
     "wilson-campground-7802210334": "ov-8baf5cca-3bc",
     "sunoco-7837509258": "mirabito-7837509259",
-    "ov-0cacbc3b-091": "ov-371b63c6-169"
+    "ov-0cacbc3b-091": "ov-371b63c6-169",
+    "woodloch-pines-resort-5739918293": "ov-b904c53e-439",
+    "roundhouse-true-value-hardware-441162825": "luhrs-true-value-hardware-7813408720"
   },
   "places": {
     "ov-8bc6c4fe-91d": {
@@ -992,23 +994,6 @@
         }
       ],
       "url": "https://honesdaleborough.com/departments-and-services/park-rules/the-tony-and-marie-berris-memorial-park/"
-    },
-    "woodloch-pines-resort-5739918293": {
-      "checked": "2026-12-29",
-      "checkedNote": "Use the resort’s published GPS address for check-in. The map pin shows the resort.",
-      "sources": [
-        {
-          "name": "Woodloch Resort directions",
-          "url": "https://www.woodloch.com/view-directions/"
-        }
-      ],
-      "url": "https://www.woodloch.com/view-directions/",
-      "facts": {
-        "Address": "731 Welcome Lake Road, Hawley",
-        "Phone": "570-685-8000",
-        "Arrival": "Follow signs for Woodloch Pines guest registration."
-      },
-      "zip": "18428"
     },
     "promised-land-inn-7802372923": {
       "checked": "2026-12-29",
@@ -3684,15 +3669,27 @@
       "url": "https://www.woodloch.com/",
       "facts": {
         "Address": "731 Welcome Lake Road, Hawley",
-        "Reservations": "Choose option 1 when calling."
+        "Reservations": "Choose option 1 when calling.",
+        "Phone": "570-685-8000",
+        "Arrival": "Follow signs for Woodloch Pines guest registration."
       },
-      "checked": "2026-12-16",
+      "checked": "2026-12-29",
       "zip": "18428",
       "sources": [
         {
           "name": "The Pines at Woodloch",
           "url": "https://www.woodloch.com/"
+        },
+        {
+          "name": "Woodloch Resort directions",
+          "url": "https://www.woodloch.com/view-directions/"
         }
+      ],
+      "checkedNote": "Use the resort’s published GPS address for check-in. The map pin shows the resort.",
+      "major": true,
+      "keywords": [
+        "Woodloch Pines",
+        "Woodloch Pines Resort"
       ]
     },
     "ov-35b0a99f-52a": {
@@ -4662,8 +4659,11 @@
           "url": "https://www.watonkaoutdoor.com/group-rentals"
         }
       ],
-      "checked": "2026-12-17",
-      "url": "https://www.watonkaoutdoor.com/group-rentals"
+      "checked": "2026-12-30",
+      "url": "https://www.watonkaoutdoor.com/group-rentals",
+      "facts": {
+        "Phone": "888-928-6652"
+      }
     },
     "ov-50fa4ef4-631": {
       "kind": "Camp and retreat center",
@@ -4717,7 +4717,8 @@
         }
       ],
       "checked": "2026-12-17",
-      "notice": "Community amenity. Check guest access with Hemlock Farms."
+      "notice": "Community amenity. Check guest access with Hemlock Farms.",
+      "url": "https://www.hemlockfarms.org/outdoor-amenities"
     },
     "st-tikhon-s-bookstore-cafe-1377088844": {
       "kind": "Bookstore and cafe",
@@ -4832,7 +4833,11 @@
           "url": "https://restaurants.subway.com/united-states/pa/greentown/1425-rte-507"
         }
       ],
-      "checked": "2026-12-17"
+      "checked": "2026-12-30",
+      "facts": {
+        "Hours": "Mo-Su 09:00-22:00",
+        "Phone": "570-676-9761"
+      }
     },
     "subway-7837509260": {
       "kind": "Sandwich shop",
@@ -5047,7 +5052,8 @@
           "url": "https://progardentips.com/directory/lawn-mower-repair/pennsylvania/lake-ariel/t-and-s-small-engine-repair"
         }
       ],
-      "checked": "2026-12-17"
+      "checked": "2026-12-17",
+      "url": null
     },
     "lords-valley-village-pharmacy-7836352341": {
       "kind": "Pharmacy",
@@ -5435,14 +5441,7 @@
     "future-visions-farms-7813024594": {
       "kind": "Poultry farm and processing service",
       "cat": "shops",
-      "sources": [
-        {
-          "name": "futurevisionsfarms.com",
-          "url": "https://www.futurevisionsfarms.com/"
-        }
-      ],
-      "checked": "2026-12-17",
-      "url": "https://www.futurevisionsfarms.com/",
+      "url": null,
       "facts": {
         "Address": "170 Hemlock Grove Road, Greentown"
       }
@@ -6439,13 +6438,21 @@
       },
       "zip": "18426",
       "url": "https://shopluhrs.com/contact-us/",
-      "checked": "2026-12-29",
-      "checkedNote": "Contact details checked on the business website.",
+      "checked": "2026-12-30",
+      "checkedNote": "Address and phone checked on True Value’s store finder, which lists this store as Roundhouse True Value Hardware.",
       "sources": [
         {
           "name": "Luhrs Hardware · Greentown",
           "url": "https://shopluhrs.com/contact-us/"
+        },
+        {
+          "name": "True Value store finder",
+          "url": "https://www.truevalue.com/find-a-store/pennsylvania/16632-roundhouse-true-value-hardware/"
         }
+      ],
+      "keywords": [
+        "Roundhouse",
+        "Roundhouse True Value Hardware"
       ]
     },
     "rj-walker-co-7858996011": {
@@ -6563,7 +6570,8 @@
     },
     "ov-5d3ac59c-b72": {
       "dlat": 41.61326,
-      "dlon": -75.11247
+      "dlon": -75.11247,
+      "url": null
     },
     "ov-08790624-a96": {
       "dlat": 41.58869,
@@ -6590,6 +6598,46 @@
       "facts": {
         "Address": "1127 Texas Palmyra Highway, Honesdale"
       }
+    },
+    "ov-4a48d1f0-964": {
+      "url": null
+    },
+    "ov-f2d3fa35-c4f": {
+      "url": null
+    },
+    "ov-f4f82f0b-f71": {
+      "url": null
+    },
+    "ov-a708f72a-cec": {
+      "url": null
+    },
+    "ov-ce1f68c5-623": {
+      "url": null
+    },
+    "ov-e8a72fec-00b": {
+      "facts": {
+        "Phone": "570-817-4524"
+      },
+      "url": "https://ridge-outdoors.com/",
+      "checked": "2026-12-30",
+      "sources": [
+        {
+          "name": "Ridge Outdoors",
+          "url": "https://ridge-outdoors.com/"
+        }
+      ]
+    },
+    "ov-04134d5b-ee4": {
+      "facts": {
+        "Address": "641 Route 739, Lords Valley"
+      },
+      "checked": "2026-12-30",
+      "sources": [
+        {
+          "name": "Hunter Valley Restaurant",
+          "url": "https://huntervalleyrestaurant.com/"
+        }
+      ]
     }
   },
   "pageAliases": {
@@ -6632,7 +6680,9 @@
     "exxon-honesdale": "ov-e6ee0aaa-04f",
     "wilson-campground": "ov-8baf5cca-3bc",
     "sunoco-4": "mirabito-7837509259",
-    "harmony-presents": "ov-371b63c6-169"
+    "harmony-presents": "ov-371b63c6-169",
+    "woodloch-pines-resort": "ov-b904c53e-439",
+    "roundhouse-true-value-hardware": "luhrs-true-value-hardware-7813408720"
   },
   "retired": {
     "ov-af4fbac9-1c5": {

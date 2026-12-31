@@ -418,7 +418,7 @@ body.riding #rideBar{display:flex}
     panel.querySelectorAll('button[data-h]').forEach(b => b.onclick = () => setH(+b.dataset.h));
     panel.querySelectorAll('button[data-s]').forEach(b => b.onclick = () => { say('Repainting…'); setTimeout(() => { setSeason(b.dataset.s); if (skin) skin.material.uniforms.ice.value = b.dataset.s === 'winter' ? 1 : 0; timeSheet(); }, 30); });
     panel.querySelector('#tWater').onclick = () => { skinOn = !skinOn; store.set('lake-water', skinOn ? 'on' : 'off'); if (skin) skin.visible = skinOn; timeSheet(); };
-    panel.querySelector('#tFw').onclick = () => { setH(22.5); const at = sky.startFireworks(); flyTo(at[0] + 200, at[1] + 700, 4200); };
+    panel.querySelector('#tFw').onclick = () => { setH(22.5); c.closePanel(); sky.startFireworks(); };
   }
   addChip('Time & season', timeSheet);
 

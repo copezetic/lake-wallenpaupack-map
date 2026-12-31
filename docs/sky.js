@@ -361,6 +361,7 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   /* ---------- fireworks ---------- */
   const PAL = ['#ff5a4a', '#ffd257', '#7fd0ff', '#8dff9a', '#ff8ad8', '#ffffff', '#ffb04a', '#b79bff'];
   let show = null, sparks = [], shells = [], lastCam = '';
+  const focusFireworks = (x, z) => flyTo(x, z - 1000, 5200, 0);
   function startShow(x, z, label, automatic = false){
     if (show){
       if (!automatic) show.automatic = false; // An explicit replay can outlast the schedule.
@@ -369,7 +370,8 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
     const button = document.createElement('button');
     button.className = 'chip sky fx';
     button.textContent = label;
-    button.onclick = () => flyTo(x + 200, z + 700, 4200);
+    // Look north, leaving room for bursts below the navigation and above the water.
+    button.onclick = () => focusFireworks(x, z);
     show = {x, z, y: c.Y(x, z) + 4, next: 0, button, automatic};
     chips.prepend(button);
   }
@@ -383,20 +385,24 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   function fireworks(t, dt, camD){
     if (!show || still) return;
     const K = Math.min(5, Math.max(1.5, camD / 3000));              // stand farther back and the bursts grow so you can still see them
+    // Near the top of the overview, enlarge the burst without sending the
+    // rocket behind the header. Scale about the explosion, not the lake.
+    const siteY = v0.set(show.x, show.y, show.z).project(camera).y;
+    const lift = 1 + (K - 1) * Math.max(0, Math.min(1, (.28 - siteY) / .28));
     if (t > show.next){ show.next = t + (Math.random() < .12 ? .12 : .35 + Math.random() * 1.1);
       shells.push({x: show.x + (Math.random() - .5) * 160, z: show.z + (Math.random() - .5) * 160, y: show.y, vy: 190 + Math.random() * 60, top: 300 + Math.random() * 220, col: PAL[Math.floor(Math.random() * PAL.length)], y0: show.y}); }
     for (const s of shells){ s.y += s.vy * dt; if (s.y - s.y0 > s.top){ s.done = true;
       const n = 70 + Math.floor(Math.random() * 60), sp = 105 + Math.random() * 85, two = Math.random() < .3 ? PAL[Math.floor(Math.random() * PAL.length)] : s.col, willow = Math.random() < .25;
       for (let i = 0; i < n; i++){ const u = Math.random() * 2 - 1, a = Math.random() * 6.283, r = Math.sqrt(1 - u * u), v = sp * (.82 + Math.random() * .3);
-        sparks.push({x: s.x, y: s.y, z: s.z, vx: r * Math.cos(a) * v, vy: u * v, vz: r * Math.sin(a) * v, life: 0, ttl: (willow ? 2.9 : 1.7) + Math.random() * .8, col: i % 2 ? two : s.col, g: willow ? 26 : 15, ox: s.x, oy: s.y0, oz: s.z}); } } }
+        sparks.push({x: s.x, y: s.y, z: s.z, vx: r * Math.cos(a) * v, vy: u * v, vz: r * Math.sin(a) * v, life: 0, ttl: (willow ? 2.9 : 1.7) + Math.random() * .8, col: i % 2 ? two : s.col, g: willow ? 26 : 15, ox: s.x, oy: s.y, oz: s.z}); } } }
     shells = shells.filter(s => !s.done);
     const cam = camera.matrixWorld.elements.map(v => v.toFixed(1)).join();
     if (cam !== lastCam){ fg.clearRect(0, 0, CW, CH); lastCam = cam; }
     else { fg.globalCompositeOperation = 'destination-out'; fg.fillStyle = 'rgba(0,0,0,.3)'; fg.fillRect(0, 0, CW, CH); }
     fg.globalCompositeOperation = 'source-over';
-    const dot = (x, y, z, ox, oy, oz, col, al, r) => { v0.set(ox + (x - ox) * K, oy + (y - oy) * K, oz + (z - oz) * K).project(camera); if (v0.z > 1) return;
+    const dot = (x, y, z, ox, oy, oz, col, al, r) => { v0.set(ox + (x - ox) * K, show.y + (oy - show.y) * lift + (y - oy) * K, oz + (z - oz) * K).project(camera); if (v0.z > 1) return;
       fg.globalAlpha = al; fg.fillStyle = col; fg.beginPath(); fg.arc((v0.x + 1) / 2 * CW, (1 - v0.y) / 2 * CH, r, 0, 6.3); fg.fill(); };
-    for (const s of shells) dot(s.x, s.y, s.z, s.x, s.y0, s.z, '#ffe9b0', .9, 1.6);
+    for (const s of shells) dot(s.x, s.y, s.z, s.x, s.y, s.z, '#ffe9b0', .9, 1.6);
     for (const p of sparks){ p.life += dt; const drag = Math.exp(-1.3 * dt); p.vx *= drag; p.vy = p.vy * drag - p.g * dt; p.vz *= drag; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
       const k = 1 - p.life / p.ttl; if (k > 0) dot(p.x, p.y, p.z, p.ox, p.oy, p.oz, p.col, Math.min(1, k * 1.4), 1.2 + k * 1.6); }
     sparks = sparks.filter(p => p.life < p.ttl); fg.globalAlpha = 1;
@@ -469,5 +475,5 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   let last = 0;
   return { update(now){ const t = now / 1000, dt = Math.min(.05, t - last || 0); last = t; const camD = getCamD();
       mood(t); precip(t, dt); drift(dt, camD); if (show) fireworks(t, dt, camD); flySanta(t, dt, camD); },
-    W, eventsSheet, dark, sunAlt, lakeDate, setClock(h){ handHour = h; }, handHour: () => handHour, startFireworks(){ const site = EV.fireworks || {lat: 41.4585, lon: -75.1795}, [x, z] = toXZ(site.lat, site.lon); startShow(x, z, 'Fireworks'); return [x, z]; } };
+    W, eventsSheet, dark, sunAlt, lakeDate, setClock(h){ handHour = h; }, handHour: () => handHour, startFireworks(){ const site = EV.fireworks || {lat: 41.4585, lon: -75.1795}, [x, z] = toXZ(site.lat, site.lon); startShow(x, z, 'Fireworks'); focusFireworks(x, z); return [x, z]; } };
 }

@@ -394,14 +394,14 @@ body.vg-open #vgTab{display:none}
 <script type="module">
 import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
-import { initSky } from './sky.js?v=14';
+import { initSky } from './sky.js?v=15';
 import { initFishing } from './fishing.js?v=1';
 import { initAreas } from './areas.js?v=1';
 import { initExtras, openNow } from './extras.js?v=51';
 import { initVisitor } from './visitor.js?v=20';
 import { searchEntries, applyPlaceDetails, markerPosition } from './discovery.js?v=6';
 import { lakeFrame, lakeMaterials } from './lake-view.js?v=1';
-import { initImmersive } from './immersive.js?v=7';
+import { initImmersive } from './immersive.js?v=8';
 
 const EX = 2.0;            // vertical exaggeration
 const WASH = '241,234,219', WASH_A = .56, FADE = 1300;   // the ground pales toward the edge of the detailed map and runs on, faded, past it
@@ -1716,7 +1716,7 @@ requestAnimationFrame(frame);
 { const ld = document.getElementById('load'); ld.classList.add('done'); setTimeout(() => ld.remove(), 900); }
 window.__lake = {sky, life, tiles, camera, controls, flyTo, place, HOME, THREE, routeTo, gotFix, D, renderer};
 hooks.scene = {sky, setSeason, season: () => SEASON};   // the tour's later shots change the hour
-if (!EMBED && !LITE) initImmersive({THREE, scene, camera, controls, canvas, renderer, D, M, Y, terrain, tiles, flyTo, panel, openSheet, esc, chips, say, addLabel, items, sky, setSeason, season: () => SEASON, getCamD: () => camD, stopFly: () => { fly = null; }, small, farMat, groundMeshes: [terrain.children[0], ...patchMeshes], refreshRailTiles: () => { for(const t of tiles) if(t.state === 2) sleepTile(t); }}).then(o => Object.assign(imm, o)).catch(e => console.error(e));
+if (!EMBED && !LITE) initImmersive({THREE, closePanel, scene, camera, controls, canvas, renderer, D, M, Y, terrain, tiles, flyTo, panel, openSheet, esc, chips, say, addLabel, items, sky, setSeason, season: () => SEASON, getCamD: () => camD, stopFly: () => { fly = null; }, small, farMat, groundMeshes: [terrain.children[0], ...patchMeshes], refreshRailTiles: () => { for(const t of tiles) if(t.state === 2) sleepTile(t); }}).then(o => Object.assign(imm, o)).catch(e => console.error(e));
 if(!EMBED) initVisitor({D,CATS,hooks,panel,esc,closePanel,openSheet,openPlace,flyTo,say,share,pinEls,LITE,hidden,getOrigin:()=>me || [controls.target.x,controls.target.z],hasLocation:()=>!!me,setSearchIds:ids=>{for(const [id,el] of pinEls)el.classList.toggle('search-off',!!ids&&!ids.has(id));}});
 // ---- the visitor guide panel: open on a plain visit, put away for any link that asks for something on the map
 if (!EMBED) { const vg = document.getElementById('vg'), fr = document.getElementById('vgFrame'), tab = document.getElementById('vgTab'), narrow = () => innerWidth <= 760;

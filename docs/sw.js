@@ -1,9 +1,11 @@
 // Ordinary browsing caches visited files. Explicit downloads commit only after every asset succeeds.
-const CACHE='wallymap-runtime-v4', OFFLINE='wallymap-offline-v2', STATUS='__offline_status__';
-const KEEP=u=>u.origin===location.origin || ['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'].includes(u.hostname);
-const keyFor=u=>u.origin===location.origin?u.origin+u.pathname:u.href;
+const root=new URL(self.registration.scope);
+const prefix=/^(www\.)?wallymap\.com$/.test(root.hostname)?'wallymap':'elsewhere-'+encodeURIComponent(root.pathname);
+const CACHE=prefix+'-runtime-v4', OFFLINE=prefix+'-offline-v2', STATUS='__offline_status__';
+const KEEP=u=>(u.origin===location.origin && u.pathname.startsWith(root.pathname)) || ['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'].includes(u.hostname);
+const keyFor=u=>u.origin!==location.origin||prefix==='wallymap' ? (u.origin===location.origin?u.origin+u.pathname:u.href) : u.origin+u.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
 self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('wallymap-runtime-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(prefix+'-runtime-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
 // A versioned file (extras.js?v=16) is cached under its full address, so a slow network can only ever fall back to the SAME
 // version. The copy filed under the bare path is used only when the network fails outright (offline).
 const fullKey=u=>u.origin===location.origin?u.origin+u.pathname+u.search:u.href;
@@ -31,7 +33,7 @@ async function download(){
   // Mark incomplete before updating: never present a partial new version as ready.
   await cache.delete(new URL(STATUS,self.registration.scope).href);
   let cursor=0;
-  const completed=await Promise.allSettled(Array.from({length:4},async()=>{while(cursor<total){const file=manifest.files[cursor++],url=new URL(file,self.registration.scope);const r=await fetch(url.href,{cache:'reload',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('Could not save '+file);await runtime.put(keyFor(url),r.clone());await cache.put(keyFor(url),r);done++;await broadcast({done,total});}}));
+  const completed=await Promise.allSettled(Array.from({length:4},async()=>{while(cursor<total){const file=manifest.files[cursor++],url=new URL(file,self.registration.scope);let r=await fetch(url.href,{cache:'reload',signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('Could not save '+file);if(r.redirected)r=new Response(r.body,{headers:r.headers});await runtime.put(keyFor(url),r.clone());await cache.put(keyFor(url),r);done++;await broadcast({done,total});}}));
   const failed=completed.find(r=>r.status==='rejected');if(failed)throw failed.reason;
   await cache.put(new URL(STATUS,self.registration.scope).href,new Response(JSON.stringify({complete:true,savedAt:new Date().toISOString(),bytes:manifest.bytes,version:manifest.version,total}),{headers:{'Content-Type':'application/json'}}));
   await broadcast({done,total,complete:true});

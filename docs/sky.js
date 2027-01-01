@@ -16,6 +16,8 @@ export function fireworksScheduled(now, darkness, {fireworksDates = ['07-04', '1
     events.some(e => e.fx === 'fireworks' && e.d0 === now.ymd));
 }
 
+import {webcamSheet} from './webcams.js';
+import region from './elsewhere-region.js';
 export function initSky(c){
   const {THREE, scene, camera, M, D, openSheet, flyTo, esc, chips, maxH, getCamD, panel, tiles} = c;
   const Q = new URLSearchParams(location.search);
@@ -118,15 +120,22 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
       chip.title = W.alerts.length ? W.alerts.map(a => a.event).join(', ') : 'Weather at the lake'; }
     if(!W.ok){chip.style.display='';chip.textContent='Weather unavailable';} seed(); clouds();
   }
+  const views = webcamSheet(c, region.webcams, weatherSheet);
+  if (views) {
+    c.hooks.webcams = views;
+    if (Q.has('webcams')) views();
+  }
   function weatherSheet(){
     const hr = t => new Date(t).toLocaleTimeString('en-US', {timeZone: 'America/New_York', hour: 'numeric'});
     openSheet('Weather', 'At the lake now',
       `<p class="notice">${W.fetched ? (W.stale || !navigator.onLine || Date.now()-W.fetched>3600000 ? 'Saved forecast · may be out of date. ' : 'Forecast refreshed ') + new Date(W.fetched).toLocaleString('en-US',{timeZone:'America/New_York'}) + ' Eastern.' : 'Live weather is unavailable. The map scenery does not indicate current conditions.'}</p><div class="wxnow">${W.temp != null ? W.temp + '°F' : ''}</div><p>${esc(W.text)}${W.wind ? ` · wind ${esc(W.from || '')} ${W.wind} mph` : ''}</p>` +
+      (views ? '<button class="tog" id="wxViews">View webcams →</button>' : '') +
       W.alerts.map(a => `<div class="wxalert"><b>${esc(a.event)}</b><br><span class="fine" style="margin:0">${esc(a.headline || '')}</span></div>`).join('') +
       `<div class="sec">Next hours</div>` + W.periods.map(p => `<div class="wxrow"><span>${hr(p.startTime)}</span><b>${p.temperature}°</b><span>${esc(p.shortForecast)} <small>${esc(p.windDirection)} ${esc(p.windSpeed)}</small></span></div>`).join('') +
 `<div class="sec">Sun and moon</div>${skyRows()}<div id="cond">${condHTML()}</div>` +
             `<button class="tog" id="wxTog">${c.LITE ? 'Effects off in lightweight mode' : animate ? 'Turn weather effects off' : 'Turn weather effects on'}</button>
        <p class="fine">Hourly forecast and alerts from the U.S. National Weather Service for the middle of the lake. The rain, snow, clouds and night shading on the map follow it; they are an illustration, not a radar picture.</p>`);
+    if (views) panel.querySelector('#wxViews').onclick = views;
     panel.querySelector('#wxTog').onclick = () => { animate = !c.LITE && !animate; store.set('lake-wx', animate ? 'on' : 'off'); apply(); weatherSheet(); };
     loadCond().then(() => { const el = panel.querySelector('#cond'); if (el) el.innerHTML = condHTML(); });
   }
@@ -300,6 +309,7 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   }
   /* ---------- live music: dated gigs and weekly nights, hand-collected from the venues' own pages (music.json) ---------- */
   let MU = {gigs: [], weekly: []};
+  c.hooks.planEvents = () => [...EV.events, ...gigs(90)];
   function gigs(days = 35){                    // dated gigs plus the weekly nights laid out as dates, from today on
     const today = lakeDate().ymd, end = addDays(today, days), out = (MU.gigs || []).filter(g => g.d >= today && g.d <= end).map(g => ({...g}));
     for (const w of MU.weekly || []) for (let i = 0; i <= Math.min(days, 13); i++){ const d = addDays(today, i);
@@ -320,7 +330,7 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
       const g=list[+b.dataset.gig],[x,z]=toXZ(g.lat,g.lon);return {x,z};
     });
   }
-  fetch('music.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : MU).then(j => { MU = j; if (!gigs().length) return;
+  fetch('music.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : MU).then(j => { MU = j; c.hooks.updateAgenda?.(); if (!gigs().length) return;
     const b = document.createElement('button'); b.className = 'chip'; b.textContent = 'Live music'; b.onclick = musicSheet; chips.append(b);
     soon(); if (Q.has('music')) setTimeout(musicSheet, 800); }).catch(() => {});
   const bEv = document.getElementById('bEvents'); if (bEv) bEv.onclick = eventsSheet;
@@ -468,7 +478,7 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   }
 
   Promise.all([fetch('events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():EV),
-    fetch('calendar.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,media])=>{ EV={...j,...media}; if (bEv) bEv.hidden = !upcoming().length && !(j.markets || []).length; soon(); if (Q.has('events')) setTimeout(eventsSheet, 800); season(); }).catch(() => season());
+    fetch('calendar.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,media])=>{ EV={...j,...media}; c.hooks.updateAgenda?.(); if (bEv) bEv.hidden = !upcoming().length && !(j.markets || []).length; soon(); if (Q.has('events')) setTimeout(eventsSheet, 800); season(); }).catch(() => season());
   load(); setInterval(load, 15 * 60e3); setInterval(season, 60e3);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) season(); });
 

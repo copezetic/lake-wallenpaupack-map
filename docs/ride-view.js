@@ -448,13 +448,13 @@ export function makeRideView(c,ride,ground,skin){
   const {THREE:T,camera,scene,controls,D,sky,tiles}=c, r=ride.r;
   const lane=buildLane(r,ground), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const speed={bike:5.8,train:12.5,boat:11,car:17.9}[r.kind];
-  const label={bike:'Rail bike',train:'Stourbridge Line',boat:'Lake Wallenpaupack',car:'Route '+r.id}[r.kind];
+  const label=r.regional ? r.n : {bike:'Rail bike',train:'Stourbridge Line',boat:'Lake Wallenpaupack',car:'Route '+r.id}[r.kind];
   const startTown={bike:'Hawley',train:'Honesdale',boat:'The dam',car:r.id==='6'?'Hawley':'Route 6'}[r.kind];
   const endTown={bike:'Lackawaxen River',train:'Hawley',boat:'Ledgedale',car:r.id==='6'?'Honesdale':'Greentown'}[r.kind];
   const hud=document.createElement('aside');hud.id='rideHUD';
   hud.innerHTML='<canvas width="224" height="224" aria-hidden="true"></canvas><div><b></b><span></span><small></small></div><strong></strong>';
   hud.querySelector('b').textContent=label;
-  hud.querySelector('span').textContent=startTown+' → '+endTown;
+  hud.querySelector('span').textContent=r.regional ? r.sub : startTown+' → '+endTown;
   const speedEl=hud.querySelector('strong'),miles=hud.querySelector('small');
   document.body.append(hud);document.body.classList.add('scenic');
   const credit=document.createElement('a');credit.href='https://www.openstreetmap.org/copyright';

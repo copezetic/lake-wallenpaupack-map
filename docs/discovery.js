@@ -1,9 +1,10 @@
 // Pure helpers shared by search, the map list, and saved trips.
 export const normalize = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’‘]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 const groups = [ ['pizza','pizzeria'], ['coffee','cafe','coffeehouse'], ['beer','brewery','brewing','brewpub'], ['wine','winery'], ['food','restaurant','dining','eat'], ['stay','lodging'], ['boat','boating'], ['hike','hiking','trail'], ['gas','fuel','petrol'], ['station','stations'], ['grocery','groceries','supermarket','supermarkets'], ['convenience','minimart','snacks'], ['shop','shopping','store','stores'] ];
-export function searchable(p, cats = {}) {
+const broadGroups = [ ['pizza','pizzeria'], ['coffee','cafe','coffeehouse'], ['beer','brewery','brewing','brewpub'], ['wine','winery'], ['food','restaurant','dining','eat'], ['stay','hotel','lodging','lodge','inn','resort','campground'], ['boat','boating','marina','launch'], ['hike','hiking','trail'], ['gas','fuel','petrol'], ['shop','shopping','store'] ];
+export function searchable(p, cats = {}, broad=false) {
   const raw = normalize([p.name, p.kind, cats[p.cat]?.label, ...(p.facts || []).flat(), ...(p.tags || []), ...(p.keywords || [])].join(' '));
-  return raw + ' ' + groups.filter(g => g.some(w => raw.split(' ').includes(w))).flat().join(' ');
+  return raw + ' ' + (broad ? broadGroups : groups).filter(g => g.some(w => raw.split(' ').includes(w))).flat().join(' ');
 }
 // Exact category searches should not expand to other kinds of lodging or boating.
 const categorySearch = [
@@ -17,11 +18,11 @@ const categorySearch = [
   [/^boat rentals?$/, p => /boat rental|boat hire/i.test(p.kind)],
   [/^pharmac(y|ies)$/, p => ['Pharmacy','Drugstore'].includes(p.kind)]
 ];
-export function searchEntries(entries, query, {cats = {}, origin, hidden = new Set()} = {}) {
+export function searchEntries(entries, query, {cats = {}, origin, hidden = new Set(), broad=false} = {}) {
   const terms = normalize(query).split(' ').filter(Boolean), exact = normalize(query);
-  const matchKind = categorySearch.find(([query]) => query.test(exact))?.[1];
+  const matchKind = !broad && categorySearch.find(([query]) => query.test(exact))?.[1];
   return entries.filter(e => !e.p || !hidden.has(e.p.cat)).map(e => {
-    const name = normalize(e.n), words = e.p ? searchable(e.p, cats) : name;
+    const name = normalize(e.n), words = e.p ? searchable(e.p, cats, broad) : name;
     return {...e, score: name === exact ? 3 : name.startsWith(exact) ? 2 : name.includes(exact) ? 1 : 0,
       distance: e.p && origin ? Math.hypot(e.p.x-origin[0], e.p.z-origin[1]) : Infinity,
       matches: matchKind && e.p ? matchKind(e.p) : terms.every(t => words.includes(t))};

@@ -24,7 +24,7 @@ body.riding #rideBar{display:flex}
 #panel .seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}#panel .seg button{font:700 11.5px var(--sc);letter-spacing:.13em;padding:7px 11px 6px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
 #panel .seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}`;
   document.head.appendChild(css);
-  const rideStyle=document.createElement('link');rideStyle.rel='stylesheet';rideStyle.href='/ride-view.css?v=1';
+  const rideStyle=document.createElement('link');rideStyle.rel='stylesheet';rideStyle.href=new URL('./ride-view.css?v=2',import.meta.url).href;
   const addChip = (label, fn) => { const b = document.createElement('button'); b.className = 'chip sky'; b.textContent = label; b.onclick = fn; chips.insertBefore(b, chips.querySelector('.chip:not(.sky)')); return b; };
   const mat = new Map(), M3 = col => mat.get(col) || mat.set(col, new THREE.MeshBasicMaterial({color: col})).get(col);
   const bx = (w, h, d, col, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M3(col)); m.position.set(x, y, z); return m; };
@@ -36,7 +36,7 @@ body.riding #rideBar{display:flex}
     return {id, n, kind, L, at}; };
   const ROUTES = [], findRoute = id => ROUTES.find(r => r.id === id) || SPOTS.find(r => r.id === id);
   if (RD.boat) ROUTES.push({...route(RD.boat.p, RD.boat.n, 'boat', 'boat'), sub: 'From the dam to Ledgedale', speed: 60});
-  for (const d of RD.drives || []) ROUTES.push({...route(d.p, d.n, d.id, 'car'), sub: d.id === '507' ? 'Drive or bike to Greentown' : 'Drive or bike by the river', speed: 55});
+  for (const d of RD.drives || []) ROUTES.push({...route(d.p, d.n, d.id, 'car'), regional:d.regional, sub: d.sub || (d.id === '507' ? 'Drive or bike to Greentown' : 'Drive or bike by the river'), speed: 55});
   let railFull = null;
   if (RD.rail){ const full = route(RD.rail.p, RD.rail.n, 'train', 'train'), depot = D.pois.find(p => p.id === 'ov-3549c7a4-e87') || D.towns.find(t => t.n === 'Hawley');
     railFull = full; D.railLine = RD.rail.p.map(q => toXZ(q[0],q[1])); c.refreshRailTiles?.();
@@ -247,7 +247,7 @@ body.riding #rideBar{display:flex}
       const current=ride;
       current.view=Q.get('view')==='follow'?'follow':r.kind==='car'&&Q.get('view')==='bike'?'cycle':'seat';
       // Keep the normal map and the fishing game free of close-up assets.
-      import('./ride-view.js?v=2').then(({makeRideView})=>{
+      import('./ride-view.js?v=3').then(({makeRideView})=>{
         if(ride!==current)return;
         ride.scenery=makeRideView(c,ride,groundY,skin);
         veh(r.kind).visible=ride.view==='follow';drawBar();
@@ -299,12 +299,13 @@ body.riding #rideBar{display:flex}
       <div class="rides">${[...ROUTES].sort((a,b)=>(b.kind==='bike')-(a.kind==='bike')).map(r => `<button data-r="${esc(r.id)}" class="ride-option">${esc(r.n)}<small>${esc(r.sub)} · ${miles(r.L)}</small></button>`).join('')}</div>
       ${SPOTS.length ? `<div class="sec">Go fishing</div><div class="rides">${SPOTS.map(r => `<button data-r="${esc(r.id)}">${esc(r.spot)}<small>Anchor up and cast a line</small></button>`).join('')}</div>
       <p class="fine">Fishing here is a game. The fish are the species the Fish and Boat Commission lists for the lake, but the sizes and your luck are made up, and everything goes back. Real seasons and limits are under Fishing.</p>` : ''}
-      <p class="fine">The rail bikes are a real outing: Pennsylvania Rail Bike runs them from Hawley depot, Memorial Day weekend to Halloween, about five miles out along the river and back. The turnaround here is placed at five miles, as their site describes it.</p>
-      <p class="fine">This is a virtual tour. Speeds are simulated and scenery is illustrative. Follow posted rules on the water, roads and railroad. The boat route ignores buoys and no-wake areas.</p>`);
+      ${RD.rail ? `<p class="fine">The rail bikes are a real outing: Pennsylvania Rail Bike runs them from Hawley depot, Memorial Day weekend to Halloween, about five miles out along the river and back. The turnaround here is placed at five miles, as their site describes it.</p>` : ''}
+      <p class="fine">This is a virtual tour. Speeds are simulated and scenery is illustrative. Follow posted rules on the water, roads and railroad. ${RD.boat?'The boat route ignores buoys and no-wake areas.':''}</p>`);
     panel.querySelectorAll('button[data-r]').forEach(b => b.onclick = () => startRide(b.dataset.r));
   }
   if (ROUTES.length){
     const menuRide=addChip('Ride',rideSheet);
+    if(Q.has('rides')) rideSheet();
     const shortcut=document.getElementById('rideShortcut');
     if(shortcut){
       shortcut.hidden=false;
@@ -421,6 +422,7 @@ body.riding #rideBar{display:flex}
     panel.querySelector('#tFw').onclick = () => { setH(22.5); c.closePanel(); sky.startFireworks(); };
   }
   addChip('Time & season', timeSheet);
+  if (Q.has('clock')) timeSheet();
 
   /* ---------- the dam, and a few landmark buildings at their real mapped height ---------- */
   if (RD.dam && RD.dam.length > 1){ const g = new THREE.Group(), p = RD.dam.map(q => toXZ(q[0], q[1])), lake = D.water.filter(w => w.n === 'Lake Wallenpaupack').sort((a, b) => b.o.length - a.o.length)[0];
@@ -428,7 +430,7 @@ body.riding #rideBar{display:flex}
     for (let i = 1; i < p.length; i++){ const a = p[i-1], b = p[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), lo = Math.min(Y(a[0], a[1]), Y(b[0], b[1])) - 30, m = bx(L + 6, top - lo, 13, '#cfcabb', (a[0] + b[0]) / 2, (top + lo) / 2, (a[1] + b[1]) / 2);
       m.rotation.y = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); g.add(m); const cap = bx(L + 6, 1.2, 15, '#e9e4d8', (a[0] + b[0]) / 2, top + .6, (a[1] + b[1]) / 2); cap.rotation.y = m.rotation.y; g.add(cap); }
     scene.add(g); }
-  const MARKS = [['ov-f4d7c836-9d6', '#8c98a3', 26], ['ledges-hotel-417768323', '#a39a8c', 20], ['ov-791a4246-4db', '#b08d6e', 14], ['hawley-public-library-417449244', '#b5653e', 12], ['the-settlers-inn-417762893', '#8a6a52', 14]];
+  const MARKS = D.region ? [] : [['ov-f4d7c836-9d6', '#8c98a3', 26], ['ledges-hotel-417768323', '#a39a8c', 20], ['ov-791a4246-4db', '#b08d6e', 14], ['hawley-public-library-417449244', '#b5653e', 12], ['the-settlers-inn-417762893', '#8a6a52', 14]];
   (async () => { const XS = M.xmax - M.xmin, ZS = M.zmax - M.zmin;
     for (const [id, col, fallback] of MARKS){ const p = D.pois.find(p => p.id === id); if (!p) continue;
       const i = Math.min(M.ntx - 1, Math.floor((p.x - M.xmin) / XS * M.ntx)), j = Math.min(M.ntz - 1, Math.floor((p.z - M.zmin) / ZS * M.ntz));

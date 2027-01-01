@@ -1,5 +1,9 @@
+import {installOffline} from './offline.js';
 import {openNow} from './hours.js';
 import {cleanTrip, parseTrip, searchEntries} from './discovery.js?v=6';
+import {initExplore} from './explore.js';
+import region from './elsewhere-region.js';
+import {installCollections} from './collections.js';
 export function initVisitor(c) {
   const {D,CATS,hooks,panel,esc,openSheet,openPlace,flyTo,say,share,pinEls,getOrigin,hidden,setSearchIds,LITE} = c;
   const ids = new Set(D.pois.map(p=>p.id)), byId = new Map(D.pois.map(p=>[p.id,p]));
@@ -142,8 +146,18 @@ export function initVisitor(c) {
     pinEls.forEach((el,id)=>el.classList.toggle('collection-pin',selected.has(id)));
     if(selected.size)hooks.frame([...selected].map(id=>byId.get(id)));
   };
+  const offlineSheet=installOffline(c);
   button('Save for offline','experience',offlineSheet);
   button(LITE?'Use full detail':'Use lightweight mode','experience',()=>{const q=new URLSearchParams(location.search);q.set('lite',LITE?'0':'1');try{localStorage.setItem('wally-lite',LITE?'0':'1');}catch{}location.search=q.toString();});
+  const {planner, saved} = initExplore({...c, R:region,
+    hooks:{...hooks, set updateAgenda(fn){hooks.updateAgenda=fn;}, showCats:()=>{hooks.leaveCommunity(); clearCollection(); setCats(null);}},
+    weekendAdapter:{read:()=>trip.stops.map(id=>({id})),open:()=>tripSheet()}
+  });
+  installCollections({...c,reset:()=>{hooks.leaveCommunity(); clearCollection();setCats(null);},
+    add:(label,fn)=>button(label,'do',fn)});
+  button('Plan my day','do',planner);
+  if (hooks.webcams) button('Webcams','conditions',hooks.webcams);
+  if (Q.has('planner')) planner();
   const weekend=document.getElementById('myWeekend');weekend.onclick=()=>{closeMenus();tripSheet();};
   function updateCount(){weekend.textContent=trip.stops.length?`My weekend · ${trip.stops.length}`:'My weekend';marks();}
   function savePlace(id){if(trip.stops.includes(id)){trip.stops=trip.stops.filter(x=>x!==id);persist();updateCount();return false;}if(trip.stops.length>=30){say('Your weekend holds up to 30 places. Remove one before adding another.');return false;}trip.stops.push(id);persist();updateCount();return true;}
@@ -273,6 +287,17 @@ export function initVisitor(c) {
   function tripSheet(useShared=false){
     const t=useShared&&shared?shared:trip;
     openSheet(useShared?'Shared collection':'Saved on this device',t.title,`${useShared?'<p>Preview this shared weekend. Your saved places have not changed.</p><button class="btn pri" id="importTrip">Add these places to my weekend</button>':`<label for="tripTitle">Weekend name</label><input class="trip-title" id="tripTitle" maxlength="80" value="${esc(t.title)}">`}<p class="source-note">${t.stops.length}/30 places. No account needed. A shared link contains the title and places in this collection.</p>${t.stops.map((id,i)=>{const p=byId.get(id);return `<div class="visitor-row"><h3><button data-poi="${esc(id)}">${i+1}. ${esc(p.name)}</button></h3><small>${esc(town(p))}</small>${useShared?'':`<div class="acts"><button class="btn" data-up="${i}" ${i===0?'disabled':''} aria-label="Move ${esc(p.name)} up">↑</button><button class="btn" data-down="${i}" ${i===t.stops.length-1?'disabled':''} aria-label="Move ${esc(p.name)} down">↓</button><button class="btn" data-remove="${esc(id)}">Remove</button></div>`}</div>`;}).join('')||'<p>Open a place and choose “Save to weekend”, or start with a day plan or the beer & wine trail.</p>'}<div class="acts"><button class="btn" id="tripShare" ${t.stops.length?'':'disabled'}>Share weekend</button><button class="btn" id="tripMap" ${t.stops.length?'':'disabled'}>Show these places</button><button class="btn" id="tripBrowse">Browse places</button></div>`);
+    if (!useShared) {
+      const plan=document.createElement('button');
+      plan.className='btn pri'; plan.textContent='Plan my day'; plan.onclick=planner;
+      panel.querySelector('#tripBrowse').before(plan);
+      const reopen = saved();
+      if (reopen) {
+        const last=document.createElement('button');
+        last.className='btn'; last.textContent='View saved day'; last.onclick=reopen;
+        plan.after(last);
+      }
+    }
     const title=panel.querySelector('#tripTitle');if(title)title.onchange=()=>{trip.title=title.value.trim()||'My lake weekend';persist();};
     panel.querySelector('#tripShare').onclick=()=>share(t.title,'?trip='+encodeURIComponent(JSON.stringify(t)));
     panel.querySelector('#tripMap').onclick=()=>{hooks.showCollection(t.stops,()=>tripSheet(useShared));const ps=t.stops.map(id=>byId.get(id)),x=ps.reduce((s,p)=>s+p.x,0)/ps.length,z=ps.reduce((s,p)=>s+p.z,0)/ps.length;flyTo(x,z,Math.max(2500,...ps.map(p=>Math.hypot(p.x-x,p.z-z)*3)));say('Showing this weekend’s places. Browse places to reset.');};
@@ -281,20 +306,7 @@ export function initVisitor(c) {
     panel.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{trip.stops=trip.stops.filter(id=>id!==b.dataset.remove);persist();updateCount();tripSheet();});
     panel.querySelectorAll('[data-up],[data-down]').forEach(b=>b.onclick=()=>{const i=+(b.dataset.up??b.dataset.down),j=i+(b.hasAttribute('data-up')?-1:1);[trip.stops[i],trip.stops[j]]=[trip.stops[j],trip.stops[i]];persist();tripSheet();});
   }
-  let offlineState={text:'Not downloaded yet.',done:0,total:0}, downloading=false;
-  const connection=document.getElementById('connection');
-  function network(){document.body.classList.toggle('is-offline',!navigator.onLine);connection.hidden=navigator.onLine;connection.textContent='Offline · showing saved map data. Weather, traffic and river conditions cannot refresh.';}network();addEventListener('online',network);addEventListener('offline',network);
-  function paintOffline(){const s=panel.querySelector('#offlineStatus');if(s)s.textContent=offlineState.text;const p=panel.querySelector('#offlineProgress');if(p){p.max=offlineState.total||1;p.value=offlineState.done;}const b=panel.querySelector('#offlineStart');if(b)b.disabled=downloading;}
-  async function workerMessage(type){const registration=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Offline service is unavailable. Reload this page and try again.')),10000))]);const worker=registration.active;return new Promise((resolve,reject)=>{const channel=new MessageChannel();const timer=setTimeout(()=>reject(new Error('The download service did not respond. Reload and try again.')),15000);channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);};worker.postMessage({type},[channel.port2]);});}
-  async function offlineSheet(){
-    openSheet('Weak signal', 'Save for offline', `<p>Download the map, all building tiles, place details and guides before leaving Wi-Fi. Your saved weekend stays on this device.</p><p class="source-note">Live weather, traffic, river readings, external websites and external photos require a connection. Browser storage can be cleared by your device.</p><p id="offlineStatus" role="status">${esc(offlineState.text)}</p><progress id="offlineProgress" value="${offlineState.done}" max="${offlineState.total||1}"></progress><div class="acts"><button class="btn pri" id="offlineStart">${downloading?'Downloading…':'Download / update map'}</button></div><p class="fine">Keep this page open until “Ready offline” appears. An interrupted or incomplete download can be retried.</p>`);
-    panel.querySelector('#offlineStart').onclick=downloadOffline;paintOffline();
-    if(!('serviceWorker' in navigator)){offlineState.text='Offline saving is not supported in this browser. Try Safari or Chrome.';paintOffline();panel.querySelector('#offlineStart').disabled=true;return;}
-    try {const status=await workerMessage('OFFLINE_STATUS');if(!downloading){if(status.complete){offlineState.done=status.total;offlineState.total=status.total;}offlineState.text=status.complete?`Ready offline · saved ${new Date(status.savedAt).toLocaleString()} · ${(status.bytes/1048576).toFixed(1)} MB. Update while online for current details.`:'No complete download yet.';paintOffline();}}catch(e){offlineState.text=e.message;paintOffline();}
-  }
-  async function downloadOffline(){if(downloading)return;if(!navigator.onLine){offlineState.text='Connect to the internet to download the map.';paintOffline();return;}downloading=true;offlineState={text:'Starting download…',done:0,total:0};paintOffline();try{const r=await workerMessage('DOWNLOAD_OFFLINE');if(r.error)throw new Error(r.error);}catch(e){downloading=false;offlineState.text=e.message;paintOffline();}}
-  navigator.serviceWorker?.addEventListener('message',e=>{if(e.data.type!=='OFFLINE_PROGRESS')return;const d=e.data;offlineState={done:d.done,total:d.total,text:d.error?`Download incomplete: ${d.error}. Retry when connected.`:d.complete?`Ready offline · ${d.total} files saved. External conditions still need internet.`:`Downloading ${d.done} of ${d.total} files…`};if(d.complete||d.error)downloading=false;paintOffline();});
-  updateCount(); if(shared)tripSheet(true);if(Q.has('weekend'))tripSheet();if(Q.has('offline'))offlineSheet();
+  updateCount(); if(shared)tripSheet(true);if(Q.has('weekend'))tripSheet();
   // Phone: the place panel and the ideas guide are bottom sheets with three heights. Swipe up for a full page, down for a
   // title strip; the small handle steps between them. Classes: none = half height, .full, .mini.
   {const mq=matchMedia('(max-width:760px)'),st=document.createElement('style');

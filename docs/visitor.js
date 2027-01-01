@@ -137,6 +137,7 @@ export function initVisitor(c) {
     if(P.get('open')==='communities' && !P.has('c')) setTimeout(()=>G('bComs').click(), 0);
     else if(P.get('open') && !P.has('c')){ const w=P.get('open').toLowerCase(); let n=0; const t=setInterval(()=>{ const m=[...menu.querySelectorAll('button.chip')].filter(b=>!b.hidden&&b.textContent.trim().toLowerCase().startsWith(w)), b=m.find(b=>!b.id)||(n>12?m[0]:null); if(b||++n>40)clearInterval(t); if(b)b.click(); },300); }      // chips arrive as their data loads; one without an id is the working view, so wait a little for it
   }
+  if(hooks.conditions)groups.conditions.prepend(button('Live conditions','conditions',hooks.conditions));
   if(hooks.field){
     button('Measure a trip','explore',hooks.field.measure);
     button('Water guide','water',hooks.field.water);

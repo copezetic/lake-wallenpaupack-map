@@ -1,3 +1,4 @@
+import {installConditions,readings} from './conditions.js';
 /* Lake Wallenpaupack map — the sky: live weather, night, fireworks, Santa, and the events list.
    © 2026 DeWitt Hutchins. All rights reserved.
    Test switches: ?wx=snow|rain|storm|fog|cloudy|clear  ?night=1  ?fx=fireworks|santa */
@@ -125,16 +126,19 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
     c.hooks.webcams = views;
     if (Q.has('webcams')) views();
   }
+  installConditions(c,region.slug,weatherSheet,views);
   function weatherSheet(){
     const hr = t => new Date(t).toLocaleTimeString('en-US', {timeZone: 'America/New_York', hour: 'numeric'});
     openSheet('Weather', 'At the lake now',
       `<p class="notice">${W.fetched ? (W.stale || !navigator.onLine || Date.now()-W.fetched>3600000 ? 'Saved forecast · may be out of date. ' : 'Forecast refreshed ') + new Date(W.fetched).toLocaleString('en-US',{timeZone:'America/New_York'}) + ' Eastern.' : 'Live weather is unavailable. The map scenery does not indicate current conditions.'}</p><div class="wxnow">${W.temp != null ? W.temp + '°F' : ''}</div><p>${esc(W.text)}${W.wind ? ` · wind ${esc(W.from || '')} ${W.wind} mph` : ''}</p>` +
+      (c.hooks?.conditions?'<button class="tog" id="wxLive">Live conditions →</button>':'') +
       (views ? '<button class="tog" id="wxViews">View webcams →</button>' : '') +
       W.alerts.map(a => `<div class="wxalert"><b>${esc(a.event)}</b><br><span class="fine" style="margin:0">${esc(a.headline || '')}</span></div>`).join('') +
       `<div class="sec">Next hours</div>` + W.periods.map(p => `<div class="wxrow"><span>${hr(p.startTime)}</span><b>${p.temperature}°</b><span>${esc(p.shortForecast)} <small>${esc(p.windDirection)} ${esc(p.windSpeed)}</small></span></div>`).join('') +
 `<div class="sec">Sun and moon</div>${skyRows()}<div id="cond">${condHTML()}</div>` +
             `<button class="tog" id="wxTog">${c.LITE ? 'Effects off in lightweight mode' : animate ? 'Turn weather effects off' : 'Turn weather effects on'}</button>
        <p class="fine">Hourly forecast and alerts from the U.S. National Weather Service for the middle of the lake. The rain, snow, clouds and night shading on the map follow it; they are an illustration, not a radar picture.</p>`);
+    if(c.hooks?.conditions)panel.querySelector('#wxLive').onclick=c.hooks.conditions;
     if (views) panel.querySelector('#wxViews').onclick = views;
     panel.querySelector('#wxTog').onclick = () => { animate = !c.LITE && !animate; store.set('lake-wx', animate ? 'on' : 'off'); apply(); weatherSheet(); };
     loadCond().then(() => { const el = panel.querySelector('#cond'); if (el) el.innerHTML = condHTML(); });
@@ -161,17 +165,20 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   }
   let COND = null, condAt = 0;
   async function loadCond(){
-    if (COND && Date.now() - condAt < 9e5) return;
-    try {
-      const j = await fetch('https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01431500,01432055&parameterCd=00010,00060').then(r => r.json());
-      const out = {};
-      for (const t of j.value.timeSeries){ const v = t.values[0].value.at(-1); if (!v || +v.value < -900) continue;
-        (out[t.sourceInfo.siteCode[0].value] ||= {})[t.variable.variableCode[0].value] = {v: +v.value, t: new Date(v.dateTime)}; }
-      COND = out; condAt = Date.now();
-    } catch(e){ COND = COND || {}; }
+    if(COND && Date.now()-condAt<240000)return;
+    try{
+      const d=await readings('wallenpaupack',new AbortController().signal);
+      COND={};condAt=Date.now();
+      ['01431500','01432055'].forEach((id,i)=>{
+        COND[id]={};
+        for(const [code,o] of Object.entries(d.water?.[i]||{})){
+          if(Date.now()-Date.parse(o.at)<10800000)COND[id][code]={v:o.value,t:new Date(o.at)};
+        }
+      });
+    }catch{COND={}}
   }
   function condHTML(){
-    const head = '<div class="sec">Water</div>', link = `<p class="fine">Lake level, and when the power plant is running, are posted by the dam's operator at <a href="https://www.safewaters.com/" target="_blank" rel="noopener">safewaters.com</a>.</p>`;
+    const head = '<div class="sec">Water</div>', link = `<p class="fine">Lake level, and when the power plant is running, are posted by the dam's operator at <a href="https://safewaters.com/facility/wallenpaupack/" target="_blank" rel="noopener">safewaters.com</a>.</p>`;
     if (!COND) return head + '<p class="fine">Reading the river gauges…</p>' + link;
     const g = (s, c) => COND[s] && COND[s][c], f = c => Math.round(c * 9 / 5 + 32), cfs = n => Math.round(n).toLocaleString('en-US');
     const hT = g('01431500', '00010'), hQ = g('01431500', '00060'), bQ = g('01432055', '00060'), bT = g('01432055', '00010');
@@ -363,6 +370,7 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
       tchip.textContent = 'Traffic · live';
     }
     addEventListener('offline',()=>{on=false;tg.visible=false;clearInterval(timer);tchip.textContent='Traffic · offline';tchip.classList.remove('fx');});
+    c.hooks.traffic=()=>tchip.click();
     tchip.onclick = () => { if(!navigator.onLine){tchip.textContent='Traffic · offline';return;} on = !on; tg.visible = on; tchip.classList.toggle('fx', on); clearInterval(timer);
       let note = document.getElementById('ttc'); if (on && !note && credit){ note = document.createElement('span'); note.id = 'ttc'; note.textContent = ' Traffic © TomTom.'; credit.appendChild(note); } if (note) note.hidden = !on;
       if (on){ tchip.textContent = 'Traffic…'; draw(); timer = setInterval(draw, 5 * 60e3); } else tchip.textContent = 'Traffic'; };

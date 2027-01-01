@@ -10,11 +10,15 @@
   const test = typeof window.__wmActivity === 'function';                       // a test page hands in its own receiver
   if (!test && (me || navigator.webdriver || !/(^|\.)wallymap\.com$/.test(location.hostname) || qs.has('embed') || window.top !== window)) return;
   const $ = id => document.getElementById(id), host = (() => { try { return new URL(document.referrer).hostname; } catch { return ''; } })();
+  // Only record our dated public Facebook post codes, never a click ID.
+  const fb=qs.get('utm_source')==='facebook'||qs.has('fbclid');
+  const post=qs.get('utm_campaign')||'';
   const s = {id: [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(36).padStart(2, '0')).join('').slice(0, 16),
     dev: matchMedia('(max-width:760px)').matches ? 'phone' : 'desktop',
-    ref: !host || /(^|\.)wallymap\.com$/.test(host) ? 'none' : /facebook\.|fb\.|instagram\./.test(host) ? 'facebook' : /google\./.test(host) ? 'google' : 'other',
+    ref: fb ? 'facebook' : !host || /(^|\.)wallymap\.com$/.test(host) ? 'none' : /facebook\.|fb\.|instagram\./.test(host) ? 'facebook' : /google\./.test(host) ? 'google' : 'other',
     drew_ms: null, slow: 0, secs: 0, first_s: 0, pans: 0, zooms: 0, pins: 0, places: 0, cards: 0, typed: 0, picks: 0, chips: 0, navs: 0, acts: 0, guide: 0, errs: 0};
   let ev = [], dirty = false, since = document.visibilityState === 'visible' ? performance.now() : null, drewAt = null, sent = 0;
+  if(fb && /^ew-[0-9]{8}-[a-z-]{2,30}$/.test(post)) ev.push(['act','Post · '+post]);
   const clock = () => { const vis = document.visibilityState === 'visible', t = performance.now(); if (since != null) s.secs += (t - since) / 1000; since = vis ? t : null; };
   const text = el => (el?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 70);
   const hit = (k, kind, lab) => { s[k]++; dirty = true; if (!s.first_s && drewAt != null) s.first_s = Math.max(1, Math.round((performance.now() - drewAt) / 1000));

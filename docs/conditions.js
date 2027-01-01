@@ -1,3 +1,4 @@
+import {enabled} from './features.js';
 import {sources,forecast,alerts,rivers,recent,forecastURL,alertURL,waterURL} from './conditions-config.js';
 
 const stamp=iso=>new Date(iso).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -75,6 +76,7 @@ export function conditionsHTML(cfg,d,esc,now=Date.now()){
 }
 
 export function installConditions(c,slug,weatherSheet,views){
+  if(!enabled(slug,'conditions'))return;
   const cfg=sources[slug];if(!cfg||!c.hooks)return;
   const {panel,openSheet,esc,hooks}=c;
   const style=document.createElement('style');
@@ -101,7 +103,7 @@ export function installConditions(c,slug,weatherSheet,views){
     cleanup();
     openSheet(cfg.name,'Live conditions',`<section id="lc"><div class="lcLinks">
       <button data-action="refresh">Refresh</button><button data-action="weather">Forecast</button>
-      <button data-action="traffic" aria-expanded="false" aria-controls="lcTraffic">Live traffic</button>
+      ${enabled(slug,'trafficEmbed')?'<button data-action="traffic" aria-expanded="false" aria-controls="lcTraffic">Live traffic</button>':''}
       ${views?'<button data-action="cams">Webcams</button>':''}
       ${hooks.traffic?'<button data-action="flow">Toggle traffic layer</button>':''}
       ${hooks.field?'<button data-action="guide">Water guide</button>':''}

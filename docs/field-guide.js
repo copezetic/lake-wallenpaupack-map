@@ -1,3 +1,4 @@
+import {enabled} from './features.js';
 import {installMeasure,decodeRoute} from './measure.js';
 import {statusNow,hoursOf,windows} from './schedule.js';
 
@@ -40,6 +41,7 @@ export function matchRows(rows,cat,selected){
 }
 const aliases={dog:'Dog friendly',kid:'Family friendly',late:'Open late',lake:'Near water',boat:'Arrive by boat',open:'Open now'};
 export function installField(c){
+  if(!enabled(c.slug,'fieldGuide'))return;
   const {hooks,D,M,slug,panel,esc,openSheet,openPlace,flyTo,pinEls,share}=c;
   const measure=installMeasure(c),q=new URLSearchParams(location.search);
   const css=document.createElement('style');

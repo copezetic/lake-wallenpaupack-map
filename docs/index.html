@@ -396,7 +396,7 @@ body.vg-open #vgTab{display:none}
 import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
 import {roadPreview} from './road-preview.js';
-import { initSky } from './sky.js?v=17';
+import { initSky } from './sky.js?v=18';
 import { initFishing } from './fishing.js?v=1';
 import { initAreas } from './areas.js?v=1';
 import { initExtras, openNow } from './extras.js?v=52';
@@ -1663,7 +1663,7 @@ if (EDIT){
   });
 }
 
-import {installField} from './field-guide.js';
+import {installField} from './field-guide.js?v=2';
 if(!EMBED) installField({slug:'wallenpaupack',openNow,THREE,scene,terrain,camera,canvas,height,Y,panel,openSheet,closePanel,esc,say,share,M,D,hooks,openPlace,flyTo,pinEls});
 const imm = {riding: () => false, update(){}};      // filled in below once the page is up: rides, sound, moving water, the time and season dial
 const sky = initSky({hooks,THREE, scene, camera, M, D, Y, openSheet, flyTo, esc, chips, maxH, panel, tiles, getCamD: () => camD, LITE, frame: pts => frameOn(pts)});

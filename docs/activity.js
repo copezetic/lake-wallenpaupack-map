@@ -19,6 +19,12 @@
   const text = el => (el?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 70);
   const hit = (k, kind, lab) => { s[k]++; dirty = true; if (!s.first_s && drewAt != null) s.first_s = Math.max(1, Math.round((performance.now() - drewAt) / 1000));
     if (kind && lab && ev.length < 30) ev.push([kind, lab]); };
+  // Fixed campaign IDs and public event titles only. Reuse the ordinary opt-out and batching.
+  document.addEventListener('ew-offer', e=>{
+    const {kind,id}=e.detail||{};
+    if(!['view','click'].includes(kind)||!/^[a-f0-9-]{36}$/.test(id)||ev.length>=30)return;
+    ev.push(['act','EW:'+kind+':'+id]);dirty=true;
+  });
   const send = () => { clock(); if (!dirty && sent) return; dirty = false; sent++;
     const body = JSON.stringify({...s, secs: Math.round(s.secs), ev}); ev = [];
     if (test) return window.__wmActivity(JSON.parse(body));
@@ -44,6 +50,10 @@
   // taps on the page's own controls
   document.addEventListener('click', e => { const t = e.target; if (!t.closest || !(e.isTrusted || test)) return;       // the page's own scripted clicks are not a person
     let b;
+    if(t.closest('#panel [data-ew-event] a, #panel [data-ew-event] button[data-ev]')){
+      const title=text(t.closest('[data-ew-event]').querySelector('h3'));
+      if(title)return hit('acts','act','Event · '+title.slice(0,62));
+    }
     if ((b = t.closest('#zoom button'))) return hit('zooms', 'btn', 'Zoom: ' + (text(b) || b.title));
     if ((b = t.closest('#locate, #compass, #vgTab, #vgMin'))) return hit(b.id.startsWith('vg') ? 'guide' : 'navs', 'btn', b.title || text(b));
     if ((b = t.closest('#results button'))) return hit('picks');

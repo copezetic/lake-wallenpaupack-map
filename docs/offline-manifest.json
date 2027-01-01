@@ -1,6 +1,6 @@
 {
-  "version": "d5adcba3164d1157",
-  "bytes": 124892435,
+  "version": "f303643f74f7db65",
+  "bytes": 124895242,
   "files": [
     "./",
     "404.html",
@@ -3423,6 +3423,7 @@
     "shopping.js",
     "sky.js",
     "sponsors.json",
+    "sponsorship.js",
     "tags.json",
     "theme.css",
     "thisweekend/index.html",

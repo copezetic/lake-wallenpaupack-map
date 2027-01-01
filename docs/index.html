@@ -396,7 +396,7 @@ body.vg-open #vgTab{display:none}
 import * as THREE from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
 import {roadPreview} from './road-preview.js';
-import { initSky } from './sky.js?v=20';
+import { initSky } from './sky.js?v=21';
 import { initFishing } from './fishing.js?v=1';
 import { initAreas } from './areas.js?v=1';
 import { initExtras, openNow } from './extras.js?v=52';
@@ -430,6 +430,7 @@ if (EMBED){ document.body.classList.add('embed'); const a = document.createEleme
 
 // the terrain heights travel apart from the rest, packed small, and phones take the half-detail copy: together that cuts a phone's first download by more than half
 const demFile = n => fetch(n, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+import {installOffers,showOffer} from './sponsorship.js';
 import {published,placeEdits} from './content.js';
 const editorial=published('wallenpaupack');
 const [D, DEMF, PATCH, DOCKS, profiles] = await Promise.all([fetch('lake-data.json', { cache: 'no-cache' }).then(r => r.json()), demFile(small ? 'dem-half.json' : 'dem-full.json'), fetch('patches.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null), fetch('docks.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null), demFile('profiles.json')]);
@@ -451,6 +452,7 @@ if (profiles) {
 const DETAILS = await fetch('place-details.json', {cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
 const REDIRECTS = applyPlaceDetails(D, DETAILS);
 placeEdits(D,await editorial);
+if(!EMBED)installOffers(await editorial);
 // shopping is the browsing kind of shop; the errand stops (fuel, groceries, pharmacy, post office and the like) get their own category
 { const EVERYDAY = /^(Septic service|Cleaning and restoration|Veterinary clinic|Self storage|Gas station|Fuel|Heating oil and fuel delivery|Convenience store|Grocery store|Pharmacy|Drugstore|Post office|Library|Beer distributor|Wine and spirits store|Liquor store|Auto parts store|Auto repair service|Towing service|Farm equipment dealer|Home improvement store|Hardware( store)?|Building supply store|Lumber store|Discount store|Superstore|Warehouse club store|Mobile phone store|Real estate office|Junkyard|Battery store|Safety equipment store|Paint store|Appliance store|Commercial vehicle dealer|Trailer dealer|Lawn mower store|Butcher shop|Produce store|Smoke and vape store|Tobacco shop)$/;
   for (const p of D.pois) if (p.cat === 'shops' && EVERYDAY.test(p.kind || '')) p.cat = 'everyday'; }
@@ -1013,6 +1015,7 @@ function openPlace(p){
     <div class="acts">${p.outside || p.noDirections ? '' : '<button class="btn pri" id="goRoute">Route on this map</button>'}${p.url ? `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.urlLabel || 'Website')}</a>` : ''}
     ${p.noDirections ? '' : `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0].toFixed(6)},${ll[1].toFixed(6)}" target="_blank" rel="noopener">Google Maps</a>`}<button class="btn" id="goShare">Share</button></div>
     <button class="wide" id="goClaim" style="width:100%">Run this place? Claim or correct this listing</button>`;
+  if(!p.sponsor)showOffer(panel,'place',p.id);
   addPhoto(p);
   if (p.park) panel.querySelector('#goPark').onclick = () => hooks.parks[p.id]();
   panel.querySelector('#goClaim').onclick = e => { e.preventDefault(); hooks.claim ? hooks.claim(p) : say('One moment…'); };
@@ -1760,7 +1763,7 @@ if (!EMBED) { const vg = document.getElementById('vg'), fr = document.getElement
   if (!narrow() && !deepLink && !location.hash && was !== 'min') setVg(true); }
 
 </script>
-<!-- anonymous counts of what is used on the map, no cookies (activity.js) --><script defer src="/growth.js"></script><script defer src="activity.js?v=1"></script>
+<!-- anonymous counts of what is used on the map, no cookies (activity.js) --><script defer src="/growth.js"></script><script defer src="activity.js?v=2"></script>
 <!-- Cloudflare Web Analytics: page views only, no cookies --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "671646e84d3f4599956f46f296fa6530"}'></script>
 </body>
 </html>

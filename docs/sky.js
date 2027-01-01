@@ -1,3 +1,4 @@
+import {showOffer} from './sponsorship.js';
 import {published,eventEdits} from './content.js';
 import {installConditions,readings} from './conditions.js?v=3';
 /* Lake Wallenpaupack map — the sky: live weather, night, fireworks, Santa, and the events list.
@@ -270,13 +271,14 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
     const row = (e, i) => { const tba = !e.d0;
       const when = tba ? `<div class="when">${esc(e.usual || 'Date to come')}</div>` : `<div class="when">${fmt(e.d0, {month: 'short'}).toUpperCase()}<b>${+e.d0.slice(8)}</b>${e.d1 && e.d1 !== e.d0 ? 'to ' + fmt(e.d1, {month: 'short', day: 'numeric'}) : fmt(e.d0, {weekday: 'short'}).toUpperCase()}</div>`;
       const name = e.lat ? `<button data-ev="${i}">${esc(e.n)}</button>` : esc(e.n);
-      return `<div class="ev">${when}<div>${eventImage(e.act||e.n)}<h3>${name}</h3>${e.n==='Restaurant Month in Hawley & Honesdale'?'<a href="/guide/restaurant-month.html">Explore 18 specials on the map →</a>':''}<div class="meta">${esc([e.time, e.where].filter(Boolean).join(' · '))}</div>${e.note ? `<p>${esc(e.note)}</p>` : ''}${tba && e.last ? `<p class="fine" style="margin:2px 0 0">Next date not announced yet. Last held ${esc(e.last)}.</p>` : ''}${e.url ? `<p><a href="${esc(e.url)}" target="_blank" rel="noopener">Details from the organiser</a></p>` : ''}</div></div>`; };
+      return `<div class="ev" data-ew-event>${when}<div>${eventImage(e.act||e.n)}<h3>${name}</h3>${e.n==='Restaurant Month in Hawley & Honesdale'?'<a href="/guide/restaurant-month.html">Explore 18 specials on the map →</a>':''}<div class="meta">${esc([e.time, e.where].filter(Boolean).join(' · '))}</div>${e.note ? `<p>${esc(e.note)}</p>` : ''}${tba && e.last ? `<p class="fine" style="margin:2px 0 0">Next date not announced yet. Last held ${esc(e.last)}.</p>` : ''}${e.url ? `<p><a href="${esc(e.url)}" target="_blank" rel="noopener">Details from the organiser</a></p>` : ''}</div></div>`; };
     const mk = markets(), mrow = (m, i) => { const k = m.k, nx = m.nx, s = nx || (k.seasons || [])[0] || {};
       const when = nx ? `<div class="when">${fmt(nx.d, {month: 'short'}).toUpperCase()}<b>${+nx.d.slice(8)}</b>${fmt(nx.d, {weekday: 'short'}).toUpperCase()}</div>` : '<div class="when">Back in season</div>';
       return `<div class="ev">${when}<div>${eventImage(k.n)}<h3>${s.lat ? `<button data-mk="${i}">${esc(k.n)}</button>` : esc(k.n)}</h3><div class="meta">${esc([DOW[k.dow] + 's ' + k.time, s.where].filter(Boolean).join(' · '))}</div><p>${esc(k.note)}</p>${k.url ? `<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.by || 'Details')}</a>` : ''}</div></div>`; };
     const mkHtml = mk.length ? '<h3 class="mk">Farmers markets</h3>' + mk.map(mrow).join('') + (stands.length ? `<p class="fine" style="margin-top:8px">Also on the map: ${stands.length} farm stands and farm markets. <button class="lnk" data-stands>Show them</button></p>` : '') + '<h3 class="mk">Events</h3>' : '';
     openSheet('What’s on', 'Events and markets around the lake', mkHtml + (list.length ? list.map(row).join('') : '<p>No events listed yet.</p>') +
       `<p class="fine">Collected from the organisers' own pages${EV.updated ? ', last checked ' + fmt(EV.updated, {month: 'long', day: 'numeric', year: 'numeric'}) : ''}. Dates and times change: check with the organiser before you go.</p>`);
+    showOffer(panel,'events');
     panel.querySelectorAll('button[data-ev]').forEach(b => b.onclick = () => { const e = list[+b.dataset.ev], [x, z] = toXZ(e.lat, e.lon); flyTo(x, z, 2600); });
     panel.querySelectorAll('button[data-mk]').forEach(b => b.onclick = () => { const m = mk[+b.dataset.mk], s = m.nx || m.k.seasons[0], [x, z] = toXZ(s.lat, s.lon); flyTo(x, z, 2600); });
     c.hooks.mapRows?.('[data-mk],[data-ev]',b=>{

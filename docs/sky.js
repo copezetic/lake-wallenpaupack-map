@@ -1,3 +1,4 @@
+import {published,eventEdits} from './content.js';
 import {installConditions,readings} from './conditions.js?v=3';
 /* Lake Wallenpaupack map — the sky: live weather, night, fireworks, Santa, and the events list.
    © 2026 DeWitt Hutchins. All rights reserved.
@@ -486,7 +487,7 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   }
 
   Promise.all([fetch('events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():EV),
-    fetch('calendar.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([j,media])=>{ EV={...j,...media}; c.hooks.updateAgenda?.(); if (bEv) bEv.hidden = !upcoming().length && !(j.markets || []).length; soon(); if (Q.has('events')) setTimeout(eventsSheet, 800); season(); }).catch(() => season());
+    fetch('calendar.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(async ([j,media])=>{ eventEdits(j,await published('wallenpaupack')); EV={...j,...media}; c.hooks.updateAgenda?.(); if (bEv) bEv.hidden = !upcoming().length && !(j.markets || []).length; soon(); if (Q.has('events')) setTimeout(eventsSheet, 800); season(); }).catch(() => season());
   load(); setInterval(load, 15 * 60e3); setInterval(season, 60e3);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) season(); });
 

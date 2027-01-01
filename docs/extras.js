@@ -266,31 +266,7 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
   const BO = await getJSON('boating.json');
   const DINE = (d => d && (d.sections || []).some(s => (s.items || []).length) ? d : null)(await getJSON('dine.json')), dineSheet = () => guide(DINE, 'On the water', 'Dock and dine');
   if (DINE && Q.has('dine')) setTimeout(dineSheet, 800);
-  /* measuring a trip: tap points along the way; straight lines between taps, so follow the channel with a few taps */
-  const measure = (() => {
-    const pts = [], tags = [], ray = new THREE.Raycaster(); let on = false, line = null, dn = null;
-    const mat = new THREE.LineBasicMaterial({color: '#b0351f', depthTest: false, transparent: true});
-    const total = () => pts.reduce((a, q, i) => i ? a + Math.hypot(q.x - pts[i-1].x, q.z - pts[i-1].z) : 0, 0);
-    const draw = () => { if (line){ scene.remove(line); line.geometry.dispose(); line = null; }
-      if (pts.length > 1){ line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(q => new THREE.Vector3(q.x, q.y + 3, q.z))), mat); line.renderOrder = 20; line.frustumCulled = false; scene.add(line); } };
-    const dot = q => { const el = document.createElement('div'); el.className = 'lb mdot'; const it = addLabel(el, q.x, q.z, 3, 'center'); tags.push(it); };
-    const undot = () => { const it = tags.pop(); if (it){ it.el.remove(); const i = items.indexOf(it); if (i >= 0) items.splice(i, 1); } };
-    const sheet = () => { const m = total(), mi = m / 1609.34, min = v => Math.max(1, Math.round(mi / v * 60));
-      openSheet('On the water', 'Measure a trip', `<p>${pts.length ? '' : 'Tap the map where you start, then tap along your way. '}Each tap adds a straight leg, so a few taps will follow the channel.</p>
-        <div class="big" style="font:600 30px var(--serif);margin:4px 0">${pts.length > 1 ? (mi < .2 ? Math.round(m * 3.28084) + ' ft' : mi.toFixed(mi < 10 ? 2 : 1) + ' mi') : '—'}</div>
-        ${pts.length > 1 && mi >= .2 ? `<p>About ${min(25)} min at 25 mph · ${min(10)} min at 10 mph · ${min(4)} min paddling at 4 mph</p>` : ''}
-        <div class="acts"><button class="btn" id="mUndo">Undo</button><button class="btn" id="mClear">Clear</button><button class="btn pri" id="mDone">Done</button></div>
-        <p class="fine">A straight-line estimate on this map, not a chart: it ignores no-wake areas, shallows and other boats.</p>`);
-      panel.querySelector('#mUndo').onclick = () => { pts.pop(); undot(); draw(); sheet(); };
-      panel.querySelector('#mClear').onclick = () => { pts.length = 0; while (tags.length) undot(); draw(); sheet(); };
-      panel.querySelector('#mDone').onclick = () => { on = false; document.body.classList.remove('measuring'); pts.length = 0; while (tags.length) undot(); draw(); panel.querySelector('.x').click(); }; };
-    if (canvas && terrain){ canvas.addEventListener('pointerdown', e => dn = [e.clientX, e.clientY]);
-      canvas.addEventListener('pointerup', e => { if (!on || !dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 6) return;
-        const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
-        const hit = ray.intersectObject(terrain, true)[0]; if (!hit) return; pts.push(hit.point.clone()); dot(hit.point); draw(); sheet(); }); }
-    return {start(){ on = true; document.body.classList.add('measuring'); sheet(); }};
-  })();
-  if (Q.has('measure')) setTimeout(() => measure.start(), 800);
+  const measure={start:()=>c.hooks.field?.measure()};
   if (BO){
     let band = null;
     function makeBand(){
@@ -818,25 +794,6 @@ body.tour header .tools,body.tour #chips,body.tour #zoom,body.tour #locate,body.
       c.hooks.mapRows('[data-e]',b=>point(flat[+b.dataset.e],b.textContent));
     };
     addChip(GOT ? 'Essentials' : 'Getting here', essSheet); if (Q.has('essentials')) setTimeout(essSheet, 800);
-  }
-
-  /* ---------- find by: a few things you can tell from the map itself, plus whatever owners have told us (tags.json) ---------- */
-  { const TG = (await getJSON('tags.json')) || {}, lake = D.water.filter(w => w.n === 'Lake Wallenpaupack').map(w => w.o);
-    const seg = (p, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((p.x - a[0]) * dx + (p.z - a[1]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(p.x - a[0] - t * dx, p.z - a[1] - t * dz); };
-    const shore = p => { let d = 1e9; for (const r of lake) for (let i = 1; i < r.length; i++){ if (Math.abs(r[i][0] - p.x) > 600 && Math.abs(r[i-1][0] - p.x) > 600) continue; d = Math.min(d, seg(p, r[i-1], r[i])); } return d; };
-    const boat = new Set(DINE ? DINE.sections.flatMap(s => (s.items || []).map(i => i.poi)) : []);
-    const sets = [
-      {id: 'lake', label: 'On the lake', why: 'Places to eat, drink or stay within about 300 feet of the lake shore, measured on this map. Being near the water is not the same as having a view or a dock.', list: () => D.pois.filter(p => (p.cat === 'food' || p.cat === 'stay') && shore(p) < 92)},
-      {id: 'boat', label: 'Arrive by boat', why: 'Places that say customers can come by boat. Call ahead about docking.', list: () => D.pois.filter(p => boat.has(p.id))},
-      {id: 'open', label: 'Open now', why: 'Only places whose hours are on the map; most have not told us theirs yet.', list: () => D.pois.filter(p => { const o = openNow(p); return o && o.open; })},
-      ...Object.entries(TG.tags || {}).map(([id, t]) => ({id, label: t.label, why: t.why || 'Confirmed on the linked official source or supplied by the owner; check each place card.', list: () => D.pois.filter(p => (TG.places && TG.places[p.id] || []).includes(id))}))];
-    const findSheet = id => { const lists = sets.map(t => ({...t, got: t.list().sort((a, b) => a.name.localeCompare(b.name))})).filter(t => t.got.length || t.id === 'open'), t = lists.find(t => t.id === id) || lists[0]; if (!t) return;
-      openSheet('Find by', t.label, `<div class="tabs">${lists.map(o => `<button data-tag="${esc(o.id)}" aria-pressed="${o === t}">${esc(o.label)}</button>`).join('')}</div><p>${esc(t.why)}</p>` +
-        (t.got.length ? `<div class="plist">${t.got.map(p => `<button data-poi="${esc(p.id)}">${esc(p.name)}<small>${esc(p.kind || '')}</small></button>`).join('')}</div>` : '<p><b>None right now.</b></p>') +
-        `<p class="fine">Run a place? Use 'Claim or correct' on its pin to add dog friendly, kid friendly, open late and more.</p>`);
-      c.hooks.showCollection?.(t.got.map(p=>p.id),()=>findSheet(t.id));
-      panel.querySelectorAll('button[data-tag]').forEach(b => b.onclick = () => findSheet(b.dataset.tag)); };
-    addChip('Find by…', () => findSheet()); if (Q.has('find')) setTimeout(() => findSheet(Q.get('find')), 800);
   }
 
   /* ---------- day plans: the publisher's own picks; hidden until plans.json says approved (preview with ?plans=preview) ---------- */

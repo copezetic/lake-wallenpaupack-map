@@ -1,6 +1,6 @@
 {
-  "version": "61adfb968d46ee49",
-  "bytes": 124843490,
+  "version": "c0cddc24ca976b65",
+  "bytes": 124868476,
   "files": [
     "./",
     "404.html",
@@ -1203,6 +1203,8 @@
     "favicon-48.png",
     "favicon-96.png",
     "favicon.ico",
+    "field-guide.js",
+    "field-guide.json",
     "fishing.js",
     "fishing.json",
     "fuel-age.js",
@@ -2129,6 +2131,7 @@
     "map-ui.css",
     "markers.json",
     "market.json",
+    "measure.js",
     "music.json",
     "nav.json",
     "navigation.css",

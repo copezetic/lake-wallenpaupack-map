@@ -9,8 +9,8 @@ const seedRandom=n=>()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296);
 // Sample the visible surface along both shoulders. A short upper envelope bridges
 // sharp DEM creases, so the rider and road follow the same continuous deck.
 export function buildLane(r,ground){
-  const rail=r.kind==='train'||r.kind==='bike', water=r.kind==='boat';
-  const width=rail?3.3:5.6;
+  const rail=r.kind==='train'||(r.kind==='bike'&&!r.trail), water=r.kind==='boat';
+  const width=r.trail?2:rail?3.3:5.6;
   const nodes=[], count=Math.ceil(r.L/maxStep),step=r.L/count;
   const points=Array.from({length:count+1},(_,i)=>r.at(i===count?r.L:i*step));
   // Round sharp corners in the survey polyline, preserving both endpoints.
@@ -48,7 +48,7 @@ export function buildLane(r,ground){
     const f=(s-i*step)/(i===count-1?r.L-i*step:step);
     return {x:mix(a.x,b.x,f),z:mix(a.z,b.z,f),y:mix(a.deck,b.deck,f),dx:mix(a.dx,b.dx,f),dz:mix(a.dz,b.dz,f)};
   }
-  return {nodes,at,width,rail,water,step};
+  return {trail:r.trail,nodes,at,width,rail,water,step};
 }
 function canvas(w,h){
   const el=document.createElement('canvas');el.width=w;el.height=h;
@@ -59,7 +59,7 @@ function texture(T,g,repeat=false){
   if(repeat)t.wrapS=t.wrapT=T.RepeatWrapping;
   t.anisotropy=4;return t;
 }
-function surface(T,rail){
+function surface(T,rail,trail){
   const g=canvas(512,1024),rand=seedRandom(933), image=g.createImageData(512,1024);
   for(let i=0;i<image.data.length;i+=4){
     const x=i/4%512,y=Math.floor(i/2048);
@@ -68,7 +68,10 @@ function surface(T,rail){
     image.data.set([b+3,b,b+(rail?-12:2),255],i);
   }
   g.putImageData(image,0,0);
-  if(rail){
+  if(trail){
+    g.fillStyle='#b69b6e99';g.fillRect(0,0,512,1024);
+    for(let i=0;i<9000;i++){g.fillStyle=i%2?'#77593777':'#cfbd9877';g.fillRect(rand()*512,rand()*1024,rand()*5,rand()*5);}
+  }else if(rail){
     for(let i=0;i<19000;i++){
       const l=rand()*6+2;g.fillStyle=['#534841','#928679','#72695c','#a49785','#bcb39f'][i%5];
       g.fillRect(rand()*512,rand()*1024,l,l*.67);
@@ -118,7 +121,7 @@ function ribbon(T,lane,ground){
     const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({...material,side:T.DoubleSide,vertexColors:true}));
     mesh.userData.stride=6*(n-1);group.add(mesh);
   }
-  strip([[-width-2,null,.22,.46],[-width,0,0,1],[width,0,1,1],[width+2,null,.78,.46]],{map:surface(T,rail)});
+  strip([[-width-2,null,.22,.46],[-width,0,0,1],[width,0,1,1],[width+2,null,.78,.46]],{map:surface(T,rail,lane.trail)});
   if(rail)for(const w of [-1.8,1.8])strip([[w-.09,0,0,.26],[w-.09,.18,0,1],[w+.09,.18,1,1],[w+.09,0,1,.32]],{color:0xd6d2c6});
   // Only draw the track near the rider, including enough behind for a backward glance.
   group.userData.move=s=>{
@@ -188,6 +191,16 @@ function cockpit(T,kind){
       for(let i=0;i<17;i++){g.fillStyle=i<Math.min(17,mph/2)?'#efae53':'#234349';g.fillRect(19+13*i,128,9,12);}
       tex.needsUpdate=true;
     };
+  }else if(kind==='canoe'){
+    for(const side of [-1,1]){
+      rod('#b84227',.085,[[side*.76,-.72,-.9],[side*.58,-.65,-1.9],[side*.32,-.55,-2.9],[0,-.43,-3.65]]);
+      rod('#ebc488',.032,[[side*.76,-.64,-.9],[side*.58,-.57,-1.9],[side*.32,-.47,-2.9],[0,-.35,-3.65]]);
+      for(let i=1;i<=12;i++){
+        const z=i*.22,w=.78*(1-z/2.82);
+        rod('#98422b',.13,[[side*w,-.69+z*.09,-.9-z],[0,-1.12+z*.15,-.9-z]]);
+      }
+    }
+    box('#dbaf70',0,-.67,-1.53,1.36,.07,.18);
   }else if(kind==='boat'){
     // V-shaped teak foredeck with two stainless bow rails.
     for(let i=0;i<17;i++){
@@ -447,7 +460,7 @@ const cache=new WeakMap();
 export function makeRideView(c,ride,ground,skin){
   const {THREE:T,camera,scene,controls,D,sky,tiles}=c, r=ride.r;
   const lane=buildLane(r,ground), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const speed={bike:5.8,train:12.5,boat:11,car:17.9}[r.kind];
+  const speed=r.regional&&r.kind!=='car'?r.speed:{bike:5.8,train:12.5,boat:11,car:17.9}[r.kind];
   const label=r.regional ? r.n : {bike:'Rail bike',train:'Stourbridge Line',boat:'Lake Wallenpaupack',car:'Route '+r.id}[r.kind];
   const startTown={bike:'Hawley',train:'Honesdale',boat:'The dam',car:r.id==='6'?'Hawley':'Route 6'}[r.kind];
   const endTown={bike:'Lackawaxen River',train:'Hawley',boat:'Ledgedale',car:r.id==='6'?'Honesdale':'Greentown'}[r.kind];
@@ -464,7 +477,8 @@ export function makeRideView(c,ride,ground,skin){
   cache.set(scene,assets);
   const winter=c.season()==='winter';
   if(winter&&!assets.bare)assets.bare=canopy(T,false,true);
-  const seat=assets.seats[r.kind] ||= cockpit(T,r.kind);
+  const model=r.canoe?'canoe':r.kind;
+  const seat=assets.seats[model] ||= cockpit(T,model);
   const cycle=r.kind==='car'?(assets.seats.bike ||= cockpit(T,'bike')):null;
   const deck=lane.water?null:ribbon(T,lane,ground);
   const edge=lane.water?null:verge(T,lane,ground,winter);

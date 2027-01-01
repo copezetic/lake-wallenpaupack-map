@@ -1,0 +1,226 @@
+{
+ "nativeHours": true,
+ "links": [
+  [
+   "PA Fish & Boat Commission",
+   "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack"
+  ],
+  [
+   "Trout stocking",
+   "https://www.pa.gov/agencies/fishandboat/fishing/stocking"
+  ]
+ ],
+ "tags": [
+  [
+   "ov-748b3431-0e7",
+   "Dog friendly",
+   ""
+  ],
+  [
+   "ov-cd22cda3-f2c",
+   "Open late",
+   ""
+  ],
+  [
+   "ov-f69f9f1e-01e",
+   "Dog friendly",
+   ""
+  ],
+  [
+   "ov-239ab530-f70",
+   "Family friendly",
+   ""
+  ],
+  [
+   "ov-791a4246-4db",
+   "Family friendly",
+   ""
+  ],
+  [
+   "ov-3974bad8-82a",
+   "Family friendly",
+   ""
+  ],
+  [
+   "ov-9bec8a65-864",
+   "Family friendly",
+   ""
+  ],
+  [
+   "ov-91c4cddc-779",
+   "Dog friendly|Family friendly|Open late",
+   ""
+  ]
+ ],
+ "lakes": [
+  [
+   "Lake Wallenpaupack",
+   "Public access, fuel and dining",
+   "boat",
+   [
+    [
+     "Swimming · Palmyra Township Public Beach",
+     "The public swimming beach, on Route 6 near the dam, with picnic space and parking. Listed as open daily 11 am to 5 pm, weather permitting, from Memorial Day weekend to Labor Day weekend. Sources disagree on admission, so check before you go.",
+     "https://palmyrapike.org/parks-recreation/",
+     "ov-9bec8a65-864",
+     "Swimming",
+     null,
+     null
+    ],
+    [
+     "Boat launch · Mangan Cove Access Area",
+     "Pennsylvania Fish and Boat Commission launch off Route 590, close to Route 6. Free to launch, with trailer parking and a handicap-accessible fishing pier. Position on this map is approximate.",
+     "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack",
+     null,
+     "Boat launch",
+     41.4597,
+     -75.1897
+    ],
+    [
+     "Boat launch · Wilsonville Recreation Area",
+     "113 Ammon Drive, Hawley. Launch and campground run by the dam's owner; there is a launch fee, waived for campers. Pump-out for a fee.",
+     "",
+     null,
+     "Boat launch",
+     41.4499,
+     -75.1822
+    ],
+    [
+     "Boat launch · Caffrey Recreation Area",
+     "431 Lakeshore Drive, Lakeville. Launch and campground; launch fee, waived for campers. Pump-out for a fee.",
+     "",
+     null,
+     "Boat launch",
+     41.4314,
+     -75.2309
+    ],
+    [
+     "Boat launch · Ironwood Point Recreation Area",
+     "155 Burns Hill Road, Greentown. Launch and campground; launch fee, waived for campers. Handicap-accessible fishing pier.",
+     "",
+     null,
+     "Boat launch",
+     41.3692,
+     -75.2789
+    ],
+    [
+     "Boat launch · Ledgedale Recreation Area",
+     "263 Ledgedale Road, Greentown. Launch and campground at the quiet upper end of the lake; launch fee, waived for campers. Kayak rentals.",
+     "",
+     null,
+     "Boat launch",
+     41.3672,
+     -75.319
+    ],
+    [
+     "Fuel dock · Lighthouse Harbor Marina",
+     "Lists a gas dock.",
+     "https://www.lighthouseharbor.com/",
+     "ov-7e6442a5-7ca",
+     "Fuel dock",
+     null,
+     null
+    ],
+    [
+     "Fuel dock · 1st Klas Marina",
+     "Advertises a gas dock.",
+     "https://www.1stklas.com/",
+     "ov-d0966c87-9bc",
+     "Fuel dock",
+     null,
+     null
+    ],
+    [
+     "Fuel dock · Caffrey Fuel Dock",
+     "The recreation area lists a gas dock among its amenities.",
+     "https://caffreyrecreation.com/regular-camping-rates/",
+     "lake-wallenpaupack-gas-693341447",
+     "Fuel dock",
+     null,
+     null
+    ],
+    [
+     "Pump-out · Wilsonville Recreation Area",
+     "The Fish and Boat Commission says sewage pump-out is available here for a fee.",
+     "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack",
+     "boat-launch-2670938738",
+     "Pump-out",
+     null,
+     null
+    ],
+    [
+     "Pump-out · Caffrey Recreation Area",
+     "The Fish and Boat Commission says sewage pump-out is available here for a fee.",
+     "https://www.pa.gov/agencies/fishandboat/about-us/pfbc-lakes/lake-wallenpaupack",
+     "ov-fffccd88-413",
+     "Pump-out",
+     null,
+     null
+    ],
+    [
+     "Arrive by boat · The Boat House Restaurant",
+     "141 Route 507, Hawley. 570-226-5027. Its own site welcomes guests arriving by car or by boat.",
+     "https://www.theboathouserestaurant.net/",
+     "the-boathouse-729764255",
+     "Arrive by boat",
+     null,
+     null
+    ],
+    [
+     "Arrive by boat · The Dock on Wallenpaupack",
+     "At Silver Birches, 205 Route 507, Hawley. 570-226-4388. The visitors bureau lists it as reachable by boat or car; the resort's own pages do not mention docking for diners.",
+     "https://silverbirchesresortpa.com/dining/",
+     "ov-e237a30c-bd2",
+     "Arrive by boat",
+     null,
+     null
+    ],
+    [
+     "Shore fishing · Tafton Dike Observation Area",
+     "Shoreline fishing access near Routes 6 and 507.",
+     "",
+     null,
+     "Shore fishing",
+     41.4448,
+     -75.1794
+    ],
+    [
+     "Shore fishing · Shuman Point Natural Area",
+     "About two miles of shoreline to fish, with parking on Route 590.",
+     "",
+     null,
+     "Shore fishing",
+     41.447,
+     -75.2039
+    ],
+    [
+     "Shore fishing · Fishing piers",
+     "Accessible piers at Mangan Cove and Ironwood Point.",
+     "",
+     null,
+     "Shore fishing",
+     null,
+     null
+    ],
+    [
+     "Shore fishing · Borrow a rod",
+     "The visitors center at 2512 Route 6 lends rods and tackle free.",
+     "https://www.poconomountains.com/things-to-do/water-recreation/lake-wallenpaupack/",
+     null,
+     "Shore fishing",
+     null,
+     null
+    ],
+    [
+     "Shore fishing · Not here",
+     "Fishing is not allowed in the Beech House Creek Wildlife Refuge.",
+     "",
+     null,
+     "Shore fishing",
+     null,
+     null
+    ]
+   ]
+  ]
+ ]
+}

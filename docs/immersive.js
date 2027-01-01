@@ -35,6 +35,12 @@ body.riding #rideBar{display:flex}
     const at = s => { s = Math.max(0, Math.min(L, s)); while (k>1 && cum[k-1] > s) k--; while (k < p.length - 1 && cum[k] < s) k++; const f = (s - cum[k-1]) / (cum[k] - cum[k-1] || 1); return [p[k-1][0] + (p[k][0] - p[k-1][0]) * f, p[k-1][1] + (p[k][1] - p[k-1][1]) * f]; };
     return {id, n, kind, L, at}; };
   const ROUTES = [], findRoute = id => ROUTES.find(r => r.id === id) || SPOTS.find(r => r.id === id);
+  for(const w of RD.waters || []){
+    const canoe=w.mode==='Canoe';
+    ROUTES.push({...route(w.p,w.n,w.id,'boat'),regional:true,canoe,water:w,
+      sub:canoe?'Canoe paddle':'Boat cruise',speed:canoe?2.4:8});
+  }
+  if(RD.trail) ROUTES.push({...route(RD.trail.p,RD.trail.n,'trail','bike'),regional:true,trail:true,sub:'Cycle the former railway',speed:5.8});
   if (RD.boat) ROUTES.push({...route(RD.boat.p, RD.boat.n, 'boat', 'boat'), sub: 'From the dam to Ledgedale', speed: 60});
   for (const d of RD.drives || []) ROUTES.push({...route(d.p, d.n, d.id, 'car'), regional:d.regional, sub: d.sub || (d.id === '507' ? 'Drive or bike to Greentown' : 'Drive or bike by the river'), speed: 55});
   let railFull = null;
@@ -42,15 +48,29 @@ body.riding #rideBar{display:flex}
     railFull = full; D.railLine = RD.rail.p.map(q => toXZ(q[0],q[1])); c.refreshRailTiles?.();
     let sh = full.L; if (depot){ let bd = 1e9; for (let q = 0; q <= full.L; q += 20){ const [x, z] = full.at(q), d = Math.hypot(x - depot.x, z - depot.z); if (d < bd){ bd = d; sh = q; } } }
     const part = (a, b) => ({railOffset: a, L: b - a, at: q => full.at(a + Math.max(0, Math.min(b - a, q)))});                // the track is one line from Honesdale east past Hawley; the train and the rail bikes each use their own stretch
-    ROUTES.push({...part(0, sh), id: 'train', n: 'The Stourbridge Line', kind: 'train', sub: 'Train from Honesdale to Hawley', speed: 42});
-    const out = Math.min(full.L - sh, 8047); if (out > 1500) ROUTES.push({...part(sh, sh + out), id: 'railbike', n: 'Lackawaxen rail bike', kind: 'bike', sub: 'Pedal east from Hawley depot', speed: 15}); }
+    if(RD.rail.regional)ROUTES.push({...part(0,full.L),id:'train',n:RD.rail.n,regional:true,kind:'train',sub:'Virtual freight train · no passenger service',speed:12.5});
+    else ROUTES.push({...part(0, sh), id: 'train', n: 'The Stourbridge Line', kind: 'train', sub: 'Train from Honesdale to Hawley', speed: 42});
+    const out = Math.min(full.L - sh, 8047); if (!RD.rail.regional && out > 1500) ROUTES.push({...part(sh, sh + out), id: 'railbike', n: 'Lackawaxen rail bike', kind: 'bike', sub: 'Pedal east from Hawley depot', speed: 15}); }
   const miles = m => (m / 1609.34).toFixed(1) + ' mi';
   /* fishing: the boat sits at a spot on the lake's centreline and you cast from it. A game, with the lake's real species. */
   const boatR = ROUTES.find(r => r.id === 'boat');
-  const SPOTS = boatR ? [['fish-dam', 'Near the dam', .06], ['fish-mid', 'The middle of the lake', .46], ['fish-up', 'The upper lake, toward Ledgedale', .86]].map(([id, n, f]) => ({...boatR, id, n: 'Fishing · ' + n, spot: n, fixed: boatR.L * f})) : [];
+  const SPOTS = RD.boat && boatR ? [['fish-dam', 'Near the dam', .06], ['fish-mid', 'The middle of the lake', .46], ['fish-up', 'The upper lake, toward Ledgedale', .86]].map(([id, n, f]) => ({...boatR, id, n: 'Fishing · ' + n, spot: n, fixed: boatR.L * f})) : [];
   const FISH = [['Yellow perch', 6, 12, 22, '#c9a43a'], ['Bluegill', 5, 9, 20, '#5c7a8a'], ['Smallmouth bass', 10, 18, 16, '#7a6a3a'], ['Largemouth bass', 11, 19, 10, '#5a6b3a'], ['Rock bass', 6, 10, 8, '#6b5a3a'], ['Chain pickerel', 14, 24, 7, '#6f8a4a'],
     ['Black crappie', 8, 13, 6, '#8d8a84'], ['Walleye', 14, 24, 5, '#a08a4a'], ['Channel catfish', 14, 26, 3, '#5a5a66'], ['Striped bass', 20, 36, 2, '#9aa3ad'], ['Brown trout', 12, 20, 1, '#a0703a'], ['Northern pike', 20, 34, 1, '#5c7a4f']];
-  const pickFish = () => { let t = Math.random() * FISH.reduce((a, f) => a + f[3], 0); for (const f of FISH){ t -= f[3]; if (t <= 0) return f; } return FISH[0]; };
+  const species=new Map([...FISH,['Rainbow trout',10,22,1,'#bc8094'],['Lake trout',14,30,1,'#52625d'],
+    ['Brown bullhead',8,15,1,'#724b32'],['Pumpkinseed',5,9,1,'#db9336']].map(f=>[f[0],f]));
+  for(const r of ROUTES.filter(r=>r.water)){
+    const catchList=r.water.fish.map(n=>species.get(n)).filter(Boolean);
+    if(!catchList.length)continue;
+    for(const [fraction,label] of r.water.spots){
+      const spot=r.n+(label?' · '+label:'');
+      SPOTS.push({...r,id:'fish-'+r.id+(label?'-'+label:''),n:'Fishing · '+spot,spot,catchList,fixed:r.L*fraction});
+    }
+  }
+  const pickFish = () => {
+    const local=ride.r.catchList;
+    if(local)return local[Math.floor(Math.random()*local.length)];
+    let t = Math.random() * FISH.reduce((a, f) => a + f[3], 0); for (const f of FISH){ t -= f[3]; if (t <= 0) return f; } return FISH[0]; };
 
   /* ---------- the things you ride ---------- */
   // Low-poly silhouettes with baked face shading: one opaque draw per vehicle.
@@ -124,10 +144,36 @@ body.riding #rideBar{display:flex}
     }
     return finishModel(parts);
   }
+  function canoeModel(){
+    const shape=[[-5,0],[-3,-.85],[0,-1],[3,-.85],[5,0],[3,.85],[0,1],[-3,.85]];
+    const hull=profile(shape,.85,'#bc4a2b'),inside=profile(shape.map(([x,z])=>[x*.91,z*.85]),.1,'#643d26');
+    hull.rotation.x=inside.rotation.x=Math.PI/2;hull.position.y=.8;inside.position.y=.87;
+    return finishModel([hull,inside,...[-2,0,2].map(x=>bx(.45,.16,1.8,'#d9b481',x,.96))]);
+  }
+  function trailBike(){
+    const parts=[];
+    for(const x of [-1.25,1.25]){
+      const tire=new THREE.Mesh(new THREE.TorusGeometry(.72,.09,8,22),M3('#253236'));
+      tire.position.set(x,.78,0);parts.push(tire);
+    }
+    const tube=(x,y,u,v,color,w=.12)=>{
+      const bar=bx(Math.hypot(u-x,v-y),w,w,color,(u+x)/2,(v+y)/2,0);
+      bar.rotation.z=Math.atan2(v-y,u-x);parts.push(bar);
+    };
+    for(const [x,y,u,v] of [[-1.25,.78,-.2,.78],[-1.25,.78,-.6,1.82],[-.2,.78,-.6,1.82],[-.2,.78,.94,1.75],[-.6,1.82,.94,1.75],[1.25,.78,.87,2.14]])tube(x,y,u,v,'#c6652c');
+    parts.push(bx(.15,.13,1.2,'#22303a',.87,2.14));
+    tube(-.6,1.92,.16,2.98,'#206875',.63);
+    const helmet=new THREE.Mesh(new THREE.SphereGeometry(.36,12,8),M3('#edb144'));
+    helmet.position.set(.34,3.43,0);parts.push(helmet);
+    tube(.2,2.91,.87,2.14,'#be9276',.21);
+    tube(-.6,1.92,.1,1.54,'#243744',.31);tube(.1,1.54,-.24,.77,'#243744',.23);
+    return finishModel(parts);
+  }
+  const vehicle=r=>veh(r.trail?'trail':r.canoe?'canoe':r.kind);
   const VEH = {};
   const veh = kind => { if (!VEH[kind]){ const g = new THREE.Group(); g.visible = false;
       if (kind === 'train'){ g.userData.cars = [carriage('', true), carriage('#3f5a4a'), carriage('#3f5a4a'), carriage('#7a3b2e')]; g.userData.cars.forEach(o => g.add(o)); }
-      else g.add(kind === 'boat' ? boatModel() : kind === 'bike' ? bikeModel() : carModel());
+      else g.add(kind === 'trail' ? trailBike() : kind === 'canoe' ? canoeModel() : kind === 'boat' ? boatModel() : kind === 'bike' ? bikeModel() : carModel());
       scene.add(g); VEH[kind] = g; } return VEH[kind]; };
   const hd = (r, s) => { const a = r.at(s - 4), b = r.at(s + 4); return Math.atan2(-(b[1] - a[1]), b[0] - a[0]); };
   /* Visible track uses exactly the same centreline as both rail rides.
@@ -192,7 +238,7 @@ body.riding #rideBar{display:flex}
     o.rotation.set(0,hd(r,s),Math.atan2(railGround(absolute+4)-railGround(absolute-4),Math.hypot(b[0]-a[0],b[1]-a[1])),'YXZ');
   }
   const setTrain = (r, s) => { const g = veh('train'); g.userData.cars.forEach((o, i) => { const q = s - i * 20; railPose(o,r,q); }); };
-  const setVeh = (r, s) => { if (r.kind === 'train') return setTrain(r, s); const g = veh(r.kind); if(r.kind === 'bike'){ railPose(g,r,s); return; } const [x, z] = r.at(s); g.position.set(x, Y(x, z) + (r.kind === 'boat' ? .6 : r.kind === 'bike' ? .9 : .5), z); g.rotation.y = hd(r, s); };
+  const setVeh = (r, s) => { if (r.kind === 'train') return setTrain(r, s); const g = vehicle(r); if(r.kind === 'bike' && !r.trail){ railPose(g,r,s); return; } const [x, z] = r.at(s); g.position.set(x, Y(x, z) + (r.kind === 'boat' ? .6 : r.trail ? .24 : r.kind === 'bike' ? .9 : .5), z); g.rotation.y = hd(r, s); };
   /* the train keeps running on its own when nobody is riding it */
   const rail = ROUTES.find(r => r.kind === 'train'); let railS = rail ? rail.L * .3 : 0, railDir = 1;
 
@@ -201,7 +247,7 @@ body.riding #rideBar{display:flex}
   let ride = null, last = 0;
   const viewName = (r,v)=>v==='follow'?'Follow':v==='cycle'?'Bike':({car:'Drive',boat:'Bow',bike:'Rider',train:'Cab'})[r.kind];
   function switchView(v){
-    ride.scenery.change(v);veh(ride.r.kind).visible = v==='follow';drawBar();
+    ride.scenery.change(v);vehicle(ride.r).visible = v==='follow';drawBar();
   }
   const cam = new THREE.Vector3(), look = new THREE.Vector3(), tmp = new THREE.Vector3();
   function drawBar(){ if (!ride) return; const r = ride.r;
@@ -241,16 +287,16 @@ body.riding #rideBar{display:flex}
     c.stopFly(); panel.classList.remove('open');
     ride = {r, s: from, mult: 1, paused: false, yaw: 0, pitch: 0, fov: camera.fov, near: camera.near, far: camera.far, first: true, fish: r.fixed != null ? {st: 'idle', t: 0, n: 0, msg: 'Cast your line.', best: null} : null};
     camera.fov = 50; camera.near = 4; camera.far = 70000; camera.updateProjectionMatrix(); controls.enabled = false;
-    document.body.classList.add('riding'); veh(r.kind).visible = true; drawBar(); audio.sync();
+    document.body.classList.add('riding'); vehicle(r).visible = true; drawBar(); audio.sync();
     if(!ride.fish){
       if(!rideStyle.isConnected)document.head.append(rideStyle);
       const current=ride;
       current.view=Q.get('view')==='follow'?'follow':r.kind==='car'&&Q.get('view')==='bike'?'cycle':'seat';
       // Keep the normal map and the fishing game free of close-up assets.
-      import('./ride-view.js?v=3').then(({makeRideView})=>{
+      import('./ride-view.js?v=4').then(({makeRideView})=>{
         if(ride!==current)return;
         ride.scenery=makeRideView(c,ride,groundY,skin);
-        veh(r.kind).visible=ride.view==='follow';drawBar();
+        vehicle(r).visible=ride.view==='follow';drawBar();
       }).catch(e=>console.warn('Using classic ride view',e));
     }
   }
@@ -258,7 +304,7 @@ body.riding #rideBar{display:flex}
     ride.scenery?.destroy();
     camera.fov = ride.fov; camera.near = ride.near; camera.far = ride.far; camera.updateProjectionMatrix(); controls.enabled = true;
     if (ride.fish && ride.fish.n) say(`${ride.fish.n} caught and released. Biggest: ${ride.fish.best[0]}, ${ride.fish.best[1].toFixed(1)} in.`);
-    tackle.visible = false; document.body.classList.remove('riding'); if (r.kind !== 'train') veh(r.kind).visible = false; ride = null; audio.sync();
+    tackle.visible = false; document.body.classList.remove('riding'); if (r.kind !== 'train') vehicle(r).visible = false; ride = null; audio.sync();
     if (!quiet){ controls.target.set(x, Y(x, z), z); camera.position.set(x + 500, Y(x, z) + 1500, z + 1600); flyTo(x, z, 3000); } }
   addEventListener('keydown', e => { if(!ride)return;
     if(e.key==='Escape')endRide();
@@ -294,17 +340,33 @@ body.riding #rideBar{display:flex}
     else if (f.st === 'land'){ f.t -= dt; const k = 1 - Math.max(0, f.t) / 1.6; fb.material = ft.material = M3(f.col); fishM.position.set(fx + (x - fx) * k, wy + Math.sin(k * Math.PI) * 9, fz + (z - fz) * k); fishM.rotation.set(0, h + Math.PI, Math.sin(k * 9) * .5);
       if (f.t <= 0){ f.st = 'idle'; f.msg += ' Cast again.'; drawBar(); } }
     floatM.position.set(fx, wy + .3 + dip, fz); const P = lineG.attributes.position; P.setXYZ(0, x + Math.cos(h) * 6, wy + 5.5, z - Math.sin(h) * 6); P.setXYZ(1, fx, wy + 1.4 + dip, fz); P.needsUpdate = true; }
+  function fishingSheet(){
+    openSheet('Catch and release','Go fishing',`<p>Choose a spot, then cast. When the float dips, tap Reel in!</p>
+      <div class="rides">${SPOTS.map(r=>`<button data-r="${esc(r.id)}">${esc(r.spot)}<small>${esc(r.water.fish.join(' · '))}</small></button>`).join('')}</div>
+      <p class="fine">This game uses local species. Fish sizes, odds and spots are simulated. Check access and regulations before fishing outdoors.</p>
+      <button class="btn" id="allTours">All rides and sources</button>`);
+    panel.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>startRide(b.dataset.r));
+    panel.querySelector('#allTours').onclick=rideSheet;
+  }
   function rideSheet(){
     openSheet('Virtual tours', 'Ride the map', `<p>Drag to look around. Tap Follow for an aerial view.</p>
       <div class="rides">${[...ROUTES].sort((a,b)=>(b.kind==='bike')-(a.kind==='bike')).map(r => `<button data-r="${esc(r.id)}" class="ride-option">${esc(r.n)}<small>${esc(r.sub)} · ${miles(r.L)}</small></button>`).join('')}</div>
-      ${SPOTS.length ? `<div class="sec">Go fishing</div><div class="rides">${SPOTS.map(r => `<button data-r="${esc(r.id)}">${esc(r.spot)}<small>Anchor up and cast a line</small></button>`).join('')}</div>
-      <p class="fine">Fishing here is a game. The fish are the species the Fish and Boat Commission lists for the lake, but the sizes and your luck are made up, and everything goes back. Real seasons and limits are under Fishing.</p>` : ''}
-      ${RD.rail ? `<p class="fine">The rail bikes are a real outing: Pennsylvania Rail Bike runs them from Hawley depot, Memorial Day weekend to Halloween, about five miles out along the river and back. The turnaround here is placed at five miles, as their site describes it.</p>` : ''}
+      ${SPOTS.length ? `<div class="sec">Go fishing</div><div class="rides">${SPOTS.map(r => `<button data-r="${esc(r.id)}">${esc(r.spot)}<small>Cast a line · catch and release</small></button>`).join('')}</div>
+      <p class="fine">${RD.waters?'This is a catch-and-release game. Species come from state fisheries records. Sizes, locations and odds are simulated.':'Fishing here is a game. The fish are the species the Fish and Boat Commission lists for the lake, but the sizes and your luck are made up, and everything goes back. Real seasons and limits are under Fishing.'}</p>` : ''}
+      ${RD.waters ? `<p class="fine">Virtual routes only. Do not use for navigation or access. Check current conditions, permissions and regulations before visiting.</p>
+      <details><summary>Local species and route sources</summary>${RD.waters.map(w=>`<p><a target="_blank" rel="noopener" href="${esc(w.source)}">${esc(w.n)}</a> · ${esc(w.fish.join(', '))}</p>`).join('')}
+      ${[RD.trail,RD.rail].filter(Boolean).map(t=>`<a href="${esc(t.source)}" target="_blank" rel="noopener">${esc(t.n)} · ${t.regional?'Federal Railroad Administration':'Trail information'}</a>`).join('')}
+      <p>Water and trail geometry © OpenStreetMap contributors. Routes show selected sections.</p></details>` : ''}
+      ${RD.rail && !RD.rail.regional ? `<p class="fine">The rail bikes are a real outing: Pennsylvania Rail Bike runs them from Hawley depot, Memorial Day weekend to Halloween, about five miles out along the river and back. The turnaround here is placed at five miles, as their site describes it.</p>` : ''}
       <p class="fine">This is a virtual tour. Speeds are simulated and scenery is illustrative. Follow posted rules on the water, roads and railroad. ${RD.boat?'The boat route ignores buoys and no-wake areas.':''}</p>`);
     panel.querySelectorAll('button[data-r]').forEach(b => b.onclick = () => startRide(b.dataset.r));
   }
   if (ROUTES.length){
     const menuRide=addChip('Ride',rideSheet);
+    if(RD.waters && SPOTS.length){
+      addChip('Fishing game',fishingSheet);
+      if(Q.has('fish')) fishingSheet();
+    }
     if(Q.has('rides')) rideSheet();
     const shortcut=document.getElementById('rideShortcut');
     if(shortcut){
@@ -399,7 +461,7 @@ body.riding #rideBar{display:flex}
       sync(){ if (chipS) { chipS.textContent = on ? 'Sound on' : 'Sound'; chipS.classList.toggle('fx', on); } },
       frame(now, camD, dk){ if (!on || !ctx) return; const k = Math.max(0, Math.min(1, 1 - camD / 9000)), W = sky.W || {}, wet = W.kind === 'rain' || W.kind === 'storm', kind = ride && ride.r.kind, moving = ride && !ride.paused;
         set(N.water, kind === 'car' || kind === 'train' ? .01 : .02 + .07 * k); set(N.wind, .03 + .05 * (1 - k) + (W.wind > 15 ? .04 : 0)); set(N.rain, wet ? .09 : 0);
-        N.motor.g.gain.setTargetAtTime(kind === 'boat' && moving ? .1 : 0, ctx.currentTime, .4); N.motor.o.frequency.setTargetAtTime(52 + (ride ? ride.mult * 9 : 0), ctx.currentTime, .5);
+        N.motor.g.gain.setTargetAtTime(kind === 'boat' && !ride.r.canoe && moving ? .1 : 0, ctx.currentTime, .4); N.motor.o.frequency.setTargetAtTime(52 + (ride ? ride.mult * 9 : 0), ctx.currentTime, .5);
         set(N.road, kind === 'car' && moving ? .22 : kind === 'train' && moving ? .14 : kind === 'bike' && moving ? .07 : 0); N.chuffLfo.gain.setTargetAtTime(kind === 'train' && moving ? .1 : 0, ctx.currentTime, .3);
         if (dk > .25 && dk < .95 && !wet && c.season() !== 'winter' && now > loonAt){ if (loonAt) loon(); loonAt = now + 22000 + Math.random() * 30000; } } }; })();
   let chipS = null; if (window.AudioContext || window.webkitAudioContext) chipS = addChip('Sound', () => audio.toggle().then(on => say(on ? 'Sound on. Made in your browser; nothing is recorded.' : 'Sound off.')));

@@ -107,7 +107,7 @@ export function installConditions(c,slug,weatherSheet,views){
       ${views?'<button data-action="cams">Webcams</button>':''}
       ${hooks.traffic?'<button data-action="flow">Toggle traffic layer</button>':''}
       ${hooks.field?'<button data-action="guide">Water guide</button>':''}
-      </div><div id="lcTraffic"></div><small id="lcStatus" role="status"></small><div id="lcBody"></div></section>`);
+      </div><div id="lcTraffic"></div><div id="lcNotice" hidden style="padding:12px;border-left:3px solid #b58c42;margin:10px 0;overflow-wrap:anywhere"></div><small id="lcStatus" role="status"></small><div id="lcBody"></div></section>`);
     const root=panel.querySelector('#lc'),status=root.querySelector('#lcStatus'),body=root.querySelector('#lcBody');
     const refresh=root.querySelector('[data-action="refresh"]');
     let request,timer;
@@ -116,6 +116,15 @@ export function installConditions(c,slug,weatherSheet,views){
       request?.abort();const ctrl=request=new AbortController();
       refresh.disabled=true;
       status.textContent='Checking local reports…';
+      const notice=root.querySelector('#lcNotice');
+      notice.hidden=true;
+      if(navigator.onLine)fetch('https://admin.elsewheremap.com/public/'+encodeURIComponent(slug),{credentials:'omit',cache:'no-store',signal:ctrl.signal})
+        .then(r=>r.ok?r.json():{}).then(n=>{
+          if(!ctrl.signal.aborted&&n.message&&n.expires>Date.now()){
+            notice.textContent='Local notice · '+n.message;
+            notice.hidden=false;
+          }
+        }).catch(()=>{});
       let data={};
       if(navigator.onLine)try{data=await readings(slug,ctrl.signal)}catch{}
       if(ctrl.signal.aborted||!root.isConnected)return;

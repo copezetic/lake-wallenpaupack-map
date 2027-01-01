@@ -1,4 +1,4 @@
-import {installConditions,readings} from './conditions.js?v=2';
+import {installConditions,readings} from './conditions.js?v=3';
 /* Lake Wallenpaupack map — the sky: live weather, night, fireworks, Santa, and the events list.
    © 2026 DeWitt Hutchins. All rights reserved.
    Test switches: ?wx=snow|rain|storm|fog|cloudy|clear  ?night=1  ?fx=fireworks|santa */

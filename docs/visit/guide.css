@@ -181,3 +181,16 @@ footer{color:var(--mut);font-size:13.5px;padding:34px 0 90px}footer a{color:inhe
  .estate-feature a{flex:1;font-size:13px;padding:0 5px}
  .estate-feature>div{gap:10px}.estate-feature svg{height:30px;width:30px}
 }
+
+/* Eight guide categories, balanced across desktop and phone rows. */
+.explore:has(>a:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr));row-gap:20px}
+.explore a:nth-child(5):before{display:none}
+.explore .art{margin:0 auto;width:clamp(80px,7.5vw,106px)}
+@media(max-width:830px){
+ .explore:has(>a:nth-child(8):last-child){grid-template-columns:repeat(6,minmax(0,1fr));row-gap:12px}
+ .explore a{grid-column:span 2}
+ .explore a:nth-child(7){grid-column:2/span 2}
+ .explore a:nth-child(7):before{display:none}
+ .explore a:nth-child(5):before{display:block}
+ .explore .art{width:min(19vw,86px)}
+}

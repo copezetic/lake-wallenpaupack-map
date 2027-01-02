@@ -108,8 +108,11 @@ EXPLORE = [
 def illustrated_links(index=False):
     def target(k, href):
         return f'#guide-{k}' if index and k != 'events' else href
+    rows = list(EXPLORE)
+    if not index:
+        rows[2:2] = [('planner','Plan my day','/?planner'),('webcams','Webcams','/?webcams')]
     return ''.join(f'<a href="{target(k, href)}"><i class="art {k}" aria-hidden="true"></i>{e(label)}</a>'
-                   for k, label, href in EXPLORE)
+                   for k, label, href in rows)
 
 def tiles():
     extras = [(u, t) for _, t, u in TILES if u != G + 'this-weekend.html']

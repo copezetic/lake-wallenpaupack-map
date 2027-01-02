@@ -222,7 +222,7 @@ async function inventory(geometry,directory){
   ]);
   if(!res.ok)throw Error('Unavailable');
   const data=await res.json();
-  if(!data.listings?.length || !(Date.now()-Date.parse(data.updated)<72*3600000))throw Error('Stale');
+  if(!data.listings?.length || !(Date.now()-Date.parse(data.updated)<216*3600000))throw Error('Stale');
   data.listings=lakeInventory(data.listings).map(fullAddress);
   for(const h of data.listings){
     Object.assign(h,saleMedia(h,index));
@@ -361,7 +361,7 @@ export async function mount(root,map){
   const {listings,updated,areas,meta}=data;
   const size=map?24:12;
   let page=0, group=null, rows=[], prevScroll=0;
-  const stale=Date.now()-Date.parse(updated)>36*3600000;
+  const stale=Date.now()-Date.parse(updated)>192*3600000;
   root.innerHTML=`<section data-results>
     ${map?'':`<div class="sale-kinds" role="group" aria-label="Property type">
       <button type="button" data-kind="">All <span></span></button>

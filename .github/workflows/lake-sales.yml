@@ -2,7 +2,7 @@ name: Lake sale listings
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 11 * * *'
+    - cron: '15 11 * * 2'
 permissions:
   contents: read
 concurrency:

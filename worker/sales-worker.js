@@ -27,7 +27,7 @@ export class LakeSales extends DurableObject {
     const s=this.ctx.storage;
     return s.transaction(async tx=>{
       const updated=await tx.get('updated'), n=await tx.get('chunks');
-      if(!updated || !n || Date.now()-updated>72*3600000)return null;
+      if(!updated || !n || Date.now()-updated>216*3600000)return null;
       const keys=Array.from({length:n},(_,i)=>'part'+i);
       const parts=await tx.get(keys);
       if(parts.size!==n)throw Error('Incomplete snapshot');

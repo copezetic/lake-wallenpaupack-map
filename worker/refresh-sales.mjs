@@ -11,7 +11,7 @@ async function post(path,payload){
 }
 const fed=await collect(process.env.WALLYMAP_RENTCAST,async page=>{
   const {calls}=await post('/reserve',{page});
-  console.log('Reserved request',calls,'of 39');
+  console.log('Reserved request',calls,'of 25');
 });
 // Second opinion on each pin; see positions.js. Falls back to the feed's points if a lookup fails.
 const listings=await checkPositions(fed);

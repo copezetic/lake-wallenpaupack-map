@@ -23,8 +23,8 @@ assert(!JSON.stringify(results).includes('hidden'));
 await assert.rejects(collect('test',reserve,data()));
 assert.equal(history.length,2);
 await assert.rejects(collect('test',async()=>{},async()=>new Response('',{status:500})));
-assert.throws(()=>checkBudget(Array(39).fill(now),now+day,0));
-assert.equal(checkBudget(Array(39).fill(now),now+33*day,0).length,1);
+assert.throws(()=>checkBudget(Array(25).fill(now),now+day,0));
+assert.equal(checkBudget(Array(25).fill(now),now+33*day,0).length,1);
 console.log('PASS shoreline, fields, pagination, duplicate trigger, failed API call, cap, renewal');
 
 // Position check: a pin moves only when the Census match is exact and the feed's point has no street of that name nearby.

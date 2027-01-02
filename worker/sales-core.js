@@ -33,11 +33,11 @@ export function listing(r) {
     mls:short(String(r.mlsNumber||''),50),listed:short(r.listedDate,10)};
 }
 
-// Single durable ledger, including unsuccessful attempts. 39 per rolling 32 days.
+// Single durable ledger, including unsuccessful attempts. 25 per rolling 32 days.
 export function checkBudget(history,now,page) {
   const calls=history.filter(t=>t>=now-32*86400000);
   const cycle=t=>Math.floor((t-11.25*3600000)/86400000);
-  if(calls.length>=39 || calls.filter(t=>cycle(t)===cycle(now)).length!==page ||
+  if(calls.length>=25 || calls.filter(t=>cycle(t)===cycle(now)).length!==page ||
      !Number.isInteger(page) || page<0 || page>=3)throw Error('Request budget or duplicate run');
   return [...calls,now];
 }

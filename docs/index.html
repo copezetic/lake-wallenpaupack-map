@@ -986,13 +986,16 @@ function addPhoto(p){
     link.append(logo); logo.src=mark[0];
   });
   if (!p.photo) PHOTOS.then(async all => {
-    const area = !all[p.id];
-    const ph = all[p.id] || await areaPhoto(p.id);
+    const art = p.cat==='food' ? ['/place-art/table.jpg','','Category illustration'] : null;
+    const area = !all[p.id] && !art;
+    const ph = all[p.id] || art || await areaPhoto(p.id);
     const h2 = panel.querySelector('h2'); if (!ph || !h2 || hooks.navigation !== nav) return;
     const im = new Image(), cr = document.createElement('div');
     im.className = 'ph'; im.alt = area ? 'Aerial view of the area around '+p.name : p.name; im.referrerPolicy = 'no-referrer'; im.decoding = 'async';
     cr.className = 'cred'; cr.innerHTML = `<a href="${esc(ph[1])}" target="_blank" rel="nofollow noopener" style="color:inherit">${area?'Area view ·':'Photo:'} ${esc(ph[2])}</a>`;
-    im.onerror = () => { im.remove(); cr.remove(); };
+    const illustrate=()=>{ im.alt=''; cr.textContent=art[2]; im.src=art[0]; };
+    if(ph===art)illustrate();
+    im.onerror = () => { if(art && !im.src.endsWith(art[0]))illustrate();else{im.remove(); cr.remove()} };
     im.src = ph[0]; panel.querySelector('.x').after(im); h2.after(cr);
   });
 }

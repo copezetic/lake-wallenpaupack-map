@@ -203,6 +203,13 @@ def _pp(id, name, kind, lat=None, lon=None, **kw):
     d = {'id': id, 'name': name, 'kind': kind, 'cat': kw.pop('cat', 'shops'), 'facts': kw.pop('facts', []), 'dlat': lat, 'dlon': lon,
          'x': None if lat is None else (lon - M['lon0']) * M['kx'], 'z': None if lat is None else -(lat - M['lat0']) * M['kz']}
     d.update(kw); return d
+def food_picture(p):
+    name = (p.get('kind','') + ' ' + p.get('name','')).lower()
+    for key, pattern in [('pizza','pizza|pizzeria'),('cafe','coffee|cafe|bakery'),('burger','burger'),('taco','taco|mexican'),('icecream','ice cream'),('sandwich','deli|sandwich'),('wine','wine'),('beer','brewery|pub'),('noodles','ramen|noodle'),('dining','restaurant|bistro')]:
+        if re.search(pattern,name):
+            return '/place-art/' + key + '.jpg'
+    return '/place-art/table.jpg'
+
 def _card(p, g=None, note='', extra=''):
     col = p.get('col') or _GC.get(g) or _CC.get(p['cat'], '#6b7b84'); ico = _GI.get(g) or _ico(p)
     f = dict(p.get('facts', [])); tw = _tw(p); ph = p.get('ph') or _PH.get(p['id']); has = p.get('x') is not None
@@ -212,8 +219,11 @@ def _card(p, g=None, note='', extra=''):
     pic = (f'<svg viewBox="{p["x"] - 2400:.0f} {p["z"] - 1500:.0f} 4800 3000" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><use class="rd" href="/lake.svg#rd"/><use class="lk" href="/lake.svg#lk"/><circle cx="{p["x"]:.0f}" cy="{p["z"]:.0f}" r="140" fill="{col}"/></svg>' if has else '') + (p.get('badge') or f'<span class="ico">{ico}</span>')
     # Keep the map underneath each photo. With a logo, the local aerial stays
     # visible while the association image loads, including on offline visits.
+    food_art = p['cat']=='food' and not p.get('ph')
     if ph:
         failed = "eventPhotoFallback(this)" if ph.get("event") else "this.parentNode.classList.remove('ph');this.remove()"
+        if food_art:
+            failed = f"this.onerror=null;this.alt='';this.nextElementSibling.textContent='Category illustration';this.src='{food_picture(p)}'"
         pic += f'<img loading="lazy" referrerpolicy="no-referrer" src="{e(ph["src"])}" alt="{e(ph.get("alt",p["name"]))}" onerror="{failed}"><span class="cr">Photo: {e(ph["credit"])}</span>'
         if cover := ph.get('community_photo'):
             pic += (f'<img class="area-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" '
@@ -223,6 +233,8 @@ def _card(p, g=None, note='', extra=''):
             theme = ' dark' if logo.get('dark') else ' compact' if logo.get('compact') else ''
             pic += (f'<img class="community-logo{theme}" loading="lazy" referrerpolicy="no-referrer" src="{e(logo["src"])}" '
                     f'alt="{e(p["name"])} logo" onload="this.classList.add(\'ready\')" onerror="this.remove()">')
+    elif food_art:
+        pic += f'<img loading="lazy" src="{food_picture(p)}" alt=""><span class="cr">Category illustration</span>'
     elif p['id'] in _AREA_VIEWS:
         pic += (f'<img class="area-view" loading="lazy" decoding="async" src="{_AREA_VIEWS[p["id"]]}" '
                 f'alt="Area around {e(p["name"])} from above" onerror="this.parentNode.classList.remove(&quot;ph&quot;);this.remove()">'
@@ -233,7 +245,7 @@ def _card(p, g=None, note='', extra=''):
     if p.get('start'):
         geo += f' data-start="{e(p["start"])}" data-end="{e(p["end"])}" data-music="{int(bool(p.get("music")))}"'
     if p.get('dates'): geo+=' data-dates="'+','.join(p['dates'])+'"'
-    pcl = 'pic' + (' ph' if ph or p['id'] in _AREA_VIEWS else '') + ('' if has else ' np')
+    pcl = 'pic' + (' ph' if ph or food_art or p['id'] in _AREA_VIEWS else '') + ('' if has else ' np')
     return (f'<li class="fc" id="f-{e(p["id"])}" data-g="{g or ''}" data-t="{e(tw)}" data-n="{e((p["name"] + " " + p["kind"] + " " + f.get("Serves", "") + " " + f.get("Address", "") + " " + p.get("sub", "") + " " + tw).lower())}"{geo}{" data-b=1" if p["id"] in _BOAT else ""}>'
             + (f'<a class="{pcl}" href="{e(href)}"{rel} tabindex="-1" aria-hidden="true">{pic}</a>' if href else f'<span class="{pcl}">{pic}</span>')
             + f'<div class="bd"><h3>' + (f'<a href="{e(href)}"{rel}>{e(p["name"])}</a>' if href else f'<span>{e(p["name"])}</span>') + f'</h3><p class="k">{e(p["kind"])}{" · " + e(tw) if tw else ""}{", " + e(p["region"]) if tw and p.get("region") else ""}<span class="dist"></span></p>'

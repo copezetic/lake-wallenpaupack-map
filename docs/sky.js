@@ -255,9 +255,9 @@ body.embed #soon,body.tour #soon,body.riding #soon{display:none!important}
   const toXZ = (lat, lon) => [(lon - M.lon0) * M.kx, -(lat - M.lat0) * M.kz];
   const fmt = (ymd, o) => new Date(ymd + 'T12:00:00').toLocaleDateString('en-US', o);
   const eventImage = key=>{
-    const photo=EV.pictures?.[key];
-    if(!photo)return '';
-    return `<div style="margin-bottom:6px"><img src="${esc(photo[0])}" referrerpolicy="no-referrer" loading="lazy" alt="" style="width:100%;height:104px;object-fit:cover;border-radius:10px" onerror="this.parentElement.hidden=true"><small>${esc(photo[1])}</small></div>`;
+    const fallback=/music|concert|jazz/i.test(key)?'/event-art/music.jpg':'/event-art/calendar.svg';
+    const photo=EV.pictures?.[key]||[fallback,'Category illustration'];
+    return `<div style="margin-bottom:6px"><img src="${esc(photo[0])}" referrerpolicy="no-referrer" loading="lazy" alt="" style="width:100%;height:104px;object-fit:cover;border-radius:10px" onerror="this.onerror=null;this.nextElementSibling.textContent='Category illustration';this.src='${fallback}'"><small>${esc(photo[1])}</small></div>`;
   };
   function upcoming(){
     const today = lakeDate().ymd, rows=EV.events.slice();

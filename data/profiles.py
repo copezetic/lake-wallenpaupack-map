@@ -279,6 +279,12 @@ def render_profile(p, rows, pk, ph, galh):
         raw = e(f['Hours'])
         hours = f'''<details class="hours" data-hours="{raw}" data-checked="{e(p.get('checked',''))}" data-closures="{e(json.dumps(p.get('closures',[])))}"><summary><b>Opening hours</b><span>All hours ⌄</span></summary><p>{raw}</p><small>Local time. Confirm seasonal and holiday hours before visiting.</small></details>'''
     art = portrait(ph,name)
+    if p['cat']=='food':
+        if art:
+            art = art.replace('this.parentNode.remove()', f"this.onerror=null;this.alt='';this.nextElementSibling.removeAttribute('href');this.nextElementSibling.textContent='Category illustration';this.src='{food_picture(p)}'")
+        else:
+            area = f' · <a href="{_AREA_VIEWS[p["id"]]}">Area view · USDA FSA 2024</a>' if p['id'] in _AREA_VIEWS else ''
+            art = f'<figure class="portrait"><img src="{food_picture(p)}" alt=""><span class="pc">Category illustration{area}</span></figure>'
     if not art and p['id'] in _AREA_VIEWS:
         art = (f'<figure class="portrait area-portrait"><img src="{_AREA_VIEWS[p["id"]]}" '
                f'alt="Aerial view of the area around {e(name)} in 2024" width="512" height="288" '

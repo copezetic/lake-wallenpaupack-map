@@ -1262,7 +1262,7 @@ function isolate(t, fly = true, query = ''){
     : t.src === 'streets' ? 'The dashed outline is an estimate based on nearby streets.'
     : 'The map highlights the area around an approximate marker.';
   const slug = slugOf(t.n);
-  openSheet('Community', t.n, `<a class="community-link" href="/community/${slug}.html">
+  openSheet('Community', t.n, `<a class="community-link" id="communityGuide">
     <img src="/img/communities/${slug}-sm.jpg" alt="" width="352" height="198">View community guide →</a>
     <p class="fine">Area photo · ${communityCredit}</p>
     ${t.a?.length?`<div class="acts"><a class="btn pri" href="/?homes&amp;community=${slug}">Homes &amp; land for sale</a></div>`:''}
@@ -1270,6 +1270,7 @@ function isolate(t, fly = true, query = ''){
     <p>${note} Amenities may be private. <a href="/guide/public-access.html">Public lake access</a></p>
     ${here.length ? `<div class="sec">Nearby places</div><div class="plist">${here.map(p => `<button data-poi="${p.id}">${esc(p.name)}<small>${esc(p.kind || '')}</small></button>`).join('')}</div>` : ''}
     <button class="wide" id="isoOff">Show the whole lake</button><button class="wide" id="isoShare">Share this community</button>`, ['Communities','communities']);
+  document.getElementById('communityGuide').href = '/community/' + slug + '.html';
   document.getElementById('allComs').onclick = () => communityList(query);
   document.getElementById('isoOff').onclick = () => isolate(null);
   document.getElementById('isoShare').onclick = () => share(t.n, '?c=' + slugOf(t.n));

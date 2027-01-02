@@ -373,7 +373,10 @@ for k, xs in _evg.items():
                'eventStatus': 'https://schema.org/EventScheduled', 'description': x.get('note', ''), 'url': x.get('url', f'{SITE}/{_EVP[k]}'),
                'location': {'@type': 'Place', 'name': x.get('where', 'Lake Wallenpaupack'), 'address': {'@type': 'PostalAddress', 'streetAddress': x.get('where', ''), 'addressRegion': 'PA', 'addressCountry': 'US'},
                             **({'geo': {'@type': 'GeoCoordinates', 'latitude': x['lat'], 'longitude': x['lon']}} if x.get('lat') else {})}} for x in up]
+    import event_schema
+    details = []
     for event, info in zip(up, ld or []):
+        details.append(event_schema.enrich(info, event, _EPH.get(event['n'],{}).get('src')))
         venue = venue_slug(event)
         if venue:
             info['location']['@id'] = f'{SITE}/place/{venue}.html#place'
@@ -390,6 +393,7 @@ for k, xs in _evg.items():
             + ('<h2>Also coming up</h2><ul class="l">' + ''.join(f'<li><a href="/{_EVP[k2]}">{e(n2)}</a><small>{_Dt(d0).strftime("%a, %b %-d")}</small></li>' for d0, k2, n2 in more) + '</ul>' if more else '')
             + '<p><a href="/guide/this-weekend.html">This weekend at the lake →</a>' + (' · ' + _cal_mlink(up[0]['d0']) if up and _cal_mlink(up[0]['d0']) else '') + '</p>'
             + f'<p class="fine">From the organiser’s own listing, checked {e(_EV["updated"])}. WallyMap is not the organiser; dates, times and prices can change, so confirm on the organiser’s page before you go.</p>')
+    body += ''.join(dict.fromkeys(details))
     page(_EVP[k], f'{x0["n"]}{yr} · {_ewhen(up[0]).split(" · ")[0] if up else "Lake Wallenpaupack"} | WallyMap', lead, body, ld, kick='')
 # this weekend: Friday to Sunday, the current one from Friday on, otherwise the next
 _fri = _td + datetime.timedelta(days=(4 - _td.weekday()) % 7 if _td.weekday() < 4 else -(_td.weekday() - 4))

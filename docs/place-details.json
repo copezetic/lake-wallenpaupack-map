@@ -6751,6 +6751,41 @@
     "roundhouse-true-value-hardware": "luhrs-true-value-hardware-7813408720"
   },
   "retired": {
+    "archived-grandmas-candy-carousel": {
+      "slug": "grandmas-candy-carousel",
+      "name": "Grandma’s Candy Carousel",
+      "reason": "Grandma’s Candy Carousel is no longer listed on WallyMap. Check the current directory for nearby businesses before heading out."
+    },
+    "archived-sweet-susies": {
+      "slug": "sweet-susies",
+      "name": "Sweet Susie’s",
+      "reason": "Sweet Susie’s is no longer listed on WallyMap. Check the current directory for nearby businesses before heading out."
+    },
+    "archived-the-beach-lake-inn": {
+      "slug": "the-beach-lake-inn",
+      "name": "The Beach Lake Inn",
+      "reason": "The Beach Lake Inn is no longer listed on WallyMap. Check the current directory for nearby businesses before heading out."
+    },
+    "archived-pocono-pizza": {
+      "slug": "pocono-pizza",
+      "name": "Pocono Pizza",
+      "reason": "Pocono Pizza is no longer listed on WallyMap. Check the current directory for nearby businesses before heading out."
+    },
+    "archived-johns-general-store": {
+      "slug": "johns-general-store",
+      "name": "John’s General Store",
+      "reason": "John’s General Store is no longer listed on WallyMap. Check the current directory for nearby businesses before heading out."
+    },
+    "archived-three-bakers": {
+      "slug": "three-bakers",
+      "name": "Three Bakers",
+      "reason": "Three Bakers is no longer listed on WallyMap. Check the current directory for nearby businesses before heading out."
+    },
+    "archived-maple-city-beverage": {
+      "slug": "maple-city-beverage",
+      "name": "Maple City Beverage",
+      "reason": "Maple City Beverage is no longer listed on WallyMap. Check the current directory for nearby businesses before heading out."
+    },
     "ov-af4fbac9-1c5": {
       "name": "The Art Factory of White Mills",
       "reason": "The gallery has closed, according to its website.",
